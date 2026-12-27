@@ -17,11 +17,10 @@ const route = /* glsl */ `
     float overhead = progress.y;
     float d = light-s;
     float nearLamp = exp(-.45*abs(d));
-    float stamped = smoothstep(2.48,2.85,page);
+    float stamped = smoothstep(2.19,2.51,page);
     float ties = step(.5,kind)*(1.-step(1.5,kind));
     float sparks = step(1.5,kind);
-    float scale = 1.-.982*stamped;
-    vec3 offset = vec3(rail.x,0.,rail.y)*rail.z*scale;
+    vec3 offset = vec3(rail.x,0.,rail.y)*rail.z;
     offset.y = rail.w;
     vec3 p = position + offset;
     float glimmer = .5+.5*sin(clock*2.9+detail.y*32.+s*5.);
@@ -63,7 +62,7 @@ const route = /* glsl */ `
         angle = 2.4*rnd-.6+.44*sin(clock*.25+width);
       }
     } else {
-      color=mix(color,mix(red,gold,sky),max(.86*nearLamp,stamped));
+      color=mix(color,mix(red,gold,sky),.86*nearLamp);
       alpha *= .99;
       w*=1.+.36*nearLamp;
     }

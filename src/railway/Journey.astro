@@ -17,18 +17,25 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
       const href = id === 'threshold' ? '#catalogue' : id === 'return' ? '#products' : guideHref(id);
       return (
         <section id={id} class={'chapter passage-' + image + (i === 0 ? ' chapter-gate' : '')}
-          data-hour={i >= 1 && i <= 5 ? 'night' : 'day'} aria-labelledby={id+'-title'}>
-          <picture class="plate" aria-hidden="true">
-            <source media="(aspect-ratio < 2/3)" srcset={poster(image,'tall')}/>
-            <source media="(2/3 <= aspect-ratio < 27/25)" srcset={poster(image,'square')}/>
-            <source media="(27/25 <= aspect-ratio < 7/5)" srcset={poster(image,'classic')}/>
-            <source media="(aspect-ratio >= 2/1)" srcset={poster(image,'panorama')}/>
-            <img alt="" width="1600" height="1000" src={poster(image,'wide')} fetchpriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} />
-          </picture>
+          data-hour={i >= 1 && i <= 7 ? 'night' : 'day'} aria-labelledby={id+'-title'}>
+          {(id === 'sources' ? [image, 'sources-place'] : [image]).map((name, index) =>
+            <picture class:list={['plate', id === 'sources' && (index ? 'place' : 'melody')]} aria-hidden="true">
+              <source media="(aspect-ratio < 2/3)" srcset={poster(name,'tall')}/>
+              <source media="(2/3 <= aspect-ratio < 27/25)" srcset={poster(name,'square')}/>
+              <source media="(27/25 <= aspect-ratio < 7/5)" srcset={poster(name,'classic')}/>
+              <source media="(aspect-ratio >= 2/1)" srcset={poster(name,'panorama')}/>
+              <img alt="" width="1600" height="1000" src={poster(name,'wide')} fetchpriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} />
+            </picture>
+          )}
           <div class="chapter-text">
             {about ? <>
               <p class="stop-name">{about.kicker}</p>
-              <h2 id={id+'-title'}>{about.heading[0]}{' '}<em>{about.heading[1]}</em></h2>
+              <h2 id={id+'-title'}>
+                {'placeHeading' in about ?
+                  <><span class="melody">{about.heading[0]}{' '}<em>{about.heading[1]}</em></span>
+                    <span class="place">{about.placeHeading[0]}{' '}<em>{about.placeHeading[1]}</em></span></>
+                  : <>{about.heading[0]}{' '}<em>{about.heading[1]}</em></>}
+              </h2>
               {id === 'catalogue' && <fieldset class="paths">
                 <legend class="sr-only">{copy.choose}</legend>
                 {copy.options.map((label, index) => <label>
@@ -39,7 +46,7 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
                 <span class="melody">{about.text[0]}</span><span class="place">{about.text[1]}</span>
               </p>
               <div class="destinations">
-                {id === 'catalogue' && <a class="journey-link next" href="#atlas">{copy.route}<Arrow direction="down"/></a>}
+                {id === 'catalogue' && <a class="journey-link next" href="#compare">{copy.route}<Arrow direction="down"/></a>}
                 <a class="journey-link" href={href}>{about.action}<Arrow direction={id === 'return' ? 'down' : 'out'}/></a>
               </div>
             </> : <>

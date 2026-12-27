@@ -9,14 +9,13 @@ export const distanceFade = /* glsl */ `
     float flatness = progress.y;
     float falloff = 1.-smoothstep(progress.z-mix(8.,31.,sky),progress.z,s);
     float edge = smoothstep(1.,37.,s)*(1.-smoothstep(422.,474.,s));
-    float fold = smoothstep(3.187,3.36,page);
-    float off = smoothstep(fold*1.16,fold*1.16+.08,(s-7.)/393.)*(1.-smoothstep(3.30,3.37,page));
+    float off=1.-smoothstep(2.169,2.525,page);
     float a=screenPx.x/screenPx.y;
     vec2 screen=clip.xy/max(.01,clip.w)*.5+.5;
     float title=mix(.55,.43,step(1.08,a));
     float reserve=(1.-smoothstep(.39,.56,screen.x)*step(1.08,a))*smoothstep(1.-title-.14,1.-title+.05,screen.y);
     reserve *= smoothstep(1.46,1.74,page)*(1.-smoothstep(2.31,2.47,page));
-    return (1.-reserve) * falloff * mix(1.,edge*off,flatness) * smoothstep(.33,2.,depth);
+    return (1.-reserve) * falloff * off * mix(1.,edge,flatness) * smoothstep(.33,2.,depth);
   }
 `;
 
@@ -36,11 +35,10 @@ const vertexShader = /* glsl */ `
     float part=across.z;
     float tie=step(2.5,part);
     float brace=step(1.5,part)*(1.-tie);
-    float stamped=smoothstep(2.46,2.85,page);
-    float shrink=1.-smoothstep(2.48,2.85,page)*.985;
+    float stamped=smoothstep(2.19,2.54,page);
     float delta=progress.x-s;
     vec3 normal=normalize(vec3(-tangent.z,0.,tangent.x));
-    vec3 p=position + normal*hand*shrink;
+    vec3 p=position + normal*hand;
     p.y-=.11*brace+.102*tie;
     p.y*=1.-progress.y;
     vec4 eye=modelViewMatrix*vec4(p,1.);
@@ -52,13 +50,12 @@ const vertexShader = /* glsl */ `
     vec4 axis=projectionMatrix*modelViewMatrix*vec4(direction,0.);
     vec2 along=(axis.xy*clip.w-clip.xy*axis.w)*screenPx.xy;
     vec2 face=vec2(-along.y,along.x)/max(.0001,length(along));
-    float width=clamp(.027*px,.61,9.)+.29*stamped;
+    float width=clamp(.027*px,.61,9.);
     if(brace>.5) width*=.54;
     if(tie>.5) width=clamp(.015*px,.37,4.8);
     float pad=width*2.2+(1.-tie)*(1.7+sky*4.);
     float aa=distanceFade(clip,s,depth);
     if(tie>.5||brace>.5) aa*=1.-stamped;
-    if(part==1. && hand<0.) aa*=1.-smoothstep(2.78,2.88,page);
     clip.xy+=face*edge*pad*2.*clip.w/screenPx.xy;
     gl_Position=clip;
     strip=vec4(edge*pad,width,part,aa);
@@ -102,7 +99,7 @@ const fragmentShader = /* glsl */ `
       float ridge=.23+.49*shine+.27*glisten;
       base=mix(steel,base,ridge);
       base=mix(base,vec3(.998,.986,.887),sky*(.19+.41*(1.-smoothstep(.1,.47,engraving))));
-      base=mix(base,amber,max(.91*lamp,smoothstep(2.41,2.83,page)));
+      base=mix(base,amber,.91*lamp);
       alpha=(.56+.39*sky)*edge*grainAlpha*(.71+.29*seam)+(.14+.38*sky)*haze;
       if(r>w) {
         float glow=smoothstep(w,w+1.,r);

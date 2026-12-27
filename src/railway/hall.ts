@@ -2,8 +2,10 @@ import {
   AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
+  CircleGeometry,
   Group,
-  NormalBlending,
+  Mesh,
+  MeshBasicMaterial,
   PerspectiveCamera,
   Points,
   ShaderMaterial,
@@ -33,19 +35,16 @@ const sides = [-1, 1];
 
 // Surveyed in metres. Z increases along the line, from the approach to the far window.
 function* survey(compact: boolean) {
-  const capacity = compact ? 93000 : 231000;
+  const capacity = compact ? 105000 : 249000;
   const positions = new Float32Array(capacity * 3);
   const marks = new Uint8Array(capacity * 4);
   const density = compact ? 0.369 : 1;
-  let count = 0,
-    part = 0;
+  let count = 0;
   const random = seedRandom(80124);
   const fuzz = () => random() + random() - 1;
 
   // Pack each star into xyz and a four-byte mark. The first byte holds the palette index,
-  // a two-bit brush (grain, bloom, flare or lantern), and its part of the scene.
-  // Parts are shared ironwork (0), day and night hands (1 and 2), switches (3),
-  // and lights following the right and left branches (4 and 5).
+  // and a two-bit brush (grain, bloom, flare or lantern).
   // The remaining bytes hold light, diameter and phase.
   function point(x: number, y: number, z: number, ink: number, power: number, size: number, cut = 0) {
     const p = count * 3,
@@ -53,7 +52,7 @@ function* survey(compact: boolean) {
     positions[p] = x;
     positions[p + 1] = y;
     positions[p + 2] = -z;
-    marks[i] = ink + 8 * cut + 32 * part;
+    marks[i] = ink + 8 * cut;
     marks[i + 1] = Math.min(255, power * 128);
     marks[i + 2] = Math.min(255, size * (cut ? 1 : 32));
     marks[i + 3] = random() * 256;
@@ -141,24 +140,20 @@ function* survey(compact: boolean) {
       shine(...dial(2.19), gold, i % 30 === 0 ? 26 : 15, 0.92);
     }
     yield;
-    // The same clock on both journeys, twenty minutes apart.
-    for (const minutes of [0, 20]) {
-      part = minutes === 0 ? 2 : 1;
-      for (const hour of [true, false]) {
-        const a = hour ? ((minutes - 60) * PI) / 360 : (minutes * PI) / 30;
-        const hand = (r: number, t = 0): P => [r * sin(a) + t * cos(a), cy + r * cos(a) - t * sin(a), cz - 0.38];
-        const end = hour ? 0.98 : 1.53;
-        const pigment = hour ? gold : pearl;
-        for (const s of sides) {
-          const shoulder = hand(0.65 * end, s * (hour ? 0.073 : 0.035));
-          line(hand(-0.18), shoulder, pigment, 1.24, 2.25, 2.9, 0.007);
-          line(shoulder, hand(end), pigment, 1.21, 2.25, 2.75, 0.007);
-        }
-        line(hand(0), hand(end), honey, 0.98, 2, 3.1, 0.017);
-        point(...hand(end * 0.6), gold, 0.32, 39, 1);
+    // Eleven o'clock at the only stop.
+    for (const hour of [true, false]) {
+      const a = hour ? -PI / 6 : 0;
+      const hand = (r: number, t = 0): P => [r * sin(a) + t * cos(a), cy + r * cos(a) - t * sin(a), cz - 0.38];
+      const end = hour ? 0.98 : 1.53;
+      const pigment = hour ? gold : pearl;
+      for (const s of sides) {
+        const shoulder = hand(0.65 * end, s * (hour ? 0.073 : 0.035));
+        line(hand(-0.18), shoulder, pigment, 1.24, 2.25, 2.9, 0.007);
+        line(shoulder, hand(end), pigment, 1.21, 2.25, 2.75, 0.007);
       }
+      line(hand(0), hand(end), honey, 0.98, 2, 3.1, 0.017);
+      point(...hand(end * 0.6), gold, 0.32, 39, 1);
     }
-    part = 0;
     hoop(0, cy, cz - 0.41, 0.098, honey, 1, 1.7, 2.7);
     shine(0, cy, cz - 0.43, gold, 23);
     yield;
@@ -509,7 +504,7 @@ function* survey(compact: boolean) {
         if (i % 8 === 0) yield;
       }
     }
-    // Ballast, oak sleepers and their fastenings. The switches fork towards the viewer.
+    // Ballast, oak sleepers and their fastenings.
     for (let i = -8; i <= 99; i++) {
       const z = 0.65 * i;
       const d = 0.32 + 0.69 * (1 - step(6, 30, z)) - 0.21 * step(31, 67, z);
@@ -523,44 +518,16 @@ function* survey(compact: boolean) {
       }
       if (i % 8 === 0) yield;
     }
-    for (const fork of [-1, 1, 0]) {
-      part = fork === 0 ? 0 : 3;
-      const offset = (z: number) => 2.39 * fork * (1 - step(2, 19, z) + step(29, 52, z));
-      for (let j = -6; j < 75; j++) {
-        if (fork !== 0 && j >= 19 && j < 29) continue;
-        const x = offset(j),
-          u = offset(j + 1);
-        for (const s of sides) {
-          const top = fork === 0 ? pearl : fork > 0 ? copper : blue;
-          const a = x + s * 0.852,
-            b = u + s * 0.852;
-          line([a, 0.18, j], [b, 0.18, j + 1], top, 0.96, 2.08, 3.22, 0.021);
-          line([a + s * 0.082, 0.18, j], [b + s * 0.082, 0.18, j + 1], silver, 0.87, 1.24, 2.31);
-          line([a, 0.048, j], [b, 0.048, j + 1], ice, 0.66, 1.08, 2.24);
-          if (fork === 0) {
-            if (j < 38) point(a, 0.18, j, gold, 0.09, 37, 1);
-            if (j % 4 === 0 && j < 39) shine(a, 0.18, j, honey, 17, 0.86);
-          }
-        }
-        if (fork !== 0 && j < 45) {
-          const amount = Math.abs(x) * 0.31;
-          line([x - 1.24, 0.015, j], [x + 1.24, 0.015, j], blue, amount, 0.74);
-          line([x - 1.24, 0.015, j + 0.5], [x + 1.24, 0.015, j + 0.5], blue, amount, 0.74);
-        }
-        if (j % 7 === 0) yield;
+    for (let j = -6; j < 75; j++) {
+      for (const s of sides) {
+        const a = s * 0.852;
+        line([a, 0.18, j], [a, 0.18, j + 1], pearl, 0.96, 2.08, 3.22, 0.021);
+        line([a + s * 0.082, 0.18, j], [a + s * 0.082, 0.18, j + 1], silver, 0.87, 1.24, 2.31);
+        line([a, 0.048, j], [a, 0.048, j + 1], ice, 0.66, 1.08, 2.24);
+        if (j < 38) point(a, 0.18, j, gold, 0.09, 37, 1);
+        if (j % 4 === 0 && j < 39) shine(a, 0.18, j, honey, 17, 0.86);
       }
-      if (fork === 0) continue;
-      part = fork === 1 ? 4 : 5;
-      for (let i = 0; i < 3; i++) {
-        const z = (fork === 1 ? 6.84 : 10.2) + 16 * i,
-          h = 1.24 + i * 0.21;
-        const ink = i === 1 ? gold : copper;
-        point(0, h, z, ink, 0.47, 67, 1);
-        point(0, h, z, ink, 1.32, 43, 3);
-        for (let k = 0; k < 82 * density; k++) {
-          fleck(0, h + fuzz() * 0.11, z + fuzz() * 0.16, k % 4 === 0 ? gold : ink, 0.74, 2.3, 0.09);
-        }
-      }
+      if (j % 8 === 0) yield;
     }
   }
 
@@ -569,6 +536,28 @@ function* survey(compact: boolean) {
   yield* fanlight();
   for (const side of sides) yield* gallery(side);
   yield* rails();
+  // The light in the distance is the signal at the end of the platform.
+  // Specks from below the viaduct pass across its open sides.
+  for (const [x, y, z, r, pigment] of [
+    [-1.13, 2.7, 54, 73, 32],
+    [2.61, 3.86, 31, 43, 64],
+  ] as const) {
+    const begin = count;
+    shine(x, y, z, ice, r, 1.22);
+    for (let i = begin; i < count; i++) marks[i * 4] = marks[i * 4]! + pigment;
+  }
+  for (let i = 0; i < 18600 * density; i++) {
+    if (i % 900 === 0) yield;
+    const z = 4 + random() * 57;
+    const x = fuzz() * 14;
+    const edge = 0.375 + 0.86 * Math.sin(0.37 * x + z * 0.17);
+    const y = -0.2 + edge - 0.057 * z + fuzz() * (0.57 + random() ** 3 * 4);
+    const hue = random() < 0.044 ? honey : random() < 0.46 ? silver : ice;
+    const weight = random() ** 8;
+    point(x, y, z, hue, 0.216 + weight * 0.81, 1.77 + 1.012 * weight);
+    if (weight > 0.945) point(x, y, z, hue, 0.75, 22, 2);
+    if (weight > 0.94) point(x, y, z, blue, 0.23, 102, 1);
+  }
 
   if (count > capacity) throw new Error('Point budget exceeded ' + count);
   const geometry = new BufferGeometry();
@@ -583,37 +572,18 @@ const night=new Float32Array([
   .72,.896,1,   .333,.626,1,  .19,.396,.88, .094,.26,.61,
   1,.58,.19,   1,.32,.075, 1,.82,.5,   1,.967,.82,
 ]);
-// prettier-ignore
-const day=new Float32Array([
-  .028,.099,.223, .039,.167,.38, .085,.28,.56, .23,.46,.72,
-  .864,.467,.043, .84,.127,.063, .735,.282,.055, .024,.059,.143,
-]);
 
 const vertexShader = /* glsl */ `
   attribute vec4 mark;
-  uniform vec3 palette[8],clock,guide;
-  uniform float opacity,phase,returning,portrait,time,scale;
+  uniform vec3 palette[8],clock;
+  uniform float opacity,phase,portrait,time,scale;
   varying vec4 colour;
   varying float cut;
   void main(){
     float ink=mod(mark.x,8.);
     cut=mod(floor(mark.x*.125),4.);
-    float part=floor(mark.x/32.);
     float strength=mark.y/128.;
     vec3 p=position;
-    if(part>3.5){
-      float z=-p.z+phase*10.;
-      p.x+=(part<4.5 ? 1. : -1.)*2.39*(1.-smoothstep(2.,19.,z)+smoothstep(29.,52.,z));
-      p.y+=.042*sin(time*1.7-position.z);
-      p.z=-z;
-    }
-    // The switch lights from its shared throat towards both exits.
-    if(part>2.5) {
-      float reach=abs(p.z+22.)*.013;
-      strength*=returning*smoothstep(-.49,-.25,phase-reach);
-    }
-    if(part==1.) strength*=returning;
-    if(part==2.) strength*=1.-returning;
     vec4 view=modelViewMatrix*vec4(p,1.);
     float d=-view.z;
     gl_Position=projectionMatrix*view;
@@ -649,20 +619,12 @@ const vertexShader = /* glsl */ `
     } else {
       gl_PointSize=min(252.,size*perspective*(1.-.43*smoothstep(14.,66.,d)));
       if(p.z< -70.&&p.y<6.&&cut==1.)gl_PointSize=min(252.,size);
-      if(returning>.5&&cut==1.)strength*=.21;
     }
     vec3 paint=palette[int(ink)];
-    if(part==3.){
-      float wave=abs(p.z+22.)*.013-phase;
-      float light=smoothstep(.12,.25,wave)*(1.-smoothstep(.25,.41,wave));
-      paint=mix(paint,palette[4],light*.69);
-      strength*=1.+light*.73;
-    }
-    if(p.y<.5&&abs(p.x)<3.){
-      float glow=(1.-smoothstep(.65,2.3,abs(p.x-guide.x)))*(1.-smoothstep(.35,2.45,abs(p.z-guide.z)));
-      paint=mix(paint,mix(vec3(1.,.6,.187),vec3(.92,.21,.07),returning),glow*.76);
-      strength*=1.+glow*.37;
-    }
+    // Air between the canopy ribs lets the galactic plane pass through.
+    if(ink<4.&&p.y>6.)strength*=.94-.56*smoothstep(13.,58.,d);
+    if(p.z<-67.&&p.y>1.)strength*=.29;
+    if(mark.x>=32.)paint=mark.x>=64.?vec3(.68,.42,1.):vec3(.29,1.,.74);
     colour=vec4(paint,strength*opacity*flicker);
     if(d<.14||strength<.006)gl_Position=vec4(2.,2.,2.,1.);
   }
@@ -693,10 +655,8 @@ export function* createHall(compact: boolean) {
   const uniforms = {
     palette: { value: night },
     clock: { value: new Vector3(0, dialY, -dialZ) },
-    guide: { value: new Vector3() },
     opacity: { value: 1 },
     phase: { value: 0 },
-    returning: { value: 0 },
     portrait: { value: 0 },
     time: { value: 0 },
     scale: { value: 1 },
@@ -712,14 +672,21 @@ export function* createHall(compact: boolean) {
   });
   const points = new Points(geometry, material);
   points.frustumCulled = false;
-  root.add(points);
-  const guide = new Vector3();
+  // The dial is thin enamel, translucent enough to pick up the sky while
+  // preserving the contrast between the hands and the stars behind them.
+  const face = new Mesh(
+    new CircleGeometry(2.17, 96),
+    new MeshBasicMaterial({ color: 0x061329, transparent: true, depthWrite: false }),
+  );
+  face.position.set(0, dialY, -dialZ + 0.3);
+  face.renderOrder = -1;
+  root.add(face, points);
   const clock = { x: 0, y: 0, radius: 0 };
   return {
     root,
     clock,
     camera,
-    update(frame: Frame, phase: number, opacity: number, returning: boolean) {
+    update(frame: Frame, phase: number, opacity: number) {
       const { width, height, dpr, time } = frame;
       const aspect = width / height;
       const portrait = isPortrait(aspect);
@@ -731,8 +698,8 @@ export function* createHall(compact: boolean) {
       const y = 2.68 - 0.46 * arrive - 0.74 * leave;
       camera.position.set(x, y, -z);
       // A shift lens keeps the iron piers vertical as we move between the platforms.
-      // On the first approach the dial takes the place of the book's compass.
-      const match = returning ? 0 : 1 - step(-0.55, -0.215, phase);
+      // On the approach the dial takes the place of the book's compass.
+      const match = 1 - step(-0.55, -0.215, phase);
       const focal = (portrait ? Math.min(0.627, 1.04 * aspect) : 0.97) * (1 + 0.43 * match);
       camera.fov = (360 / PI) * Math.atan(0.5 / focal);
       const depth = Math.max(0.1, dialZ - 0.31 - z);
@@ -746,21 +713,17 @@ export function* createHall(compact: boolean) {
       clock.radius = (focal * 2.2) / depth;
       camera.setViewOffset(width, height, (0.5 - centreX) * width, (0.5 - centreY) * height, width, height);
       camera.updateMatrixWorld();
-      points.visible = opacity > 0;
-      material.blending = returning ? NormalBlending : AdditiveBlending;
-      uniforms.palette.value = returning ? day : night;
+      root.visible = opacity > 0;
+      face.material.opacity = 0.911 * opacity;
       uniforms.opacity.value = opacity;
       uniforms.time.value = time;
       uniforms.phase.value = phase;
-      uniforms.returning.value = returning ? 1 : 0;
       uniforms.portrait.value = portrait ? 1 : 0;
       uniforms.scale.value = dpr * Math.sqrt((height * focal) / 895) * (compact ? 1.24 : 1.09);
-      // Follow the inside edge of the nearer rail, then lift as we pass under the clock.
-      uniforms.guide.value.set(0.207 * x, 0.81 + 1.42 * leave, -z - 12.5 - 4 * phase - 10 * leave);
-      guide.copy(uniforms.guide.value).project(camera);
-      return { x: guide.x * 0.5 + 0.5, y: 0.5 - guide.y * 0.5 };
     },
     dispose() {
+      face.geometry.dispose();
+      face.material.dispose();
       material.dispose();
       geometry.dispose();
     },

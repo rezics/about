@@ -10,9 +10,9 @@ const mix = (a: number, b: number, u: number) => a + u * (b - a);
 
 export function chartView(q: number, width: number, height: number) {
   const portrait = tall(width / height);
-  const ascend = step(1.4, 1.98, q);
-  const read = step(2.04, 2.93, q);
-  const enter = step(3.08, 3.9, q);
+  const ascend = 0.895 * step(1.17, 1.965, q) + 0.105 * step(2, 2.98, q);
+  const read = step(3.04, 3.93, q);
+  const enter = step(4.08, 4.9, q);
   const angle = mix(1.02, 1.559, ascend) - 0.51 * read + 0.81 * enter;
   const extent = mix(mix(136, 228, ascend), 120, read) - 51 * enter;
   const scale = Math.min(width, height * 2.03) / extent;

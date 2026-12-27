@@ -9,7 +9,7 @@ import {
   Vector3,
   Vector4,
 } from 'three';
-import { lines, openings } from '../content/railway.en';
+import { footage, lines, openings, pressing } from '../content/railway.en';
 import type { Frame } from '../torii/types';
 import { nightAt } from './layout';
 
@@ -24,6 +24,8 @@ const letters = [
   ...new Set(
     lines.join('') +
       openings.join('') +
+      pressing.join('') +
+      footage.join('') +
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[],.;!*/#_={}<>|&%',
   ),
 ];

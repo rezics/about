@@ -17,6 +17,7 @@ import {
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
+import { relief } from './relief';
 import { landmarks, type ChartView } from './route';
 
 // This river and its banks live in the survey coordinates of the railway.
@@ -35,7 +36,7 @@ const channel = (s: number) => 5.1 + 1.87 * Math.sin(0.109 * s) + 1.18 * Math.co
 
 function* survey(compact: boolean) {
   const random = seedRandom(3467);
-  const capacity = compact ? 55_000 : 125_000;
+  const capacity = compact ? 105_000 : 255_000;
   const pos = new Float32Array(capacity * 3);
   const etch = new Float32Array(capacity * 4);
   const noise = () => random() + random() + random() - 1.5;
@@ -89,12 +90,23 @@ function* survey(compact: boolean) {
     if (rare > 0.917) point(x, s, 9 + random() * 23, 0.97, 0.6, 2);
     if (rare > 0.973) point(x, s, 42 + random() * 53, 0.73, 0.087, 3);
   }
-  // The pins are also projected by the text layer.
+  // Flecks of warm sand travel with the water. Each shoal has a slightly
+  // different depth and speed. No continuous stroke joins them.
+  for (let i = 0; i < (compact ? 6400 : 14_300); i++) {
+    if (i % 768 === 0) yield;
+    const s = 38 + random() * 387;
+    const lane = noise() * (random() < 0.67 ? 1.25 : 5.8);
+    const grain = random();
+    point(lane, s, 1.25 + grain ** 3 * 2.26, 1.16, 0.23 + 0.74 * grain, -1, random());
+  }
+  // The three lights have the same projection as the labels in the page.
   for (const [i, pt] of landmarks.entries()) {
     point(pt.x, pt.s, 54, 1.2, 0.32, 3);
     point(pt.x, pt.s, 5.2, 1.2, 1);
     for (let j = 0; j < 96; j++) point(pt.x, pt.s, 1.25, 1.2, 0.64, 4 + i, j / 96);
   }
+  yield* relief(compact, random, point);
+  if (count > capacity) throw new Error('Atlas sampling exceeded the point budget');
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(pos.subarray(0, count * 3), 3));
   g.setAttribute('etch', new BufferAttribute(etch.subarray(0, count * 4), 4));
@@ -170,7 +182,7 @@ const chart = /* glsl */ `
     c+=tint*graticule*.47+vec3(.91,.72,.43)*(.17*rule+.28*ticks);
     float vignette=.82+.18*cos(st.y*4.-1.);
     c*=1.-.64*exp(-6.*dot(st-focus,st-focus));
-    gl_FragColor=vec4(c,alpha*quiet(st)*vignette);
+    gl_FragColor=vec4(c,alpha*quiet(st)*vignette*smoothstep(2.29,2.87,phase));
   }
 `;
 
@@ -184,20 +196,49 @@ const points = /* glsl */ `
     float x=position.x;
     kind=etch.w;
     float fixedSize=step(4.,kind);
+    float chart=smoothstep(2.26,2.89,phase);
+    if(kind<-.5) {
+      float v=position.y;
+      // Fade out at both edges of the survey before wrapping.
+      s=38.+mod(s-38.+clock*(2.4+v*1.64)+phase*19.,387.);
+      x+=9.*sin((s-186.)*.045)-6.*cos((s-197.)*.098)+2.*cos(.234*s)+4.+2.8*sin(s*.012);
+      x+=2.74*sin(.134*s+v*.91+clock*.53)+1.24*sin(.315*s+1.4*v-clock*.46);
+    }
     vec2 delta=vec2(x,s)-lens.zw;
     vec2 px=lens.xy+vec2(dot(scale,delta),dot(vec2(scale.y,-scale.x),delta));
+    if(kind<-.5) {
+      float stow=smoothstep(1.26,1.85,phase+.13*(position.y-.5));
+      float w=(s-244.)/231.;
+      float tide=paper.z*.085+.31-.61*w+.028*sin(w*11.+1.9)+.021*sin(w*6.87)+.008*x;
+      vec2 galaxy=paper.xy*vec2(.60+w,tide);
+      px=mix(galaxy,px,stow);
+    }
     vec2 st=px/paper.xy;
     float brightness=etch.z;
-    if(kind>3.5){
-      float past=smoothstep(1.67+(kind-4.)*.31,1.84+(kind-4.)*.31,phase);
+    if(kind>=0.) brightness*=mix(kind==1.?.21:.09,1.,chart);
+    if(kind<0.)brightness*=(1.26-.68*chart)*smoothstep(1.15,1.53,phase-.16*abs((s-244.)/175.));
+    if(kind>=0.&&etch.y>1.1)brightness*=chart;
+    if(kind==7.){
+      float height=position.y;
+      float lift=smoothstep(2.23,2.95,phase-.14*sin(.07*s)-.0018*height);
+      float above=1.-smoothstep(3.08,3.65,phase);
+      float factor=clamp(paper.y/paper.x*.72,.85,1.89);
+      vec2 foot=vec2(x+8.,s-281.);
+      px.y-=lift*above*((factor-1.)*max(0.,-foot.x)+height*factor)*length(scale);
+      px.y-=(1.-lift)*(s-181.)*.00049*paper.y;
+      st=px/paper.xy;
+      brightness=etch.z*lift*above*(etch.y>1.?1.52:1.16);
+    }else if(kind>3.5){
+      float past=smoothstep(2.56+(kind-4.)*.11,2.75+(kind-4.)*.11,phase);
       float radius=7.5+5.*past;
       float a=position.y*6.28318;
       px+=radius*vec2(cos(a),sin(a));
-      brightness*=(.41+past*.59)*(1.-smoothstep(2.56,2.9,phase));
+      brightness*=(.41+past*.59)*(1.-smoothstep(3.56,3.9,phase));
     }else{
       float seed=fract(s*18.79+x*13.);
       float wave=sin(clock*1.02+seed*6.28);
       if(kind==1.)px.y+=sin(clock*.63+x*.85+s*.43)*.98;
+      if(kind<=1.)px.y+=(1.-chart)*wave*(.004+.018*seed)*paper.y;
       brightness*=.85+.15*wave;
     }
     float fade=smoothstep(39.,91.,s)*(1.-smoothstep(390.,424.,s));
@@ -205,6 +246,7 @@ const points = /* glsl */ `
     float v=brightness*fade*alpha;
     float w=etch.x*mix(factor,1.,fixedSize);
     vec3 color=etch.y>1.?vec3(1.,.686,.281):mix(vec3(.139,.487,.98),vec3(.91,.99,1.),etch.y);
+    if(kind<0.) color=mix(vec3(1.,.325,.099),vec3(1.,.91,.49),position.y);
     gl_PointSize=max(1.,dpr*w);
     tone=vec4(color,v*quiet(st));
     gl_Position=vec4((px/paper.xy-.5)*vec2(2.,-2.),0.,1.);
@@ -268,7 +310,7 @@ export function* createAtlas(compact = false) {
       uniforms.paper.value.set(width, height, Number(view.portrait));
       uniforms.focus.value.set(view.portrait ? 0.5 : 0.7, view.portrait ? 0.64 : 0.47);
       uniforms.phase.value = q;
-      uniforms.alpha.value = (step(1.405, 1.78, q) - step(3.26, 4.04, q)) * (1 - 0.73 * step(2.43, 3.1, q));
+      uniforms.alpha.value = (step(1.195, 1.57, q) - step(4.26, 5.04, q)) * (1 - 0.81 * step(3.47, 4.1, q));
       uniforms.clock.value = time;
       uniforms.dpr.value = dpr;
     },

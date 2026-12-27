@@ -203,7 +203,9 @@ html.js .railway:not([data-live],[data-fallback]) .chapter:not(.chapter-gate,:ta
 .railway .place, .railway:has([value=place]:checked) .melody { display:none; }
 .railway:has([value=place]:checked) .place { display:inline; }
 
-/* Labels are projected from metres on the ground, just like the foil line. */
+.railway .passage-compare .stop-name::before { display: none; }
+
+/* The markers follow the projection of the illuminated river. */
 .railway .passage-atlas .chapter-text { top: 40%; }
 .railway .place-names {
   position: absolute;

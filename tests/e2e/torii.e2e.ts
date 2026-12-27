@@ -190,7 +190,18 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await page.goto('/en/?motion=on');
   await waitForArt(page);
   await expect(page.locator('.disable-motion')).toHaveAccessibleName('Still view');
-  const stops = ['threshold', 'catalogue', 'atlas', 'wiki', 'library', 'realms', 'studio', 'return'];
+  const stops = [
+    'threshold',
+    'catalogue',
+    'compare',
+    'atlas',
+    'wiki',
+    'library',
+    'realms',
+    'sources',
+    'studio',
+    'return',
+  ];
   const current = page.locator('.track [aria-current=step]');
   for (const [n, stop] of stops.entries()) {
     await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
@@ -204,7 +215,7 @@ test('the English railway reaches every stop by scroll and returns from the prin
       await expect(page.locator('#catalogue .synopsis')).toHaveText(/station in a film/);
     }
     if (stop === 'atlas') {
-      await expect(page.locator('[data-place] .place')).toHaveText(['Film', 'Station', 'Architect']);
+      await expect(page.locator('[data-place] .place')).toHaveText(['Old town', 'Station', 'Platform 3']);
       await expect(page.locator('[data-place] .place').first()).toBeVisible();
     }
     if (stop === 'library')
@@ -255,8 +266,14 @@ test('the English clue carries through still reading without scripts', async ({ 
   await expect(page.locator('#catalogue-title')).toBeInViewport();
   await page.getByRole('radio', { name: 'A place' }).check();
   await page.getByRole('link', { name: 'Follow the clue' }).click();
-  await expect(page.locator('#atlas .synopsis .place')).toBeInViewport();
-  await expect(page.locator('#return .melody')).toBeHidden();
-  await expect(page.locator('#return .place')).toBeVisible();
+  await expect(page.locator('#compare-title .place')).toBeInViewport();
+  await expect(page.locator('#compare-title .melody')).toBeHidden();
+  await expect(page.locator('#sources .plate.place img')).toBeVisible();
+  await expect(page.locator('#sources .plate.melody img')).toBeHidden();
+  await expect(page.locator('#sources .synopsis .place')).toContainText('Platform 3');
+  await expect(page.locator('#return-title .melody')).toBeHidden();
+  await expect(page.locator('#return-title .place')).toBeVisible();
+  await expect(page.locator('#return .synopsis .melody')).toBeHidden();
+  await expect(page.locator('#return .synopsis .place')).toBeVisible();
   await page.close();
 });

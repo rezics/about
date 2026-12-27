@@ -10,11 +10,13 @@ import { createRails } from './rails';
 import { createAtlas } from './atlas';
 import { artTime, journeyLength } from './layout';
 import { chartView } from './route';
-import { createSwan } from './swan';
+import { createCygnus } from './cygnus';
 import { createObservatory } from './observatory';
 import { createStacks } from './stacks';
 import { createHall } from './hall';
+import { createArchive } from './archive';
 import { createQuill } from './quill';
+import { createVolume } from './volume';
 
 function layer(group: Object3D) {
   const scene = new Scene();
@@ -39,7 +41,6 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
   const viaduct = layer(rails.root);
   const threshold = layer(gate.root);
   const primary = new Vector3();
-  const target = new Vector3();
 
   // Geometry is sampled between frames. A direct chapter link can finish
   // just the visible scene without waiting for the preceding ones.
@@ -71,12 +72,14 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
     };
   }
   const map = prepare(createAtlas(compact));
-  const bird = prepare(createSwan(compact));
+  const cygnus = prepare(createCygnus(compact));
   const scope = prepare(createObservatory(compact));
   const stacks = prepare(createStacks(compact));
   const hall = prepare(createHall(compact));
+  const archive = prepare(createArchive(compact, ink));
   const pen = prepare(createQuill(compact, ink));
-  const layers = [map, bird, scope, stacks, hall, pen];
+  const volume = prepare(createVolume(compact, ink));
+  const layers = [map, cygnus, scope, stacks, hall, archive, pen, volume];
   let sx = 0,
     sy = 0,
     painted = false;
@@ -98,8 +101,8 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       }
       ink.update(frame);
       snow.update(frame);
-      const view = q < 4.04 ? chartView(q, width, height) : undefined;
-      if (view && q < 2.82) {
+      const view = q < 5.04 ? chartView(q, width, height) : undefined;
+      if (view && t < 2.635) {
         flight.update(frame, ink, q, view);
         rails.update(flight.field);
         gate.update(frame, flight.field.fov);
@@ -109,69 +112,59 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       renderer.render(world, camera);
 
       if (view) {
-        if (q > 1.405) {
+        if (q > 1.32) {
           map.use().update(frame, view, q);
           map.draw();
         }
-        if (t < 3.38) {
+        if (t < 2.635) {
           if (gate.root.visible) renderer.render(threshold, flight.camera);
           renderer.render(viaduct, flight.camera);
         }
       }
-      // Join the projections of the same spark across the scales of the
-      // railway, the survey, the telescope, the library and the concourse.
-      const guide = (at: { x: number; y: number }, amount: number) => {
-        target.set(2 * at.x - 1, 1 - 2 * at.y, 0);
-        primary.lerp(target, amount);
-      };
-      if (q > 1.24 && q < 2.67) {
-        const opacity = step(1.24, 1.84, q) - step(2.19, 2.67, q);
-        const tip = bird.use().update(frame, q - 2, opacity);
-        guide(tip, step(1.64, 1.927, q) - step(2.08, 2.45, q));
-        bird.draw();
+      if (view && q > 1.11 && q < 3.09) {
+        cygnus.use().update(frame, q - 2, view);
+        cygnus.draw();
       }
       let aperture;
-      if (q > 2.34 && q < 3.735) {
-        const opacity = step(2.34, 2.84, q) - step(3.38, 3.735, q);
+      if (q > 3.34 && q < 4.735) {
+        const opacity = step(3.34, 3.84, q) - step(4.38, 4.735, q);
         const instrument = scope.use();
-        const lens = instrument.update(frame, q - 3, opacity);
+        instrument.update(frame, q - 4, opacity);
         aperture = instrument.aperture;
-        guide(lens, step(2.405, 2.81, q));
         scope.draw();
       }
-      // Let the shelves appear inside the objective. Then align the compass
-      // on the moving cover with the station dial before changing lenses.
-      const station = q > 4.09 && q < 5.68 ? hall.use() : undefined;
-      const track = station?.update(frame, q - 5, step(4.375, 4.669, q) - step(5.173, 5.63, q), false);
-      if (q > 3.34 && q < 4.645) {
-        const opacity = step(3.34, 3.682, q) - step(4.378, 4.645, q);
-        const shelf = stacks.use().update(frame, q - 4, opacity, aperture, station?.clock);
-        guide(shelf, step(3.51, 3.707, q));
+      // The objective frames the shelves. Match the compass on the moving
+      // cover with the station clock before passing under its dial.
+      const station = q > 5.09 && q < 6.68 ? hall.use() : undefined;
+      station?.update(frame, q - 6, step(5.375, 5.669, q) - step(6.173, 6.63, q));
+      if (q > 4.34 && q < 5.645) {
+        const opacity = step(4.34, 4.682, q) - step(5.378, 5.645, q);
+        stacks.use().update(frame, q - 5, opacity, aperture, station?.clock);
         stacks.draw();
       }
-      if (station && track && q > 4.375) {
-        guide(station.clock, step(4.39, 4.59, q));
-        guide(track, step(4.535, 4.926, q));
-        hall.draw();
+      if (station && q > 5.375) hall.draw();
+      if (q > 6.19 && q < 7.73) {
+        const opacity = step(6.19, 6.684, q) - step(7.41, 7.73, q);
+        archive.use().update(frame, q - 7, opacity);
+        archive.draw();
       }
-      const dawn = q > 6.265 && q < 8 ? hall.use() : undefined;
-      const run = dawn?.update(frame, Math.min(q - 7, 0.79), step(6.265, 6.79, q) - step(7.24, 7.77, q), true);
-      if (q > 5.25 && q < 6.72) {
-        const opacity = step(5.26, 5.517, q) - step(6.425, 6.674, q);
-        const nib = pen.use().update(frame, q - 6, opacity, dawn?.camera);
-        guide(nib, step(5.274, 5.663, q));
+      if (q > 7.25 && q < 8.72) {
+        const opacity = step(7.26, 7.517, q) - step(8.425, 8.674, q);
+        pen.use().update(frame, q - 8, opacity);
         pen.draw();
       }
-      if (run) {
-        guide(run, step(6.298, 6.68, q));
-        hall.draw();
+      if (q > 8.28 && q < 9.83) {
+        const opacity = step(8.28, 8.63, q) - step(9.44, 9.83, q);
+        volume.use().update(frame, q - 9, opacity);
+        volume.draw();
       }
-      if (q < 8) {
+      if (q < 1.37 || (q > 9.11 && q < journeyLength)) {
+        if (q > 9) primary.set(0, -0.1, 0);
         star.update(frame, q, primary);
         renderer.render(glint, camera);
       }
       renderer.getContext().flush();
-      if (painted && q < 7.95) {
+      if (painted && q < journeyLength - 0.05) {
         const deadline = performance.now() + 3.5;
         for (const item of layers) if (!item.warm(deadline)) break;
       }

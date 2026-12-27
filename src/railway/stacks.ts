@@ -666,7 +666,6 @@ export function* createStacks(compact: boolean) {
   const camera = new PerspectiveCamera(61, 1, 10, 5000);
   const root = new Group();
   const volume = new Group();
-  const anchor = new Vector3();
   const marker = new Vector3(),
     compass = new Vector3();
   const uniforms = {
@@ -766,12 +765,6 @@ export function* createStacks(compact: boolean) {
       uniforms.heat.value = 1 - lift;
       uniforms.opacity.value = opacity;
       uniforms.time.value = time;
-      anchor
-        .set(31 + uniforms.sway.value, -257, 31)
-        .lerp(compass.set(13, 0, 34), ease((phase - 0.17) / 0.286))
-        .applyMatrix4(volume.matrixWorld)
-        .project(camera);
-      return { x: (anchor.x + 1) * 0.5, y: (1 - anchor.y) * 0.5 };
     },
     dispose() {
       room.dispose();

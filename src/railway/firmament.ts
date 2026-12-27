@@ -9,6 +9,7 @@ const river = /* glsl */ `
   uniform sampler2D flecks;
   uniform vec4 drift;
   float spine(float x) {
+    if(page>4.)return x*mix(.78,.45,drift.w)+.064*sin(5.3*x+.27)-.032*cos(10.*x);
     return x*mix(.58,.27,drift.w)+.047*sin(5.7*x+.43)+.02*sin(11.*x-1.6);
   }
   float shelter(vec2 p) {
@@ -20,6 +21,12 @@ const river = /* glsl */ `
     if(screenPx.x<1.08*screenPx.y) {
       float shortPage=1.-smoothstep(560.,840.,screenPx.y);
       cover=(reader+atlas)*smoothstep(.066,.183,p.y+.067*shortPage);
+    }
+    if(page>4.) {
+      float right=smoothstep(.015,.215,p.x)*(1.-smoothstep(.26,.48,p.y));
+      float phone=smoothstep(.029,.209,p.y);
+      float protection=mix(right,phone,step(screenPx.x,1.08*screenPx.y));
+      cover=protection*(1.-smoothstep(4.92,5.04,page));
     }
     return 1.-.968*cover;
   }
@@ -57,6 +64,10 @@ export const milkyWay = /* glsl */ `
       vec3 dust=nebula(k);
       vec3 inkBlue=vec3(.135,.276,.43);
       vec3 pearl=vec3(.61,.463,.354);
+      if(page>4.) {
+        inkBlue=vec3(.163,.335,.727);
+        pearl=vec3(.65,.459,.615);
+      }
       vec3 light=mix(inkBlue,pearl,smoothstep(.1,.9,dust.y)*clamp(.59+1.77*dust.z,0.,1.));
       float stipple=.62+.4*grain+.88*pow(grain,13.);
       haze+=light*dust.x*stipple;
@@ -98,6 +109,7 @@ const stars = /* glsl */ `
     float pulse=.81+.19*sin(.91*clock+seed*231.);
     float reveal=smoothstep(1.38,1.81,page+.16*p.y);
     float fade=1.-smoothstep(2.5,2.93,page);
+    if(page>4.)fade=smoothstep(4.45,4.824,page)*(1.-smoothstep(4.955,5.197,page));
     float bright=(.27+1.19*spark)*pulse*min(1.8,density);
     bright*=reveal*fade*shelter(p)*smoothstep(-.48,-.32,p.y);
     float size=(field?1.26:1.03)+.58*z+.83*spark;
@@ -158,7 +170,8 @@ export function createFirmament(ink: Ink, compact: boolean) {
     uniforms,
     update({ progress, width, height, pointer, time }: Frame) {
       const t = progress * 7;
-      const inView = t > 1.29 && t < 2.93;
+      const platform = t > 4.425 && t < 5.2;
+      const inView = (t > 1.29 && t < 2.93) || platform;
       // Warm the point shader with the opening frame, before any scroll input.
       cloud.visible = inView || firstFrame;
       firstFrame = false;
@@ -166,6 +179,17 @@ export function createFirmament(ink: Ink, compact: boolean) {
       cloud.geometry.setDrawRange(0, inView ? Infinity : 0);
       if (!inView) return;
       const portrait = 1 - step(0.85, 1.23, width / height);
+      if (platform) {
+        const enter = step(4.45, 4.905, t);
+        const leave = step(4.917, 5.175, t);
+        drift.set(
+          -0.289 + 0.124 * portrait + 0.17 * leave + 0.012 * pointer.x,
+          -0.118 + 0.153 * enter - 0.172 * portrait + 0.113 * leave + 0.012 * pointer.y,
+          0.81 + 0.225 * enter + 0.6 * leave,
+          portrait,
+        );
+        return;
+      }
       const approach = step(1.44, 2.78, t);
       const opening = step(2.21, 2.62, t);
       drift.set(

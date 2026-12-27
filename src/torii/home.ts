@@ -132,9 +132,9 @@ export function mountVoyage(root: HTMLElement) {
       if (rail) {
         const t = artTime(q);
         root.toggleAttribute('data-night', nightAt(t) > 0.49);
-        tools.inert = q > 7.45;
+        tools.inert = q > journeyLength - 0.55;
         chart!.update(q, frame.width, frame.height);
-        // The last station opens onto two illustrated covers.
+        // The last page opens onto two illustrated covers.
         book.position(Math.max(0, 1 - (journeyLength - q) * 0.37), top + span - lastY);
       } else {
         // The name appears beneath the blue star and follows it up the page.

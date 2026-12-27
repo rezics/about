@@ -9,12 +9,12 @@ export function captions(root: HTMLElement) {
       for (const name of names) name.removeAttribute('style');
     },
     update(q: number, width: number, height: number) {
-      if (q < 1.37 || q > 2.64) return;
+      if (q < 2.37 || q > 3.64) return;
       const view = chartView(q, width, height);
       names.forEach((name, i) => {
         const { x, y } = view.pins[i]!;
         const margin = Math.min(width * 0.14, height * 0.095);
-        const show = step(1.61 + i * 0.088, 1.78 + i * 0.089, q) - step(2.23 + i * 0.045, 2.44 + i * 0.045, q);
+        const show = step(2.61 + i * 0.088, 2.78 + i * 0.089, q) - step(3.23 + i * 0.045, 3.44 + i * 0.045, q);
         const inside = step(0.7, 1.1, Math.min(x, width - x) / margin);
         const space = step(view.portrait ? 0.51 : 0.6, 0.67, y / height) * step(0.876, 0.818, y / height);
         name.style.opacity = String(show * inside * space);

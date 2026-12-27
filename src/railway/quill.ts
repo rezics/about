@@ -1,8 +1,9 @@
-import { Group, Matrix4, PerspectiveCamera, Vector3 } from 'three';
+import { Group, PerspectiveCamera } from 'three';
 import { lines, openings } from '../content/railway.en';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
+import { ribbon } from './ribbon';
 import { printArea } from './layout';
 
 type Print = [x: number, y: number, z: number, density: number, pigment: number, mark: number];
@@ -102,12 +103,11 @@ function feather(r: Rand, i: number): Print {
 const vertex = /* glsl */ `
   attribute vec4 nib;
   uniform float phase, opacity, bulk;
-  uniform mat4 station;
+  ${ribbon}
   void main() {
     vec3 p=position;
     float seed=nib.w;
-    // Each barb has its place in an arch. Keep that order as the canopy
-    // folds into a pen, then opens into the rails at the returning station.
+    // The grooves flatten into type and lift again as the page turns.
     float arrival=1.-smoothstep(-.484,-.097,phase+.066*p.y-.026*seed);
     float departure=smoothstep(.182,.493,phase+.065*p.y+.015*seed);
     float s=arrival+departure;
@@ -121,25 +121,9 @@ const vertex = /* glsl */ `
     float strand=2.*(floor(seed*39.)+.5)/39.-1.;
     float fleck=fract(798.315*seed)-.5;
     float u=.423+.446*p.x+.317*p.y+.054*fleck;
-    float x=2.34*u-1.107;
     float tall=1.-step(1.08,screenPx.x/screenPx.y);
-    float drift=phase+sin(clock*.37+strand)*.058;
-    float arch=1.-smoothstep(-.75,-.434,phase);
     float run=smoothstep(.381,.654,phase+.055*trace-.025*u);
-    float flex=.7*x+.22*sin(5.17*x+5.13*drift+2.)+.13*cos(3.72*x);
-    float incoming=mix(flex,.77-1.58*x*x,arch);
-    float outgoing=-.32-.31*x+.225*sin(4.63*x+5.27*drift+.095);
-    float y=mix(incoming,outgoing,step(0.,phase));
-    float flutter=sin(x*4.+drift*6.37+strand*.8);
-    y+=strand*(.21+.17*flutter)+.083*sin(strand*3.12+7.*drift-4.88*x);
-    y+=fleck*(.005+.073*pow(trace,6.));
-    y+=.03*sin(43.15*strand)*(.5+.5*flutter);
-    vec2 skyPos=vec2(x,y*(1.-.47*tall)-.235*tall);
-    if(run>0.){
-      float d=clamp(u,0.,1.);
-      vec4 rail=station*vec4(.852*sign(strand)+strand*.145,.18+.06*fleck,1.-62.*d*d,1.);
-      skyPos=mix(skyPos,rail.xy/rail.w,run);
-    }
+    vec2 skyPos=manuscript(phase,u,seed);
     gl_Position.xy=mix(gl_Position.xy,skyPos*gl_Position.w,s);
     float scale=.5*screenPx.y*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);
     float hot=step(1.,nib.y);
@@ -188,12 +172,10 @@ export function* createQuill(compact: boolean, ink: Ink) {
   const strokes = ink.points(pos, { nib: [4, nib] }, vertex, 2);
   const phase = { value: 0 },
     opacity = { value: 1 };
-  const station = { value: new Matrix4() };
   strokes.material.uniforms = {
     ...strokes.material.uniforms,
     phase,
     opacity,
-    station,
     bulk: { value: compact ? 1.32 : 1 },
   };
   let written = still;
@@ -214,14 +196,12 @@ export function* createQuill(compact: boolean, ink: Ink) {
   const root = new Group();
   root.add(strokes);
   const camera = new PerspectiveCamera(38, 1, 0.015, 55);
-  const tip = new Vector3();
   camera.position.z = 5;
   const focal = 0.5 / Math.tan((19 * PI) / 180);
   return {
     root,
     camera,
-    update(frame: Frame, at: number, fade: number, arrival?: PerspectiveCamera) {
-      if (arrival) station.value.multiplyMatrices(arrival.projectionMatrix, arrival.matrixWorldInverse);
+    update(frame: Frame, at: number, fade: number) {
       const { width, height, pointer, time } = frame;
       const { x, y, span } = printArea(width, height);
       const end = step(0.15, 0.71, at);
@@ -236,14 +216,6 @@ export function* createQuill(compact: boolean, ink: Ink) {
       phase.value = at;
       opacity.value = fade;
       camera.updateMatrixWorld();
-      // Guide the light down the shaft, then across the first written line.
-      const along = 0.94 * (1 - step(-0.56, 0.026, at));
-      tip.set(...shaft(along, 0, 0.03));
-      const writeLine = step(0.02, 0.49, at);
-      tip.x += 0.977 * writeLine;
-      tip.y += (baseline(tip.x, 0) + 0.036 - tip.y) * step(0.02, 0.11, at);
-      root.localToWorld(tip).project(camera);
-      return { x: 0.5 + 0.5 * tip.x, y: 0.5 - 0.5 * tip.y };
     },
     // Shared ink owns the glyph atlas, geometry and material.
     dispose() {

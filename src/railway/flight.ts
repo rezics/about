@@ -76,8 +76,7 @@ const rise = course(
 export const trackX = (s: number) => plan(s)[0]!;
 export const trackHeight = (s: number) => rise(s)[0]!;
 
-// The light and camera travel at different speeds. Around the first bend
-// the camera leaves the track while the light continues to the observatory.
+// As we leave the track the focus passes from a moving light to the survey.
 const journey = course(
   [0, 0.19, 0.42, 0.7, 1, 1.26, 1.58, 1.82, 2, 2.18, 2.32, 2.51, 2.76, 2.89, 3, 3.27],
   [
@@ -127,8 +126,8 @@ export function createFlight() {
     const [approach, behind, shift, eye] = journey(t) as unknown as [number, number, number, number];
     const s =
       Math.min(north.s, approach) +
-      (junction.s - north.s) * step(2.04, 2.38, q) +
-      (lens.s - junction.s) * step(2.38, 2.93, q);
+      (junction.s - north.s) * step(3.04, 3.38, q) +
+      (lens.s - junction.s) * step(3.38, 3.93, q);
     const [x, y, roll] = framing(t) as unknown as [number, number, number];
     const [bearing, angle, span] = overhead(t) as unknown as [number, number, number];
     const wander = (0.055 + 0.098 * step(0.4, 1, t)) * (1 - takeoff);
@@ -163,9 +162,16 @@ export function createFlight() {
     camera.setViewOffset(width, height, width * (0.5 - cx), height * (0.5 - cy), width, height);
     camera.updateMatrixWorld();
     screen.copy(light).project(camera);
-    field.s = s;
+    // Keep the camera looking at the nearer bend while the ember travels on
+    // into the bright part of the Milky Way. The sleepers catch its light.
+    const ahead = 20 * step(0.955, 1.25, q) * (1 - step(1.68, 2.3, q));
+    if (ahead > 0) {
+      const far = s + ahead;
+      screen.set(trackX(far), (trackHeight(far) + elevation) * (1 - flatten), -far).project(camera);
+    }
+    field.s = s + ahead;
     field.flatten = flatten;
-    field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) + 309 * step(2.24, 2.62, t);
+    field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) - 17 * step(2.12, 2.49, t);
     field.fov = focal;
     return behind;
   }

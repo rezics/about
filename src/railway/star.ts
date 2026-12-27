@@ -4,8 +4,7 @@ import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
 import { nightAt } from './layout';
 
-// Motion inside the light has its own slow clock. Scroll controls its position
-// and only opens the volume when a discovery is made or the routes multiply.
+// Breath has its own clock. Only distance along the line changes the framing.
 const vertexShader = /* glsl */ `
   attribute vec4 grain;
   attribute vec4 route;
@@ -23,13 +22,14 @@ const vertexShader = /* glsl */ `
     float weight=grain.y;
     float phase=6.283*grain.z;
     float radius=length(position);
-    float breath=sin(clock*1.36+radius*.83);
+    float breath=.64*sin(clock*1.41+radius*2.)+.36*sin(clock*2.39+radius*3.2);
     float pulse=.5+.5*sin(phase+clock*(.93+1.3*grain.w));
     vec3 p=position;
     p.xz=tilt(.29*clock+.26*sin(p.y*3.+clock*.51))*p.xz;
     p.yz=tilt(.132*clock+.31*sin(p.x*2.-clock*.43))*p.yz;
     p+=vec3(sin(clock*.7+phase),cos(clock*.49+phase),cos(clock+phase))*.036;
-    p*=1.+.045*breath+.041*sin(4.*p.x+clock*.74+p.z*5.);
+    p.xy+=.075*vec2(sin(clock*.86+4.*p.x-2.*p.y),cos(clock*1.08+3.5*p.z+2.3*p.x));
+    p*=1.+.094*breath+.116*sin(4.*p.x+clock*.74+p.z*5.);
     float depth=1./(1.-p.z*.24);
     float start=.14*grain.w+.14*(1.-min(1.,radius));
     float spread=smoothstep(start,start+.7,release);
@@ -55,13 +55,10 @@ const vertexShader = /* glsl */ `
     diameter=mix(diameter,abs(route.w)*(1.2+1.6*mass+fire*2.2),spread);
     gl_PointSize=max(3.,diameter*dpr*5.6);
 
-    float outer=smoothstep(.31,.77,radius*.38+length(p.xy)*.62+.12*grain.w);
-    float core=1.-smoothstep(.03,.41,radius);
-    vec3 vermilion=mix(vec3(.81,.035,.016),vec3(1.,.36,.046),pulse);
-    vec3 day=mix(mix(vermilion,vec3(1.,.78,.23),core),mix(vec3(.01,.13,.47),vec3(.12,.64,.89),pulse),outer);
-    vec3 gold=mix(vec3(1.,.49,.105),vec3(1.,.93,.59),pulse);
-    vec3 frost=mix(vec3(.09,.42,1.),vec3(.56,.97,1.),pulse);
-    vec3 dusk=mix(mix(gold,vec3(1.,.982,.89),core),frost,outer);
+    float frost=smoothstep(.40,.96,.32*radius+.71*grain.w+.12*breath+.14*p.z);
+    vec3 vermilion=mix(vec3(.76,.04,.015),vec3(1.,.41,.06),pulse);
+    vec3 day=mix(vermilion,vec3(.015,.21,.48),frost*.83);
+    vec3 dusk=mix(mix(vec3(1.,.58,.14),vec3(1.,.97,.75),pulse),vec3(.44,.8,1.),frost);
     vec3 ink=mix(day,dusk,night);
     ink=mix(ink,mix(vec3(.09,.27,.57),vermilion,step(.78,grain.w)),spread);
     float fade=1.-smoothstep(.83,1.,grain.x/count);
@@ -87,8 +84,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-// Beyond the second station the same grains trace a network. Branches
-// share a departure and meet again at the first two illustrated covers.
+// At the end the words in the open volume drift towards the two covers.
 function branch(random: () => number) {
   const side = random() < 0.5 ? -1 : 1;
   if (random() < 0.15) {
@@ -126,7 +122,7 @@ export function createStar(compact = false) {
     // Sample a volume with a denser ember at its heart and a porous edge.
     const z = random() * 2 - 1;
     const theta = random() * Math.PI * 2;
-    const r = random() < 0.67 ? 0.62 * random() ** 0.62 : 0.48 + 0.72 * random() ** 1.53;
+    const r = 0.89 * random() ** 0.78 + 0.32 * random() ** 7;
     const xy = r * Math.sqrt(1 - z * z);
     pos.push(Math.sin(theta) * xy, Math.cos(theta) * xy, z * r);
     grains.push(i, random(), random(), random());
@@ -164,19 +160,10 @@ export function createStar(compact = false) {
     update(frame: Frame, q: number, projected: Vector3) {
       const { width, height, dpr, time } = frame;
       const unit = Math.max(0.65, Math.min(1.55, (Math.min(width * 1.39, height) / 900) ** 0.65));
-      const lens = step(2.9, 3.34, q) - step(3.43, 3.728, q);
-      const release = step(7.06, 7.67, q);
-      const size =
-        unit *
-        (39 +
-          15 * step(0.33, 1, q) -
-          32 * step(1.32, 1.91, q) +
-          32 * lens +
-          17 * step(4.18, 5, q) -
-          20 * step(5.43, 5.93, q) +
-          26 * step(6.23, 6.88, q) +
-          155 * release);
-      const count = Math.min(capacity, 68 + 0.45 * size ** 2 + release * 6200);
+      const release = step(9.09, 9.68, q);
+      const distance = step(0.93, 1.31, q);
+      const size = unit * (q < 2 ? 21 + 7 * step(0.31, 0.95, q) - 23 * distance : 4 + 120 * release);
+      const count = Math.min(capacity, 27 + 0.43 * size ** 2 + release * 6200);
       geometry.setDrawRange(0, Math.ceil(count));
       uniforms.center.value.set(projected.x, projected.y);
       if (release > 0) {
@@ -190,9 +177,9 @@ export function createStar(compact = false) {
       uniforms.dpr.value = dpr;
       uniforms.night.value = nightAt(frame.progress * 7);
       uniforms.clock.value = time;
-      uniforms.opacity.value = 1 - step(7.67, 7.99, q);
+      uniforms.opacity.value = q < 2 ? 0.94 * (1 - step(1.13, 1.37, q)) : step(9.11, 9.38, q) - step(9.65, 9.99, q);
       uniforms.release.value = release;
-      uniforms.openSky.value = step(7.21, 7.49, q);
+      uniforms.openSky.value = step(9.14, 9.47, q);
     },
     dispose() {
       geometry.dispose();

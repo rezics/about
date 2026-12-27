@@ -30,6 +30,7 @@ const paper = /* glsl */ `
     float horizon=exp(-13.*abs(height-.435))*dusk;
     float grain=noise(gl_FragCoord.xy);
     float milky=smoothstep(1.44,1.84,page)*(1.-smoothstep(2.46,2.91,page));
+    milky+=smoothstep(4.45,4.815,page)*(1.-smoothstep(4.944,5.182,page));
     if(milky>0.) {
       vec3 space=vec3(.016,.035,.092)+vec3(.009,.02,.04)*st.y;
       dark=mix(dark,space+starlight(st-.5,grain),milky);

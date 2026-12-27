@@ -16,7 +16,11 @@ export const subjects = {
 } as const;
 type Product = keyof typeof subjects;
 const destinations = { ...subjects, catalogue: 'knowledge/catalogue', library: 'personal/library' };
-export const guideHref = (id: keyof typeof destinations) => guide + destinations[id] + '/';
+export function guideHref(id: keyof typeof destinations | 'compare' | 'sources') {
+  if (id === 'compare') return guide + 'knowledge/analytics/#compare-two-entries';
+  if (id === 'sources') return guide + 'knowledge/sources/#check-the-support-for-a-claim';
+  return guide + destinations[id] + '/';
+}
 
 function guideEntry(id: KindId | Product): id is Product {
   return Object.hasOwn(subjects, id);

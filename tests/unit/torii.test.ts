@@ -63,7 +63,7 @@ describe.each([
     expect(view.matrixWorld.equals(crossing)).toBe(true);
   });
 
-  test('the lens passes under the gate and keeps the light in frame through the climb', () => {
+  test('the light recedes along the railway until it reaches the Milky Way', () => {
     const flight = createFlight();
     const at = (q: number) => flight.pose({ ...scene, progress: artTime(q) / 7 }, q, chartView(q, width, height));
     at(2);
@@ -71,7 +71,7 @@ describe.each([
     let passed = false,
       lastS = 0;
     const previous = new Vector3();
-    for (let i = 0; i <= 480; i++) {
+    for (let i = 0; i <= 274; i++) {
       at(i / 200);
       const { camera, field, screen } = flight;
       expect(field.s).toBeGreaterThanOrEqual(lastS - 1e-9);
@@ -91,10 +91,10 @@ describe.each([
     expect(flight.camera.matrixWorld.equals(before)).toBe(true);
   });
 
-  test('the rendered railway, light and chart agree at each stop', () => {
+  test('the three towns on the chart have the same projection as the railway', () => {
     const flight = createFlight();
     for (const [i, destination] of landmarks.entries()) {
-      const q = [2, 2.38, 2.93][i]!;
+      const q = [3, 3.38, 3.93][i]!;
       const view = chartView(q, width, height);
       flight.pose({ ...scene, progress: artTime(q) / 7 }, q, view);
       expect(flight.field.flatten).toBe(1);
@@ -126,11 +126,11 @@ test('each readable railway stop has a single matching marker and a contrasting 
   for (let n = 0; n <= journeyLength * 100; n++) {
     const t = n / 100;
     const visible = visibility(t).flatMap(({ readable }, i) => (readable ? [i] : []));
-    if ((t >= 1 && t <= 5) || (t >= 6 && t <= 7)) expect(visible).toHaveLength(1);
+    if ((t >= 1 && t <= 7) || (t >= 8 && t <= 9)) expect(visible).toHaveLength(1);
     if (!visible.length) continue;
     const current = currentStop(t / journeyLength);
     expect(visible, 'at ' + t).toEqual([current]);
-    expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 1 && current <= 5);
+    expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 1 && current <= 7);
   }
   for (const [i, stop] of stops.entries()) {
     expect(currentStop(stop)).toBe(i);

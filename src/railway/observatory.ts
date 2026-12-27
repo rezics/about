@@ -307,7 +307,6 @@ export function* createObservatory(compact: boolean) {
         yLens = 0.5 - 0.5 * anchor.y;
       const radius = (39 * focal) / glass.distanceTo(camera.position) + step(0.53, 0.72, phase) * 1.24;
       aperture.set(xLens, yLens, radius, width / height);
-      return { x: xLens, y: yLens };
     },
     dispose() {
       geometry.dispose();
