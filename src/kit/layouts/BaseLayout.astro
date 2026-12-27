@@ -47,7 +47,7 @@ const jsonLd = isHome
   ? {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Organization', '@id': new URL('/#organization', origin).href, name: site.name, url: origin.href, logo: new URL('/images/home/rezics.svg', origin).href },
+        { '@type': 'Organization', '@id': new URL('/#organization', origin).href, name: site.name, url: origin.href, logo: new URL('/favicon.svg', origin).href },
         { '@type': 'WebSite', '@id': websiteId, name: site.name, url: origin.href, inLanguage: locale, description },
       ],
     }
@@ -72,9 +72,9 @@ const jsonLd = isHome
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={isHome ? (siteId === 'railway' ? '#fafbfc' : '#060b1b') : '#efe9e0'} />
-    <link rel="icon" href={isHome ? '/images/home/rezics.svg' : '/favicon.svg'} type="image/svg+xml" />
-    <link rel="icon" href={isHome ? '/images/home/icon.png' : '/favicon-32.png'} sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href={isHome ? '/images/home/touch.png' : '/apple-touch-icon.png'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
-import { createFlight, gateAt, mileposts, trackX } from '../../src/railway/flight';
+import { createFlight, gateAt, trackX } from '../../src/railway/flight';
 import { artTime, currentStop, journeyLength, nightAt, stops, visibility } from '../../src/railway/layout';
-import { chartView, footpath, landmarks, swan, coast, walkAt, minutesAt, pairAt } from '../../src/railway/route';
+import { chartView, landmarks } from '../../src/railway/route';
 import { contrast } from '../../src/kit/color';
 import { positionCamera } from '../../src/torii/camera';
 import { bands, subjects } from '../../src/torii/mosaic';
@@ -71,7 +71,7 @@ describe.each([
     let passed = false,
       lastS = 0;
     const previous = new Vector3();
-    for (let i = 0; i <= 660; i++) {
+    for (let i = 0; i <= 480; i++) {
       at(i / 200);
       const { camera, field, screen } = flight;
       expect(field.s).toBeGreaterThanOrEqual(lastS - 1e-9);
@@ -94,38 +94,17 @@ describe.each([
   test('the rendered railway, light and chart agree at each stop', () => {
     const flight = createFlight();
     for (const [i, destination] of landmarks.entries()) {
-      const q = i + 3;
+      const q = [2, 2.38, 2.93][i]!;
       const view = chartView(q, width, height);
       flight.pose({ ...scene, progress: artTime(q) / 7 }, q, view);
       expect(flight.field.flatten).toBe(1);
-      for (const place of mileposts) {
+      for (const place of landmarks) {
         const pin = new Vector3(trackX(place.s), 0, -place.s).project(flight.camera);
         const { x, y } = view.project(place);
         expect(((1 + pin.x) * width) / 2).toBeCloseTo(x, 3);
         expect(((1 - pin.y) * height) / 2).toBeCloseTo(y, 3);
         if (place === destination) expect(flight.screen.distanceTo(pin)).toBeLessThan(1e-6);
       }
-      if (destination === coast) expect(view.project(footpath(walkAt(q)))).toEqual(view.pins[i]);
-      if (q === 6) {
-        const { warm, cool, span, strength } = pairAt(q, view);
-        expect(strength).toBe(1);
-        expect(cool.x - warm.x).toBeGreaterThan(span);
-        for (const star of [warm, cool]) {
-          expect(star.x).toBeGreaterThan(0);
-          expect(star.x).toBeLessThan(width);
-          expect(star.y).toBeGreaterThan(0);
-          expect(star.y).toBeLessThan(height);
-        }
-      }
-    }
-  });
-
-  test('the returning clock stays clear of the observatory text as the lights meet', () => {
-    for (const q of [5.5, 5.56, 5.6]) {
-      const view = chartView(q, width, height);
-      const { x, y, span } = view.station;
-      if (view.portrait) expect(y).toBeGreaterThan(height * 0.48);
-      else expect(x - span * 0.1).toBeGreaterThan(width * 0.47);
     }
   });
 
@@ -147,26 +126,14 @@ test('each readable railway stop has a single matching marker and a contrasting 
   for (let n = 0; n <= journeyLength * 100; n++) {
     const t = n / 100;
     const visible = visibility(t).flatMap(({ readable }, i) => (readable ? [i] : []));
-    if (t >= 2 && t <= 8) expect(visible).toHaveLength(1);
+    if ((t >= 1 && t <= 5) || (t >= 6 && t <= 7)) expect(visible).toHaveLength(1);
     if (!visible.length) continue;
     const current = currentStop(t / journeyLength);
     expect(visible, 'at ' + t).toEqual([current]);
-    expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 2 && current <= 8);
+    expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 1 && current <= 5);
   }
   for (const [i, stop] of stops.entries()) {
     expect(currentStop(stop)).toBe(i);
     if (i < stops.length - 1) expect(visibility(stop * journeyLength)[i]).toEqual({ ink: 1, readable: true });
   }
-});
-
-test('the two travellers make the twenty-minute round trip on foot', () => {
-  expect(minutesAt(4)).toBe(0);
-  expect(minutesAt(5.62)).toBe(20);
-  for (let q = 4; q < 5.62; q += 0.01) expect(minutesAt(q)).toBeLessThanOrEqual(minutesAt(q + 0.01));
-  for (const side of [-1, 1]) {
-    expect(footpath(walkAt(4), side)).toEqual(swan);
-    expect(footpath(walkAt(5), side)).toEqual(coast);
-    expect(footpath(walkAt(5.56), side)).toEqual(swan);
-  }
-  expect(footpath(walkAt(4.5), -1)).not.toEqual(footpath(walkAt(4.5), 1));
 });

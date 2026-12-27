@@ -2,16 +2,15 @@ import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 import { course } from '../torii/course';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
-import { north, swan, albireo, type ChartView } from './route';
+import { north, junction, lens, type ChartView } from './route';
 import type { Ink } from './ink';
 
 const { lerp, degToRad } = MathUtils;
 export const gateAt = 16;
 export const halfGauge = 0.8;
-export const mileposts = [north, swan, albireo];
 
 // Metres down the track run along -Z. These knots describe the same curve
-// at ground level and at chart scale. The coast is reached on foot.
+// at ground level and at chart scale.
 const plan = course(
   [
     -12,
@@ -30,11 +29,11 @@ const plan = course(
     north.s,
     180,
     196,
-    swan.s,
+    junction.s,
     249,
     272,
     305,
-    albireo.s,
+    lens.s,
     360,
     382,
     435,
@@ -56,13 +55,13 @@ const plan = course(
       -7.55,
       -15.3,
       north.x,
-      4.2,
-      10.3,
-      swan.x,
-      20,
-      17,
-      -11,
-      albireo.x,
+      -5.1,
+      0.25,
+      junction.x,
+      4.4,
+      3.81,
+      -10.7,
+      lens.x,
       -8,
       1,
       -30,
@@ -116,7 +115,7 @@ export function createFlight() {
   const end = new Vector3();
   const screen = new Vector3();
   const sample = [0.55, 0.7, 0.85, 1];
-  const field = { s: 0, flatten: 0, horizon: 0, focus: 0, fov: 0 };
+  const field = { s: 0, flatten: 0, horizon: 0, fov: 0 };
   function pose(frame: Frame, q: number, chart: ChartView) {
     const { width, height, pointer, time } = frame;
     const aspect = width / height;
@@ -127,7 +126,9 @@ export function createFlight() {
     const flatten = step(2.35, 2.765, t);
     const [approach, behind, shift, eye] = journey(t) as unknown as [number, number, number, number];
     const s =
-      Math.min(north.s, approach) + (swan.s - north.s) * step(3.012, 4, q) + (albireo.s - swan.s) * step(5.56, 6.0, q);
+      Math.min(north.s, approach) +
+      (junction.s - north.s) * step(2.04, 2.38, q) +
+      (lens.s - junction.s) * step(2.38, 2.93, q);
     const [x, y, roll] = framing(t) as unknown as [number, number, number];
     const [bearing, angle, span] = overhead(t) as unknown as [number, number, number];
     const wander = (0.055 + 0.098 * step(0.4, 1, t)) * (1 - takeoff);
@@ -165,7 +166,6 @@ export function createFlight() {
     field.s = s;
     field.flatten = flatten;
     field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) + 309 * step(2.24, 2.62, t);
-    field.focus = elevation;
     field.fov = focal;
     return behind;
   }

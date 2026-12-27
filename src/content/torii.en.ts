@@ -1,7 +1,6 @@
 export const torii = {
   title: ['Meet the story', 'you love.'],
-  description:
-    'Follow Night on the Galactic Railroad through two Japanese editions and a pair of stars. Explore books, maps, writing tools and reading groups on REZICS.',
+  description: 'REZICS connects works, people and knowledge across languages, cultures and fields.',
   lead: 'Find a book, its translations and adaptations, and the people who love it too.',
   enter: 'Open the story',
   work: 'Night on the Galactic Railroad',
@@ -41,14 +40,14 @@ export const torii = {
   applications: 'Applications',
   creation: 'Create and explore',
   guides: 'Product handbook',
-  develop: 'Search by title from your own app',
-  query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
+  develop: 'Search the index from your own app',
+  query: { path: 'POST /v1/subjects:search', text: 'Northern lights', languages: ['en'], limit: 5 },
   products: {
-    atlas: ['Atlas', 'From a city map to the platform in the story'],
+    atlas: ['Worlds', 'Follow a story across maps and timelines'],
     studio: ['Studio', 'Draft a chapter and choose a version to publish'],
     wiki: ['Wiki', 'Trace a fact back to its source'],
-    realms: ['Realms', 'Read the railway story together'],
-    reader: ['Reader', 'Bookmark a passage in a translation'],
+    realms: ['Realms', 'Start a community around a shared interest'],
+    reader: ['Reader', 'Keep your place across editions'],
     browser: ['Browser', 'Pages, notes and files in one place'],
     launcher: ['Launcher', 'Manage games, mods and backups'],
     vault: ['Vault', 'Organize passwords and passkeys'],

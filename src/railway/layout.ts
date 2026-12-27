@@ -1,53 +1,38 @@
-import { step } from '../torii/framing';
+import { portrait as tall, step } from '../torii/framing';
+import { chapters } from './stops';
 
-export const journeyLength = 10;
+export const journeyLength = chapters.length;
 export const stops = Array.from({ length: journeyLength + 1 }, (_, i) => i / journeyLength);
-export const tall = (a: number) => a < 1.08;
 export const nightAt = (t: number) => step(1.28, 1.86, t) * (1 - step(5.34, 5.76, t));
 
-// The chart advances through four places while the sky remains at midnight.
-// Artwork outside the chart follows the shorter clock of the book's seven plates.
+// A stop is one screen of travel. The light crosses both the gate and the
+// hills before dark. The survey slows as we rise above the railway.
 export function artTime(q: number) {
-  const a = 2.81,
-    b = 6.27;
-  if (q <= a) return q;
-  if (q >= b) return q - 3;
-  return a + ((q - a) / (b - a)) * (b - 3 - a);
+  if (q < 1) return q * (1.55 + q * (1.9 - 1.45 * q));
+  if (q < 2) return 2 + (q - 1) * (1 + 0.4 * (q - 1) * (2 - q));
+  if (q < 5.38) return 3 + 0.6 * (q - 2) + 0.21 * step(4, 5.38, q);
+  return 5.238 + 0.62 * (q - 5.38) + 0.38 * step(5.38, 5.8, q);
 }
-
-const readingWindows = [
-  [-1, 0.306],
-  [0.452, 1.405],
-  [1.655, 2.5],
-  [2.5, 3.5],
-  [3.5, 4.5],
-  [4.5, 5.5],
-  [5.5, 6.5],
-  [6.5, 7.5],
-  [7.5, 8.348],
-  [8.653, 9.34],
-] as const;
 
 export function currentStop(progress: number) {
-  const q = progress * journeyLength;
-  return q < 0.42 ? 0 : Math.max(1, Math.round(q));
+  return Math.min(journeyLength, Math.round(progress * journeyLength));
 }
 
+// Leave just the two changes of light and the final spread free of a title.
+// At any other position exactly one chapter owns the links.
 export function visibility(q: number) {
-  // At a shared boundary, the incoming caption owns the links even when
-  // both captions are halfway through the movement.
-  return readingWindows.map(([a, b]) => ({
-    ink: step(-0.09, 0.09, Math.min(q - a, b - q)),
-    readable: q >= a && q < b,
-  }));
+  return stops.slice(0, -1).map((_, i) => {
+    const begin = i === 1 ? 0.776 : i === 6 ? 5.68 : i - 0.5;
+    const end = i === 0 ? 0.214 : i === 5 ? 5.36 : i === 7 ? 7.345 : i + 0.5;
+    return { ink: step(-0.085, 0.085, Math.min(q - begin, end - q)), readable: q >= begin && q < end };
+  });
 }
 
 export function printArea(width: number, height: number) {
   const portrait = tall(width / height);
-  const span = portrait ? Math.min(width * 0.94, height * 0.583) : Math.min(width * 0.53, height * 0.94);
   return {
     x: width * (portrait ? 0.5 : 0.705),
     y: height * (portrait ? 0.653 : 0.479),
-    span,
+    span: portrait ? Math.min(width * 0.94, height * 0.57) : Math.min(width * 0.53, height * 0.94),
   };
 }

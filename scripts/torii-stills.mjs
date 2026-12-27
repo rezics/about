@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { build } from 'vite';
+import { chapters as itinerary, illustration } from '../src/railway/stops.ts';
 
 const size = {
   wide: [1600, 1000],
@@ -14,29 +15,18 @@ const size = {
 };
 const railway = process.argv.includes('--railway');
 const chapters = railway
-  ? {
-      gate: 0,
-      books: 0.1,
-      train: 0.2,
-      atlas: 0.3,
-      station: 0.4,
-      coast: 0.5,
-      wiki: 0.6,
-      film: 0.7,
-      realms: 0.8,
-      studio: 0.9,
-    }
+  ? Object.fromEntries(itinerary.map((id, i) => [illustration(id), i / itinerary.length]))
   : { gate: 0, book: 0.411, star: 0.743 };
 const directory = railway ? 'public/images/home/railway' : 'public/images/home/stills';
 if (!railway) {
-  const mark = 'public/images/home/rezics.svg';
-  await sharp(mark).resize(32).png().toFile('public/images/home/icon.png');
+  const mark = 'public/favicon.svg';
+  await sharp(mark).resize(32).png().toFile('public/favicon-32.png');
   await sharp(mark)
     .resize(132)
     .extend({ top: 24, left: 24, right: 24, bottom: 24, background: '#eef4f5' })
     .flatten({ background: '#eef4f5' })
     .png()
-    .toFile('public/images/home/touch.png');
+    .toFile('public/apple-touch-icon.png');
 }
 const [bundle] = await build({
   configFile: false,

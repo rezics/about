@@ -15,3 +15,12 @@ export function composition(aspect: number) {
     span: Math.min(tall ? 0.85 * aspect : 0.493 * aspect, tall ? 0.515 : 0.86),
   };
 }
+
+// A particle cluster and its emerging cover share an optical centre.
+export function coverOrigin(aspect: number, railway: boolean, side: number) {
+  const { x, y, span } = composition(aspect);
+  return {
+    x: railway ? 0.5 + side * 0.22 : x + (side * span * 0.225) / aspect,
+    y: y + side * span * 0.09,
+  };
+}

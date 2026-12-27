@@ -144,32 +144,37 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
   await checkSpread(page);
 });
 
-test('the story link works before the page scripts arrive and keeps its place after startup', async ({ page }) => {
-  let resume!: () => void;
-  const held = new Promise<void>((resolve) => {
-    resume = resolve;
+for (const [locale, marker, landing, content] of [
+  ['zh-Hant', '#observatory', '#library', '.editions'],
+  ['en', '#atlas', '#catalogue', '#catalogue-title'],
+] as const) {
+  test(`the ${locale} story link keeps its place when scripts arrive late`, async ({ page }) => {
+    let resume!: () => void;
+    const held = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    await page.route('**/_astro/*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    try {
+      await page.goto('/' + locale + '/', { waitUntil: 'commit' });
+      await expect(page.locator(`.track a[href="${marker}"]`)).toBeInViewport({ timeout: 12000 });
+      await page.locator('.chapter-gate .journey-link').click();
+      await expect(page.locator(content)).toBeInViewport();
+      await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
+    } finally {
+      resume();
+    }
+    await waitForArt(page);
+    await expect(page.locator(content)).toBeInViewport();
+    await expect(page.locator(landing)).not.toHaveAttribute('inert');
   });
-  await page.route('**/_astro/*.js', async (route) => {
-    await held;
-    await route.continue();
-  });
-  try {
-    await page.goto('/zh-Hant/', { waitUntil: 'commit' });
-    await expect(page.locator('.track a[href="#observatory"]')).toBeInViewport();
-    await page.locator('.chapter-gate .journey-link').click();
-    await expect(page.locator('.editions')).toBeInViewport();
-    await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
-  } finally {
-    resume();
-  }
-  await waitForArt(page);
-  await expect(page.locator('.editions')).toBeInViewport();
-  await expect(page.locator('#library')).not.toHaveAttribute('inert');
-});
+}
 
 test('script-free pages link the editorial chapters, the mural and the footer', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 390, height: 844 } });
-  await page.goto('/en/');
+  await page.goto('/zh-Hant/');
   await expect(page.locator('h1')).toHaveText('Meet the story you love.');
   expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
   await page.locator('.chapter-gate .journey-link').click();
@@ -184,56 +189,40 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/?motion=on');
   await waitForArt(page);
-  const stops = [
-    'threshold',
-    'library',
-    'reader',
-    'atlas',
-    'station',
-    'coast',
-    'wiki',
-    'adaptations',
-    'realms',
-    'studio',
-  ];
+  await expect(page.locator('.disable-motion')).toHaveAccessibleName('Still view');
+  const stops = ['threshold', 'catalogue', 'atlas', 'wiki', 'library', 'realms', 'studio', 'return'];
   const current = page.locator('.track [aria-current=step]');
   for (const [n, stop] of stops.entries()) {
     await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
     await expect(current).toHaveAttribute('href', '#' + stop);
-    await expect(page.locator('.now-reading')).toHaveText(String(n + 1).padStart(2, '0') + ' / 10');
+    await expect(page.locator('.now-reading')).toHaveText(String(n + 1).padStart(2, '0') + ' / ' + stops.length);
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
     for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
-    if (stop === 'reader') {
-      const original = page.getByRole('link', { name: 'Chapter IX in Japanese' });
-      await expect(original).toBeInViewport();
-      await expect(original).toHaveAttribute('href', (await page.locator('#reader blockquote').getAttribute('cite'))!);
+    if (stop === 'catalogue') {
+      await expect(page.getByRole('radio', { name: 'A melody' })).toBeChecked();
+      await page.getByRole('radio', { name: 'A place' }).check();
+      await expect(page.locator('#catalogue .synopsis')).toHaveText(/station in a film/);
     }
-    if (stop === 'atlas') await expect(page.locator('.wing-map .stellar-name')).toHaveCount(3);
-    if (stop === 'station') {
-      const minute = page.locator('#station [data-minute]');
-      await expect(minute).toHaveText('00');
-      await page.evaluate(() => window.scrollTo({ top: 4.4 * innerHeight, behavior: 'instant' }));
-      await expect(minute).toHaveText('03');
-      await expect(page.locator('.time-note')).toHaveText('17 minutes until departure.');
-      await page.evaluate(() => window.scrollTo({ top: 4 * innerHeight, behavior: 'instant' }));
-      await expect(minute).toHaveText('00');
+    if (stop === 'atlas') {
+      await expect(page.locator('[data-place] .place')).toHaveText(['Film', 'Station', 'Architect']);
+      await expect(page.locator('[data-place] .place').first()).toBeVisible();
     }
-    if (stop === 'coast') await expect(page.locator('#coast time')).toHaveText('11:13');
-    if (stop === 'wiki') await expect(page.locator('#wiki [data-color]')).toHaveCount(2);
-    if (stop === 'realms') {
-      const choice = page.getByRole('radio', { name: 'Pliocene Coast' });
-      await expect(page.getByRole('radio', { name: 'Swan Station' })).toBeChecked();
-      await choice.check();
-      await expect(choice).toBeChecked();
-    }
-    if (stop === 'studio') {
-      await expect(page.locator('.coast-opening')).toBeVisible();
-      await expect(page.locator('.swan-opening')).toBeHidden();
-    }
+    if (stop === 'library')
+      await expect(page.locator('#library .journey-link')).toHaveAttribute(
+        'href',
+        'https://docs.rezics.com/personal/library/',
+      );
+    if (stop === 'studio') await expect(page.locator('#studio .synopsis .place')).toBeVisible();
+    if (stop === 'return') await expect(page.locator('#return .synopsis .place')).toHaveText(/walking tour/);
   }
   await page.locator('.stillness').click();
   await page.locator('.track [href="#library"]').press('Enter');
-  await expect(page.locator('.editions a').first()).toBeFocused();
+  await expect(page.locator('#library .journey-link')).toBeFocused();
+  await expect(page.locator('#library .synopsis .place')).toBeVisible();
+  await page.locator('.track [href="#catalogue"]').press('Enter');
+  await expect(page.getByRole('radio', { name: 'A place' })).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByRole('radio', { name: 'A melody' })).toBeChecked();
   await page.locator('.instruments .toward').press('Enter');
   await checkSpread(page);
   await page.locator('.return').press('Enter');
@@ -253,7 +242,21 @@ test('the English static route opens the requested chapter and keeps it when mot
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await waitForArt(page);
   await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
-  await page.getByRole('link', { name: 'Continue to Studio' }).press('Enter');
+  await page.locator('.track [href="#studio"]').press('Enter');
   await expect(page.locator('#studio .journey-link')).toBeFocused();
-  await expect(page.locator('.swan-opening')).toBeVisible();
+  await expect(page.locator('#studio .synopsis .melody')).toBeVisible();
+});
+
+test('the English clue carries through still reading without scripts', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 360, height: 720 } });
+  await page.goto('/en/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.getByRole('link', { name: 'Follow the light' }).click();
+  await expect(page.locator('#catalogue-title')).toBeInViewport();
+  await page.getByRole('radio', { name: 'A place' }).check();
+  await page.getByRole('link', { name: 'Follow the clue' }).click();
+  await expect(page.locator('#atlas .synopsis .place')).toBeInViewport();
+  await expect(page.locator('#return .melody')).toBeHidden();
+  await expect(page.locator('#return .place')).toBeVisible();
+  await page.close();
 });

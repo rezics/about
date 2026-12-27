@@ -1,6 +1,6 @@
 import { Group, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
 import { createFirmament, milkyWay } from './firmament';
-import { createHills } from './hills';
+import { createDrift, createHills } from './hills';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
 
@@ -86,16 +86,16 @@ const stars = /* glsl */ `
     float size=mix(.93+z*1.36,.86+z*.89,night);
     float font=(8.+17.*close+8.*z)*clamp(screenPx.y/860.,.72,1.6);
     if(type)size=mix(font*(1.+.91*zoomIn),font*.39,night);
-    else size+=cross*magnitude*night*(12.+13.*pulse);
+    else size+=cross*magnitude*smoothstep(.37,.91,night)*(12.+13.*pulse);
     float airInk=(type?.158+.32*r:.037+.058*r)*(.49+.63*weather);
     float safe=1.-smoothstep(.18,.355,length(air*vec2(1.4,.76)));
     airInk*=1.-.8*safe;
     airInk*=1.+.51*zoomIn;
     float opacity=mix(airInk,(.186+2.15*magnitude)*(.5+.5*z)*pulse,night);
-    // Give the type a clear patch of sky on either side of the orbit.
+    // Give the type a clear patch of sky on either side of the crossing.
     float west=1.-smoothstep(-.24,.06,here.x);
     float east=smoothstep(.02,.225,here.x);
-    float turn=step(1.3,a)*smoothstep(4.31,4.68,page)*(1.-smoothstep(5.28,5.64,page));
+    float turn=step(1.08,a)*smoothstep(4.32,4.68,page)*(1.-smoothstep(5.28,5.64,page));
     float avoid=smoothstep(1.65,1.98,page)*mix(west,east,turn);
     avoid*=mix(smoothstep(.06,.25,here.y),1.,smoothstep(2.34,2.79,page));
     avoid=mix(avoid,smoothstep(.03,.21,here.y),1.-step(1.08,a));
@@ -105,12 +105,11 @@ const stars = /* glsl */ `
     opacity*=mix(1.,1.-smoothstep(.6,.699,abs(air.y)),night*river);
     float gold=step(.91,fract(seed*14.23));
     vec3 hue=mix(mix(ink,red,gold),mix(vec3(.62,.795,1.),vec3(1.,.782,.467),gold),night);
-    // The Library has two columns of copy, stacked on phones.
-    float library=smoothstep(.36,.54,page)*(1.-smoothstep(1.4,1.62,page));
+    float crossing=smoothstep(.36,.54,page)*(1.-smoothstep(1.4,1.62,page));
     float top=mix(.09,-.027,1.-step(1.08,a));
-    opacity*=1.-.86*library*smoothstep(top-.105,top,here.y);
+    opacity*=1.-.86*crossing*smoothstep(top-.105,top,here.y);
     opacity*=1.-smoothstep(1.35,1.68,page)+smoothstep(2.53,2.93,page);
-    float glyph=type?grain.b:mix(-1.,-2.,cross*night);
+    float glyph=type?grain.b:mix(-1.,-2.,cross*step(.37,night));
     paint(hue,opacity,size,glyph,seed*7.+.4*sin(clock*.43+23.*z),type?close*.75:.28);
   }
 `;
@@ -141,10 +140,12 @@ export function createLandscape(ink: Ink, compact: boolean) {
     specks.push(rand(), rand(), Math.floor(1 + rand() * (ink.type.size - 1)), rand());
   }
   const dust = ink.points(places, { grain: [4, specks] }, stars, 1);
-  root.add(type, dust, sky.cloud);
+  const drift = createDrift(ink);
+  root.add(type, drift, dust, sky.cloud);
   return {
     root,
     update(frame: Frame) {
+      drift.visible = frame.progress * 7 > 0.41 && frame.progress * 7 < 1.73;
       type.visible = frame.progress * 7 < 2.03;
       dust.visible = frame.progress * 7 < 1.68 || frame.progress * 7 > 2.53;
       sky.update(frame);

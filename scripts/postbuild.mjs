@@ -27,7 +27,6 @@ const meta = (html, key) => decode(html.match(new RegExp(`<meta[^>]+(?:name|prop
 const PAPER = '#efe9e0';
 const INK = '#26292d';
 const MUTED = '#606468';
-const MARK = '#df3d35';
 const KIND_FIELDS = ['#3f5a45', '#b77d77', '#26282b', '#2f4fa3', '#24555a', '#7768a3', '#c9963f', '#b8c58a', '#a9c3dc'];
 
 // Latin-script locales: longer clips for the same box (set per locale by og()).
@@ -53,7 +52,7 @@ function nameBlock(name, color) {
 
 // The homepage shares its first frame, mark and two-line heading with the site.
 const homeArt = path.join(root, 'public/images/home');
-const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(homeArt, 'rezics.svg')).toString('base64');
+const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'public/favicon.svg')).toString('base64');
 function coverCard(lines, railway) {
   if (railway) return h('div', {
     width: 1200, height: 630, display: 'flex', flexDirection: 'column',
@@ -93,15 +92,7 @@ function card({ title, description, name, field, onField }) {
   return h('div', { width: 1200, height: 630, display: 'flex', alignItems: 'center', justifyContent: 'center', background: PAPER, fontFamily: 'Noto Sans TC' }, [h('div', { width: 1072, height: 502, display: 'flex' }, [
     h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 596, height: 502, paddingRight: 48 }, [
       h('div', { display: 'flex', alignItems: 'center', gap: 14 }, [
-        {
-          type: 'svg',
-          props: {
-            width: 42,
-            height: 30,
-            viewBox: '0 142.857 1000 714.286',
-            children: { type: 'path', props: { fill: MARK, d: 'M0 571.429 642.857 142.857 571.429 428.571 1000 142.857v285.714L357.143 857.143l71.428-285.714L0 857.143Z' } },
-          },
-        },
+        { type: 'img', props: { width: 42, height: 42, src: mark } },
         h('div', { fontFamily: 'Archivo', fontWeight: 900, fontSize: 22, letterSpacing: 6, color: INK }, 'REZICS'),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 20 }, text),

@@ -1,127 +1,107 @@
-// Original copy for the English homepage study. Small type in the landscape
-// comes from the same story as the readable headings and railway signs.
+// One choice of starting point carries through the eight views of the index.
+// The descriptions stay meaningful when a visitor links directly to a stop.
 export const railway = {
   description:
-    'Follow Night on the Galactic Railroad through two translations, a map, an animated film and a reading group in the REZICS library and community.',
-  alt: 'A gate woven from type rises over a railway. A swarm of light follows the rails into a map of the Milky Way. Two lights leave the station to explore a fossil bed, return to the tracks and rise into a film strip, a network of readers and a quill.',
-  cover: 'REZICS. Meet the story you love. Red sparks drift along two rails beneath a gate woven from type.',
+    'REZICS connects works, people and knowledge across languages, cultures and fields. Explore the index, build a personal library and share what you discover.',
+  alt: 'A gate of letters opens onto a railway in the stars. A spark crosses a swan, a telescope and a library. It enters a station at night, writes with a quill and returns at dawn to a hundred new routes.',
+  cover: 'REZICS. Meet the story you love. A spark hovers over rails beneath a gate woven from type.',
   title: ['Meet the story', 'you love.'],
-  intro: 'An open index of books, anime and games.',
+  intro: 'REZICS is a shared index of works, people and ideas across languages and cultures.',
   start: 'Follow the light',
   jump: 'All products',
   calm: 'Read without motion',
   calmShort: 'Still view',
   again: 'Start the journey',
-  labels: [
-    'Departure',
-    'Library',
-    'Reader',
-    'Northern Cross',
-    'Swan Station',
-    'Pliocene Coast',
-    'Albireo',
-    'Adaptations',
-    'Realms',
-    'Studio',
+  departure: 'Departure',
+  choose: 'Choose a starting point for the journey',
+  options: ['A melody', 'A place'],
+  route: 'Follow the clue',
+  map: [
+    ['Game', 'Soundtrack', 'Composer'],
+    ['Film', 'Station', 'Architect'],
   ],
-  skyNames: ['Deneb', 'Sadr', 'Albireo'],
-  stops: ['Northern Cross', 'Swan Station', 'Pliocene Coast', 'β Cygni'],
-  stars: ['Gold', 'Blue'],
-  hour: '11:',
-  arrival: '00',
-  atCoast: '13',
-  returnAt: 'Return by 11:20',
-  sources: {
-    coast: 'https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi70',
-    stars: 'https://science.nasa.gov/image-article/apod-2022-february-24-beautiful-albireo-ab/',
-  },
-  books: {
-    heading: ['One story,', 'many names.'],
-    text: 'Two English titles, one story by Kenji Miyazawa. Search the REZICS Library for either one to find both editions.',
-    titles: [
-      [
-        'Milky Way Railroad',
-        '2008  ·  Translated by Joseph Sigrist & D. M. Stroud',
-        'https://www.stonebridge.com/catalog/milky-way-railroad',
-      ],
-      [
-        'Night on the Galactic Railroad',
-        '2026  ·  Translated by Asa Yoneda & David Boyd',
-        'https://www.nyrb.com/products/night-on-the-galactic-railroad',
-      ],
+  catalogue: {
+    label: 'Catalogue',
+    kicker: 'The index',
+    heading: ['Start', 'anywhere.'],
+    text: [
+      'A melody in a game sounds familiar. Where have you heard it before? Start with the game and follow its credits.',
+      'A station in a film looks familiar. Where was it shot? Start with the film and follow its locations.',
     ],
-    action: 'Explore the Library',
-  },
-  reader: {
-    heading: ['Into the', 'Milky Way.'],
-    text: 'Two friends ride a railway through the stars. Save a line in Reader to find your way back to the page.',
-    // A fresh translation from Miyazawa’s Japanese, independent of both book editions above.
-    passage: '“Let’s go on together, on and on.”',
-    chapter: 'Chapter IX',
-    chapterLink: 'Chapter IX in Japanese',
-    translation: 'Translated for REZICS',
-    source: 'https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi90',
-    action: 'Inside Reader',
+    action: 'Explore Catalogue',
   },
   atlas: {
-    kicker: 'Atlas  ·  Chapter VII',
-    heading: ['Northern', 'Cross'],
-    text: 'The railway follows a swan across the sky. Trace the Northern Cross from Deneb at its tail to Albireo at its beak.',
-    action: 'Explore Atlas',
-  },
-  station: {
-    kicker: 'Atlas  ·  Swan Station',
-    heading: ['Swan', 'Station'],
-    duration: 'Twenty',
-    note: 'minutes until departure.',
-    departure: '11:20',
-    text: 'The train waits until 11:20. Two friends leave the platform and follow a white road to the river.',
-    action: 'Walk to the coast',
-  },
-  coast: {
-    kicker: 'Atlas  ·  Field notes',
-    heading: ['Pliocene', 'Coast'],
-    text: 'Split hoofprints mark the white rock. A scholar is unearthing the bones of a creature he calls Bos, an ancestor of cattle.',
-    action: 'Read chapter VII',
+    label: 'Worlds',
+    kicker: 'Worlds',
+    heading: ['Everything', 'is connected.'],
+    text: [
+      'Where was the melody first performed? Follow the composer’s story on a map, from a concert hall to a game studio.',
+      'Walk from the city map into the station. Move back in time to see the architect’s original plan and find the missing platform.',
+    ],
+    action: 'Explore Worlds',
   },
   wiki: {
-    kicker: 'Wiki  ·  Albireo Observatory',
-    heading: ['Albireo', ''],
-    text: 'In the story, two jewels overlap to form a green lens. Aim a small telescope at the beak of Cygnus and one point of light becomes two stars, one blue and one gold.',
-    action: 'Explore Wiki',
-    reference: 'See the stars',
-  },
-  adaptations: {
-    heading: ['Beyond', 'the page.'],
-    text: 'In Night on the Galactic Railroad (1985), the two friends become cats. Follow the credits from the film to its score.',
-    action: 'Explore animation',
-    credits: [
-      ['Director', 'Gisaburō Sugii'],
-      ['Music', 'Haruomi Hosono'],
+    label: 'Wiki',
+    kicker: 'Wiki',
+    heading: ['Look', 'closer.'],
+    text: [
+      'Who wrote the melody and who played it? Check the credits against the recording. Keep each claim linked to its source.',
+      'Was the scene filmed on the platform or on a set? Compare a production note with a photograph. Cite the evidence for each claim.',
     ],
+    action: 'Explore Wiki',
+  },
+  library: {
+    label: 'Library',
+    kicker: 'Your Library',
+    heading: ['Keep what', 'matters.'],
+    text: [
+      'Save the recording beside the game. Keep track of the editions you own, where you left off and the notes you made along the way.',
+      'Save the film beside a guide to the city. Keep track of your own edition, the page you reached and the notes in the margins.',
+    ],
+    action: 'Explore Library',
   },
   realms: {
+    label: 'Realms',
+    kicker: 'Realms & Zones',
     heading: ['Find', 'your people.'],
-    text: 'Compare notes in a reading group. Choose a stop together to start your next story.',
-    prompt: 'Which stop would you choose?',
-    continue: 'Continue to Studio',
-    action: 'Visit Realms',
+    text: [
+      'In a folk music Realm, someone recognises an older recording. Together, build a Zone where listeners can compare versions.',
+      'In a local film Realm, someone remembers the missing platform. Together, build a Zone about the city on screen.',
+    ],
+    action: 'Explore Realms',
   },
   studio: {
-    heading: ['And write', 'the next one.'],
-    swan: 'You step off at Swan Station. Who’s waiting for you?',
-    coast: 'A footprint on the Pliocene Coast fills with starlight. What left it?',
-    text: 'Write a scene with a friend in Studio, then choose which draft to share.',
+    label: 'Studio',
+    kicker: 'Studio',
+    heading: ['Add something', 'of your own.'],
+    text: [
+      'Write about the two recordings. Keep your drafts private, compare revisions and choose which version to publish.',
+      'Write a walking tour of the locations. Keep your drafts private, compare revisions and choose which version to publish.',
+    ],
     action: 'Explore Studio',
+  },
+  return: {
+    label: 'Return',
+    kicker: 'REZICS',
+    heading: ['A world that', 'grows with you.'],
+    text: [
+      'Years later, someone opens a song they saved. Your essay leads them to a game they’ve never played.',
+      'Years later, someone revisits a favourite film. Your walking tour leads them to a scene shot on their own street.',
+    ],
+    action: 'Explore all products',
   },
 } as const;
 
+// The smallest ink on the hills and the quill is set from the same vocabulary.
 export const lines = [
-  'A whistle across the valley, a thousand little pieces of type. Follow a point of light where the hills turn white. ',
-  'Meet the story you love. In the printing room each letter is a little star. A blank space is the distance between two worlds. ',
-  'Night on the Galactic Railroad    /    Kenji Miyazawa    /    Milky Way Railroad    /    One story, many names.    ',
-  'A window on the midnight train. The river of stars runs south past the platform, the grass is bending with the wind. ',
-  'Northern Cross    ·    Swan Station    ·    Pliocene Coast    ·    Albireo Observatory    ·    A journey through the Milky Way.    ',
-  'All the lights along the line, each one a reader in another city. Which stop would you choose? ',
-  'Across the sky the railway curves through a meadow of lights. On a quiet morning the letters begin to fall again. ',
+  'A place you recognise. A melody you heard long ago. All the little things that make you stop and look again. ',
+  'Meet the story you love. One point of light in the distance and the first line of a journey. ',
+  'Games    /    Animation    /    Music    /    Film    /    Books    /    People    /    Places    /    Ideas    ',
+  'How far can a song travel? Who made the world on the other side of the screen? What will you find there? ',
+  'A recording    ·    A photograph    ·    A pencil mark in the margin    ·    A name in the credits    ',
+  'Another city, another language, the same question. Somewhere a stranger has written down an answer. ',
+  'The light comes back to the station. Where there was one way through the morning there are now a hundred. ',
 ] as const;
+
+export const fields = ['Games', 'Music', 'People', 'Places', 'Film', 'Books'];
+export const openings = ['I knew that melody before I knew its name.', 'I knew that street before I knew its name.'];

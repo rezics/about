@@ -1,4 +1,4 @@
-import { Group, Vector4 } from 'three';
+import { Group, Vector3 } from 'three';
 import { halfGauge, trackX, trackHeight, type createFlight } from './flight';
 import { seedRandom, type Ink } from './ink';
 import { distanceFade, engrave } from './silver';
@@ -6,7 +6,7 @@ import { distanceFade, engrave } from './silver';
 const route = /* glsl */ `
   attribute vec4 rail;
   attribute vec4 detail;
-  uniform vec4 progress;
+  uniform vec3 progress;
   ${distanceFade}
   void main(){
     float kind = detail.x;
@@ -19,8 +19,7 @@ const route = /* glsl */ `
     float nearLamp = exp(-.45*abs(d));
     float stamped = smoothstep(2.48,2.85,page);
     float ties = step(.5,kind)*(1.-step(1.5,kind));
-    float sparks = step(1.5,kind)*(1.-step(2.5,kind));
-    float path = step(2.5,kind);
+    float sparks = step(1.5,kind);
     float scale = 1.-.982*stamped;
     vec3 offset = vec3(rail.x,0.,rail.y)*rail.z*scale;
     offset.y = rail.w;
@@ -30,7 +29,6 @@ const route = /* glsl */ `
       p.y += .146*sin(clock*.87+rnd*6.28+s);
       p.x += .055*sin(clock+rnd*6.3);
     }
-    if (path>.5) p.y += progress.w*exp(-d*d*.13);
     p.y *= 1.-overhead;
     vec4 eye=modelViewMatrix*vec4(p,1.);
     float unit = screenPx.y*projectionMatrix[1][1]*.5/max(.01,-eye.z);
@@ -64,15 +62,10 @@ const route = /* glsl */ `
         id = detail.w-1.;
         angle = 2.4*rnd-.6+.44*sin(clock*.25+width);
       }
-    } else if (path>.5) {
-      alpha = smoothstep(0.,.56,d)*(1.-smoothstep(1.,8.+24.*overhead,d));
-      alpha *= .76+.38*glimmer;
-      w*=1.08;
-      color = mix(vec3(.974,.346,.095),vec3(1.,.727,.274),sky);
     } else {
-      color=mix(color,gold,stamped);
+      color=mix(color,mix(red,gold,sky),max(.86*nearLamp,stamped));
       alpha *= .99;
-      w*=1.+.13*nearLamp;
+      w*=1.+.36*nearLamp;
     }
     gl_Position=clip;
     paint(color,fade*alpha,w,id,angle,.24);
@@ -108,7 +101,6 @@ export function createRails(ink: Ink, compact: boolean) {
         random() < 0.19,
       );
     }
-    put(3, (random() - 0.5) * 0.177, (random() - 0.5) * 0.13);
     if (rest <= 0) {
       const n = s > 201 ? 0 : compact ? 45 : 86;
       for (let j = 0; j < n; j++) {
@@ -120,7 +112,7 @@ export function createRails(ink: Ink, compact: boolean) {
     s += spacing * dz;
   }
   const dust = ink.points(pos, { rail: [4, rail], detail: [4, detail] }, route, 3);
-  const progress = { value: new Vector4() };
+  const progress = { value: new Vector3() };
   dust.material.uniforms = { ...dust.material.uniforms, progress };
   const steel = engrave(ink, progress);
   root.add(steel.line, dust);
@@ -128,7 +120,7 @@ export function createRails(ink: Ink, compact: boolean) {
     root,
     dispose: steel.dispose,
     update(field: ReturnType<typeof createFlight>['field']) {
-      progress.value.set(field.s, field.flatten, field.horizon, field.focus);
+      progress.value.set(field.s, field.flatten, field.horizon);
     },
   };
 }

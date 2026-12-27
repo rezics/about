@@ -13,7 +13,7 @@ import railwayStyles from '../railway/journey.css?inline';
 
 const rail = locale === 'en';
 const {path: endpoint, ...body} = torii.query;
-const request = JSON.stringify(body,null,2).replace(/\[\s+"ja"\s+\]/,'["ja"]');
+const request = JSON.stringify(body,null,2).replace(/\[\s+("[a-z]+")\s+\]/,'[$1]');
 const chapters = [
   { id:'threshold', label:torii.title.join(' '), name:'gate' },
   { id:'library', label:kindById('books').name, name:'book' },

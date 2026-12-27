@@ -17,7 +17,7 @@ import {
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
-import { footpath, landmarks, walkAt, type ChartView } from './route';
+import { landmarks, type ChartView } from './route';
 
 // This river and its banks live in the survey coordinates of the railway.
 // The half-tone stipple is sampled once. The contour plate below is continuous
@@ -89,19 +89,11 @@ function* survey(compact: boolean) {
     if (rare > 0.917) point(x, s, 9 + random() * 23, 0.97, 0.6, 2);
     if (rare > 0.973) point(x, s, 42 + random() * 53, 0.73, 0.087, 3);
   }
-  // Pinpricks give a name to each place already visited. The walking path
-  // is interrupted in pairs like a trail of footprints, never another rail.
+  // The pins are also projected by the text layer.
   for (const [i, pt] of landmarks.entries()) {
     point(pt.x, pt.s, 54, 1.2, 0.32, 3);
     point(pt.x, pt.s, 5.2, 1.2, 1);
     for (let j = 0; j < 96; j++) point(pt.x, pt.s, 1.25, 1.2, 0.64, 4 + i, j / 96);
-  }
-  for (const side of [-1, 1]) {
-    for (let i = 0; i <= 450; i++) {
-      const u = i / 450;
-      const { x, s } = footpath(u, side);
-      point(x, s, 2.025, side > 0 ? 1.2 : 0.78, i % 18 < 9 ? 1 : 0.12, 8, u);
-    }
   }
   const g = new BufferGeometry();
   g.setAttribute('position', new BufferAttribute(pos.subarray(0, count * 3), 3));
@@ -114,16 +106,13 @@ const common = /* glsl */ `
   uniform vec3 paper;
   uniform vec2 focus;
   uniform vec2 scale;
-  uniform float phase,alpha,clock,dpr,walk;
+  uniform float phase,alpha,clock,dpr;
   vec2 toSheet(vec2 pixel) {
     vec2 d=pixel-lens.xy;
     return lens.zw + vec2(dot(scale,d),dot(vec2(scale.y,-scale.x),d))/dot(scale,scale);
   }
   float quiet(vec2 st) {
-    float side=smoothstep(3.33,3.64,phase)*(1.-smoothstep(4.29,4.71,phase));
-    float left=1.-smoothstep(.265,.55,st.x);
-    float right=smoothstep(.48,.72,st.x);
-    float page=mix(left,right,side)*(1.-smoothstep(.43,.739,st.y));
+    float page=(1.-smoothstep(.31,.51,st.x))*(1.-smoothstep(.57,.733,st.y));
     float narrow=1.-smoothstep(.26,.529,st.y);
     float cover=mix(page,narrow,paper.z);
     return 1.-cover*.83;
@@ -180,9 +169,7 @@ const chart = /* glsl */ `
     float ticks=stroke(angle*85.944,1.08)*(1.-smoothstep(.05,1.,abs(rad-214.6)));
     c+=tint*graticule*.47+vec3(.91,.72,.43)*(.17*rule+.28*ticks);
     float vignette=.82+.18*cos(st.y*4.-1.);
-    float scene=smoothstep(2.52,2.96,phase)*(1.-smoothstep(4.35,4.7,phase))+
-      smoothstep(4.48,4.84,phase)*(1.-smoothstep(5.27,5.61,phase));
-    c*=1.-(scene*.61+.48*smoothstep(5.54,5.98,phase))*exp(-6.*dot(st-focus,st-focus));
+    c*=1.-.64*exp(-6.*dot(st-focus,st-focus));
     gl_FragColor=vec4(c,alpha*quiet(st)*vignette);
   }
 `;
@@ -201,15 +188,12 @@ const points = /* glsl */ `
     vec2 px=lens.xy+vec2(dot(scale,delta),dot(vec2(scale.y,-scale.x),delta));
     vec2 st=px/paper.xy;
     float brightness=etch.z;
-    if(kind>7.5){
-      float line=step(position.y,walk);
-      brightness*=smoothstep(3.86,4.14,phase)*(1.-smoothstep(5.55,5.89,phase))*(.32+.74*line);
-    }else if(kind>3.5){
-      float past=smoothstep(kind-1.2,kind-1.,phase);
+    if(kind>3.5){
+      float past=smoothstep(1.67+(kind-4.)*.31,1.84+(kind-4.)*.31,phase);
       float radius=7.5+5.*past;
       float a=position.y*6.28318;
       px+=radius*vec2(cos(a),sin(a));
-      brightness*=.41+past*.59;
+      brightness*=(.41+past*.59)*(1.-smoothstep(2.56,2.9,phase));
     }else{
       float seed=fract(s*18.79+x*13.);
       float wave=sin(clock*1.02+seed*6.28);
@@ -258,7 +242,6 @@ export function* createAtlas(compact = false) {
     alpha: { value: 0 },
     clock: { value: 0 },
     dpr: { value: 1 },
-    walk: { value: 0 },
     field: { value: texture },
   };
   const shared = { depthWrite: false, depthTest: false, transparent: true, blending: AdditiveBlending, uniforms };
@@ -283,15 +266,9 @@ export function* createAtlas(compact = false) {
       uniforms.lens.value.set(view.x, view.y, view.ox, view.os);
       uniforms.scale.value.set(view.east, view.south);
       uniforms.paper.value.set(width, height, Number(view.portrait));
-      const spots = [view.cross, view.station, view.fossil, view];
-      const i = Math.max(0, Math.min(2, Math.floor(q) - 3));
-      const from = spots[i]!,
-        to = spots[i + 1]!;
-      const shift = step(i + 3.22, i + 3.75, q);
-      uniforms.focus.value.set((from.x + (to.x - from.x) * shift) / width, (from.y + (to.y - from.y) * shift) / height);
+      uniforms.focus.value.set(view.portrait ? 0.5 : 0.7, view.portrait ? 0.64 : 0.47);
       uniforms.phase.value = q;
-      uniforms.alpha.value = step(2.491, 2.84, q) - step(6.24, 6.69, q);
-      uniforms.walk.value = walkAt(q);
+      uniforms.alpha.value = (step(1.405, 1.78, q) - step(3.26, 4.04, q)) * (1 - 0.73 * step(2.43, 3.1, q));
       uniforms.clock.value = time;
       uniforms.dpr.value = dpr;
     },

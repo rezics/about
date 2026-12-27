@@ -1,4 +1,5 @@
-import { lines } from '../content/railway.en';
+import { course } from '../torii/course';
+import { fields, lines } from '../content/railway.en';
 import { seedRandom, type Ink } from './ink';
 
 // Precompute advances and a shared tint for each word. One point per glyph
@@ -117,11 +118,86 @@ const ridge = /* glsl */ `
     strength*=1.-smoothstep(1.6,1.91,page);
     strength*=1.-.54*wind;
     strength*=1.-.74*up*(1.-magnitude);
-    // The edition links stack below the heading in the portrait layout.
+    // Keep the rising ridges below the optical centre of the gate.
     float shortView=1.-smoothstep(345.,675.,screenPx.y);
     float margin=mix(.357+.085*shortView,.464+.038*shortView,1.-step(1.08,aspect));
     strength*=mix(smoothstep(margin,margin+.066,y),1.,smoothstep(1.4,1.51,page));
     float glyph=star>.93?(magnitude>.74?-2.:-1.):letter.x;
     paint(color,strength,size,glyph,angle,star*.36);
+  }
+`;
+
+// A current lifts a few words above the hills. Midway through the crossing
+// their letters are still readable. The same grains join the night sky.
+export function createDrift(ink: Ink) {
+  const rand = seedRandom(1243);
+  const path = course(
+    [-1, 0, 1, 2, 2.5, 3, 4, 5, 6],
+    [
+      [-0.16, 0.085, 0.247, 0.415, 0.503, 0.61, 0.779, 0.918, 1.17],
+      [0.38, 0.284, 0.237, 0.328, 0.298, 0.175, 0.24, 0.276, 0.111],
+      [-0.29, 0.161, 0.489, 0.819, 1.24, 0.767, 0.486, 0.168, -0.24],
+      [0.285, 0.218, 0.154, 0.225, 0.27, 0.393, 0.331, 0.428, 0.24],
+    ],
+  );
+  const pos: number[] = [],
+    marks: number[] = [];
+  function stamp(u: number, code: number, offset: number) {
+    const p = path(u);
+    pos.push(p[0]!, p[1]!, p[2]!);
+    marks.push(p[3]!, code, offset, rand());
+  }
+  fields.forEach((name, i) => {
+    const word = [...name].map((c) => ink.type.get(c)!);
+    let x = -word.reduce((total, c) => total + c.advance, 0) / 2;
+    for (const { id, advance } of word) {
+      stamp(i, id, x + advance * 0.5);
+      x += advance;
+    }
+    stamp(i, -2, 0);
+  });
+  for (let i = 0; i < 7600; i++) {
+    const u = rand() * 7 - 1;
+    const current = Math.floor(12 * rand());
+    const wave = (0.5 + 0.5 * Math.cos(2.7 * u + current * 0.42)) * Math.sin(4.28 * u + current * 0.81);
+    const offset = 0.026 + 0.038 * wave + 0.005 * current + (rand() + rand() - 1) * (0.002 + 0.077 * rand() ** 6);
+    stamp(u, -1, offset);
+  }
+  return ink.points(pos, { mark: [4, marks] }, air, 4);
+}
+
+const air = /* glsl */ `
+  attribute vec4 mark;
+  void main(){
+    float tall=1.-step(1.08,screenPx.x/screenPx.y);
+    vec2 p=mix(position.xy,vec2(position.z,mark.x),tall);
+    float seed=mark.w;
+    float glyph=mark.y;
+    float word=step(-.5,glyph);
+    float pin=1.-step(-1.5,glyph);
+    float depth=.65+.32*sin(p.x*14.2-p.y*3.);
+    float release=smoothstep(1.324,1.669,page-.081*p.x+.093*seed);
+    float rise=1.-smoothstep(.372,.724,page+.117*p.x-.077*seed);
+    float breath=sin(8.65*p.x+4.2*p.y+.38*clock);
+    float em=min(screenPx.x*mix(.031,.073,tall),screenPx.y*.055);
+    em*=.6+.435*depth;
+    p.y+=.012*breath-(page-1.)*(.061+.047*depth);
+    p.x+=.036*(p.x-.5)*(page-1.)+depth*hand.x*.009;
+    p.y+=depth*hand.y*.009;
+    p+=vec2(mark.z,-.855)*(em/screenPx.xy)*word;
+    if(glyph == -1.)p.y+=mark.z*(1.-.32*tall);
+    p.y+=rise*(.49-p.y+.04*seed)-release*(.43+.28*seed);
+    p.x+=(rise+release)*(.093*sin(seed*12.)+.29*(p.x-.45));
+    gl_Position=vec4(2.*p.x-1.,1.-2.*p.y,.76,1.);
+    float loose=max(rise,release);
+    float size=mix(.86+seed*1.17,em,word);
+    size=mix(size,em*1.33,pin);
+    size=mix(size,1.2+1.5*seed,loose);
+    vec3 color=mix(ink,red,pin);
+    color=mix(color,vec3(1.,.89,.675),smoothstep(.21,.55,sky));
+    float opacity=mix((.115+.162*seed)*(1.-.25*tall),.59+.39*depth,word+pin);
+    opacity*=(1.-smoothstep(.02,.94,rise))*(1.-smoothstep(.22,.9,release));
+    float angle=loose*(seed-.5)*3.;
+    paint(color,opacity,size,glyph,angle,.02);
   }
 `;

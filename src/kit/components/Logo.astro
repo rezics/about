@@ -1,18 +1,13 @@
 ---
-// The new mark is confined to the homepage navigation.
 interface Props {
   href?: string;
   label: string;
   wordmark?: boolean;
-  gate?: boolean;
 }
-const { href = '/', label, wordmark = true, gate = false } = Astro.props;
+const { href = '/', label, wordmark = true } = Astro.props;
 ---
 <a href={href} class="logo" aria-label={label}>
-  {gate ? <img src="/images/home/rezics.svg" alt="" width="34" height="34" /> :
-  <svg width="25" height="18" viewBox="0 142.857 1000 714.286" aria-hidden="true" focusable="false">
-    <path d="M0 571.429 642.857 142.857 571.429 428.571 1000 142.857v285.714L357.143 857.143l71.428-285.714L0 857.143Z" />
-  </svg>}
+  <img src="/favicon.svg" alt="" width="34" height="34" />
   {wordmark && <span class="logo__word" aria-hidden="true">REZICS</span>}
 </a>
 <style>
@@ -27,12 +22,11 @@ const { href = '/', label, wordmark = true, gate = false } = Astro.props;
   /* Both parts lift together; the link's hit area stays still. */
   @media (hover: hover) {
     .logo:hover { opacity: 0.88; }
-    .logo:hover :is(img, svg), .logo:hover .logo__word { translate: 0 -3px; }
+    .logo:hover img, .logo:hover .logo__word { translate: 0 -3px; }
   }
-  .logo:focus-visible :is(img, svg), .logo:focus-visible .logo__word { translate: 0 -3px; }
+  .logo:focus-visible img, .logo:focus-visible .logo__word { translate: 0 -3px; }
   .logo:active { opacity: 0.88; scale: 0.985; }
-  .logo svg { width: 25px; height: 18px; fill: var(--c-mark); }
-  .logo :is(img, svg) { flex: none; transition: translate var(--d-s) var(--ease-snap); }
+  .logo img { flex: none; transition: translate var(--d-s) var(--ease-snap); }
   /* The wordmark in the interface face, as in the product. */
   .logo__word {
     font-family: var(--f-latin), sans-serif;

@@ -62,9 +62,9 @@ export function mountVoyage(root: HTMLElement) {
   let focus: { index: number; at: number } | undefined;
 
   if (rail) {
-    const choice = root.querySelector<HTMLInputElement>('.writing-choice input[value="coast"]')!;
+    const choice = root.querySelector<HTMLInputElement>('.paths input[value="place"]')!;
     const choose = () => {
-      frame.coast = choice.checked;
+      frame.place = choice.checked;
       dirty = 2;
     };
     choice.closest('fieldset')!.addEventListener('change', choose, { signal });
@@ -73,7 +73,8 @@ export function mountVoyage(root: HTMLElement) {
 
   function finishFocus() {
     if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
-    const destination = chapters[focus.index]?.querySelector('a') ?? mural.querySelector('a');
+    const destination =
+      chapters[focus.index]?.querySelector<HTMLElement>('input:checked, a') ?? mural.querySelector('a');
     destination?.focus({ preventScroll: true });
     focus = undefined;
   }
@@ -94,7 +95,7 @@ export function mountVoyage(root: HTMLElement) {
       if (number) number.textContent = String(Math.min(j + 1, track.length)).padStart(2, '0');
       if (theme)
         theme.content = rail
-          ? j > 1 && j < 9
+          ? chapters[j]?.dataset.hour === 'night'
             ? '#08172e'
             : '#fafbfc'
           : j === 1
@@ -131,11 +132,10 @@ export function mountVoyage(root: HTMLElement) {
       if (rail) {
         const t = artTime(q);
         root.toggleAttribute('data-night', nightAt(t) > 0.49);
-        tools.inert = t > 6.47;
+        tools.inert = q > 7.45;
         chart!.update(q, frame.width, frame.height);
-        // The quill scatters into print as the surface of the first two
-        // covers turns to face the reader. Unpin when their edges touch.
-        book.position(Math.max(0, 1 - (7 - t) * 0.3), top + span - lastY);
+        // The last station opens onto two illustrated covers.
+        book.position(Math.max(0, 1 - (journeyLength - q) * 0.37), top + span - lastY);
       } else {
         // The name appears beneath the blue star and follows it up the page.
         const star = chapters[2]!;

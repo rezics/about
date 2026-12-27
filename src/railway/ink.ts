@@ -9,7 +9,7 @@ import {
   Vector3,
   Vector4,
 } from 'three';
-import { lines } from '../content/railway.en';
+import { lines, openings } from '../content/railway.en';
 import type { Frame } from '../torii/types';
 import { nightAt } from './layout';
 
@@ -21,7 +21,11 @@ export function seedRandom(seed: number) {
 }
 
 const letters = [
-  ...new Set(lines.join('') + 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[],.;!*/#_={}<>|&%'),
+  ...new Set(
+    lines.join('') +
+      openings.join('') +
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[],.;!*/#_={}<>|&%',
+  ),
 ];
 const tile = 64;
 const tiles = 12;

@@ -15,7 +15,8 @@ export const subjects = {
   vault: 'applications/vault',
 } as const;
 type Product = keyof typeof subjects;
-export const guideHref = (id: Product) => guide + subjects[id] + '/';
+const destinations = { ...subjects, catalogue: 'knowledge/catalogue', library: 'personal/library' };
+export const guideHref = (id: keyof typeof destinations) => guide + destinations[id] + '/';
 
 function guideEntry(id: KindId | Product): id is Product {
   return Object.hasOwn(subjects, id);

@@ -1,4 +1,4 @@
-import { composition, step } from './framing';
+import { coverOrigin, step } from './framing';
 
 // The first two links grow out of the stars. Measurements are taken from
 // layout, before transforms, so resizing never uses an in-flight pose.
@@ -25,7 +25,6 @@ export function unfold(mural: HTMLElement, rail: boolean) {
     last = t;
     mural.toggleAttribute('data-folded', t === 0);
     mural.inert = t < 0.955;
-    const frame = composition(width / height);
     for (const [i, el] of spread.entries()) {
       if (t === 0 || t === 1) {
         el.style.removeProperty('transform');
@@ -42,9 +41,9 @@ export function unfold(mural: HTMLElement, rail: boolean) {
       const arc = Math.sin(u * Math.PI);
       const k = i ? 1 : -1;
       const center = centers[i]!;
-      const origin = rail ? (0.5 + k * 0.22) * width : frame.x * width + k * frame.span * height * 0.225;
-      const x = (origin - center.x) * (1 - u);
-      const y = ((frame.y + k * frame.span * 0.09) * height - top - center.y) * (1 - u);
+      const origin = coverOrigin(width / height, rail, k);
+      const x = (origin.x * width - center.x) * (1 - u);
+      const y = (origin.y * height - top - center.y) * (1 - u);
       const pitch = (1 - u) * (rail ? -29 : -48);
       const yaw = (1 - u) * k * (rail ? 25 : 48);
       const roll = (1 - u) * (i ? 19 : -14);

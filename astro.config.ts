@@ -49,7 +49,7 @@ export default defineConfig({
     server: {
       fs: { allow: [searchForWorkspaceRoot(process.cwd()), modules] },
       // Watch this checkout, skipping local builds, sibling worktrees and review output.
-      watch: { ignored: ['.temp', '.shots', 'dist', 'test-results'].map((dir) => `${process.cwd()}/${dir}/**`) },
+      watch: { ignored: ['.temp', '.shots', '.wrangler', 'dist', 'playwright-report'].map((dir) => `${process.cwd()}/${dir}/**`) },
     },
   },
 });
