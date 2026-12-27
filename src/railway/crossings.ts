@@ -17,7 +17,7 @@ interface CrossingState {
   pointerY: number;
 }
 
-function register(count: number, ink: Ink) {
+function* register(count: number, ink: Ink) {
   // All three prints are sampled once, in the same order on every visit.
   const random = seedRandom(4777);
   const swan = typeset(ink, railway.studio.swan);
@@ -40,9 +40,10 @@ function register(count: number, ink: Ink) {
   const nib = field('nib', 3);
   const seedAttr = field('seed', 4);
   for (let i = 0; i < count; i++) {
+    if (i % 768 === 0) yield;
     const f = film(random);
     const c = orbits(random);
-    const q = i < capacity ? swan[i] ?? blank : feather(random, i);
+    const q = i < capacity ? (swan[i] ?? blank) : feather(random, i);
     position.setXYZ(i, f[0], f[1], f[2]);
     printInk.setXYZW(i, f[3], f[4], f[5], f[6] ?? 0);
     orbit.setXYZW(i, c[0], c[1], c[2], c[3]);
@@ -71,9 +72,9 @@ function register(count: number, ink: Ink) {
   return { geometry, write };
 }
 
-export function createCrossings(compact: boolean, ink: Ink) {
+export function* createCrossings(compact: boolean, ink: Ink) {
   const root = new Group();
-  const { geometry, write } = register(compact ? 36_000 : 80_000, ink);
+  const { geometry, write } = yield* register(compact ? 36_000 : 80_000, ink);
   const uniforms = {
     letters: ink.uniforms.glyphs,
     phase: { value: 0 },

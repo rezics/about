@@ -2,7 +2,8 @@ import { existsSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
-import { currentStop, nightAt, stationAt, stops, visibility } from '../../src/railway/layout';
+import { createFlight, gateAt, mileposts, trackX } from '../../src/railway/flight';
+import { currentStop, nightAt, printArea, stationAt, stations, stops, visibility } from '../../src/railway/layout';
 import { contrast } from '../../src/kit/color';
 import { positionCamera } from '../../src/torii/camera';
 import { bands, subjects } from '../../src/torii/mosaic';
@@ -59,6 +60,48 @@ describe.each([
     }
     at(0.198);
     expect(view.matrixWorld.equals(crossing)).toBe(true);
+  });
+
+  test('the lens passes under the gate and keeps the light in frame through the climb', () => {
+    const flight = createFlight();
+    const at = (t: number) => flight.pose({ ...scene, progress: t / 7 });
+    at(2);
+    const before = flight.camera.matrixWorld.clone();
+    let passed = false,
+      lastS = 0;
+    const previous = new Vector3();
+    for (let i = 0; i <= 660; i++) {
+      at(i / 200);
+      const { camera, field, screen } = flight;
+      expect(field.s).toBeGreaterThanOrEqual(lastS - 1e-9);
+      lastS = field.s;
+      expect(Math.max(Math.abs(screen.x), Math.abs(screen.y), Math.abs(screen.z))).toBeLessThan(1);
+      if (i) expect(Math.hypot(screen.x - previous.x, screen.y - previous.y)).toBeLessThan(0.12);
+      previous.copy(screen);
+      if (i < 200 && Math.abs(camera.position.z + gateAt) < 0.45) {
+        expect(camera.position.y).toBeGreaterThan(0);
+        expect(camera.position.y).toBeLessThan(6);
+        expect(Math.abs(camera.position.x)).toBeLessThan(2.5);
+        passed = true;
+      }
+    }
+    expect(passed).toBe(true);
+    at(2);
+    expect(flight.camera.matrixWorld.equals(before)).toBe(true);
+  });
+
+  test('the same track runs through each station label after flattening', () => {
+    const flight = createFlight();
+    const { x, y, span } = printArea(width, height);
+    flight.pose({ ...scene, progress: 3 / 7 });
+    expect(flight.field.flatten).toBe(1);
+    for (const [i, { s }] of mileposts.entries()) {
+      const pin = new Vector3(trackX(s), 0, -s).project(flight.camera);
+      const [east, north] = stations[i]!;
+      expect(((1 + pin.x) * width) / 2).toBeCloseTo(x + (span * east) / 2, 3);
+      expect(((1 - pin.y) * height) / 2).toBeCloseTo(y - (span * north) / 2, 3);
+      if (i === 3) expect(flight.screen.distanceTo(pin)).toBeLessThan(1e-6);
+    }
   });
 
   test('the glass starts on the two stars cut into the page', () => {

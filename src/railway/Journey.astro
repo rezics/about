@@ -39,6 +39,10 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
               {i===6 && <><span class="swan-opening">{copy.studio.swan}</span><span class="coast-opening">{copy.studio.coast}</span>{' '}</>}
               {about.text}
             </p>
+            {i===2 && <figure class="saved-line">
+              <blockquote cite={copy.reader.source}>{copy.reader.passage}</blockquote>
+              <figcaption>{copy.reader.chapter}</figcaption>
+            </figure>}
             {i===5 && <fieldset class="writing-choice">
               <legend>{copy.realms.prompt}</legend>
               <label><input type="radio" name="station" value="swan" checked />{copy.atlas.stops[1]}</label>

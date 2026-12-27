@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
+import { gateAt } from './flight';
 import { seedRandom, type Ink } from './ink';
 
 const vertex = /* glsl */ `
@@ -27,8 +28,7 @@ const vertex = /* glsl */ `
     float dist=length(d);
     float part=hand.z*(.3+.7*dust)*exp(-16.*dist*dist);
     clip.xy+=d*part*clip.w*.24;
-    // Detached type from both eaves streams over the tracks while the
-    // camera clears the lintel. The lower sweep follows the engine's smoke.
+    // Detached type from both eaves sails over the tracks as the lens passes under.
     float peel=step(.892,seed)*smoothstep(.14,.364,page+.023*drift);
     if(peel>0.){
       float lane=step(0.,position.x);
@@ -41,7 +41,7 @@ const vertex = /* glsl */ `
       clip=mix(clip,vec4(x,y,.25,1.),peel);
     }
     gl_Position=clip;
-    float mag=1.452/max(.085,-eye.z);
+    float mag=16./max(.98,-eye.z);
     float unit=clamp(pow(screenPx.y/810.,.67),.65,1.55);
     float letter=step(.5,run.y);
     float size=mix((1.04+seed*1.15)*(.93+.5*dust),run.y,letter);
@@ -143,28 +143,18 @@ export function createThreshold(ink: Ink, compact: boolean) {
   root.add(gate);
   return {
     root,
-    update(frame: Frame) {
+    update(frame: Frame, focal: number) {
       const t = frame.progress * 7;
       root.visible = t < 0.68;
       if (!root.visible) return;
       const a = frame.width / frame.height;
-      const fold = step(0, 0.58, t);
       const portrait = step(0.7, 1.38, a);
-      const half = Math.min(a * (0.574 - 0.121 * portrait), 0.976);
-      const h = 0.654 - portrait * 0.023;
-      // Unit height of the viewport is one world unit for this camera.
-      const push = frame.pointer.x * 0.013;
+      const span = gateAt / focal;
+      const half = Math.min(a * (0.574 - 0.121 * portrait), 0.976) * span;
+      const h = (0.654 - portrait * 0.023) * span;
       root.scale.set(half, h, half);
-      root.position.set(
-        -0.032 * step(1, 1.77, a) * Math.sin(0.19) + push * (1 - fold),
-        -0.094 + frame.pointer.y * 0.008,
-        fold * 1.68,
-      );
-      root.rotation.set(
-        0.035 + 0.022 * fold,
-        -0.099 * portrait + 0.034 * frame.pointer.x + fold * 0.09,
-        0.012 * portrait,
-      );
+      root.position.set(0, h * 0.31, -gateAt);
+      root.rotation.set(0.012, -0.074 * portrait + 0.009 * frame.pointer.x, 0.009 * portrait);
     },
   };
 }

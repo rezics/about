@@ -135,7 +135,7 @@ export function mountVoyage(root: HTMLElement) {
           const focus = stationAt(t);
           stations.forEach((el, i) => {
             el.toggleAttribute('data-current', Math.abs(i - focus) <= 0.5);
-            el.toggleAttribute('data-seen', i <= focus + 0.2);
+            el.toggleAttribute('data-seen', t > 2.705 && t < 3.36 && i <= focus + 0.16);
           });
         }
         // The quill scatters into print as the surface of the first two

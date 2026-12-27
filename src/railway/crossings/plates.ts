@@ -37,13 +37,19 @@ function swan(r: Rand, beat: number): [number, number, number, number?] {
 }
 
 // The notes and the five lines of the staff bend together over the film.
+export const noteX = (note: number) => -0.745 + 0.193 * note + 0.049 * sin(note * 3.8);
+export function staff(x: number) {
+  const y = 0.142 * sin(5 * x - 0.034) - 0.52 + 0.057 * x;
+  const z = 0.182 - 0.314 * x + 0.173 * cos(x * 5 + 0.88);
+  return [y, z] as const;
+}
+
 function score(r: Rand): Print {
   const t = r();
   const note = floor(notes.length * t);
   const onNote = r() < 0.18;
-  const x = onNote ? -0.745 + 0.193 * note + 0.049 * sin(note * 3.8) : 2.15 * t - 1.075;
-  const y = 0.142 * sin(5 * x - 0.034) - 0.52 + 0.057 * x;
-  const z = 0.182 - 0.314 * x + 0.173 * cos(x * 5 + 0.88);
+  const x = onNote ? noteX(note) : 2.15 * t - 1.075;
+  const [y, z] = staff(x);
   if (onNote) {
     const pitch = notes[note]!;
     const stem = pitch < 2 ? 1 : -1;
@@ -60,6 +66,18 @@ function score(r: Rand): Print {
     return [x, y + centered(r) * (0.035 + amp), z, 0.38 * sin(PI * t), 1.52, 0];
   }
   return [x, y + line * 0.023 + 0.002 * centered(r), z, 0.96 * sin(PI * t), 1.25, r() < 0.004 ? -1 : 0];
+}
+
+export function filmSurface(u: number, v: number) {
+  const a = cos(u);
+  const b = sin(u);
+  const band = 0.534 + 0.232 * a;
+  const twist = 0.161 * a - 0.215;
+  const across = v * band;
+  const x = 0.838 * b + twist * across * a;
+  const y = 0.208 * u - 0.101 * b + across;
+  const z = 0.417 * a - 1.28 * twist * across * b;
+  return [x, y, z] as const;
 }
 
 export function film(r: Rand): Print {
@@ -128,17 +146,15 @@ export function film(r: Rand): Print {
       }
     }
   }
-  const a = cos(u);
-  const b = sin(u);
-  const band = 0.534 + 0.232 * a;
-  const twist = 0.161 * a - 0.215;
-  const across = v * band;
-  const x = 0.838 * b + twist * across * a;
-  const y = 0.208 * u - 0.101 * b + across;
-  const z = 0.417 * a - 1.28 * twist * across * b;
+  const [x, y, z] = filmSurface(u, v);
   const jitter = 0.002 + 0.048 * pow(r(), 34);
-  const shade = (0.67 + 0.33 * a) * max(0.18, 1 - (abs(u) - 3.04) * 1.57);
+  const shade = (0.67 + 0.33 * cos(u)) * max(0.18, 1 - (abs(u) - 3.04) * 1.57);
   return [x + centered(r) * jitter, y + centered(r) * jitter, z, ink * Math.min(1, shade), tone, sprite, wing];
+}
+
+export function ring(band: number, lane: number) {
+  const radius = 0.648 + 0.006 * lane + 0.283 * sin(band * 2.75);
+  return [(band + 0.34) / 8, radius] as const;
 }
 
 // A pair of spiral arms and several inclined rings. Particles store their own
@@ -159,20 +175,25 @@ export function orbits(r: Rand): Track {
     return [r() * tau, centered(r) * 0.412, radius, 0, 0.72 * (1 - radius * 0.85), radius > 0.1 ? 0.25 : 1.19];
   }
   const band = floor(r() * 8);
-  const track = 0.648 + 0.006 * floor(r() * 4) + 0.283 * sin(band * 2.75);
-  return [r() * tau, (band + 0.34) / 8, track, 1, 0.79 + 0.09 * sin(band), band % 3 === 0 ? 1.29 : 0.82];
+  const [pitch, radius] = ring(band, floor(r() * 4));
+  return [r() * tau, pitch, radius, 1, 0.79 + 0.09 * sin(band), band % 3 === 0 ? 1.29 : 0.82];
 }
 
-function spine(t: number, side: number, z: number, ink: number, pigment: number): Print {
+export function shaft(t: number, side: number, z: number) {
   const x = -0.602 + t * (0.97 + 0.455 * t);
   const y = -0.484 + t * (1.838 - 0.684 * t);
   const dx = 0.97 + t * 0.91;
   const dy = 1.838 - 1.368 * t;
   const w = side / Math.hypot(dx, dy);
-  return [x - w * dy, y + w * dx, z + 0.178 * sin(PI * t) + 0.056 * cos(2 * PI * t), ink, pigment, 0];
+  return [x - w * dy, y + w * dx, z + 0.178 * sin(PI * t) + 0.056 * cos(2 * PI * t)] as const;
 }
 
-function baseline(x: number, line: number) {
+function spine(t: number, side: number, z: number, ink: number, pigment: number): Print {
+  const [x, y, depth] = shaft(t, side, z);
+  return [x, y, depth, ink, pigment, 0];
+}
+
+export function baseline(x: number, line: number) {
   return -0.513 + 0.065 * sin(4.4 * (x + 0.6) + line * 0.072) - 0.027 * sin(x * 7 + 4.2) - line * 0.039;
 }
 

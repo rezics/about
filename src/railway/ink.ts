@@ -6,8 +6,8 @@ import {
   LinearMipmapLinearFilter,
   Points,
   ShaderMaterial,
-  Vector2,
   Vector3,
+  Vector4,
 } from 'three';
 import { lines } from '../content/railway.en';
 import type { Frame } from '../torii/types';
@@ -52,7 +52,8 @@ export function createInk() {
     sky: { value: 0 },
     screenPx: { value: new Vector3() },
     hand: { value: new Vector3() },
-    stretch: { value: new Vector2() },
+    trackWidth: { value: new Vector4(0.01, 0.04, 0.08, 0.14) },
+    trackBend: { value: new Vector4(0.5, 0.5, 0.5, 0.5) },
   };
   const pieces: Points<BufferGeometry, ShaderMaterial>[] = [];
   function points(pos: number[], attributes: Record<string, [number, number[]]>, vertex: string, order: number) {
@@ -102,7 +103,7 @@ export type Ink = ReturnType<typeof createInk>;
 export const shared = /* glsl */ `
   uniform float page, clock, sky;
   uniform vec3 screenPx, hand;
-  uniform vec2 stretch;
+  uniform vec4 trackWidth, trackBend;
   varying vec4 shade;
   varying vec3 symbol;
   const vec3 ink = vec3(.051,.137,.254);
