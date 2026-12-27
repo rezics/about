@@ -284,6 +284,23 @@ test('the static route retains the requested chapter when motion starts without 
   await expect(page.locator('#studio .synopsis')).toBeVisible();
 });
 
+test('switching languages replaces the main-thread artwork font', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/ja/?motion=on');
+  const artworkFaces = () => page.evaluate(() => [...document.fonts].filter((face) => face.family.includes('Railway Ink')).length);
+  await waitForArt(page);
+  expect(await artworkFaces()).toBe(1);
+
+  for (const [locale, count] of [['ko', 1], ['fr', 0]] as const) {
+    await page.locator('button[aria-controls="lang-menu"]').click();
+    await page.locator(`#lang-menu [data-locale="${locale}"]`).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await waitForArt(page);
+    expect(await artworkFaces()).toBe(count);
+  }
+});
+
 test('the English clue carries through still reading without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 360, height: 720 } });
   await page.goto('/en/');

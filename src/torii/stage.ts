@@ -85,7 +85,7 @@ export async function openStage(
     const surface = canvas.transferControlToOffscreen();
     send({ canvas: surface, compact, text }, [surface]);
   } else if (!signal.aborted) {
-    const [{ createScene }] = await Promise.all([import('../railway/scene'), loadInkFont(text)]);
+    const [{ createScene }] = await Promise.all([import('../railway/scene'), loadInkFont(text, signal)]);
     if (!signal.aborted) local = createScene(canvas, compact, text);
   }
 
