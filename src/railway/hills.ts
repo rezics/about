@@ -1,10 +1,10 @@
 import { course } from '../torii/course';
-import { fields, lines } from '../content/railway.en';
 import { seedRandom, type Ink } from './ink';
 
 // Precompute advances and a shared tint for each word. One point per glyph
 // lets the wind lift letters out of the same lines that form the hills.
 export function createHills(ink: Ink, compact: boolean) {
+  const { lines } = ink.text;
   const random = seedRandom(12971);
   const pos: number[] = [],
     letters: number[] = [];
@@ -147,7 +147,7 @@ export function createDrift(ink: Ink) {
     pos.push(p[0]!, p[1]!, p[2]!);
     marks.push(p[3]!, code, offset, rand());
   }
-  fields.forEach((name, i) => {
+  ink.text.fields.forEach((name, i) => {
     const word = [...name].map((c) => ink.type.get(c)!);
     let x = -word.reduce((total, c) => total + c.advance, 0) / 2;
     for (const { id, advance } of word) {

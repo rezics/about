@@ -5,7 +5,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
-import { locales } from '../../src/kit/locales';
+import { locales, sourceLocale } from '../../src/kit/locales';
+import { chapters } from '../../src/railway/stops';
+
+const journeys = import.meta.glob<typeof import('../../src/content/railway')>('../../src/content/railway*.ts', { eager: true });
 
 const dist = new URL('../../dist/', import.meta.url).pathname;
 const ORIGIN = 'https://about.rezics.com';
@@ -50,15 +53,42 @@ describe.skipIf(!built)('build output', () => {
     expect(p.html, 'font slices were written by scripts/postbuild.mjs').not.toContain('name="rezics:fonts"');
     expect(p.html).toContain('"REZICS Sans"');
     expect(p.html).toContain('"REZICS Serif"');
-    if (route === '/en/') {
+    if (route === `/${p.locale}/` && !/^(zh|ja|ko)/.test(p.locale)) {
       const early = p.html.match(/<link rel="preload"[^>]+as="font"[^>]*>/g)?.join('') ?? '';
       expect(early).toContain('cormorant-garamond-latin-500-normal.woff2');
       expect(early).toContain('cormorant-garamond-latin-500-italic.woff2');
-      expect(early).not.toContain('/en/fonts/rezics-');
+      expect(early).not.toContain(`/${p.locale}/fonts/rezics-`);
     } else {
       expect(p.html, 'the serif that sets the h1 is preloaded').toMatch(new RegExp(`<link rel="preload" href="/${p.locale}/fonts/rezics-serif-`));
     }
     expect(p.html).toMatch(/<a class="skip-link" href="#main">/);
+  });
+
+  test.each(builtLocales)('%s: the local cover, story choices and chapter links survive the build', (locale) => {
+    const home = pages.find((p) => p.route === `/${locale}/`)!.html;
+    const suffix = locale === sourceLocale ? '' : '.' + locale;
+    const { railway, starts } = journeys[`../../src/content/railway${suffix}.ts`]!;
+    expect(metaContent(home, 'description')).toBe(railway.description);
+    expect(metaContent(home, 'og:image:alt')).toBe(railway.cover);
+    const title = attr(home, /<h1\b[^>]*>(.*?)<\/h1>/s)?.replace(/<[^>]+>|\s/g, '');
+    expect(title).toBe(railway.title.join('').replace(/\s/g, ''));
+    const poster = '/images/home/railway/' + (locale === 'en' ? '' : locale + '/') + 'gate-';
+    const [head, body] = home.split('</head>');
+    const covers = head!.match(/\/images\/home\/railway\/[^"]+\.webp/g) ?? [];
+    expect(covers.length).toBeGreaterThan(0);
+    for (const src of covers) {
+      expect(src.startsWith(poster), src).toBe(true);
+      expect(body).toContain(`"${src}"`);
+    }
+    for (const id of chapters) {
+      expect(body).toContain(`id="${id}"`);
+      expect(body).toContain(`href="#${id}"`);
+    }
+    for (const { id } of starts) {
+      expect(body).toContain(`value="${id}"`);
+      expect(body!.split(`data-reading="${id}"`).length - 1).toBe(3);
+    }
+    expect(body).toContain(`href="/${locale}/books/library/"`);
   });
 
   test.each(builtLocales)('%s: titles and descriptions are unique', (locale) => {

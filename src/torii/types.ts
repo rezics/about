@@ -1,4 +1,4 @@
-import type { BufferGeometry } from 'three';
+import type { Lettering } from '../railway/lettering';
 
 export interface Frame {
   progress: number;
@@ -12,15 +12,4 @@ export interface Frame {
   light?: { hover: number; tappedAt?: number };
 }
 
-export type SceneMessage = { canvas: OffscreenCanvas; compact: boolean } | { frame: Frame };
-
-export interface GatePart {
-  name: string;
-  geometry: BufferGeometry;
-  finish: 'red' | 'black' | 'gold';
-}
-
-export interface Sculpture {
-  update(frame: Frame): void;
-  dispose(): void;
-}
+export type SceneMessage = { canvas: OffscreenCanvas; compact: boolean; text: Lettering } | { frame: Frame };

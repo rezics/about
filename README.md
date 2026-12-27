@@ -9,8 +9,8 @@ Use Node 22.22 or newer, Corepack and Task. Run `task install` for the pinned Ya
 | Command | Result |
 | --- | --- |
 | `ABOUT_LOCALE=en task dev` | English at [localhost:4321](http://127.0.0.1:4321/) |
-| `task railway:stills` | Rebuild the English posters after a scene change |
-| `task torii:stills` | Rebuild the other homepage posters and icons |
+| `task railway:stills` | Rebuild the posters and regional lettering after changes to the scenes or their text. Use `task railway:stills -- ja` for Japanese copy alone |
+| `task icons` | Rebuild the icons from the current mark |
 | `task test` | Unit tests |
 | `task check` | Type check, production build and unit and build tests |
 | `task qa -- /en/ /en/books/` | Screenshots and accessibility checks in `.shots/` |
@@ -21,7 +21,7 @@ Run `task --list` for additional commands. If Astro started in the background, u
 
 ## Locales and publishing
 
-The English journey lives in [railway.en.ts](src/content/railway.en.ts). Shared content starts in Traditional Chinese. Its seven translations sit beside each source as `<module>.<locale>.ts`. [The locale test](tests/unit/locales.test.ts) checks their structure.
+The [homepage journey](src/content/railway.ts) and the guides start in Traditional Chinese. The seven translations sit beside each source as `<module>.<locale>.ts`. [The locale test](tests/unit/locales.test.ts) checks their structure.
 
 `task build` produces `dist/<locale>/` for all eight locales. [The Pages function](functions/%5B%5Bpath%5D%5D.ts) sends unprefixed URLs to the saved locale, browser language or English. Use a prefixed URL to share a specific version.
 

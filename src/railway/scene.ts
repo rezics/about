@@ -2,6 +2,7 @@ import { type Object3D, PerspectiveCamera, Scene, Vector3, SRGBColorSpace, WebGL
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { createInk } from './ink';
+import type { Lettering } from './lettering';
 import { createStar } from './star';
 import { createThreshold } from './threshold';
 import { createLandscape } from './landscape';
@@ -23,13 +24,13 @@ function layer(group: Object3D) {
   return scene;
 }
 
-export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact = false) {
+export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact: boolean, text: Lettering) {
   const renderer = new WebGLRenderer({ canvas, alpha: false, antialias: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.autoClear = false;
   const camera = new PerspectiveCamera(38, 1, 0.019, 65);
   camera.position.z = 0.5 / Math.tan((19 * Math.PI) / 180);
-  const ink = createInk();
+  const ink = createInk(text);
   const snow = createLandscape(ink, compact);
   const gate = createThreshold(ink, compact);
   const flight = createFlight();

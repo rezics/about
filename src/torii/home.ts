@@ -1,28 +1,21 @@
 import { gsap } from 'gsap';
 import { onScroll, scrollToTarget } from '../engine';
-import { step } from './framing';
 import { detectGraphics, openStage } from './stage';
 import { unfold } from './unfold';
 import type { Frame } from './types';
-import { stops as railStops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
+import { stops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
 import { captions } from '../railway/captions';
 
-const bookStops = [0, 0.412, 0.735, 1];
-const closestPage = (p: number) => (p < 0.211 ? 0 : p < 0.569 ? 1 : p < 0.9 ? 2 : 3);
-
 export function mountVoyage(root: HTMLElement) {
-  const rail = root.hasAttribute('data-railway');
-  const stops = rail ? railStops : bookStops;
-  const nearest = rail ? currentStop : closestPage;
-  const chart = rail ? captions(root) : undefined;
+  const chart = captions(root);
   const canvas = root.querySelector('canvas')!;
   const mural = document.getElementById('products')!;
-  const book = unfold(mural, rail);
+  const book = unfold(mural);
   const chapters = [...root.querySelectorAll<HTMLElement>('.chapter')];
   const hashes = [...chapters.map((el) => '#' + el.id), '#products'];
   const tools = root.querySelector<HTMLElement>('.instruments')!;
   const track = [...tools.querySelectorAll<HTMLAnchorElement>('.track a')];
-  const number = tools.querySelector<HTMLElement>('.now-reading b');
+  const number = tools.querySelector<HTMLElement>('.now-reading b')!;
   const play = root.querySelector<HTMLButtonElement>('.enable-motion')!;
   const stop = root.querySelector<HTMLButtonElement>('.disable-motion')!;
   const still = root.querySelector<HTMLButtonElement>('.stillness')!;
@@ -32,6 +25,9 @@ export function mountVoyage(root: HTMLElement) {
   const { signal } = abort;
   const request = new URLSearchParams(location.search).get('motion');
   const entry = history.state;
+  const choices = [...root.querySelectorAll<HTMLInputElement>('.paths input')];
+  const restored = choices.find((choice) => choice.value === entry?.railwayStart);
+  if (restored) restored.checked = true;
   const frame: Frame = {
     time: 2.41,
     width: 1,
@@ -39,6 +35,8 @@ export function mountVoyage(root: HTMLElement) {
     dpr: 1,
     quality: 1,
     progress: 0,
+    start: choices.findIndex((choice) => choice.checked),
+    light: { hover: 0 },
     pointer: { x: 0, y: 0, pressure: 0 },
   };
   let scene: Awaited<ReturnType<typeof openStage>> | undefined;
@@ -63,22 +61,15 @@ export function mountVoyage(root: HTMLElement) {
     hovering = false;
   let focus: { index: number; at: number } | undefined;
 
-  if (rail) {
-    frame.light = { hover: 0 };
-    const choices = [...root.querySelectorAll<HTMLInputElement>('.paths input')];
-    const restored = choices.find((choice) => choice.value === entry?.railwayStart);
-    if (restored) restored.checked = true;
-    frame.start = choices.findIndex((choice) => choice.checked);
-    root.querySelector('.paths')!.addEventListener(
-      'change',
-      () => {
-        frame.start = choices.findIndex((choice) => choice.checked);
-        history.replaceState({ ...history.state, railwayStart: choices[frame.start]!.value }, '');
-        dirty = 2;
-      },
-      { signal },
-    );
-  }
+  root.querySelector('.paths')!.addEventListener(
+    'change',
+    () => {
+      frame.start = choices.findIndex((choice) => choice.checked);
+      history.replaceState({ ...history.state, railwayStart: choices[frame.start]!.value }, '');
+      dirty = 2;
+    },
+    { signal },
+  );
 
   function finishFocus() {
     if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
@@ -92,7 +83,7 @@ export function mountVoyage(root: HTMLElement) {
     lastY = scrollY;
     const p = Math.max(0, Math.min(1, (lastY - top) / span));
     const j = live
-      ? nearest(p)
+      ? currentStop(p)
       : chapters.filter((el) => lastY + frame.height / 2 > el.offsetTop + el.offsetHeight).length;
     if (j !== chapter) {
       chapter = j;
@@ -101,17 +92,8 @@ export function mountVoyage(root: HTMLElement) {
         if (j === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      if (number) number.textContent = String(Math.min(j + 1, track.length)).padStart(2, '0');
-      if (theme)
-        theme.content = rail
-          ? chapters[j]?.dataset.hour === 'night'
-            ? '#08172e'
-            : '#fafbfc'
-          : j === 1
-            ? '#f7efde'
-            : j === 3
-              ? '#111c3b'
-              : '#060b1b';
+      number.textContent = String(Math.min(j + 1, track.length)).padStart(2, '0');
+      if (theme) theme.content = chapters[j]?.dataset.hour === 'night' ? '#08172e' : '#fafbfc';
     }
     root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
     if (live) {
@@ -121,13 +103,7 @@ export function mountVoyage(root: HTMLElement) {
       }
       frame.progress = p;
       const q = p * journeyLength;
-      const reveal = rail
-        ? visibility(q)
-        : [
-            1 - step(0.031, 0.106, p),
-            step(0.273, 0.323, p) - step(0.49, 0.532, p),
-            step(0.587, 0.613, p) - step(0.79, 0.847, p),
-          ].map((ink) => ({ ink, readable: ink >= 0.5 }));
+      const reveal = visibility(q);
       chapters.forEach((el, i) => {
         const { ink, readable } = reveal[i]!;
         const side = p > stops[i]! ? -1 : 1;
@@ -138,22 +114,11 @@ export function mountVoyage(root: HTMLElement) {
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
-      if (rail) {
-        const t = artTime(q);
-        root.toggleAttribute('data-night', nightAt(t) > 0.49);
-        tools.inert = q > journeyLength - 0.55;
-        chart!.update(q, frame.width, frame.height);
-        // The last page unfolds into the illustrated directory.
-        book.position(Math.max(0, 1 - (journeyLength - q) * 0.37), top + span - lastY);
-      } else {
-        // The name appears beneath the blue star and follows it up the page.
-        const star = chapters[2]!;
-        star.style.setProperty('--approach', String(1 - step(0.626, 0.664, p)));
-        star.toggleAttribute('data-naming', p < 0.646);
-        tools.toggleAttribute('data-ink', p > 0.228 && p < 0.534);
-        tools.inert = p > 0.846;
-        book.position(p, top + span - lastY);
-      }
+      root.toggleAttribute('data-night', nightAt(artTime(q)) > 0.49);
+      tools.inert = q > journeyLength - 0.55;
+      chart.update(q, frame.width, frame.height);
+      // The last page unfolds into the illustrated directory.
+      book.position(Math.max(0, 1 - (journeyLength - q) * 0.37), top + span - lastY);
     }
     finishFocus();
   }
@@ -228,16 +193,13 @@ export function mountVoyage(root: HTMLElement) {
     focus = undefined;
     root.toggleAttribute('data-live', live);
     if (!live) {
-      chart?.reset();
-      if (frame.light) {
-        hovering = false;
-        frame.light = { hover: 0 };
-      }
+      chart.reset();
+      hovering = false;
+      frame.light = { hover: 0 };
       root.dataset.fallback = unavailable ? 'webgl' : 'static';
       for (const el of chapters) {
         el.inert = false;
         el.removeAttribute('data-concealed');
-        el.removeAttribute('data-naming');
       }
       book.position(1, 0);
     } else {
@@ -306,7 +268,7 @@ export function mountVoyage(root: HTMLElement) {
   );
 
   // Use the completed tap, so a swipe never releases the light.
-  if (rail) root.addEventListener(
+  root.addEventListener(
     'click',
     (event) => {
       if (!live || paused || event.button || event.defaultPrevented || !onSky(event.target)) return;
@@ -380,7 +342,7 @@ export function mountVoyage(root: HTMLElement) {
       const graphics = detectGraphics();
       if (!graphics) return fallback();
       compact = graphics.compact;
-      const stage = await openStage(canvas, compact, drawn, fallback);
+      const stage = await openStage(canvas, compact, drawn, fallback, signal);
       if (signal.aborted || unavailable) return stage.dispose();
       scene = stage;
       resize();

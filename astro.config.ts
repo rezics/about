@@ -45,6 +45,8 @@ export default defineConfig({
   vite: {
     define: { 'import.meta.env.ABOUT_LOCALE': JSON.stringify(locale) },
     plugins: [translated],
+    // Load the scene only in the thread that can actually render it.
+    worker: { format: 'es' },
     cacheDir: `.temp/cache/vite-${locale}`,
     server: {
       fs: { allow: [searchForWorkspaceRoot(process.cwd()), modules] },

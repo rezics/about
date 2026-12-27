@@ -22,25 +22,27 @@ async function checkSpread(page: Page) {
     .toBe(true);
 }
 
-test('the cover, both readings and the observatory are reachable in both directions', async ({ page }) => {
+test('the chosen starting point survives a visit to its local guide', async ({ page }) => {
   await page.goto('/zh-Hant/');
   await waitForArt(page);
   await page.locator('.chapter-gate .journey-link').press('Enter');
-  const heading = page.locator('#library .rubric a');
-  await expect(heading).toBeFocused();
-  await expect(page.locator('.editions mark')).toHaveText(['觀', '観']);
-  const editions = await page.locator('.editions a').evaluateAll((lines) => lines.map((a) => a.getAttribute('href')));
-  expect(new Set(editions).size).toBe(2);
-  for (const url of editions) expect(url).toMatch(/aozora\.gr\.jp.*#midashi90$/);
-  await page.locator('.track a[href="#observatory"]').press('Enter');
-  await expect(page.locator('#observatory .rubric a')).toBeFocused();
-  await page.locator('.track a[href="#library"]').press('Enter');
-  await expect(heading).toBeFocused();
-  await page.locator('#library .journey-link').click();
-  await expect(page).toHaveURL(/\/zh-Hant\/books\/$/);
+  const work = page.locator('.paths [value="work"]');
+  await expect(work).toBeFocused();
+  await work.press('ArrowRight');
+  const person = page.locator('.paths [value="person"]');
+  await expect(person).toBeChecked();
+  await page.locator('#catalogue .next').press('Enter');
+  await expect(page.locator('#compare .journey-link')).toBeFocused();
+  await expect(page.locator('#compare [data-reading="person"]')).toBeInViewport();
+  await page.locator('.track a[href="#catalogue"]').press('Enter');
+  await expect(person).toBeFocused();
+  await page.locator('#catalogue .journey-link[href^="/"]').click();
+  await expect(page).toHaveURL(/\/zh-Hant\/engine\/universal-index\/$/);
   await page.goBack();
   await waitForArt(page);
-  await expect(page.locator('#library')).not.toHaveAttribute('inert');
+  await expect(page.locator('#catalogue')).not.toHaveAttribute('inert');
+  await expect(person).toBeChecked();
+  await expect(page.locator('#catalogue [data-reading="person"]')).toBeInViewport();
 });
 
 test('the keyboard can skip to the full-bleed spread, open a title and return', async ({ page }) => {
@@ -51,7 +53,7 @@ test('the keyboard can skip to the full-bleed spread, open a title and return', 
   await checkSpread(page);
   await expect(page.locator('[data-print]').first()).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/zh-Hant\/books\/$/);
+  await expect(page).toHaveURL(/\/zh-Hant\/books\/library\/$/);
   await page.goBack();
   await waitForArt(page);
   await checkSpread(page);
@@ -67,14 +69,14 @@ test('a rotation and a change of motion preference preserve the chosen chapter',
   await page.goto('/zh-Hans/');
   await waitForArt(page);
   await page.locator('.stillness').click();
-  await page.locator('.chapter-gate .journey-link').press('Enter');
-  await expect(page.locator('#library .rubric a')).toBeFocused();
+  await page.locator('.track a[href="#library"]').press('Enter');
+  await expect(page.locator('#library .journey-link')).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.stillness')).toHaveAttribute('data-still');
   await expect(page.locator('#library')).not.toHaveAttribute('inert');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('[data-voyage]')).toHaveAttribute('data-fallback', 'static');
-  await expect(page.locator('#library .editions')).toBeInViewport();
+  await expect(page.locator('#library .journey-link')).toBeInViewport();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('#library')).not.toHaveAttribute('inert');
   await expect(page.locator('.track a[href="#library"]')).toHaveAttribute('aria-current', 'step');
@@ -82,24 +84,17 @@ test('a rotation and a change of motion preference preserve the chosen chapter',
 
 test('stopping between scenes never strands a live reading link at partial contrast', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/zh-Hant/');
+  await page.goto('/fr/');
   await waitForArt(page);
-  // Stop while the camera is already moving towards the paper stars.
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.getElementById('products')!.offsetTop * 0.498, behavior: 'instant' }),
-  );
-  const reading = page.locator('#library');
-  await expect(reading).not.toHaveAttribute('inert');
-  await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
-  await expect(reading.locator('.editions a').first()).toBeInViewport();
-  await expect(page.getByRole('navigation', { name: '故事章節' })).toBeVisible();
-  // While the name is in view, the telescope links wait until the stars clear the text.
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.getElementById('products')!.offsetTop * 0.614, behavior: 'instant' }),
-  );
-  await expect(page.locator('#observatory .chapter-text')).toHaveCSS('opacity', '1');
-  await expect(page.locator('#observatory-title')).toBeInViewport();
-  await expect(page.locator('#observatory .citations')).toBeHidden();
+  // Stop just before and after the brief, unlabelled passage across the map.
+  for (const [position, id] of [[2.39, 'compare'], [2.64, 'wiki']] as const) {
+    await page.evaluate((q) => window.scrollTo({ top: innerHeight * q, behavior: 'instant' }), position);
+    const reading = page.locator('.chapter:not([inert])');
+    await expect(reading).toHaveId(id);
+    await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
+    await expect(reading.locator('.journey-link').first()).toBeInViewport();
+    await expect(page.locator('.track [aria-current="step"]')).toHaveAttribute('href', '#' + id);
+  }
 });
 
 test('without WebGL a small screen can still read, browse and follow links', async ({ page }) => {
@@ -116,11 +111,14 @@ test('without WebGL a small screen can still read, browse and follow links', asy
   await expect(page.locator('.plate img').first()).toHaveJSProperty('complete', true);
   // A software fallback must not need another compositor tick to reveal the text.
   await expect(page.locator('#library .plate')).toHaveCSS('transition-property', 'none');
-  await expect(page.locator('#observatory .plate img')).toHaveJSProperty('loading', 'eager');
+  await expect(page.locator('#return .plate img')).toHaveJSProperty('loading', 'eager');
   await expect(page.locator('[data-print="apis"] img')).toHaveJSProperty('loading', 'eager');
   await expect(page.locator('#library .chapter-text')).toHaveCSS('visibility', 'visible');
   await page.locator('.chapter-gate .journey-link').click();
-  await expect(page.locator('.editions')).toBeInViewport();
+  await expect(page.locator('#catalogue .paths')).toBeInViewport();
+  await page.locator('.paths [value="question"]').check();
+  await page.locator('#catalogue .next').click();
+  await expect(page.locator('#compare [data-reading="question"]')).toBeInViewport();
   await page.locator('[data-print="anime"]').click();
   await expect(page).toHaveURL(/\/de\/anime\/$/);
 });
@@ -132,7 +130,7 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/zh-Hans/');
   await expect(page.locator('.stillness')).toBeHidden();
-  await expect(page.locator('.chapter .plate')).toHaveCount(3);
+  await expect(page.locator('.chapter .plate')).toHaveCount(8);
   await expect(page.locator('.static-tools .toward')).toBeInViewport();
   expect(workers).toHaveLength(0);
   await page.locator('.enable-motion').click();
@@ -144,42 +142,38 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
   await checkSpread(page);
 });
 
-for (const [locale, marker, landing, content] of [
-  ['zh-Hant', '#observatory', '#library', '.editions'],
-  ['en', '#compare', '#catalogue', '#catalogue-title'],
-] as const) {
-  test(`the ${locale} story link keeps its place when scripts arrive late`, async ({ page }) => {
-    let resume!: () => void;
-    const held = new Promise<void>((resolve) => {
-      resume = resolve;
-    });
-    await page.route('**/_astro/*.js', async (route) => {
-      await held;
-      await route.continue();
-    });
-    try {
-      await page.goto('/' + locale + '/', { waitUntil: 'commit' });
-      await expect(page.locator(`.track a[href="${marker}"]`)).toBeInViewport({ timeout: 12000 });
-      await page.locator('.chapter-gate .journey-link').click();
-      await expect(page.locator(content)).toBeInViewport();
-      await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
-    } finally {
-      resume();
-    }
-    await waitForArt(page);
-    await expect(page.locator(content)).toBeInViewport();
-    await expect(page.locator(landing)).not.toHaveAttribute('inert');
+test('a chapter and choice made before the scripts arrive survive startup', async ({ page }) => {
+  let resume!: () => void;
+  const held = new Promise<void>((resolve) => {
+    resume = resolve;
   });
-}
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto('/ja/', { waitUntil: 'commit' });
+    await expect(page.locator('.track a[href="#compare"]')).toBeInViewport({ timeout: 12000 });
+    await page.locator('.chapter-gate .journey-link').click();
+    await expect(page.locator('#catalogue-title')).toBeInViewport();
+    await page.locator('.paths [value="question"]').check();
+    await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
+  } finally {
+    resume();
+  }
+  await waitForArt(page);
+  await expect(page.locator('#catalogue')).not.toHaveAttribute('inert');
+  await expect(page.locator('#catalogue [data-reading="question"]')).toBeInViewport();
+});
 
-test('script-free pages link the editorial chapters, the mural and the footer', async ({ browser, baseURL }) => {
+test('script-free pages link the chapters, the mural and the footer', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 390, height: 844 } });
-  await page.goto('/zh-Hant/');
-  await expect(page.locator('h1')).toHaveText('Meet the story you love.');
+  await page.goto('/ko/');
   expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
-  await page.locator('.chapter-gate .journey-link').click();
-  await expect(page.locator('.editions')).toBeInViewport();
   await expect(page.locator('.enable-motion')).toBeHidden();
+  await page.locator('.static-tools .toward').click();
+  await expect(page.locator('[data-print="books"]')).toBeInViewport();
+  await expect(page.locator('[data-print="books"]')).toHaveAttribute('href', '/ko/books/library/');
   await page.locator('.return').click();
   await expect(page.locator('h1')).toBeInViewport();
   await page.close();
@@ -271,8 +265,9 @@ test('shared chapter links retarget an open journey and follow browser history',
   await expect(chapter).toHaveId('threshold');
 });
 
-test('the English static route opens the requested chapter and keeps it when motion starts', async ({ page }) => {
-  await page.goto('/en/?motion=off#realms');
+test('the static route retains the requested chapter when motion starts without a worker', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }));
+  await page.goto('/es/?motion=off#realms');
   await expect(page.locator('[data-railway]')).toHaveAttribute('data-fallback', 'static');
   await expect(page.locator('#realms-title')).toBeInViewport();
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);

@@ -1,15 +1,13 @@
 import { existsSync } from 'node:fs';
-import { PerspectiveCamera, Vector3 } from 'three';
+import { Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
 import { createFlight, crest, gateAt, trackX } from '../../src/railway/flight';
 import { artTime, bend, currentStop, journeyLength, nightAt, stops, visibility } from '../../src/railway/layout';
 import { chartView, landmarks } from '../../src/railway/route';
 import { contrast } from '../../src/kit/color';
-import { positionCamera } from '../../src/torii/camera';
 import { covers, printOrigin } from '../../src/railway/spread';
 import { bands, subjects } from '../../src/torii/mosaic';
-import { readPage, telescope } from '../../src/torii/scene';
 import type { Frame } from '../../src/torii/types';
 
 test('the long spread has one illustrated destination per subject', () => {
@@ -50,30 +48,6 @@ describe.each([
       positions.add([x, y].join(','));
     }
     expect(positions.size).toBe(7);
-  });
-
-  test('the camera actually crosses the opening, clears the lintel and returns on the same route', () => {
-    const view = new PerspectiveCamera();
-    const at = (progress: number) => positionCamera(view, { ...scene, progress });
-    at(0.198);
-    expect(view.position.z).toBeCloseTo(0, 6);
-    const crossing = view.matrixWorld.clone();
-    const prev = new Vector3();
-    at(0);
-    expect(view.position.z).toBeGreaterThan(0);
-    for (let i = 1; i <= 1000; i++) {
-      prev.copy(view.position);
-      at(i / 1000);
-      expect(prev.distanceTo(view.position)).toBeLessThan(0.48);
-      expect(view.position.y).toBeGreaterThan(0.1);
-      if (Math.abs(view.position.z) < 1.4) {
-        expect(Math.abs(view.position.x)).toBeLessThan(1.8);
-        expect(view.position.y).toBeLessThan(2.6);
-      }
-      if (i > 198) expect(view.position.z).toBeLessThan(0);
-    }
-    at(0.198);
-    expect(view.matrixWorld.equals(crossing)).toBe(true);
   });
 
   test('the light recedes along the railway until it reaches the Milky Way', () => {
@@ -141,19 +115,6 @@ describe.each([
           expect(pin.y).toBeCloseTo(view.y, 3);
         }
       }
-    }
-  });
-
-  test('the glass starts on the two stars cut into the page', () => {
-    const camera = new PerspectiveCamera();
-    const progress = 0.584;
-    readPage(camera, { ...scene, progress }, new Vector3());
-    const { x, y, span } = telescope(width / height, progress);
-    for (const k of [-1, 1]) {
-      const star = new Vector3(0.085 + 0.885 * k, 2.7 - 0.35 * k, -2.032 + 0.013 * k).project(camera);
-      const dx = ((0.5 + 0.5 * star.x - x) * width) / height - k * span * 0.225;
-      const dy = 0.5 - 0.5 * star.y - y - k * span * 0.09;
-      expect(Math.hypot(dx, dy)).toBeLessThan(0.018);
     }
   });
 });

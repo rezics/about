@@ -9,7 +9,7 @@ import {
   Vector3,
   Vector4,
 } from 'three';
-import { inscription, lines, starts } from '../content/railway.en';
+import { characters, type Lettering } from './lettering';
 import type { Frame } from '../torii/types';
 import { nightAt } from './layout';
 
@@ -20,17 +20,10 @@ export function seedRandom(seed: number) {
   };
 }
 
-const letters = [
-  ...new Set(
-    lines.join('') +
-      starts.map(({ opening, line }) => opening + line).join('') +
-      inscription +
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789[],.;!*/#_={}<>|&%',
-  ),
-];
-const tile = 64;
-const tiles = 12;
-export function createInk() {
+export function createInk(text: Lettering) {
+  const letters = characters(text);
+  const tile = 64;
+  const tiles = Math.ceil(Math.sqrt(letters.length));
   const side = tiles * tile;
   const canvas =
     typeof OffscreenCanvas === 'undefined'
@@ -39,7 +32,7 @@ export function createInk() {
   const ctx = canvas.getContext('2d') as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, side, side);
-  ctx.font = '46px Georgia, "Times New Roman", serif';
+  ctx.font = '46px Georgia, "Times New Roman", "Railway Ink", serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fff';
   const type = new Map<string, { id: number; advance: number }>();
@@ -52,6 +45,7 @@ export function createInk() {
   glyphs.minFilter = LinearMipmapLinearFilter;
   const uniforms = {
     glyphs: { value: glyphs },
+    tiles: { value: tiles },
     page: { value: 0 },
     clock: { value: 0 },
     sky: { value: 0 },
@@ -82,6 +76,7 @@ export function createInk() {
     return piece;
   }
   return {
+    text,
     uniforms,
     points,
     type,
@@ -123,6 +118,7 @@ export const shared = /* glsl */ `
 
 const print = /* glsl */ `
   uniform sampler2D glyphs;
+  uniform float tiles;
   varying vec4 shade;
   varying vec3 symbol;
   void main() {
@@ -136,8 +132,8 @@ const print = /* glsl */ `
       vec2 local=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*p+.5;
       if(any(greaterThan(abs(local-.5),vec2(.485)))) discard;
       float glyph=floor(symbol.x+.5);
-      vec2 cell=vec2(mod(glyph,12.),floor(glyph/12.));
-      vec2 atlas=(cell+local)/12.;
+      vec2 cell=vec2(mod(glyph,tiles),floor(glyph/tiles));
+      vec2 atlas=(cell+local)/tiles;
       alpha=texture2D(glyphs,vec2(atlas.x,1.-atlas.y),softness*2.5).r;
     } else if(symbol.x < -1.5) {
       vec2 f=abs(p);

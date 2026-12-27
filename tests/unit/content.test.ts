@@ -4,6 +4,7 @@ import { kinds } from '../../src/content/kinds';
 import { bookNotes } from '../../src/content/media-examples';
 import { modules } from '../../src/content/modules';
 import { parts } from '../../src/content/parts';
+import { railway, starts } from '../../src/content/railway';
 import { site } from '../../src/content/site';
 import { kindIds, moduleIds, partIds } from '../../src/content/schema';
 
@@ -50,12 +51,12 @@ describe('kinds, modules and parts', () => {
   });
 
   test('the home page names no specific work', () => {
-    const text = JSON.stringify(site.home);
+    const text = JSON.stringify({ railway, starts });
     expect(text).not.toMatch(/《[^》]+》/);
   });
 
   test('the homepage and missing-page metadata fit the shared title and description limits', () => {
-    for (const meta of [site.notFound.meta, site.meta]) {
+    for (const meta of [site.notFound.meta, { title: site.meta.title, description: railway.description }]) {
       expect(len(meta.title)).toBeLessThanOrEqual(24);
       expect(len(meta.description)).toBeGreaterThanOrEqual(50);
       expect(len(meta.description)).toBeLessThanOrEqual(80);

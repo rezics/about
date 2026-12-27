@@ -1,6 +1,3 @@
-// Captions share this timeline with the worker. Keep it independent of the renderer.
-export { step as ease } from './framing';
-
 /** Shape-preserving cubic interpolation through beats at unequal scroll distances.
  * Both sides share the velocity at a beat. A change of direction has a zero tangent. */
 export function course(stops: number[], values: number[][]) {

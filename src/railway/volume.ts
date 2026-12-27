@@ -1,5 +1,4 @@
 import { Group, PerspectiveCamera } from 'three';
-import { lines, starts } from '../content/railway.en';
 import { portrait, step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
@@ -109,6 +108,7 @@ const leaf = /* glsl */ `
 `;
 
 export function* createVolume(compact: boolean, ink: Ink) {
+  const { lines, starts } = ink.text;
   const random = seedRandom(91803);
   const density = compact ? 0.47 : 1;
   const pos: number[] = [],
@@ -177,11 +177,13 @@ export function* createVolume(compact: boolean, ink: Ink) {
       }
       if (first && side === 1)
         for (const [m, { line: sentence }] of starts.entries()) {
+          const width = [...sentence].reduce((total, c) => total + ink.type.get(c)!.advance, 0);
+          const size = Math.min(0.059, 0.81 / width);
           let x = 0.097;
           for (const c of sentence) {
             const type = ink.type.get(c)!;
-            const w = type.advance * 0.059;
-            if (c !== ' ') put(x + w * 0.5, -0.821, lift, 1.36, 2, m + 3, type.id, 0.059);
+            const w = type.advance * size;
+            if (c !== ' ') put(x + w * 0.5, -0.821, lift, 1.36, 2, m + 3, type.id, size);
             x += w;
           }
         }
@@ -193,7 +195,7 @@ export function* createVolume(compact: boolean, ink: Ink) {
     }
     for (let i = 0; i < 6900 * density; i++) {
       const airborne = random() ** 1.38;
-      const c = lines[1][Math.floor(random() * lines[1].length)]!;
+      const c = lines[1]![Math.floor(random() * lines[1]!.length)]!;
       const mark = i % 5 === 0 && c !== ' ' ? ink.type.get(c)!.id : -1;
       put(
         random(),

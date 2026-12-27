@@ -1,5 +1,4 @@
 import { Group, PerspectiveCamera } from 'three';
-import { lines, starts } from '../content/railway.en';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
@@ -30,6 +29,7 @@ function baseline(x: number, line: number) {
 }
 
 function typeset(ink: Ink, prompt: string) {
+  const { lines } = ink.text;
   const points: Print[] = [];
   for (let row = 0; row < lines.length; row++) {
     const text = row ? lines[(row + 1) % lines.length]! : prompt;
@@ -154,8 +154,8 @@ const vertex = /* glsl */ `
 `;
 
 export function* createQuill(compact: boolean, ink: Ink) {
-  const openings = starts.map(({ opening }) => typeset(ink, opening));
-  const still = typeset(ink, lines[1].split('.')[0] + '.');
+  const openings = ink.text.starts.map(({ opening }) => typeset(ink, opening));
+  const still = typeset(ink, ink.text.motto);
   const capacity = Math.max(still.length, ...openings.map((line) => line.length));
   const count = compact ? 35_000 : 78_000;
   const pos: number[] = [],

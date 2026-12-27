@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import subsetFont from 'subset-font';
 import { cjk, faceKeys, pages, source } from './fonts.mjs';
 import { phraseHtml } from './phrase.mjs';
+import { poster } from '../src/railway/stops.ts';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const dist = path.resolve(process.argv[2] ?? path.join(root, 'dist'));
@@ -23,7 +24,7 @@ const decode = (s) =>
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (html, key) => decode(html.match(new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]*content="([^"]*)"`, 'i'))?.[1] ?? '');
 
-// v3 (V3-SPEC): paper, ink, muted, logo red and the nine kind colours of the photograph.
+// The guide cards use the same paper, ink and category colours as the site.
 const PAPER = '#efe9e0';
 const INK = '#26292d';
 const MUTED = '#606468';
@@ -51,27 +52,17 @@ function nameBlock(name, color) {
 }
 
 // The homepage shares its first frame, mark and two-line heading with the site.
-const homeArt = path.join(root, 'public/images/home');
 const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'public/favicon.svg')).toString('base64');
-function coverCard(lines, railway) {
-  if (railway) return h('div', {
-    width: 1200, height: 630, display: 'flex', flexDirection: 'column',
-    justifyContent: 'center', alignItems: 'center', color: '#102440', fontFamily: 'Cormorant Garamond', fontWeight: 500,
-  }, [
-    h('div', { fontSize: 78, letterSpacing: -3.7, lineHeight: .92 }, lines[0]),
-    h('div', { fontStyle: 'italic', fontSize: 84, letterSpacing: -3.8, lineHeight: 1 }, lines[1]),
-    h('div', { marginTop: 24, fontFamily: 'Archivo', fontWeight: 900, fontSize: 14, letterSpacing: 4 }, 'REZICS'),
-  ]);
+function coverCard(lines) {
+  const size = LATIN ? (Math.max(...lines.map((line) => line.length)) > 14 ? 70 : 78) : 56;
   return h('div', {
-    width: 1200, height: 630, padding: '0 76px', display: 'flex', flexDirection: 'column',
-    justifyContent: 'center', color: '#fff8e9', fontFamily: 'Cormorant Garamond', fontWeight: 500,
+    width: 1200, height: 630, display: 'flex', flexDirection: 'column',
+    justifyContent: 'center', alignItems: 'center', color: '#102440',
+    fontFamily: LATIN ? 'Cormorant Garamond' : 'Noto Serif TC', fontWeight: LATIN ? 500 : 600,
   }, [
-    h('div', { display: 'flex', alignItems: 'center', marginBottom: 36 }, [
-      { type: 'img', props: { width: 48, height: 48, src: mark } },
-      h('div', { marginLeft: 14, fontFamily: 'Archivo', fontWeight: 900, fontSize: 23, letterSpacing: 5 }, 'REZICS'),
-    ]),
-    h('div', { fontSize: 88, letterSpacing: -4, lineHeight: 1 },lines[0]),
-    h('div', { fontStyle:'italic', fontSize: 102, letterSpacing: -4, lineHeight: 1.04, color: '#f9d7a2' },lines[1]),
+    h('div', { fontSize: size, letterSpacing: LATIN ? -3.7 : 0, lineHeight: LATIN ? .92 : 1.22 }, lines[0]),
+    h('div', { fontStyle: LATIN ? 'italic' : 'normal', fontSize: size * 1.07, letterSpacing: LATIN ? -3.8 : 0, lineHeight: LATIN ? 1 : 1.22 }, lines[1]),
+    h('div', { marginTop: 24, fontFamily: 'Archivo', fontWeight: 900, fontSize: 14, letterSpacing: 4 }, 'REZICS'),
   ]);
 }
 
@@ -103,7 +94,7 @@ function card({ title, description, name, field, onField }) {
 
 async function og(dir = dist, locale = 'zh-Hant') {
   LATIN = !/^(zh|ja|ko)/.test(locale);
-  const { torii } = await import('../src/content/torii' + (locale === 'zh-Hant' ? '' : '.' + locale) + '.ts');
+  const { railway } = await import('../src/content/railway' + (locale === 'zh-Hant' ? '' : '.' + locale) + '.ts');
   const list = pages(dir).map(([route, file]) => {
     const html = fs.readFileSync(file, 'utf8');
     const image = meta(html, 'og:image');
@@ -115,7 +106,7 @@ async function og(dir = dist, locale = 'zh-Hant') {
     const onField = body.match(/--on-field:(#[0-9a-f]{3,8})/i)?.[1] ?? PAPER;
     return { route, out: image ? new URL(image).pathname : null, title, description: meta(html, 'og:description'), name: title, field, onField };
   });
-  const text = list.map((p) => p.title + p.description).join('') + torii.title.join('') + 'REZICS…';
+  const text = list.map((p) => p.title + p.description).join('') + railway.title.join('') + 'REZICS…';
   const [serif600, noto400, archivo900] = await Promise.all([
     subsetFont(await source(faceKeys(locale)[1]), text, { targetFormat: 'truetype', variationAxes: { wght: 600 } }),
     subsetFont(await source(faceKeys(locale)[0]), text, { targetFormat: 'truetype', variationAxes: { wght: 400 } }),
@@ -126,19 +117,19 @@ async function og(dir = dist, locale = 'zh-Hant') {
     { name: 'Noto Sans TC', data: noto400, weight: 400, style: 'normal' },
     { name: 'Archivo', data: archivo900, weight: 900, style: 'normal' },
   ];
-  const titleFonts = await Promise.all(['normal','italic'].map(async style => ({
+  const titleFonts = !LATIN ? [] : await Promise.all(['normal','italic'].map(async style => ({
     name:'Cormorant Garamond', weight:500, style,
     data: await subsetFont(fs.readFileSync(path.join(root,'public/fonts','cormorant-garamond-latin-500-'+style+'.woff2')),
-      torii.title.join(' '), {targetFormat:'truetype'}),
+      railway.title.join(' '), {targetFormat:'truetype'}),
   })));
   let n = 0;
   for (const p of list) {
     if (!p.out) continue;
     const home = p.route === '/';
-    const svg = await satori(home ? coverCard(torii.title, locale === 'en') : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
+    const svg = await satori(home ? coverCard(railway.title) : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
     const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
     const png = home
-      ? await sharp(path.join(homeArt, locale === 'en' ? 'railway' : 'stills', 'gate-wide.webp'))
+      ? await sharp(path.join(root, 'public', poster(locale, 'gate', 'wide')))
         .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer()
       : artwork;
     const file = path.join(dist, p.out);

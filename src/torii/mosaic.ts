@@ -1,6 +1,5 @@
 import { guideEntry, handbook, handbookUrl } from '../kit/handbook';
-import { locale } from '../kit/locale';
-import { railway } from '../content/railway.en';
+import { railway } from '../content/railway';
 import { torii } from '../content/torii';
 import { kindById, kindHref, site } from '../kit/content';
 import type { KindId } from '../content/schema';
@@ -22,7 +21,7 @@ function isProduct(id: KindId | Product): id is Product {
 
 function details(id: KindId | Product) {
   if (isProduct(id)) return [...torii.products[id], subjects[id]] as const;
-  if (id === 'books' && locale === 'en') {
+  if (id === 'books') {
     return [railway.library.label, railway.library.summary, '/books/library/'] as const;
   }
   const item = guideEntry(kindById(id));

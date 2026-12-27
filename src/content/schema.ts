@@ -76,17 +76,12 @@ export interface Module {
   summary: string;
 }
 
-export interface Principle {
-  title: string;
-  body: string;
-}
-
 export interface Site {
   name: 'REZICS';
   url: string;
   /** The live product every action leads to (「前往 REZICS」). */
   productUrl: string;
-  meta: Meta;
+  meta: { title: string };
   nav: {
     products: string;
     engine: string;
@@ -99,23 +94,6 @@ export interface Site {
     productsIntro: { title: string; body: string; all: string };
     engineIntro: { title: string; body: string; all: string };
     groups: { works: string; agents: string };
-  };
-  /**
-   * The home page (v3, .temp/sites/V3-SPEC.md; the reference mock .temp/sites/v3-home-mock.html):
-   * the photograph hero, the nine kinds as a tile masonry, the statement, one identity across
-   * kinds and languages, community and Zones, the five modules, developers and AI agents with
-   * one real request, the principles, the closing. One idea per section; it names no work.
-   */
-  home: {
-    hero: { headline: string; lede: string; primary: string; imageAlt: string };
-    kinds: { eyebrow: string; headline: [string, string]; lines?: Partial<Record<KindId, string>> };
-    statement: { text: string; sub: string };
-    identity: { eyebrow: string; headline: string; body: [string, string]; link: string; imageAlt: string };
-    community: { eyebrow: string; headline: string; body: [string, string]; link: string; imageAlt: string };
-    platform: { eyebrow: string; headline: string; lead: string; modules: Record<ModuleId, string> };
-    agents: { eyebrow: string; headline: string; lead: string; link: string; code: string; codeLabel: string; caption: string };
-    principles: { eyebrow: string; headline: string; items: Principle[] };
-    finale: { headline: string; body: string };
   };
   notFound: { meta: Meta; eyebrow?: string; headline: string; body: string; back: string; imageAlt: string; restart: string };
 
