@@ -46,6 +46,10 @@ export default defineConfig({
     define: { 'import.meta.env.ABOUT_LOCALE': JSON.stringify(locale) },
     plugins: [translated],
     cacheDir: `.temp/cache/vite-${locale}`,
-    server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), modules] } },
+    server: {
+      fs: { allow: [searchForWorkspaceRoot(process.cwd()), modules] },
+      // Watch this checkout, skipping local builds, sibling worktrees and review output.
+      watch: { ignored: ['.temp', '.shots', 'dist', 'test-results'].map((dir) => `${process.cwd()}/${dir}/**`) },
+    },
   },
 });

@@ -9,5 +9,5 @@ test('responsive sources are ordered without mutating the image definition', () 
 
 test('single phone sources and WebP fallbacks use the same naming rule', () => {
   expect(pictureSrcSet({ src: '/images/sites/games/guides', widths: [640] }, 'avif')).toBe('/images/sites/games/guides-640.avif 640w');
-  expect(pictureSrcSet({ src: '/images/home/hero', widths: [960, 1920] }, 'webp')).toBe('/images/home/hero-960.webp 960w, /images/home/hero-1920.webp 1920w');
+  expect(pictureSrcSet({ src: '/images/home/missing', widths: [960, 1920] }, 'webp')).toBe('/images/home/missing-960.webp 960w, /images/home/missing-1920.webp 1920w');
 });

@@ -1,14 +1,7 @@
 ---
 /**
- * A responsive photograph (v3): AVIF and WebP at the widths the files exist in, with an optional
- * art-directed phone crop. Files follow one naming rule: `${src}-${width}.avif|webp` (and
- * `${phone.src}-${width}.avif|webp`), so `src="/images/home/hero"` with `widths={[960, 1920]}`
- * reads `/images/home/hero-960.avif` … `/images/home/hero-1920.webp`. Square corners; the
- * paper's own tone shows while it loads. `width` and `height` are the intrinsic ratio (no layout
- * shift); `position` is the CSS object-position when the frame crops it (`cover`).
- *
- * Make the files with `.temp/images-v3/encode.mjs` (V3-SPEC sizes: a hero at 1920 and 960 wide,
- * ≤ 180 KB and ≤ 70 KB; a section picture at 1200 and 640 wide, ≤ 110 KB and ≤ 45 KB).
+ * Supply both AVIF and WebP at each width, e.g. `/images/home/missing-960.webp`.
+ * The optional phone crop has its own base path, widths and aspect ratio.
  */
 import { pictureSrcSet, PHONE_PICTURE, type PictureImage } from '../pictures';
 

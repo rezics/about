@@ -1,13 +1,5 @@
-// Declarative motion through data attributes (DESIGN.md "Direction v2", Motion: quiet):
-//   data-split="lines|words|chars"   text fades and rises a few pixels, line by line
-//   data-reveal="up|fade|image|slot" block reveal: `up` fades and rises a few pixels, `fade`
-//                                    fades, `image` fades while its picture settles from a
-//                                    slight scale, `slot` brings the children in one by one
-//                                    (`clip` is the older name of `image`)
-//   data-intro                        play with the page intro instead of on scroll
-//   data-delay="0.2"                  extra delay (seconds)
-// Every effect is skipped under reduced motion and on phones (< 600 px); CSS keeps content
-// visible without JS.
+// data-intro plays on entry. Other reveals run once as the reader scrolls.
+// Phones, reduced motion and script-free visits use the original layout.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -77,16 +69,21 @@ function blockTween(el: HTMLElement, paused: boolean) {
     if (img) tl.fromTo(img, { scale: 1.06 }, { scale: 1, duration: 1.6, ease: calm }, 0);
     return tl;
   }
-  const from: gsap.TweenVars = kind === 'fade' ? { autoAlpha: 0 } : { y: 16, autoAlpha: 0 };
-  return gsap.fromTo(el, from, {
-    y: 0,
-    autoAlpha: 1,
-    duration: kind === 'fade' ? dur.l : 0.9,
-    ease: calm,
-    delay,
-    paused,
-    scrollTrigger: trigger,
-  });
+  // A fading heading still belongs to the document outline before it scrolls into view.
+  const fade = el.matches('h1,h2,h3,h4,h5,h6') ? 'opacity' : 'autoAlpha';
+  return gsap.fromTo(
+    el,
+    { y: kind === 'fade' ? 0 : 16, [fade]: 0 },
+    {
+      y: 0,
+      [fade]: 1,
+      duration: kind === 'fade' ? dur.l : 0.9,
+      ease: calm,
+      delay,
+      paused,
+      scrollTrigger: trigger,
+    },
+  );
 }
 
 /** Below this width content shows at once: phones scroll fast and reveals lag behind the text. */
