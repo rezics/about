@@ -64,6 +64,11 @@ p, dd, li, .lede { text-wrap: pretty; }
    TC 400 at 1.9. The build subsets the serif to the text of h1 to h3 and of `.serif` elements
    (scripts/fonts.mjs), so serif text outside them falls back to the system serif: mark it. */
 h1, h2, h3, .serif { font-family: var(--f-serif); font-weight: var(--w-head); letter-spacing: var(--track-display); }
+/* The regional serif sets curly quotes a full em wide by default.
+   Use its proportional apostrophes in Latin headings such as “d’abord”. */
+main:not(:has(> .voyage)) :is(h1, h2, h3, .serif):is(:lang(de), :lang(en), :lang(es), :lang(fr)) {
+  font-variant-east-asian: proportional-width;
+}
 .sans { font-family: var(--f-body); letter-spacing: normal; }
 .t-title, .t-mega, .t-xl {
   font-family: var(--f-serif);
