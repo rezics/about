@@ -4,11 +4,13 @@ export const railway = {
   description:
     'Follow Night on the Galactic Railroad through two translations, a map, an animated film and a reading group in the REZICS library and community.',
   alt: 'A gate woven from type rises over a railway. A steam train crosses a sea of letters into the stars. Its route becomes a map, a film strip, a network of readers and a quill.',
+  cover: 'REZICS. Meet the story you love. A steam train crosses waves of letters beneath a gate woven from type.',
   title: ['Meet the story', 'you love.'],
   intro: 'An open index of books, anime and games.',
   start: 'Follow the train',
   jump: 'All products',
   calm: 'Read without motion',
+  calmShort: 'Read',
   again: 'Start the journey',
   labels: ['Departure', 'Library', 'Reader', 'Atlas', 'Adaptations', 'Realms', 'Studio'],
   books: {
@@ -46,12 +48,16 @@ export const railway = {
   },
   realms: {
     heading: ['Find', 'your people.'],
-    text: 'Where would you get off the train? Start a reading group in Realms, compare notes on a chapter and choose the next book together.',
-    action: 'Discover Realms',
+    text: 'Compare notes in a reading group. Choose a stop together to start your next story.',
+    prompt: 'Where would you get off the train?',
+    continue: 'Continue to Studio',
+    action: 'Visit Realms',
   },
   studio: {
     heading: ['What will', 'you create?'],
-    text: 'You step off at Swan Station. What happens next? Write a scene with a friend in Studio, then choose which draft to share.',
+    swan: 'You step off at Swan Station. Who’s waiting for you?',
+    coast: 'A footprint on the Pliocene Coast fills with starlight. What left it?',
+    text: 'Write a scene with a friend in Studio, then choose which draft to share.',
     action: 'Explore Studio',
   },
 } as const;

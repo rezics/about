@@ -16,7 +16,7 @@ export function mountVoyage(root: HTMLElement) {
   const stations = rail ? [...root.querySelectorAll<HTMLLIElement>('.stops li')] : [];
   const canvas = root.querySelector('canvas')!;
   const mural = document.getElementById('products')!;
-  const book = unfold(mural);
+  const book = unfold(mural, rail);
   const chapters = [...root.querySelectorAll<HTMLElement>('.chapter')];
   const hashes = [...chapters.map((el) => '#' + el.id), '#products'];
   const tools = root.querySelector<HTMLElement>('.instruments')!;
@@ -59,6 +59,16 @@ export function mountVoyage(root: HTMLElement) {
     y = 0,
     heat = 0;
   let focus: { index: number; at: number } | undefined;
+
+  if (rail) {
+    const choice = root.querySelector<HTMLInputElement>('.writing-choice input[value="coast"]')!;
+    const choose = () => {
+      frame.coast = choice.checked;
+      dirty = 2;
+    };
+    choice.closest('fieldset')!.addEventListener('change', choose, { signal });
+    choose();
+  }
 
   function finishFocus() {
     if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
@@ -130,7 +140,7 @@ export function mountVoyage(root: HTMLElement) {
         }
         // The quill scatters into print as the surface of the first two
         // covers turns to face the reader. Unpin when their edges touch.
-        book.position(Math.max(0, 1 - (7 - t) * 0.36), top + span - lastY);
+        book.position(Math.max(0, 1 - (7 - t) * 0.3), top + span - lastY);
       } else {
         // The name appears beneath the blue star and follows it up the page.
         const star = chapters[2]!;

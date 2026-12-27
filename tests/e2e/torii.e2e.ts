@@ -189,8 +189,18 @@ test('the English railway reaches every stop by scroll and returns from the prin
     await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
     await expect(current).toHaveAttribute('href', '#' + stop);
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
-    await expect(page.locator('#' + stop + ' .journey-link')).toBeInViewport();
+    for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
     if (stop === 'atlas') await expect(page.locator('.stops li[data-seen]')).toHaveCount(4);
+    if (stop === 'realms') {
+      const choice = page.getByRole('radio', { name: 'Pliocene Coast' });
+      await expect(page.getByRole('radio', { name: 'Swan Station' })).toBeChecked();
+      await choice.check();
+      await expect(choice).toBeChecked();
+    }
+    if (stop === 'studio') {
+      await expect(page.locator('.coast-opening')).toBeVisible();
+      await expect(page.locator('.swan-opening')).toBeHidden();
+    }
   }
   await page.locator('.stillness').click();
   await page.locator('.track [href="#library"]').press('Enter');
@@ -213,5 +223,7 @@ test('the English static route opens the requested chapter and keeps it when mot
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await waitForArt(page);
   await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
-  await expect(page.locator('#realms .journey-link')).toBeInViewport();
+  await page.getByRole('link', { name: 'Continue to Studio' }).press('Enter');
+  await expect(page.locator('#studio .journey-link')).toBeFocused();
+  await expect(page.locator('.swan-opening')).toBeVisible();
 });

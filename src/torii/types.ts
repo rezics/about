@@ -2,6 +2,7 @@ import type { BufferGeometry } from 'three';
 
 export interface Frame {
   progress: number;
+  coast?: boolean;
   time: number;
   width: number;
   height: number;

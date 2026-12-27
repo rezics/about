@@ -62,11 +62,11 @@ try {
           window.scene.render(frame);
           gl.finish();
           if (gl.getError() || gl.isContextLost()) throw new Error('WebGL capture failed');
-          return canvas.toDataURL('image/webp', quality).split(',')[1];
+          return canvas.toDataURL(quality ? 'image/webp' : 'image/png', quality).split(',')[1];
         },
         {
-          // Paper grain compresses more readily than the individual glyphs.
-          quality: chapter === 'book' ? 0.76 : railway ? 0.88 : 0.81,
+          // The railway posters are reduced once from a lossless capture below.
+          quality: railway ? 0 : chapter === 'book' ? 0.76 : 0.81,
           frame: {
             width,
             height,
@@ -80,7 +80,14 @@ try {
       );
       if (errors.length) throw new Error(errors.join('\n'));
       const name = chapter + '-' + crop;
-      const data = Buffer.from(source, 'base64');
+      const raw = Buffer.from(source, 'base64');
+      const target = crop === 'tall' ? 630 : Math.round(width * 0.85);
+      const data = railway
+        ? await sharp(raw)
+            .resize(target)
+            .webp({ quality: chapter === 'gate' ? 78 : 81, effort: 5 })
+            .toBuffer()
+        : raw;
       console.log(name, data.byteLength);
       await writeFile(directory + '/' + name + '.webp', data);
     }

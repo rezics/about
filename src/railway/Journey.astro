@@ -35,13 +35,24 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
           {about ? <>
             <p class="stop-name">{copy.labels[i]}</p>
             <h2 id={id+'-title'}>{about.heading[0]}{' '}<em>{about.heading[1]}</em></h2>
-            <p class="synopsis">{about.text}</p>
+            <p class="synopsis">
+              {i===6 && <><span class="swan-opening">{copy.studio.swan}</span><span class="coast-opening">{copy.studio.coast}</span>{' '}</>}
+              {about.text}
+            </p>
+            {i===5 && <fieldset class="writing-choice">
+              <legend>{copy.realms.prompt}</legend>
+              <label><input type="radio" name="station" value="swan" checked />{copy.atlas.stops[1]}</label>
+              <label><input type="radio" name="station" value="coast" />{copy.atlas.stops[2]}</label>
+            </fieldset>}
             {i===1 && <ul class="editions" role="list">
               {copy.books.titles.map(([title,edition,url]) =>
                 <li><a href={url}><i>{title}</i><span>{edition}</span><Arrow/></a></li>)}
             </ul>}
             {i===4 && <dl>{copy.adaptations.credits.map(([role,name]) => <div><dt>{role}</dt><dd>{name}</dd></div>)}</dl>}
-            <a href={href} class="journey-link" hreflang={href?.startsWith('https:')?'en':undefined}>{about.action}<Arrow/></a>
+            {i === 5 ? <div class="next-stop">
+              <a class="journey-link" href="#studio">{copy.realms.continue}<Arrow direction="down"/></a>
+              <a class="journey-link" href={href}>{about.action}<Arrow/></a>
+            </div> : <a href={href} class="journey-link" hreflang={href?.startsWith('https:')?'en':undefined}>{about.action}<Arrow/></a>}
           </> : <>
             <h1 id={id+'-title'} aria-describedby="rail-intro">{copy.title[0]}{' '}<em>{copy.title[1]}</em></h1>
             <p id="rail-intro">{copy.intro}</p>
@@ -69,7 +80,7 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
             <path d="M12 5.5c-3.5-2-6.8-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1v-14c-3.2-1-6.5-1-10 1v14"/>
           </svg>
-          <span>{copy.calm}</span>
+          <span>{copy.calm}</span><span class="short-label">{copy.calmShort}</span>
         </button>
       </div>
       <span class="now-reading" aria-hidden="true">{copy.labels[0]}</span>

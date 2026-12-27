@@ -176,10 +176,11 @@ function baseline(x: number, line: number) {
   return -0.513 + 0.065 * sin(4.4 * (x + 0.6) + line * 0.072) - 0.027 * sin(x * 7 + 4.2) - line * 0.039;
 }
 
-export function typeset(ink: Ink) {
+export function typeset(ink: Ink, prompt: string = lines[1]) {
+  const opening = prompt.slice(0, prompt.indexOf('.') + 1);
   const points: Print[] = [];
   for (let row = 0; row < lines.length; row++) {
-    const text = lines[(row + 1) % lines.length]!;
+    const text = row ? lines[(row + 1) % lines.length]! : opening;
     let x = row ? -0.995 + 0.054 * sin(row * 1.41) : -0.6;
     for (const letter of text) {
       const type = ink.type.get(letter)!;

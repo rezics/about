@@ -61,7 +61,16 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       if (t > 2.22 && t < 6.99) {
         const { x, y, span } = printArea(width, height);
         const pivot = (step(4.32, 4.64, t) - step(5.28, 5.75, t)) * (width / height >= 1.3 ? 1 : 0);
-        cameraB.setViewOffset(width, height, width / 2 - (x + (width - 2 * x) * pivot), height / 2 - y, width, height);
+        const opening = step(6.32, 6.72, t);
+        const cx = x + (width - 2 * x) * pivot;
+        cameraB.setViewOffset(
+          width,
+          height,
+          (width / 2 - cx) * (1 - opening),
+          (height / 2 - y) * (1 - opening),
+          width,
+          height,
+        );
         const scale = (span * 2.5) / (distance * height);
         const state = { time, width, height, dpr, pointerX: pointer.x, pointerY: pointer.y };
         if (t < 3.68) {
@@ -81,9 +90,19 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
             constellations.add(crossing.root);
           }
           const phase = step(3.32, 3.83, t) - 1 + step(4.16, 4.79, t) + step(5.17, 5.81, t) + step(6.19, 6.79, t);
-          crossing.root.scale.setScalar(scale);
+          // Give the station choices room above the galaxy on short phones.
+          const tight = width < height ? 1 - step(578, 755, height) : 0;
+          const galaxy = step(4.41, 4.85, t) - step(5.24, 5.65, t);
+          const book = 1 + opening * (Math.max(width * 1.12, height) / span - 1);
+          crossing.root.scale.setScalar(scale * (book - 0.14 * tight * galaxy));
           crossing.root.visible = true;
-          crossing.update({ ...state, phase, night: nightAt(t), opacity: step(3.32, 3.65, t) - step(6.63, 6.99, t) });
+          crossing.update({
+            ...state,
+            phase,
+            coast: frame.coast,
+            night: nightAt(t),
+            opacity: step(3.32, 3.65, t) - step(6.56, 6.97, t),
+          });
         } else if (crossing) crossing.root.visible = false;
         renderer.render(constellations, cameraB);
       }

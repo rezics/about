@@ -2,7 +2,7 @@ import { composition, step } from './framing';
 
 // The first two links grow out of the stars. Measurements are taken from
 // layout, before transforms, so resizing never uses an in-flight pose.
-export function unfold(mural: HTMLElement) {
+export function unfold(mural: HTMLElement, rail: boolean) {
   const spread = [...mural.querySelectorAll<HTMLElement>('[data-band="0"] .print, .band:not([data-band="0"])')];
   let width = 0,
     height = 0;
@@ -38,14 +38,15 @@ export function unfold(mural: HTMLElement) {
         el.style.opacity = String(settle);
         continue;
       }
-      const u = step(0.794 + i * 0.02, 0.997, p);
+      const u = rail ? step(0.796 + i * 0.008, 0.971, p) : step(0.794 + i * 0.02, 0.997, p);
       const arc = Math.sin(u * Math.PI);
       const k = i ? 1 : -1;
       const center = centers[i]!;
-      const x = (frame.x * width + k * frame.span * height * 0.225 - center.x) * (1 - u);
+      const origin = rail ? (0.5 + k * 0.22) * width : frame.x * width + k * frame.span * height * 0.225;
+      const x = (origin - center.x) * (1 - u);
       const y = ((frame.y + k * frame.span * 0.09) * height - top - center.y) * (1 - u);
-      const pitch = (1 - u) * -48;
-      const yaw = (1 - u) * k * 48;
+      const pitch = (1 - u) * (rail ? -29 : -48);
+      const yaw = (1 - u) * k * (rail ? 25 : 48);
       const roll = (1 - u) * (i ? 19 : -14);
       el.style.transform = `translate3d(${x}px,${y - arc * 0.062 * height}px,0) perspective(${width * 1.32}px) rotateY(${yaw}deg) rotateX(${pitch}deg) rotateZ(${roll}deg) scale(${0.015 + 0.985 * u})`;
       el.style.opacity = String(step(0.795 + i * 0.019, 0.861 + i * 0.012, p));

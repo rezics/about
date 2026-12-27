@@ -92,9 +92,14 @@ export const vertexShader = /* glsl */ `
     cloud.xy += surge*vec2(cos(7.*seed.x+wave),sin(7.*seed.x+wave))*(.02+.1*seed.z);
     vec3 field = vec3(4.49*(seed.x-.5),3.61*(seed.w-.5),2.*(seed.y-.5));
     cloud = mix(field,cloud,first);
-    vec2 grid = floor(seed.zw*vec2(278.,191.))/vec2(278.,191.);
-    grid += floor(grid*vec2(6.,4.)) * .012;
-    cloud = mix(cloud,vec3((grid-vec2(.53,.52))*vec2(2.08,1.48),0.),last);
+    // Let the two streams of type run past the outer edges of the
+    // Library and Atlas covers as the camera pulls back.
+    float side = sign(seed.x - .5);
+    float edge = .47 + .31*seed.z + .13*sin(seed.y * 3.14);
+    float across = (2.*seed.w - 1.)*1.16;
+    float curl = .38*sin(4.2*across + .7*side + .21*clock + .53*bundle);
+    vec3 trail = vec3(across,side*(edge + curl + .112*bundle),.36*cos(3.2*across + side));
+    cloud = mix(cloud,trail,last);
 
     // Each transformation travels along a family of curves. For a moment the
     // score, the galactic lanes and the ruled lines of writing share one scale.
@@ -122,7 +127,7 @@ export const vertexShader = /* glsl */ `
     alpha *= (.9 + .17*lively) * (.68 + .46*seed.w);
     alpha *= 1. - .29*surge;
     alpha *= mix(.28,1.,first);
-    alpha *= 1. - .35*last;
+    alpha *= 1. - .28*last;
 
     float scale = .5*height*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);
     float size = clamp(pow(scale/367.,.66),.59,1.42);
