@@ -18,3 +18,5 @@ Check `/en/?motion=on` and `/en/?motion=off` in a production build. Inspect the 
 The other languages retain the three-scene [homepage](src/pages/index.astro). All versions end with [the illustrated directory](src/torii/mosaic.ts) and [footer](src/torii/Colophon.astro).
 
 Product pages use editorial headings, paper still lifes and flat tiles in the product colours. Give each section one idea, clear space for type and an obvious next step. See [the kit](src/kit/README.md) for examples, [tokens](src/styles/tokens.css) for typography and [theme](src/kit/theme.ts) for colour.
+
+The [content schema](src/content/schema.ts) defines the product order and shared parts. [Copy checks](tests/unit/copy.test.ts) cover the product pages. The 2026 product briefs and fact tables cite the original sections of `ee22aa7:DESIGN.md`.

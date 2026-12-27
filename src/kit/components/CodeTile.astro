@@ -1,9 +1,7 @@
 ---
-/**
- * A small code block (v3, quiet): one real request on a deeper paper, in the mono face, with a
- * caption under a hairline. Comments are muted, the command is ink and strings are the books
- * green (5.6:1 on its ground). Scrolls sideways on phones; keyboard users can focus it.
- */
+import { palette } from '../theme';
+
+// The code sample stays on paper in every theme. Keep its comments and caption in the same ink palette.
 interface Props {
   code: string;
   caption?: string;
@@ -23,7 +21,7 @@ const html = code
   })
   .join('\n');
 ---
-<figure class:list={['codetile', className]}>
+<figure class:list={['codetile', className]} style={{ '--c-muted': palette.muted }}>
   <pre tabindex="0" aria-label={label}><code set:html={html} /></pre>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
