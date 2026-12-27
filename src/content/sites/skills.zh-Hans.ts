@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: '查找 REZICS 智能体指南',
         description:
-          '从 REZICS 仓库副本的七份流程指南中选择，查看主机可用的工具。',
+          '根据任务选择 REZICS 指南，查看主机提供了哪些工具。',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: '智能体指南',
         headline: ['选择一份指南', '或自己编写'],
         tiles: [
-          { slug: 'directory', line: '查找 REZICS 的七个主题' },
+          { slug: 'directory', line: '按任务查找 REZICS 指南' },
           { slug: 'versions', line: '阅读 SKILL.md 示例' },
           { slug: 'evidence', line: '测试署名不明的情况' },
           { slug: 'use', line: '试用本地指南' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['选择一份指南，', '让它适合当前任务。'],
-        lede: 'REZICS 仓库副本包含七份指南，各自说明一套流程。即使会话中无法使用提到的工具，指南仍可能可读。',
+        lede: 'REZICS 仓库副本中的每份指南都介绍了一项任务的操作步骤。即使当前会话缺少某个工具，你也可以阅读相关指南。',
       },
       specimens: {
         eyebrow: '身份',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: '另外五份指南',
+        eyebrow: '其他指南',
         headline: ['查找下一项任务，', '从技能索引开始'],
         lead: '仓库的网站文件包含 /agents/index.json。每个条目列出主题、技能名、简介和说明链接。',
         rows: [
           { title: 'rezics-api', body: '发现可用工具，以当前访问身份查看 Kernel 操作。' },
           { title: 'rezics-knowledge', body: '准备带引用的私人笔记。发布前单独审核具体修订版。' },
+          { title: 'rezics-library', body: '明确选择“书库”，找回上次读到的位置。导出私人记录前，需要单独授权接收数据的主机。' },
           { title: 'rezics-feeds', body: '预览排序规则，或处理读者已授权的动态流设置。' },
           { title: 'rezics-publishing', body: '审核发布授权，以指定作者的身份提交获准的讨论或回复。' },
           { title: 'rezics-benchmarks', body: '核对比较所依据的方法、对象和证据。评测工具的访问权限各有不同。' },
+          { title: 'rezics-openings', body: '查找场地或查看时段邀请。Openings 需要单独授权，首版暂不开放。' },
         ],
       },
       statement: {

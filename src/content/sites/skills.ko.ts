@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'REZICS 에이전트 안내서 찾기',
         description:
-          'REZICS 체크아웃의 작업 안내서 일곱 개 중 하나를 고르고 호스트에서 쓸 수 있는 도구를 살펴보세요.',
+          '작업에 맞는 REZICS 안내서를 고르고 호스트에서 쓸 수 있는 도구를 확인하세요.',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: '에이전트 안내서',
         headline: ['안내서를 고르거나', '직접 쓰세요'],
         tiles: [
-          { slug: 'directory', line: 'REZICS 주제 일곱 개 찾기' },
+          { slug: 'directory', line: '작업별 REZICS 안내서 찾기' },
           { slug: 'versions', line: 'SKILL.md 예시 읽기' },
           { slug: 'evidence', line: '불분명한 출처 시험' },
           { slug: 'use', line: '로컬 안내서 체험' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['작업에 맞는', '안내서를 고르세요.'],
-        lede: 'REZICS 체크아웃에는 일곱 가지 안내서가 있습니다. 각각 작업 흐름을 설명합니다. 세션에서 언급된 도구를 쓸 수 없어도 안내서는 읽을 수 있습니다.',
+        lede: 'REZICS 체크아웃에 있는 각 안내서는 한 가지 작업을 단계별로 설명합니다. 안내서에 나온 도구를 현재 세션에서 쓸 수 없어도 안내서는 읽을 수 있습니다.',
       },
       specimens: {
         eyebrow: '식별 정보',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: '안내서 다섯 개 더 보기',
+        eyebrow: '다른 안내서',
         headline: ['스킬 색인에서', '다음 작업 찾기'],
         lead: '저장소 웹 파일에 /agents/index.json이 있습니다. 각 항목에는 주제, 스킬 이름, 설명, 지침 링크가 있습니다.',
         rows: [
           { title: 'rezics-api', body: '사용 가능한 도구를 찾고 이 사용자의 Kernel 작업을 살펴보세요.' },
           { title: 'rezics-knowledge', body: '인용이 있는 비공개 메모를 준비하세요. 공개 전에 특정 수정본을 별도로 검토하세요.' },
+          { title: 'rezics-library', body: '라이브러리를 직접 선택해 마지막으로 읽은 위치를 찾으세요. 비공개 기록을 내보내려면 데이터를 받을 호스트를 별도로 승인해야 합니다.' },
           { title: 'rezics-feeds', body: '순위 규칙을 미리 보거나 독자가 승인한 피드 설정을 다루세요.' },
           { title: 'rezics-publishing', body: '게시 권한을 검토하고 지정된 작성자로 승인된 토론이나 답글을 올리세요.' },
           { title: 'rezics-benchmarks', body: '비교를 뒷받침하는 방법과 대상, 근거를 확인하세요. 평가 도구 접근 권한은 다를 수 있습니다.' },
+          { title: 'rezics-openings', body: '장소를 찾거나 가능한 시간을 묻는 요청을 검토하세요. Openings는 별도 권한이 필요하며 첫 출시에는 포함되지 않습니다.' },
         ],
       },
       statement: {

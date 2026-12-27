@@ -7,6 +7,12 @@
 - [The guide index](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/index.json)
   owns topic names, identifiers and paths. The checked-in `SKILL.md` files
   are available through the local CLI, MCP resources or `rezics_guide`.
+- [Library](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/skills/rezics-library/SKILL.md)
+  requires explicit topic selection to read Continue. A trusted host needs
+  separate approval to receive private exports.
+- [Openings](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/skills/rezics-openings/SKILL.md)
+  covers venue requests and availability replies. It requires a separate grant
+  and falls outside the first public release.
 - [Conversations](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/skills/rezics-conversations/SKILL.md),
   [Subjects](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/skills/rezics-subjects/SKILL.md)
   and [Knowledge](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/skills/rezics-knowledge/SKILL.md)

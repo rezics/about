@@ -132,7 +132,7 @@ const skills = {
       meta: {
         title: '尋找 REZICS 代理程式指南',
         description:
-          '從 REZICS 工作副本的七份工作流程指南中選擇，檢視主程式可用的工具。',
+          '依照任務選擇 REZICS 指南，確認主程式提供哪些工具。',
       },
     },
     {
@@ -225,7 +225,7 @@ const skills = {
         eyebrow: '代理程式指南',
         headline: ['選擇指南', '或自己撰寫'],
         tiles: [
-          { slug: 'directory', line: '尋找 REZICS 的七個主題' },
+          { slug: 'directory', line: '依任務查找 REZICS 指南' },
           { slug: 'versions', line: '閱讀 SKILL.md 範例' },
           { slug: 'evidence', line: '測試歸屬未定的情況' },
           { slug: 'use', line: '試用本機指南' },
@@ -251,7 +251,7 @@ const skills = {
     directory: {
       head: {
         headline: ['選擇適合', '任務的指南。'],
-        lede: 'REZICS 工作副本包含七份指南，各自說明一種工作流程。即使本次工作階段無法使用指南提到的工具，仍可能讀得到指南。',
+        lede: 'REZICS 工作副本中的每份指南都說明一項任務的操作步驟。即使這次工作階段缺少某項工具，仍可閱讀相關指南。',
       },
       specimens: {
         eyebrow: '識別資料',
@@ -263,15 +263,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: '另五份指南',
+        eyebrow: '其他指南',
         headline: ['尋找下一項任務', '請查看技能索引'],
         lead: '存放庫的網站檔案包含 /agents/index.json。每個項目都列出主題、技能名稱、描述及指示連結。',
         rows: [
           { title: 'rezics-api', body: '探索可用工具，檢視目前檢視者可用的 Kernel 操作。' },
           { title: 'rezics-knowledge', body: '準備附有引文的私人筆記。發布前另行檢閱特定修訂版。' },
+          { title: 'rezics-library', body: '請明確選取「收藏庫」，找回上次讀到的位置。匯出私人紀錄前，須另行授權接收資料的主程式。' },
           { title: 'rezics-feeds', body: '預覽排名規則或處理讀者已授權的動態消息設定。' },
           { title: 'rezics-publishing', body: '檢閱發布授權，以指定作者身分發表已核准的討論或回覆。' },
           { title: 'rezics-benchmarks', body: '核對比較所依據的方法、目標與證據。評估工具的存取權各不相同。' },
+          { title: 'rezics-openings', body: '搜尋場地或查看時段邀請。Openings 需要另行授權，首版暫不開放。' },
         ],
       },
       statement: {

@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'Find a REZICS agent guide',
         description:
-          'Choose among the seven workflow guides in the REZICS checkout and inspect the tools available to your host.',
+          'Choose a REZICS guide for your task and check which tools your host offers.',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: 'Agent guides',
         headline: ['Choose a guide', 'or write your own'],
         tiles: [
-          { slug: 'directory', line: 'Find the seven REZICS topics' },
+          { slug: 'directory', line: 'Browse REZICS guides by task' },
           { slug: 'versions', line: 'Read a sample SKILL.md' },
           { slug: 'evidence', line: 'Test an uncertain attribution' },
           { slug: 'use', line: 'Try the local guide' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['Choose the guide', 'that fits the task.'],
-        lede: 'The REZICS checkout includes seven guides. Each describes a workflow. A guide can be readable even when the tools it mentions are unavailable in your session.',
+        lede: 'Each guide in the REZICS checkout walks you through one task. You can read the instructions even if your session lacks a tool they mention.',
       },
       specimens: {
         eyebrow: 'Identity',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: 'Five more guides',
+        eyebrow: 'More guides',
         headline: ['Find the next task', 'in the skill index'],
         lead: 'The repository’s web files include /agents/index.json. Each entry lists a topic, skill name, description and link to the instructions.',
         rows: [
           { title: 'rezics-api', body: 'Discover available tools and inspect a Kernel operation for this viewer.' },
           { title: 'rezics-knowledge', body: 'Prepare a private note with citations. Review a specific revision separately before publication.' },
+          { title: 'rezics-library', body: 'Select Library explicitly to find where you left off. Exporting private records requires separate approval for the receiving host.' },
           { title: 'rezics-feeds', body: 'Preview ranking rules or work with a reader’s authorized feed settings.' },
           { title: 'rezics-publishing', body: 'Review a publishing grant and contribute an approved discussion or reply as the designated author.' },
           { title: 'rezics-benchmarks', body: 'Check which methods, targets and evidence support a comparison. Access to evaluation tools varies.' },
+          { title: 'rezics-openings', body: 'Find a venue or review an availability request. Openings requires separate access and is outside the first release.' },
         ],
       },
       statement: {

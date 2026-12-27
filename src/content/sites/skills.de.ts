@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'Eine REZICS-Agentenanleitung finden',
         description:
-          'Wähle aus den sieben Arbeitsanleitungen im REZICS-Checkout und prüfe die verfügbaren Werkzeuge deines Hosts.',
+          'Wähle eine REZICS-Anleitung für deine Aufgabe und prüfe, welche Werkzeuge dein Host anbietet.',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: 'Agentenanleitungen',
         headline: ['Wähle eine Anleitung', 'oder schreib deine eigene'],
         tiles: [
-          { slug: 'directory', line: 'Die sieben REZICS-Themen finden' },
+          { slug: 'directory', line: 'REZICS-Anleitungen nach Aufgabe finden' },
           { slug: 'versions', line: 'Eine Beispiel-SKILL.md lesen' },
           { slug: 'evidence', line: 'Eine unsichere Zuordnung testen' },
           { slug: 'use', line: 'Die lokale Anleitung ausprobieren' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['Wähle die Anleitung,', 'die zur Aufgabe passt.'],
-        lede: 'Der REZICS-Checkout enthält sieben Anleitungen. Jede beschreibt einen Arbeitsablauf. Eine Anleitung kann auch dann lesbar sein, wenn die genannten Werkzeuge in deiner Sitzung fehlen.',
+        lede: 'Jede Anleitung im REZICS-Checkout führt dich durch eine Aufgabe. Du kannst sie auch lesen, wenn ein genanntes Werkzeug in deiner Sitzung fehlt.',
       },
       specimens: {
         eyebrow: 'Identität',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: 'Fünf weitere Anleitungen',
+        eyebrow: 'Weitere Anleitungen',
         headline: ['Finde die nächste Aufgabe', 'im Skill-Index'],
         lead: 'Die Webdateien des Repositorys enthalten /agents/index.json. Jeder Eintrag nennt Thema, Skill-Name, Beschreibung und Link zu den Anweisungen.',
         rows: [
           { title: 'rezics-api', body: 'Finde verfügbare Werkzeuge und prüfe eine Kernel-Operation für diesen Nutzer.' },
           { title: 'rezics-knowledge', body: 'Entwirf eine private Notiz mit Quellenangaben. Prüfe vor der Veröffentlichung eine bestimmte Fassung separat.' },
+          { title: 'rezics-library', body: 'Wähle die Bibliothek ausdrücklich aus, um deine Lesestelle zu finden. Für den Export privater Daten musst du den empfangenden Host gesondert autorisieren.' },
           { title: 'rezics-feeds', body: 'Sieh dir Ranglistenregeln in der Vorschau an oder arbeite mit den freigegebenen Feed-Einstellungen eines Lesers.' },
           { title: 'rezics-publishing', body: 'Prüfe eine Veröffentlichungsberechtigung und verfasse als vorgesehener Autor eine freigegebene Diskussion oder Antwort.' },
           { title: 'rezics-benchmarks', body: 'Prüfe, welche Methoden, Ziele und Belege einen Vergleich stützen. Der Zugriff auf Bewertungswerkzeuge variiert.' },
+          { title: 'rezics-openings', body: 'Finde einen Veranstaltungsort oder prüfe eine Terminanfrage. Openings braucht eine eigene Freigabe und ist in der ersten Version noch nicht enthalten.' },
         ],
       },
       statement: {

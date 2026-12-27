@@ -11,7 +11,8 @@ the identifiers in every language. Each one links to the corresponding
 directory order changes. [Guide tiles](guide-tiles.ts) use native navigation
 to keep the selected row in view after leaving a long page.
 
-The directory introduces seven guides. The other routes inspect files, assess
+Check the directory against the [guide index](https://github.com/rezics/rezics-next/blob/dev/apps/web/public/agents/index.json)
+when updating a topic. The other routes inspect files, assess
 a sample result, use one guide locally and write instructions for a new task.
 Separate reading a guide, running a tool, saving a note and publishing material.
 

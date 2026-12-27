@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'Busca una guía para agentes de REZICS',
         description:
-          'Elige entre las siete guías de trabajo de la copia de REZICS y consulta las herramientas disponibles para tu host.',
+          'Elige la guía de REZICS que corresponda a tu tarea y comprueba qué herramientas ofrece tu host.',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: 'Guías para agentes',
         headline: ['Elige una guía', 'o escribe la tuya'],
         tiles: [
-          { slug: 'directory', line: 'Busca los siete temas de REZICS' },
+          { slug: 'directory', line: 'Buscar guías de REZICS por tarea' },
           { slug: 'versions', line: 'Lee un SKILL.md de ejemplo' },
           { slug: 'evidence', line: 'Prueba una atribución dudosa' },
           { slug: 'use', line: 'Prueba la guía local' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['Elige la guía', 'adecuada para la tarea.'],
-        lede: 'La copia de REZICS incluye siete guías. Cada una describe un proceso de trabajo. Puedes leer una guía aunque tu sesión no ofrezca las herramientas que menciona.',
+        lede: 'Cada guía de tu copia de REZICS explica una tarea paso a paso. Puedes leerla aunque en tu sesión falte alguna de las herramientas que menciona.',
       },
       specimens: {
         eyebrow: 'Identidad',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: 'Cinco guías más',
+        eyebrow: 'Más guías',
         headline: ['Busca la siguiente tarea', 'en el índice de habilidades'],
         lead: 'Los archivos web del repositorio incluyen /agents/index.json. Cada entrada indica un tema, el nombre de la habilidad, una descripción y un enlace a las instrucciones.',
         rows: [
           { title: 'rezics-api', body: 'Descubre las herramientas disponibles y consulta una operación del Kernel para este usuario.' },
           { title: 'rezics-knowledge', body: 'Prepara una nota privada con citas. Revisa aparte una revisión concreta antes de publicarla.' },
+          { title: 'rezics-library', body: 'Selecciona expresamente la biblioteca para retomar la lectura donde la dejaste. Para exportar datos privados, autoriza por separado al host que los recibirá.' },
           { title: 'rezics-feeds', body: 'Previsualiza reglas de clasificación o trabaja con los ajustes de novedades autorizados por el lector.' },
           { title: 'rezics-publishing', body: 'Revisa un permiso de publicación y aporta un debate o una respuesta aprobados como autor designado.' },
           { title: 'rezics-benchmarks', body: 'Comprueba qué métodos, objetivos y pruebas respaldan una comparación. El acceso a las herramientas de evaluación varía.' },
+          { title: 'rezics-openings', body: 'Busca un espacio o revisa una consulta de disponibilidad. Openings requiere un permiso aparte y no estará disponible en la primera versión.' },
         ],
       },
       statement: {

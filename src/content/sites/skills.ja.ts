@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'REZICSのエージェントガイドを探す',
         description:
-          'REZICSのチェックアウトにある7つの手順ガイドから選び、ホストで使えるツールを調べます。',
+          '作業に合うREZICSのガイドを選び、ホストで使えるツールを確認します。',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: 'エージェントガイド',
         headline: ['ガイドを選ぶか', '自分で書く'],
         tiles: [
-          { slug: 'directory', line: 'REZICSの7つのトピックを探す' },
+          { slug: 'directory', line: '作業別にREZICSのガイドを探す' },
           { slug: 'versions', line: 'SKILL.md の例を読む' },
           { slug: 'evidence', line: '帰属が不確かな例をテストする' },
           { slug: 'use', line: 'ローカルガイドを試す' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['作業に合う', 'ガイドを選びましょう。'],
-        lede: 'REZICSのチェックアウトには7つのガイドがあり、それぞれ作業の流れを説明します。記載されたツールがセッションで使えなくてもガイドは読めることがあります。',
+        lede: 'REZICSのチェックアウトにある各ガイドは、一つの作業の手順を説明しています。セッションで使えないツールがあっても、ガイドは読めます。',
       },
       specimens: {
         eyebrow: '識別情報',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: 'ほかの5つのガイド',
+        eyebrow: 'ほかのガイド',
         headline: ['次の作業を', 'スキル索引で探す'],
         lead: 'リポジトリのウェブ用ファイルに /agents/index.json があります。各項目にトピック、スキル名、説明、手順へのリンクがあります。',
         rows: [
           { title: 'rezics-api', body: '利用できるツールを探し、この閲覧者向けのKernelの操作を調べます。' },
           { title: 'rezics-knowledge', body: '引用付きの非公開メモを用意します。公開前に特定の版を別途確認します。' },
+          { title: 'rezics-library', body: '「ライブラリ」を明示的に選んで、前回読んだ位置を確認します。非公開の記録を書き出すには、受け取り先のホストを別途承認してください。' },
           { title: 'rezics-feeds', body: '順位付けルールをプレビューするか、読者が許可したフィード設定を扱います。' },
           { title: 'rezics-publishing', body: '公開の許可を確認し、指定された著者として承認済みの議論や返信を投稿します。' },
           { title: 'rezics-benchmarks', body: '比較を支える手法、対象、根拠を確認します。評価ツールへのアクセスは環境によって異なります。' },
+          { title: 'rezics-openings', body: '会場を探したり、日程の打診を確認したりできます。Openings の利用には別途許可が必要です。初回リリースには含まれません。' },
         ],
       },
       statement: {

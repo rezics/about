@@ -22,7 +22,7 @@ const skills = {
       meta: {
         title: 'Trouver un guide pour agents REZICS',
         description:
-          'Choisissez parmi les sept guides de la copie de travail REZICS et examinez les outils disponibles sur votre hôte.',
+          'Choisissez un guide REZICS adapté à votre tâche et vérifiez les outils proposés par votre hôte.',
       },
     },
     {
@@ -115,7 +115,7 @@ const skills = {
         eyebrow: 'Guides pour agents',
         headline: ['Choisissez un guide', 'ou écrivez le vôtre'],
         tiles: [
-          { slug: 'directory', line: 'Trouver les sept thèmes de REZICS' },
+          { slug: 'directory', line: 'Parcourir les guides REZICS par tâche' },
           { slug: 'versions', line: 'Lire un exemple de SKILL.md' },
           { slug: 'evidence', line: 'Tester une attribution incertaine' },
           { slug: 'use', line: 'Essayer le guide local' },
@@ -141,7 +141,7 @@ const skills = {
     directory: {
       head: {
         headline: ['Choisissez le guide', 'adapté à la tâche.'],
-        lede: 'La copie de travail de REZICS inclut sept guides. Chacun décrit une méthode de travail. Un guide peut rester lisible même si les outils cités sont indisponibles dans votre session.',
+        lede: 'Chaque guide de la copie de travail de REZICS décrit une tâche. Vous pouvez le lire même si un outil mentionné est indisponible dans votre session.',
       },
       specimens: {
         eyebrow: 'Identité',
@@ -153,15 +153,17 @@ const skills = {
         ],
       },
       filters: {
-        eyebrow: 'Cinq autres guides',
+        eyebrow: 'Autres guides',
         headline: ['Trouvez la tâche suivante', 'dans l’index des compétences'],
         lead: 'Les fichiers web du dépôt incluent /agents/index.json. Chaque entrée indique un thème, le nom de la compétence, sa description et un lien vers les instructions.',
         rows: [
           { title: 'rezics-api', body: 'Découvrez les outils disponibles et examinez une opération du Kernel pour cet utilisateur.' },
           { title: 'rezics-knowledge', body: 'Préparez une note privée avec des citations. Vérifiez séparément une révision précise avant publication.' },
+          { title: 'rezics-library', body: 'Sélectionnez explicitement la bibliothèque pour retrouver votre page. Pour exporter des données privées, autorisez séparément l’hôte qui les recevra.' },
           { title: 'rezics-feeds', body: 'Prévisualisez les règles de classement ou utilisez les réglages de flux autorisés par un lecteur.' },
           { title: 'rezics-publishing', body: 'Vérifiez une autorisation de publication et publiez une discussion ou une réponse approuvée en tant qu’auteur désigné.' },
           { title: 'rezics-benchmarks', body: 'Vérifiez les méthodes, les cibles et les sources qui étayent une comparaison. L’accès aux outils d’évaluation varie.' },
+          { title: 'rezics-openings', body: 'Cherchez un lieu ou examinez une demande de disponibilité. Openings nécessite une autorisation distincte et sera absent de la première version.' },
         ],
       },
       statement: {
