@@ -1,3 +1,6 @@
+Portions of the site’s CSS foundation and motion engine derive from the examples in
+https://github.com/juliobsz/skills at revision 461fab3d9fbf5a7e3aa30101f94f4eaeca965181.
+
 MIT License
 
 Copyright (c) 2026 Julio (juliobsz)

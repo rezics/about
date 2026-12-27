@@ -66,7 +66,7 @@ tasks:
       - scripts/slot.sh npx playwright test {{.CLI_ARGS}}
 
   qa:
-    desc: Skill Phase 4 into .shots/ (shoot --crawl --nav, audit). `task qa -- /books/` shoots given pages
+    desc: Capture desktop and phone pages and check accessibility (task qa -- /en/ /en/books/)
     deps: [build]
     cmds:
       - scripts/slot.sh node scripts/qa.mjs {{.CLI_ARGS}}

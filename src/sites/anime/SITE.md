@@ -1,8 +1,7 @@
 # 動畫 `anime`: site design record
 
-Routes: `/anime/` and six inner pages. Kind colour `#b77d77` (dusty rose, ink text). This record
-follows `.temp/sites/V3-SPEC.md` (binding: the paper still-life language), DESIGN.md and the
-awwwards skill. Copy lives in `src/content/sites/anime.ts`; every claim and its source is in
+Routes: `/anime/` and six inner pages. Kind colour `#b77d77` (dusty rose, ink text). See [design](../../../DESIGN.md).
+Copy lives in `src/content/sites/anime.ts`; every claim and its source is in
 `facts.md`.
 
 ## Brief

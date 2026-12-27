@@ -1,39 +1,28 @@
-# REZICS about site
+# REZICS About
 
-The public site at `about.rezics.com`: what REZICS is, in the product's eight interface locales
-(en, zh-Hant, zh-Hans, ja, ko, de, fr, es), each under `/<locale>/`.
+[about.rezics.com](https://about.rezics.com) is a static Astro site. [Design](DESIGN.md) covers the homepage and [the kit](src/kit/README.md) covers product pages.
 
-- Design brief: [DESIGN.md](DESIGN.md). Agent instructions: [AGENTS.md](AGENTS.md).
-- Mini-site kit (how each product site is built): [src/kit/README.md](src/kit/README.md).
+## Local development
 
-## Stack
+Use Node 22.22 or newer, Corepack and Task. Run `task install` for the pinned Yarn dependencies.
 
-Astro (static output), GSAP and Lenis on one clock, plain CSS with tokens, TypeScript. Cloudflare
-serves `dist/` as static assets (no Worker script, no database). Every action leads into the live
-product at `site.productUrl`.
+| Command | Result |
+| --- | --- |
+| `ABOUT_LOCALE=en task dev` | English at [localhost:4321](http://127.0.0.1:4321/) |
+| `task railway:stills` | Rebuild the English posters after a scene change |
+| `task torii:stills` | Rebuild the other homepage posters and icons |
+| `task test` | Unit tests |
+| `task check` | Type check, production build and unit and build tests |
+| `task qa -- /en/ /en/books/` | Screenshots and accessibility checks in `.shots/` |
+| `task e2e` | Playwright against local Cloudflare Pages |
+| `task preview` | Local Pages preview at [localhost:4400/en/](http://127.0.0.1:4400/en/) |
 
-## Languages
+Run `task --list` for additional commands. If Astro started in the background, use `task dev:logs` and `task dev:stop`.
 
-zh-Hant is the source copy. Each content module `src/content/<module>.ts` has a translation
-beside it, `<module>.<locale>.ts`, with the same shape (`tests/unit/locales.test.ts` checks keys,
-links and leftovers; a locale build fails on a missing one). `task build` runs one Astro build per
-locale and assembles `dist/<locale>/` (`scripts/build.mjs`). `/` and unprefixed paths go to a Pages
-Function (`functions/[[path]].ts`) that picks the locale from the `rezics_locale` cookie, then
-Accept-Language, then English. A copy change in zh-Hant needs the same change in every locale.
+## Locales and publishing
 
-## Commands
+The English journey lives in [railway.en.ts](src/content/railway.en.ts). Shared content starts in Traditional Chinese. Its seven translations sit beside each source as `<module>.<locale>.ts`. [The locale test](tests/unit/locales.test.ts) checks their structure.
 
-```sh
-corepack enable && task install
-task dev        # http://127.0.0.1:4321
-task build      # dist/ with font slices and Open Graph images
-task preview    # production build served as on Cloudflare, http://127.0.0.1:4400
-task check      # types, build, unit and build tests
-task e2e        # Playwright on the production build (queued on a shared slot)
-task qa         # screenshots and audit into .shots/
-```
+`task build` produces `dist/<locale>/` for all eight locales. [The Pages function](functions/%5B%5Bpath%5D%5D.ts) sends unprefixed URLs to the saved locale, browser language or English. Use a prefixed URL to share a specific version.
 
-Deployment is done by the maintainer: `task deploy` uploads `dist/` to the Cloudflare Pages
-project `rezics-about` (REZICS account), which holds the `about.rezics.com` domain. Pages keeps
-every deployment, so a rollback is one click in its dashboard. `wrangler.jsonc` serves the same
-build locally for `task preview` and the end-to-end tests.
+The Cloudflare Pages project is `rezics-about`. A remote preview needs an explicit non-production branch even when working on main. `task deploy` publishes **production**.

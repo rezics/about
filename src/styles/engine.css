@@ -1,5 +1,4 @@
-/* ENGINE + FOUNDATION (from the awwwards skill's engine.md, adapted: no GL, no cursor follower,
-   no loader). The project look lives in tokens.css, base.css and component styles. */
+/* Shared layout and motion defaults. See NOTICE for credits. */
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }

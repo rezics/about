@@ -1,8 +1,7 @@
 # API Hub (`apis`): site design record
 
-Routes: `/apis/` and `/apis/<page>/`. Kind colour `#a9c3dc` with ink text. This record
-follows `.temp/ref/V3-SPEC.md` (the approved v3 language, binding), then `DESIGN.md` and
-the awwwards skill. Copy lives in `src/content/sites/apis.ts`; every claim and its source is
+Routes: `/apis/` and `/apis/<page>/`. Kind colour `#a9c3dc` with ink text. See [design](../../../DESIGN.md).
+Copy lives in `src/content/sites/apis.ts`; every claim and its source is
 in `facts.md` beside this file. The brief and research below carry over from stage 1; the
 plan under "v3" replaces the stage 1 concept (the routed request, request lines and status
 marks, rails, riso prints), which v3 retires.
