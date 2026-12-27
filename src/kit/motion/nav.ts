@@ -110,6 +110,14 @@ function wirePanels() {
     }),
   );
 
+  // Native popovers can stay open when Tab moves into the page behind them.
+  listen(document, 'focusin', ((event: FocusEvent) => {
+    const panel = document.querySelector<HTMLElement>('.header :popover-open, .nav-layers :popover-open');
+    const target = event.target;
+    if (panel && target instanceof HTMLElement && !panel.contains(target) &&
+        !(target instanceof HTMLButtonElement && target.popoverTargetElement === panel)) panel.hidePopover();
+  }) as EventListener);
+
   // Escape: close and return focus to the tab, wherever focus was.
   listen(document, 'keydown', ((e: KeyboardEvent) => {
     if (e.key !== 'Escape') return;

@@ -1,6 +1,6 @@
 ---
-// The homepage retains the original directory. Guide menus share the names
-// and descriptions of the destinations, including in the compact dialog.
+// The homepage leads into the illustrated directory. All menus share the
+// names of their destinations, including in the compact dialog.
 import { site, kindHref, moduleHref } from '../content';
 import { navigation } from '../handbook';
 import { kindFields, moduleFields } from '../theme';
@@ -19,8 +19,8 @@ const { path } = Astro.props;
 const { action, home, nav, kinds, modules, all } = navigation(path);
 const current = (href: string) => !home && path.startsWith(href) ? (path === href ? 'page' : 'true') : undefined;
 ---
-<div class="nav-layers" data-guide={!home || undefined}>
-  <div id="panel-products" class="panel" popover data-panel data-lenis-prevent={!home || undefined}>
+<div class="nav-layers">
+  <div id="panel-products" class="panel" popover data-panel data-lenis-prevent>
     <ul class="ptiles ptiles--products" role="list">
       <li class="ptiles__intro">
         <p class="panel__title serif"><Clauses text={nav.productsIntro.title} /></p>
@@ -35,7 +35,7 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
     </ul>
   </div>
 
-  <div id="panel-engine" class="panel" popover data-panel data-lenis-prevent={!home || undefined}>
+  <div id="panel-engine" class="panel" popover data-panel data-lenis-prevent>
     <ul class="ptiles ptiles--engine" role="list">
       <li class="ptiles__intro">
         <p class="panel__title serif"><Clauses text={nav.engineIntro.title} /></p>
@@ -50,10 +50,10 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
     </ul>
   </div>
 
-  <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu data-lenis-prevent={!home || undefined}>
+  <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu data-lenis-prevent>
     <div class="sheet__top">
       <Logo label={site.name} />
-      <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close autofocus={!home}>{nav.close}</button>
+      <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close autofocus>{nav.close}</button>
     </div>
     <div class="sheet__body">
       <p class="sheet__label eyebrow">
@@ -63,24 +63,21 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
       <ul class="sheet__tiles" role="list">
         {kinds.map((k) => (
           <li aria-current={current(kindHref(k.id))}>
-            <Tile name={k.name} line={home ? undefined : k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
+            <Tile name={k.name} line={k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
           </li>
         ))}
       </ul>
       <p class="sheet__label eyebrow">
         {nav.engine}
-        {!home && <a class="link-draw" href="/engine/" aria-current={path === '/engine/' ? 'page' : undefined}>{nav.engineIntro.all}<Arrow /></a>}
+        <a class="link-draw" href="/engine/" aria-current={path === '/engine/' ? 'page' : undefined}>{nav.engineIntro.all}<Arrow /></a>
       </p>
       <ul class="sheet__list" role="list">
-        {home && <li><a class="serif" href="/engine/">{nav.engineIntro.all}</a></li>}
         {modules.map((m) => (
           <li>
-            {home ? <a class="serif" href={moduleHref(m.id)}>{m.name}</a> : (
-              <a class="sheet__module" href={moduleHref(m.id)} aria-current={current(moduleHref(m.id))}>
-                <span class="serif">{m.name}</span>
-                <span class="sheet__summary">{m.summary}</span>
-              </a>
-            )}
+            <a class="sheet__module" href={moduleHref(m.id)} aria-current={current(moduleHref(m.id))}>
+              <span class="serif">{m.name}</span>
+              <span class="sheet__summary">{m.summary}</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -98,18 +95,6 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
     </div>
   </dialog>
 </div>
-{!home && (
-  <script is:inline data-astro-rerun>
-    // Native popovers can stay open after Tab has moved behind them. Listen
-    // on this page's body so the handler goes away with the page on swap.
-    document.body.addEventListener('focusin', (event) => {
-      const panel = document.querySelector('[data-guide] :popover-open');
-      if (panel && !panel.contains(event.target) && event.target.popoverTargetElement !== panel) {
-        panel.hidePopover();
-      }
-    });
-  </script>
-)}
 <style>
   .panel {
     position: fixed;
@@ -138,21 +123,18 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
     .panel:popover-open { opacity: 0; translate: 0 -6px; }
   }
   .ptiles { display: grid; gap: 3px; padding: 0; margin: 0; list-style: none; }
-  .ptiles--products { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: clamp(148px, 19vh, 196px); }
-  .ptiles--engine { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(176px, 24vh, 232px); }
+  .ptiles--products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ptiles--engine { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .ptiles > li { display: flex; min-width: 0; }
   .ptiles > li > :global(.tile) { flex: 1 1 auto; }
   .ptiles__intro {
     flex-direction: column;
     gap: 10px;
-    padding: 18px 28px 20px 0;
+    padding: 14px 18px 14px 0;
   }
-  .panel__title { font-size: 22px; line-height: 1.45; }
-  .panel__body { color: var(--c-text); font-size: 14px; line-height: 1.8; }
+  .panel__title { font-size: 22px; line-height: 1.3; }
+  .panel__body { color: var(--c-text); font-size: 14px; line-height: 1.6; }
   .panel__all { align-self: flex-start; margin-top: auto; font-size: 14px; }
-  @media (max-width: 1100px) {
-    .ptiles--engine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
 
   /* Phone sheet */
   .sheet {
@@ -172,7 +154,7 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
   .sheet__top { position: sticky; top: 0; z-index: 1; background: var(--c-bg); display: flex; justify-content: space-between; align-items: center; height: var(--header-h); }
   .sheet__close { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; padding: 0 2px; color: var(--c-fg); font-size: 14px; font-weight: 600; }
   .sheet__label { margin: 28px 0 12px; }
-  .sheet__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 92px; gap: 3px; }
+  .sheet__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(108px, auto); gap: 3px; }
   .sheet__tiles > li { display: flex; min-width: 0; }
   .sheet__tiles > li > :global(.tile) { flex: 1 1 auto; --pad: 12px; }
   .sheet__tiles :global(.tile__name) { --t-tile: 17px; }
@@ -189,26 +171,22 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
 
   /* The intro, label and summary all contribute to row height. Leave the
      upper corner clear for the arrow on keyboard focus. */
-  [data-guide] .ptiles { grid-auto-rows: auto; }
-  [data-guide] .ptiles > li { min-height: clamp(156px, 19vh, 196px); }
-  [data-guide] .ptiles__intro { padding: 14px 18px 14px 0; }
-  [data-guide] .panel__title { line-height: 1.3; }
-  [data-guide] .panel__body { line-height: 1.6; }
-  [data-guide] .panel__all { overflow-wrap: anywhere; }
-  [data-guide] .ptiles :global(.tile) {
+  .nav-layers .ptiles > li { min-height: clamp(156px, 19vh, 196px); }
+  .nav-layers .panel__all { overflow-wrap: anywhere; }
+  .nav-layers .ptiles :global(.tile) {
     padding-top: calc(var(--pad) + 28px);
     --tile-name: clamp(1.25rem, 1.6vw, 1.5rem);
   }
-  [data-guide] :global(.tile .nw) { white-space: normal; }
-  [data-guide] :global(.tile__line) { hyphenate-limit-chars: 10 4 4; }
-  [data-guide] li[aria-current] :global(.tile__name),
-  [data-guide] .sheet__list a[aria-current] { text-decoration: underline; text-underline-offset: 0.18em; }
+  .nav-layers :global(.tile .nw) { white-space: normal; }
+  .nav-layers :global(.tile__line) { hyphenate-limit-chars: 10 4 4; }
+  .nav-layers li[aria-current] :global(.tile__name),
+  .nav-layers .sheet__list a[aria-current] { text-decoration: underline; text-underline-offset: 0.18em; }
   @media (max-width: 1299px) {
-    [data-guide] .ptiles--engine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nav-layers .ptiles--engine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 1079px) {
-    [data-guide] .ptiles--products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    [data-guide] .ptiles--products .ptiles__intro {
+    .nav-layers .ptiles--products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nav-layers .ptiles--products .ptiles__intro {
       grid-column: 1 / -1;
       flex-direction: row;
       flex-wrap: wrap;
@@ -217,12 +195,12 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
       min-height: 0;
       padding-bottom: 24px;
     }
-    [data-guide] .ptiles--products .panel__all { margin: 0 0 0 auto; }
-    [data-guide] .ptiles > li:not(.ptiles__intro) { min-height: 132px; }
+    .nav-layers .ptiles--products .panel__all { margin: 0 0 0 auto; }
+    .nav-layers .ptiles > li:not(.ptiles__intro) { min-height: 132px; }
   }
 
-  [data-guide] .sheet { scroll-padding-block: calc(var(--header-h) + 8px) 12px; }
-  [data-guide] .sheet__label {
+  .nav-layers .sheet { scroll-padding-block: calc(var(--header-h) + 8px) 12px; }
+  .nav-layers .sheet__label {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -231,17 +209,16 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
     margin-block: 24px 16px;
     letter-spacing: normal;
   }
-  [data-guide] .sheet__label a { font-size: 14px; overflow-wrap: anywhere; }
-  [data-guide] .sheet__tiles { grid-auto-rows: minmax(108px, auto); }
-  [data-guide] .sheet__tiles :global(.tile) { padding-top: 32px; --tile-name: 18px; }
-  [data-guide] .sheet__tiles :global(.tile__arrow) { top: 8px; }
-  [data-guide] .sheet__tiles :global(.tile__line),
+  .nav-layers .sheet__label a { font-size: 14px; overflow-wrap: anywhere; }
+  .nav-layers .sheet__tiles :global(.tile) { padding-top: 32px; --tile-name: 18px; }
+  .nav-layers .sheet__tiles :global(.tile__arrow) { top: 8px; }
+  .nav-layers .sheet__tiles :global(.tile__line),
   .sheet__summary { font-size: 13px; line-height: 1.5; }
-  [data-guide] .sheet__tiles :global(.tile__line) { margin-top: 5px; }
-  [data-guide] .sheet__module { display: grid; gap: 3px; line-height: 1.35; padding-block: 12px; }
+  .nav-layers .sheet__tiles :global(.tile__line) { margin-top: 5px; }
+  .nav-layers .sheet__module { display: grid; gap: 3px; line-height: 1.35; padding-block: 12px; }
   .sheet__summary { color: var(--c-text); }
   @media (max-width: 539px) {
-    [data-guide] .sheet__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    [data-guide] .sheet__tiles > li:last-child { grid-column: 1 / -1; }
+    .nav-layers .sheet__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav-layers .sheet__tiles > li:last-child { grid-column: 1 / -1; }
   }
 </style>

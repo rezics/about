@@ -22,6 +22,16 @@ test.describe('desktop panels', () => {
     await expect(panel).toBeHidden();
   });
 
+  test('the directory link remains clickable above the product tiles on a small laptop', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 600 });
+    await page.goto('/en/?motion=off');
+    const opener = page.locator('[data-panel-button="panel-products"]');
+    await opener.press('Enter');
+    await page.locator('#panel-products .panel__all').click();
+    await expect(page.locator('#panel-products')).toBeHidden();
+    await expect(page.locator('#products [data-print="books"]')).toBeInViewport();
+  });
+
   test('an open panel dims the page below it with its own fade and never the header', async ({ page }) => {
     const mean = async (y: number) => {
       const png = await page.screenshot({ clip: { x: 0, y, width: 1440, height: 4 } });

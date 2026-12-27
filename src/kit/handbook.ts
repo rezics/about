@@ -1,5 +1,5 @@
 import { guide } from '../content/product-guide';
-import { kinds, modules, productHref, site } from './content';
+import { kinds, modules, site } from './content';
 import { withoutLocale } from './locale';
 import { siteById } from './sites';
 
@@ -108,18 +108,13 @@ export function chapterFor(path: string) {
   return handbook(chapters[key] ?? chapters[key.split('/')[0]!] ?? 'products');
 }
 
-// The homepage keeps its own chapter titles. Inner pages use the title of the
-// actual destination in the menu, its local page bar and the footer.
+// Keep the destination names consistent in the menu, page bar and footer.
 export function guideEntry<T extends (typeof kinds)[number] | (typeof modules)[number]>(item: T) {
   const owner = siteById(item.id);
   if (!owner) throw new Error('No section for ' + item.id);
   return { ...item, name: owner.name, summary: guide.summaries[item.id] };
 }
 
-const original = {
-  home: true, nav: site.nav, kinds, modules, all: '/#products',
-  action: { href: productHref, label: site.nav.action },
-};
 const sections = {
   home: false,
   action: { href: handbookUrl(''), label: guide.handbook },
@@ -132,4 +127,11 @@ const sections = {
   all: handbook('products').href,
 };
 
-export const navigation = (path: string) => withoutLocale(path) === '/' ? original : sections;
+const home = {
+  ...sections,
+  home: true,
+  nav: { ...sections.nav, products: site.nav.products, productsIntro: { ...guide.browseIntro, all: site.nav.productsIntro.all } },
+  all: '/#products',
+};
+
+export const navigation = (path: string) => withoutLocale(path) === '/' ? home : sections;
