@@ -22,7 +22,7 @@ export function mountVoyage(root: HTMLElement) {
   const hashes = [...chapters.map((el) => '#' + el.id), '#products'];
   const tools = root.querySelector<HTMLElement>('.instruments')!;
   const track = [...tools.querySelectorAll<HTMLAnchorElement>('.track a')];
-  const label = tools.querySelector<HTMLElement>('.now-reading');
+  const number = tools.querySelector<HTMLElement>('.now-reading b');
   const play = root.querySelector<HTMLButtonElement>('.enable-motion')!;
   const stop = root.querySelector<HTMLButtonElement>('.disable-motion')!;
   const still = root.querySelector<HTMLButtonElement>('.stillness')!;
@@ -91,7 +91,7 @@ export function mountVoyage(root: HTMLElement) {
         if (j === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      if (label) label.textContent = track[j]?.getAttribute('aria-label') ?? '';
+      if (number) number.textContent = String(Math.min(j + 1, track.length)).padStart(2, '0');
       if (theme)
         theme.content = rail
           ? j > 1 && j < 9

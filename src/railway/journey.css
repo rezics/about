@@ -138,8 +138,26 @@ html.js .railway:not([data-live],[data-fallback]) .chapter:not(.chapter-gate,:ta
   color: var(--amber);
 }
 .railway .saved-line blockquote { margin: 0; font: italic 500 1.44em/1.22 var(--title); letter-spacing: -.018em; }
-.railway .saved-line figcaption { font-size: max(12px,.71em); letter-spacing: .04em; }
-.railway .saved-line figcaption::before { content: ''; display: inline-block; vertical-align: -.06em; width: .69em; height: .9em; margin-right: .48em; background: currentColor; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
+.railway .saved-line figcaption {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  font-size: max(12px,.71em);
+  letter-spacing: .025em;
+}
+.railway .saved-line figcaption span { color: #e6ebf3; }
+.railway .saved-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: .38em;
+  min-height: 28px;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  transition: color .2s;
+}
+.railway .saved-line a svg { width: 1em; height: 1em; transition: transform .3s; }
+.railway .saved-line a:is(:hover,:focus-visible) { color: white; }
+.railway .saved-line a:is(:hover,:focus-visible) svg { transform: translate(2px, -2px); }
 @media (max-height: 730px), (max-width: 540px) {
   .railway .saved-line { gap: .18em .64em; margin-top: 1.28svh; }
   .railway .saved-line blockquote { font-size: 1.35em; }
@@ -383,9 +401,13 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    letter-spacing: .035em;
-    font: 500 17px/1 var(--title);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    word-spacing: .18em;
+    letter-spacing: .065em;
+    white-space: nowrap;
   }
+  .railway .now-reading b { font-weight: 720; color:var(--accent); }
   .railway .instruments .reader-controls { gap: 7px; }
   .railway .instruments .disable-motion { width: 38px; }
   .railway .instruments .toward { font-size: 13px; gap: 7px; }
@@ -402,7 +424,6 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
   .railway .instruments .reader-controls { gap: 6px; }
   .railway .instruments .disable-motion svg,
   .railway .instruments .toward svg { display: none; }
-  .railway .now-reading { font-size: 15px; }
 }
 @media (aspect-ratio < 27/25) and (max-height:730px) {
   .railway .chapter:not(.chapter-gate) .chapter-text { top: 4%; font-size: 13.5px; line-height: 1.4; }
@@ -600,7 +621,6 @@ html.js .railway:not([data-live],[data-fallback]) .celestial,
 @media (max-width: 420px) {
   .railway .destinations { gap: 1.5em; }
   .railway .destinations .journey-link { font-size: clamp(12px,min(3.57vw,.97em),15px); gap: .72em; }
-  .railway .now-reading { font-size:clamp(14px,4vw,16px); }
 }
 @media (aspect-ratio >= 27/25) and (max-height:585px) {
   .railway .chapter[data-chart] .chapter-text { top:7.2%; }

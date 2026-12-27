@@ -8,8 +8,8 @@ import { torii } from '../content/torii';
 import Arrow from '../torii/Arrow.astro';
 import Colophon from '../torii/Colophon.astro';
 import { bands, guideHref } from '../torii/mosaic';
-import '../torii/home.css';
-import '../railway/journey.css';
+import homeStyles from '../torii/home.css?inline';
+import railwayStyles from '../railway/journey.css?inline';
 
 const rail = locale === 'en';
 const {path: endpoint, ...body} = torii.query;
@@ -43,6 +43,7 @@ const directory = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(directory)} />
     {crops.map(([crop,media]) => <link rel="preload" as="image" type="image/webp" media={media} href={poster('gate',crop)} fetchpriority="high" />)}
     {['normal','italic'].map(style => <link rel="preload" as="font" type="font/woff2" crossorigin href={'/fonts/cormorant-garamond-latin-500-' + style + '.woff2'} />)}
+    <style is:inline set:html={rail ? homeStyles + railwayStyles : homeStyles} />
   </Fragment>
   {rail ? <Journey /> : <div class="voyage" data-voyage>
     <div class="vista">
@@ -129,7 +130,7 @@ const directory = {
           <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}
             title={href.startsWith('https:') ? title + ' · ' + torii.guides : undefined}
             style={{'--paper':color,'--ink':ink}}>
-            <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={i === 0 ? 'eager' : 'lazy'} />
+            <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={!rail && i === 0 ? 'eager' : 'lazy'} />
             {id === 'developers' && <pre class="request-example" dir="ltr"><code><b>{endpoint}</b>{'\n' + request}</code></pre>}
             <div class="print-copy">
               <span class="print-name">{title}</span>

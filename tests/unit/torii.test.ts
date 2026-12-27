@@ -120,6 +120,15 @@ describe.each([
     }
   });
 
+  test('the returning clock stays clear of the observatory text as the lights meet', () => {
+    for (const q of [5.5, 5.56, 5.6]) {
+      const view = chartView(q, width, height);
+      const { x, y, span } = view.station;
+      if (view.portrait) expect(y).toBeGreaterThan(height * 0.48);
+      else expect(x - span * 0.1).toBeGreaterThan(width * 0.47);
+    }
+  });
+
   test('the glass starts on the two stars cut into the page', () => {
     const camera = new PerspectiveCamera();
     const progress = 0.584;

@@ -239,13 +239,17 @@ export async function cjk(dist = path.join(root, 'dist'), { locale = 'zh-Hant', 
       .sort((a, b) => b.n - a.n)
       .slice(0, 2)
       .map((x) => x.f);
-    const preload = [...needSans.slice(0, 2), ...serifFirst]
+    // A custom title face can load first. Keep the complete set of @font-face
+    // rules so the language menu and any fallback text still render correctly.
+    const tag = /<meta name="rezics:fonts"[^>]*>/;
+    const marker = page.html.match(tag)?.[0];
+    if (!marker) throw new Error(`${page.route}: missing <meta name="rezics:fonts"> in the head`);
+    const early = marker.includes('content="on-demand"') ? [] : [...needSans.slice(0, 2), ...serifFirst];
+    const preload = early
       .map((f) => `<link rel="preload" href="${base}/fonts/${f.name}" as="font" type="font/woff2" crossorigin>`)
       .join('');
     const css = needSans.map(sans.css).join('') + needSerif.map(serif.css).join('');
-    const tag = /<meta name="rezics:fonts"[^>]*>/;
-    if (!tag.test(page.html)) throw new Error(`${page.route}: missing <meta name="rezics:fonts"> in the head`);
-    fs.writeFileSync(page.file, page.html.replace(tag, `${preload}<style>${css}</style>`));
+    fs.writeFileSync(page.file, page.html.replace(marker, `${preload}<style>${css}</style>`));
     report.push({
       route: page.route,
       slices: needSans.map((f) => f.i),

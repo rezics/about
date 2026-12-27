@@ -58,6 +58,8 @@ export const railway = {
     // A fresh translation from Miyazawa’s Japanese, independent of both book editions above.
     passage: '“Let’s go on together, on and on.”',
     chapter: 'Chapter IX',
+    chapterLink: 'Chapter IX in Japanese',
+    translation: 'Translated for REZICS',
     source: 'https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi90',
     action: 'Inside Reader',
   },

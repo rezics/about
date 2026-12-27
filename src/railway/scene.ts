@@ -147,21 +147,21 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
         constellation.update(frame, step(2.49, 2.898, q) - step(3.28, 3.72, q), step(2.45, 3.67, q));
         figures.add(constellation.root);
       }
-      if ((q > 3.29 && q < 4.75) || (q > 5.28 && q < 5.91)) {
+      if ((q > 3.29 && q < 4.75) || (q > 5.345 && q < 5.78)) {
         const building = station.use();
         const { x, y, span } = view.station;
         building.root.position.set(x, y, 0);
         building.root.scale.setScalar(span);
-        const exit = step(5.28, 5.56, q) - step(5.56, 5.91, q);
+        const exit = step(5.345, 5.55, q) - step(5.56, 5.78, q);
         building.update(frame, step(3.29, 3.856, q) - step(4.209, 4.75, q) + exit * 0.79, minutesAt(q));
         figures.add(building.root);
       }
-      if (q > 4.28 && q < 5.662) {
+      if (q > 4.28 && q < 5.464) {
         const bones = fossil.use();
         const { x, y, span } = view.fossil;
         bones.root.position.set(x, y, 0);
         bones.root.scale.setScalar(span);
-        bones.update(frame, step(4.28, 4.827, q) - step(5.182, 5.662, q), step(4.265, 5.68, q));
+        bones.update(frame, step(4.28, 4.827, q) - step(5.154, 5.464, q), step(4.265, 5.68, q));
         figures.add(bones.root);
       }
       if (figures.children.length) renderer.render(figures, cameraB);

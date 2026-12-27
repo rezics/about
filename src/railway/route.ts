@@ -37,7 +37,9 @@ export function chartView(q: number, width: number, height: number) {
   const ascent = step(5.12, 5.51, q) - step(5.51, 6.01, q);
   const at = (cross: number, platform: number, shore: number, observatory: number) =>
     mix(mix(mix(cross, platform, arrive), shore, visit), observatory, depart);
-  const sx = portrait ? at(0.32, 0.44, 0.598, 0.5) : at(0.298, 0.326, 0.689, 0.675);
+  // On the return, hold the platform in the east as we pull up. This leaves
+  // the west of the chart free for the observatory's incoming caption.
+  const sx = portrait ? at(0.32, 0.44, 0.598, 0.5) : at(0.298, 0.326 + ascent * 0.348, 0.689, 0.675);
   const sy = portrait ? at(0.773, 0.799, 0.8, 0.631) : at(0.691, 0.716, 0.754, 0.484);
   const x = mix(mix(0.464, sx, approach), portrait ? 0.5 : 0.68, end) * width;
   const y = mix(mix(0.547, sy, approach), portrait ? 0.6 : 0.472, end) * height;

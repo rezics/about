@@ -48,7 +48,10 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
             </p>
             {i===2 && <figure class="saved-line">
               <blockquote cite={copy.reader.source}>{copy.reader.passage}</blockquote>
-              <figcaption>{copy.reader.chapter}</figcaption>
+              <figcaption>
+                <a href={copy.reader.source} hreflang="ja" aria-label={copy.reader.chapterLink}>{copy.reader.chapter}<Arrow/></a>
+                <span>{copy.reader.translation}</span>
+              </figcaption>
             </figure>}
             {id==='realms' && <fieldset class="writing-choice">
               <legend>{copy.realms.prompt}</legend>
@@ -98,7 +101,7 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
           <span>{copy.calm}</span><span class="short-label">{copy.calmShort}</span>
         </button>
       </div>
-      <span class="now-reading" aria-hidden="true">{copy.labels[0]}</span>
+      <span class="now-reading" aria-hidden="true"><b></b> / {scenes.length}</span>
       <nav class="track" aria-label={torii.chapters}>
         {scenes.map(({id},i) => <a href={'#'+id} aria-label={copy.labels[i]}><span></span></a>)}
       </nav>

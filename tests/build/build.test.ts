@@ -50,7 +50,14 @@ describe.skipIf(!built)('build output', () => {
     expect(p.html, 'font slices were written by scripts/postbuild.mjs').not.toContain('name="rezics:fonts"');
     expect(p.html).toContain('"REZICS Sans"');
     expect(p.html).toContain('"REZICS Serif"');
-    expect(p.html, 'the serif that sets the h1 is preloaded').toMatch(new RegExp(`<link rel="preload" href="/${p.locale}/fonts/rezics-serif-`));
+    if (route === '/en/') {
+      const early = p.html.match(/<link rel="preload"[^>]+as="font"[^>]*>/g)?.join('') ?? '';
+      expect(early).toContain('cormorant-garamond-latin-500-normal.woff2');
+      expect(early).toContain('cormorant-garamond-latin-500-italic.woff2');
+      expect(early).not.toContain('/en/fonts/rezics-');
+    } else {
+      expect(p.html, 'the serif that sets the h1 is preloaded').toMatch(new RegExp(`<link rel="preload" href="/${p.locale}/fonts/rezics-serif-`));
+    }
     expect(p.html).toMatch(/<a class="skip-link" href="#main">/);
   });
 

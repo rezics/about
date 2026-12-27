@@ -200,8 +200,14 @@ test('the English railway reaches every stop by scroll and returns from the prin
   for (const [n, stop] of stops.entries()) {
     await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
     await expect(current).toHaveAttribute('href', '#' + stop);
+    await expect(page.locator('.now-reading')).toHaveText(String(n + 1).padStart(2, '0') + ' / 10');
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
     for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
+    if (stop === 'reader') {
+      const original = page.getByRole('link', { name: 'Chapter IX in Japanese' });
+      await expect(original).toBeInViewport();
+      await expect(original).toHaveAttribute('href', (await page.locator('#reader blockquote').getAttribute('cite'))!);
+    }
     if (stop === 'atlas') await expect(page.locator('.wing-map .stellar-name')).toHaveCount(3);
     if (stop === 'station') {
       const minute = page.locator('#station [data-minute]');
