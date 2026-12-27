@@ -1,8 +1,17 @@
 import {
-  BufferAttribute, BufferGeometry, Group, Mesh, Points, ShaderMaterial, Triangle, Vector3,
+  AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
+  Group,
+  Mesh,
+  Points,
+  ShaderMaterial,
+  Triangle,
+  Vector3,
   type Scene,
 } from 'three';
-import type { Frame, GatePart, Sculpture } from '../types';
+import type { TypeUniforms } from '../characters';
+import type { GatePart, Sculpture } from '../types';
 import { coreVertex, coreFragment, sparkVertex, sparkFragment } from './shaders';
 
 const count = 98_304;
@@ -16,14 +25,14 @@ function sampleSurface(model: GatePart[]) {
   const direction = new Vector3();
   const sample = new Vector3();
   let seed = 349;
-  const random = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296);
+  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
 
   function walk(areaPerPoint = Infinity) {
     let area = 0;
     let i = 0;
     for (const { geometry, finish } of model) {
       // Leave the thin gilding, paper and dark trim legible beneath the sparks.
-      const coverage = finish === 'red' ? 1 : finish === 'black' ? .52 : .19;
+      const coverage = finish === 'red' ? 1 : finish === 'black' ? 0.52 : 0.19;
       const position = geometry.getAttribute('position');
       const normal = geometry.getAttribute('normal');
       const index = geometry.index;
@@ -36,19 +45,27 @@ function sampleSurface(model: GatePart[]) {
         triangle.b.fromBufferAttribute(position, b);
         triangle.c.fromBufferAttribute(position, c);
         area += triangle.getArea();
-        while (area > (i + .5) * areaPerPoint) {
+        while (area > (i + 0.5) * areaPerPoint) {
           const r = Math.sqrt(random());
           const u = 1 - r;
           const v = r * random();
           const w = r - v;
           // A golden-ratio stride, coprime to the count, spreads every draw range over the model.
           const k = (i * 60755) % count;
-          sample.copy(triangle.a).multiplyScalar(u)
-            .addScaledVector(triangle.b, v).addScaledVector(triangle.c, w).toArray(points, k * 3);
-          direction.fromBufferAttribute(normal, a).multiplyScalar(u)
+          sample
+            .copy(triangle.a)
+            .multiplyScalar(u)
+            .addScaledVector(triangle.b, v)
+            .addScaledVector(triangle.c, w)
+            .toArray(points, k * 3);
+          direction
+            .fromBufferAttribute(normal, a)
+            .multiplyScalar(u)
             .addScaledVector(sample.fromBufferAttribute(normal, b), v)
             .addScaledVector(sample.fromBufferAttribute(normal, c), w)
-            .normalize().multiplyScalar(32767).toArray(surface, k * 4);
+            .normalize()
+            .multiplyScalar(32767)
+            .toArray(surface, k * 4);
           surface[k * 4 + 3] = coverage * 32767;
           seeds[k * 2] = 65535 * random();
           seeds[k * 2 + 1] = 65535 * random();
@@ -67,44 +84,39 @@ function sampleSurface(model: GatePart[]) {
   return geometry;
 }
 
-export function createParticles(scene: Scene, model: GatePart[]): Sculpture {
+export function createParticles(scene: Scene, model: GatePart[], uniforms: TypeUniforms, compact: boolean): Sculpture {
   const root = new Group();
   const core = new Group();
-  const uniforms = {
-    clock: { value: 0 }, scroll: { value: 0 }, night: { value: 0 },
-    pixels: { value: 1 },
-  };
-  const surface = (metal: number) => new ShaderMaterial({
-    vertexShader: coreVertex, fragmentShader: coreFragment,
-    uniforms: { ...uniforms, metal: { value: metal } },
-  });
+  const surface = (metal: number) =>
+    new ShaderMaterial({
+      vertexShader: coreVertex,
+      fragmentShader: coreFragment,
+      uniforms: { ...uniforms, metal: { value: metal } },
+    });
   const surfaces = { red: surface(0), black: surface(1), gold: surface(2), paper: surface(3) };
   for (const { name, geometry, finish } of model) {
     core.add(new Mesh(geometry, name.startsWith('shide-') ? surfaces.paper : surfaces[finish]));
   }
-  const grains = new Points(sampleSurface(model), new ShaderMaterial({
-    vertexShader: sparkVertex, fragmentShader: sparkFragment,
-    transparent: true, depthWrite: false, uniforms,
-  }));
+  const grains = new Points(
+    sampleSurface(model),
+    new ShaderMaterial({
+      vertexShader: sparkVertex,
+      fragmentShader: sparkFragment,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+      uniforms,
+    }),
+  );
   grains.frustumCulled = false;
-  // Water ripples blur fine sparks. Sample fewer of them in the reflection.
-  let budget = count;
-  let scale = 1;
-  grains.onBeforeRender = renderer => {
-    const target = renderer.getRenderTarget();
-    uniforms.pixels.value = (target?.height ?? renderer.domElement.height) * scale;
-    grains.geometry.setDrawRange(0, Math.floor(target ? budget * .24 : budget));
-  };
+  grains.renderOrder = -4;
   root.add(core, grains);
   scene.add(root);
   return {
-    update({ time, progress, light, width, quality, reduced }: Frame) {
-      root.visible = progress < .32;
-      uniforms.clock.value = reduced ? 0 : time;
-      uniforms.scroll.value = progress;
-      uniforms.night.value = light === 'night' ? 1 : light === 'dusk' ? .46 : 0;
-      budget = count * Math.min(1, width / 760) * quality * (.2 + .8 * quality);
-      scale = 1 + .26 * (1 - quality);
+    update({ progress, width, quality }) {
+      root.visible = progress < 0.265;
+      const budget = count * Math.min(1, width / 960) * quality;
+      grains.geometry.setDrawRange(0, Math.floor(budget * (compact ? 0.59 : 1)));
     },
     dispose() {
       root.removeFromParent();

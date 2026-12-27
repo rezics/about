@@ -1,97 +1,145 @@
 ---
-import PageLayout from '../kit/layouts/PageLayout.astro';
-import { kindById, kindHref, productHref, site } from '../kit/content';
-import { locale } from '../kit/locale';
+import BaseLayout from '../kit/layouts/BaseLayout.astro';
+import { kindById, kindHref, site } from '../kit/content';
+import { localized } from '../kit/locale';
 import { torii } from '../content/torii';
-import { prints } from '../torii/mosaic';
+import Arrow from '../torii/Arrow.astro';
+import Colophon from '../torii/Colophon.astro';
+import { bands, guideHref } from '../torii/mosaic';
 import '../torii/home.css';
+
+const {path: endpoint, ...body} = torii.query;
+const request = JSON.stringify(body,null,2).replace(/\[\s+"ja"\s+\]/,'["ja"]');
+const chapters = [
+  { id:'threshold', label:torii.title.join(' '), name:'gate' },
+  { id:'library', label:kindById('books').name, name:'book' },
+  { id:'observatory', label:torii.star, name:'star' },
+];
+const crops = [
+  ['tall','(aspect-ratio < 2/3)'], ['square','(2/3 <= aspect-ratio < 27/25)'],
+  ['classic','(27/25 <= aspect-ratio < 7/5)'], ['wide','(7/5 <= aspect-ratio < 2/1)'],
+  ['panorama','(aspect-ratio >= 2/1)'],
+] as const;
+const poster = (name: string, crop: string) => '/images/home/stills/' + name + '-' + crop + '.webp';
+const directory = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: torii.index,
+  itemListElement: bands.flat().map(({ title, description, href }, i) => ({
+    '@type': 'ListItem', position: i+1, name: title, description,
+    url: new URL(href.startsWith('/') ? localized(href) : href, site.url).href,
+  })),
+};
 ---
-<PageLayout meta={site.meta} home action={false}>
-  <div class="voyage" data-voyage data-light="dawn" data-material="lacquer">
+<BaseLayout description={torii.description}>
+  <Fragment slot="head">
+    <meta property="og:image:alt" content={torii.title.join(' ')} />
+    <meta name="twitter:image:alt" content={torii.title.join(' ')} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(directory)} />
+    {crops.map(([crop,media]) => <link rel="preload" as="image" type="image/webp" media={media} href={poster('gate',crop)} fetchpriority="high" />)}
+    {['normal','italic'].map(style => <link rel="preload" as="font" type="font/woff2" crossorigin href={'/fonts/cormorant-garamond-latin-500-' + style + '.woff2'} />)}
+  </Fragment>
+  <div class="voyage" data-voyage>
+    <script is:inline>
+      // Reserve the exact scroll range before first paint, even on a deep link.
+      {
+        const choice = new URLSearchParams(location.search).get('motion');
+        const play = choice === 'on' || (choice !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+        document.currentScript.parentElement.toggleAttribute('data-live', play);
+      }
+    </script>
     <div class="vista">
-      <div class="scene" role="img" aria-label={torii.alt}>
+      <div class="sr-only" role="img" aria-label={torii.alt}></div>
+      <div class="scene">
         <canvas aria-hidden="true"></canvas>
       </div>
-
-      <div class="prologue">
-        <h1><span>{torii.title[0]}</span>{/^(zh|ja)/.test(locale) ? '' : ' '}<span>{torii.title[1]}</span></h1>
-        <p>{torii.lead}</p>
-        <a href={productHref} class="journey-link">
-          {site.nav.action}
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M5 19 19 5M5 5h14v14" />
-          </svg>
-        </a>
-      </div>
-
+      {chapters.map(({ id, name }, i) => (
+        <section class={'chapter chapter-' + name} id={id} aria-labelledby={id + '-title'}>
+          <picture aria-hidden="true" class="plate">
+            {crops.map(([crop,media]) => <source media={media} srcset={poster(name,crop)} />)}
+            <img src={poster(name,'wide')} alt="" width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+          </picture>
+          <div class="chapter-text">
+            {i === 0 && <>
+              <h1 id="threshold-title" lang="en"><span>{torii.title[0]}</span>{' '}<em>{torii.title[1]}</em></h1>
+              <p>{torii.lead}</p>
+              <a class="journey-link" href="#library">{torii.enter}<Arrow direction="down" /></a>
+            </>}
+            {i === 1 && <>
+              <p class="rubric"><a href={kindHref('books')}>{chapters[1]!.label}</a><span>{torii.author}</span></p>
+              <h2 id="library-title">{torii.work}</h2>
+              <p>{torii.edition}</p>
+              <ul role="list" class="editions">
+                {torii.readings.map(({ label, line, href }) => (
+                  <li>
+                    <a href={href} hreflang="ja">
+                      <span>{label}</span>
+                      <span lang="ja" class="serif">{line.slice(0,6)}<mark>{line[6]}</mark>{line.slice(7)}</span>
+                      <Arrow />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a href={kindHref('books')} class="journey-link">{torii.library}<Arrow /></a>
+            </>}
+            {i === 2 && <>
+              <p class="rubric"><a href={guideHref('wiki')}>{torii.products.wiki[0]}</a><span>{torii.cygnus}</span></p>
+              <h2 id="observatory-title" lang="la">{torii.star}</h2>
+              <p>{torii.fiction}</p>
+              <p>{torii.sky}</p>
+              <div class="citations">
+                <a class="journey-link" href={torii.readings[1].href} hreflang="ja">{torii.chapter}<Arrow /></a>
+                <a class="journey-link" href="https://science.nasa.gov/image-article/apod-2022-february-24-beautiful-albireo-ab/" hreflang="en">{torii.photo}<Arrow /></a>
+              </div>
+            </>}
+          </div>
+          {i === 0 && <div class="static-tools">
+            <a href="#products" class="toward">{torii.more}<Arrow direction="down" /></a>
+            <button class="enable-motion" type="button">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5.8 3.3 17 10 5.8 16.7Z" /></svg>
+              {torii.enable}
+            </button>
+          </div>}
+        </section>
+      ))}
       <div class="instruments">
-        <a class="toward" href="#products" aria-label={`${torii.scroll} · ${torii.browse}`}>
-          <svg viewBox="0 0 18 28" width="18" height="28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-            <path d="M9 1v24M1.5 17.5 9 25l7.5-7.5" />
-          </svg>
-          <span class="scroll-label">{torii.scroll}</span>
-          <span class="index-label">{torii.browse}</span>
-        </a>
-        <div class="treatments">
-          <label class="treatment sky-picker">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.45" aria-hidden="true">
-              <path d="M1 16h22M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 8l2 2M21 8l-2 2" />
-            </svg>
-            <select data-light-select aria-label={torii.light}>
-              {Object.entries(torii.lights).map(([key, name]) => <option value={key}>{name}</option>)}
-            </select>
-          </label>
-          <label class="treatment surface-picker">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5" />
-            </svg>
-            <select data-material-select aria-label={torii.finish}>
-              {Object.entries(torii.finishes).map(([key, name]) => <option value={key}>{name}</option>)}
-            </select>
-          </label>
-          <button class="stillness" type="button" aria-label={torii.pause} data-pause={torii.pause} data-play={torii.play}>
+        <div class="reader-controls">
+          <button class="stillness" type="button" aria-label={torii.pause} title={torii.pause} data-pause={torii.pause} data-play={torii.play}>
             <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path class="pause-lines" d="M5 4h3v12H5zm7 0h3v12h-3z" />
               <path class="play-mark" d="M5.8 3.3 17 10 5.8 16.7Z" />
             </svg>
           </button>
+          <nav class="track" aria-label={torii.index}>
+            {chapters.map(({ id, label }) => <a href={'#' + id} title={label} aria-label={label}><span></span></a>)}
+          </nav>
+          <button type="button" class="disable-motion" aria-label={torii.disable} title={torii.disable}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 4h20v16H2zM2 17l7-7 6 6 3-3 4 4" /><circle cx="16" cy="9" r="1.5" />
+            </svg>
+          </button>
         </div>
+        <a class="toward" href="#products">{torii.more}<Arrow direction="down" /></a>
       </div>
-
-      <nav class="atlas" aria-label={torii.index}>
-        {prints.map(({ id, size, wide, tall, color, ink }) => {
-          const k = kindById(id);
-          return (
-            <a class="print" data-print={id} href={kindHref(id)} aria-describedby={`summary-${id}`} style={{
-              '--x': wide[0] + 1, '--y': wide[1] + 1, '--w': wide[2], '--h': wide[3],
-              '--px': tall[0] + 1, '--py': tall[1] + 1, '--pw': tall[2], '--ph': tall[3],
-              '--paper': color, '--ink': ink,
-            }}>
-              <img class="print-art" width={size[0]} height={size[1]} src={`/images/home/prints/${id}.svg`} alt="" decoding="async" fetchpriority="low" />
-              {id === 'anime' && <img class="print-art glider" width="480" height="274" src="/images/home/prints/plane.svg" alt="" decoding="async" fetchpriority="low" />}
-              <span class="print-copy">
-                <span class="print-name serif">{k.name}</span>
-                <span class="print-line" id={`summary-${id}`}>{id === 'anime' ? torii.hints.anime : k.summary}</span>
-                {id !== 'books' && <span class="print-hint">{torii.hints[id]}</span>}
-              </span>
-              <svg class="print-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-                <path d="M4 20 20 4M4 4h16v16" />
-              </svg>
-            </a>
-          );
-        })}
-        <a class="return" href="#main">
-          <svg viewBox="0 0 18 26" width="16" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M9 25V2M1.5 9.5 9 2l7.5 7.5" />
-          </svg>
-          {torii.top}
-        </a>
-      </nav>
     </div>
-    <div id="products" aria-hidden="true"></div>
   </div>
-</PageLayout>
-
+  <nav class="mural" id="products" aria-label={torii.index} tabindex="-1">
+    {bands.map((band, i) => (
+      <div class="band" data-band={i}>
+        {band.map(({ id, color, ink, title, description, href, src }) =>
+          <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}
+            style={{'--paper':color,'--ink':ink}}>
+            <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={i < 2 ? 'eager' : 'lazy'} />
+            {id === 'developers' && <pre class="request-example" dir="ltr"><code><b>{endpoint}</b>{'\n' + request}</code></pre>}
+            <div class="print-copy"><span class="print-name">{title}</span><span class="print-line">{description}</span></div>
+            <Arrow />
+          </a>
+        )}
+      </div>
+    ))}
+  </nav>
+  <Colophon slot="footer" />
+</BaseLayout>
 <script>
   import { onPage } from '../engine';
   import { mountVoyage } from '../torii/home';

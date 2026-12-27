@@ -17,7 +17,7 @@ export function start(setup?: () => void) {
   document.addEventListener('astro:before-swap', (event) => {
     cleanup();
     // The router restores scroll before after-swap. Measure the incoming
-    // page with its JS layout already in place, including the sticky lake.
+    // page with its JS layout already in place, including the sticky homepage.
     syncFlags(event.newDocument.documentElement);
   });
   document.addEventListener('astro:page-load', () => {

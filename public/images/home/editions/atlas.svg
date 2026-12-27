@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" preserveAspectRatio="none">
+  <defs>
+    <path id="atlas-shore" d="M-80-80H427C380-7 423 42 393 92 374 124 335 130 339 177 347 233 302 212 310 261 322 308 238 320 259 391 270 423 302 411 308 447 316 472 333 478 362 483 410 488 387 542 447 584 471 600 497 574 544 602 574 619 555 642 601 652 648 664 657 691 676 736 696 793 748 792 753 865 765 947 696 953 710 1040H-80ZM492-80C494 45 586 33 535 111 461 225 584 212 578 274 574 330 603 325 611 349 637 438 659 411 711 465 753 505 816 458 859 507 887 536 940 491 1030 571V-80Z"/>
+    <path id="atlas-route" d="M-28 366.5 0 356C62 333 82 368 95 416 114 489 138 507 186 483L705 223Q734 209 742 196M790 88C803 59 797 23 846-32"/>
+    <g id="atlas-stop">
+      <circle r="29" fill="#fff3cb"/>
+      <circle r="22" fill="none" stroke="#0e3345" stroke-width="8"/>
+      <circle r="10" fill="#e7381d"/>
+    </g>
+    <path id="atlas-star" d="M0-18 3-3 16 0 3 3 0 18-3 3-16 0-3-3Z"/>
+    <path id="atlas-isles" d="M449 483C437 466 472 453 489 437 510 419 530 419 542 397 552 382 581 395 574 423 570 440 583 454 576 464 565 480 539 460 516 476 489 495 461 504 449 483ZM497 523C504 502 522 497 531 508 543 526 489 552 497 523ZM551 487Q565 490 550 503 537 504 551 487ZM830 827C840 801 881 801 890 779 897 761 938 736 947 766 958 809 893 803 913 838 928 864 900 863 890 849 866 836 818 866 830 827ZM962 882Q946 844 967 833L974 867ZM929 905C953 896 955 945 925 928 917 923 921 900 929 905Z"/>
+    <g id="atlas-car">
+      <path fill="#09142d" d="M0-21 6-27H90L96-21V21L90 27H6L0 21Z"/>
+      <path fill="#284368" d="M5-10 14-16H84L91-10V10L84 16H14L5 10Z"/>
+      <path stroke="#ffe18c" stroke-width="6" stroke-dasharray="8 4" d="M10-22H90M10 22H90"/>
+      <path fill="#517998" d="M13-8H84V-4H13Z"/>
+      <path fill="#132846" d="M24 0H74V6H24Z"/>
+    </g>
+    <path id="atlas-portal" d="M-7-24H4V-16H10V16H4V24H-7Z" stroke="#fff3cb" stroke-width="3" fill="#0e3345"/>
+    <path id="atlas-branch" d="M191 478C244 591 326 498 351 554Q360 580 386 594M666 245C717 300 696 347 771 353 838 358 830 285 901 295 962 303 949 355 996 380"/>
+    <pattern id="atlas-grid" width="130" height="130" patternUnits="userSpaceOnUse" patternTransform="translate(780 647) rotate(15)">
+      <path d="M0 130V0H130" stroke="#194f52" stroke-width="2" fill="none"/>
+    </pattern>
+    <g id="atlas-village" fill="#14524c">
+      <path d="M0-32H35V-25H0ZM36-18H47V-9H36ZM5-14H21V-8H5ZM51-43H66V-30H51ZM68-26H76V-15H68ZM-7-16H1V-7H-7Z"/>
+      <path d="M10-45H24V-39H10ZM27-53H36V-39H27ZM40-38H47V-24H40ZM53-22H61V-4H53ZM66-5H79V5H66ZM12-50H17V-64H12Z" fill="#548468"/>
+    </g>
+    <g id="atlas-pines" fill="#195e52">
+      <path d="M0-17 7-6H3L9 4H2V10H-2V4H-9L-3-6H-7ZM20-30 26-18H23L28-10H22V-4H18V-10H12L17-18H14ZM40-14 46-5H43L48 4H42V10H38V4H32L37-5H34Z"/>
+    </g>
+  </defs>
+  <!-- River of stars -->
+  <path fill="#12424b" d="M0 0H960V960H0Z"/>
+  <g stroke-linejoin="round" fill="#bbd5ad">
+    <use href="#atlas-shore" stroke="#24656a" stroke-width="68"/>
+    <use href="#atlas-shore" stroke="#12424b" stroke-width="65"/>
+    <use href="#atlas-shore" stroke="#41867f" stroke-width="40"/>
+    <use href="#atlas-shore" stroke="#12424b" stroke-width="36"/>
+    <use href="#atlas-shore" stroke="#ffeabb" stroke-width="12"/>
+    <use href="#atlas-shore" stroke="#1c594c" stroke-width="3"/>
+  </g>
+  <!-- Western caldera -->
+  <g fill="none" stroke="#337565" stroke-width="1.75">
+    <path d="M-20 462C48 400 120 479 188 397 210 371 194 356 232 324 307 260 256 257 303 212 346 171 275 165 362 97 413 56 361 32 382-20"/>
+    <path d="M-20 437C50 375 110 459 166 387 209 332 169 353 220 306 292 239 253 234 287 205 328 170 267 158 352 88 397 51 344 24 365-20"/>
+    <path fill="#9ec693" stroke-width="3.4" d="M-20 413C44 356 109 418 151 337 178 284 254 307 263 168 268 93 375 99 340-20H-20Z"/>
+    <path d="M-20 395C48 336 101 408 135 333 166 265 237 298 248 161 253 97 360 69 323-20"/>
+    <path d="M-20 376C39 310 87 388 120 324 167 234 202 293 232 157 250 73 334 78 305-20"/>
+    <path fill="#78ac7f" stroke-width="3" d="M-20 355C60 295 78 366 115 304 156 231 203 283 217 143 222 82 317 77 290-20H-20Z"/>
+    <path d="M-20 333C28 291 63 338 104 289 160 222 188 270 203 144 212 71 293 69 271-20"/>
+    <path d="M-20 306C27 269 56 330 94 276 136 217 173 260 188 142 197 67 276 54 252-20"/>
+    <path fill="#528f72" stroke-width="3" d="M-20 280C2 252 51 311 83 263 117 213 158 247 174 138 187 58 258 48 234-20H-20Z"/>
+    <g stroke="#add29b">
+      <path d="M-20 250C24 238 47 290 73 251 102 207 143 218 159 137 178 48 241 39 214-20"/>
+      <path d="M-20 231C43 232 33 286 72 227 92 197 128 213 144 135 162 46 216 35 191-20"/>
+      <path fill="#327565" stroke="#195c53" stroke-width="3" d="M-20 209C30 207 28 254 64 212 110 157 115 198 130 113 142 43 199 29 165-20H-20Z"/>
+      <path d="M-20 189C26 184 34 220 63 189 115 133 94 181 116 103 135 36 174 40 135-20"/>
+      <path d="M-20 169C16 157 39 199 54 174 67 153 84 152 91 126 105 72 121 51 124 40 132 13 98 4 92-20"/>
+      <path d="M-20 148C30 128 50 197 76 124 110 26 120 64 55-20"/>
+      <path d="M-20 127C48 92 40 205 80 69 90 35 45 12-20-5"/>
+    </g>
+  </g>
+  <path fill="#12424b" stroke="#ffebae" stroke-width="3" d="M9 86C42 64 22 39 51 46 75 52 61 74 58 98 54 128 37 93 23 100 9 106-2 95 9 86Z"/>
+  <!-- Eastern pass -->
+  <g fill="none" stroke="#337565" stroke-width="1.75">
+    <path d="M544-20C538 8 574 28 576 68 580 129 484 134 575 217 610 249 583 293 612 316 651 346 625 379 674 416 693 427 728 473 757 472 826 454 862 503 918 491 952 484 963 507 980 512"/>
+    <path d="M560-20C552 9 590 30 591 69 593 129 506 141 589 209 628 241 592 266 628 307 652 338 634 381 680 409 720 436 748 468 803 456 865 441 877 497 980 481"/>
+    <path fill="#9ec693" stroke-width="3.4" d="M980 449C908 461 882 421 840 437 735 471 643 380 645 307 647 211 531 175 601 108 658 55 552 27 581-20H980Z"/>
+    <path d="M980 430C919 436 884 395 833 417 771 445 662 395 664 293 666 196 560 178 620 105 677 35 594 24 601-20"/>
+    <path d="M980 408C919 405 884 381 832 401 755 431 674 366 681 303 689 216 582 191 639 102 680 36 612 5 626-20"/>
+    <path d="M980 387C923 370 898 363 831 383 781 398 690 371 699 302 714 189 601 190 656 99 692 39 639 20 645-20"/>
+    <path fill="#78ac7f" stroke-width="3.4" d="M980 368C905 334 857 367 806 361 762 357 707 336 717 286 744 161 626 197 672 95 713 2 669 11 666-20H980Z"/>
+    <path d="M980 344C911 305 864 359 807 340 665 293 791 265 716 185 647 112 710 99 707 39 705 0 693-5 687-20"/>
+    <path d="M980 322C903 278 862 353 793 311 718 266 806 263 734 178 677 111 732 73 722 37 711-2 704-5 709-20"/>
+    <path fill="#528f72" stroke-width="3.4" d="M980 296C913 272 867 319 819 301 736 270 823 258 751 171 690 97 750 71 736 35 724 5 732-5 730-20H980Z"/>
+    <g stroke="#add29b">
+      <path d="M980 278C926 253 852 310 811 272 784 247 845 255 767 158 698 72 778 73 748-20"/>
+      <path d="M980 257C936 239 834 301 825 246 804 114 724 171 765 52 775 26 767 4 769-20"/>
+      <path fill="#327565" stroke="#195c53" stroke-width="3.4" d="M980 226C930 198 843 291 839 215 835 153 752 136 779 67 792 33 790 0 790-20H980Z"/>
+      <path d="M980 202C927 173 863 263 855 212 843 135 783 133 797 72 805 35 814 11 809-20"/>
+      <path d="M980 179C933 158 889 241 867 197 852 166 827 151 817 108 811 82 825 26 844-20"/>
+      <path stroke="#225f53" d="M980 151C942 139 885 209 870 176 842 117 813 115 865-20M980 127C944 116 893 192 868 139 853 96 867 45 890-20"/>
+    </g>
+  </g>
+  <!-- Foothills -->
+  <g fill="none" stroke="#659777" stroke-width="2">
+    <path d="M-20 636C64 612 24 586 103 576 152 570 92 493 159 518 208 539 181 587 229 585 271 583 225 506 257 488 285 473 293 492 307 508 330 532 365 489 381 562 400 641 512 611 550 641 594 674 615 701 638 739 683 813 745 805 731 884 725 923 670 944 690 991"/>
+    <path stroke="#81a783" d="M-20 651C52 633 74 590 114 595 185 602 108 518 151 540 204 566 170 625 230 607 285 590 233 481 278 507 306 522 315 549 349 542 375 537 345 615 418 626 542 646 531 652 613 740 650 781 726 843 693 895 662 945 648 936 647 985"/>
+    <path stroke="#93b998" d="M-20 676C123 583 226 665 266 595 297 538 258 498 299 553 325 591 363 644 412 649 542 663 530 707 574 768 637 855 713 861 599 973"/>
+    <path stroke="#93b998" d="M-20 703C115 613 243 719 279 617 294 568 311 628 359 660 402 688 480 647 544 780 598 893 635 816 568 973"/>
+    <path stroke="#a4c6a4" d="M-20 726C110 670 241 735 273 673 314 600 325 690 373 690 497 690 463 732 516 783 592 855 612 874 536 973"/>
+  </g>
+  <path fill="url(#atlas-grid)" opacity=".22" d="M0 0H960V960H0Z"/>
+  <!-- Settlements and footpaths -->
+  <use href="#atlas-village" transform="translate(13 487) rotate(-12)"/>
+  <use href="#atlas-village" transform="translate(217 482) rotate(73) scale(.45)"/>
+  <use href="#atlas-village" transform="translate(595 188) rotate(-24) scale(.72)"/>
+  <use href="#atlas-village" transform="translate(767 403) rotate(4) scale(.7)"/>
+  <use href="#atlas-pines" transform="translate(81 252) scale(.88)"/>
+  <use href="#atlas-pines" transform="translate(252 116) scale(.66)"/>
+  <use href="#atlas-pines" transform="translate(131 387) scale(.54)"/>
+  <use href="#atlas-pines" transform="translate(26 399) scale(.71)"/>
+  <use href="#atlas-pines" transform="translate(20 531) scale(.69)"/>
+  <use href="#atlas-pines" transform="translate(216 374) scale(.66)"/>
+  <use href="#atlas-pines" transform="translate(661 137) scale(.8)"/>
+  <use href="#atlas-pines" transform="translate(845 430) scale(.63)"/>
+  <use href="#atlas-pines" transform="translate(895 352) scale(.73)"/>
+  <use href="#atlas-pines" transform="translate(911 399) scale(.58)"/>
+  <use href="#atlas-pines" transform="translate(106 578) scale(.76)"/>
+  <use href="#atlas-pines" transform="translate(401 645) scale(.86)"/>
+  <g stroke="#fff5c8" stroke-width="5" fill="none">
+    <path d="M-20 490C19 466 46 510 81 491 113 472 77 430 156 447 214 460 207 403 176 360 138 307 213 312 209 243 203 163 164 175 235 88 249 70 237 40 259-20M156 447 198 534 218 563 262 564 311 547 365 575M618-20C613 76 670 29 652 106 632 192 553 148 613 208L668 243M780 353 812 366 827 404C861 349 924 395 980 361"/>
+    <path d="M126 440 143 481 85 535M-20 576 100 526 128 514 160 565 208 593 269 572 315 605 386 594M588 176 625 160 659 215 695 199"/>
+  </g>
+  <path fill="none" stroke="#fff5c8" stroke-width="3" stroke-dasharray="6 8" d="M212 206C128 214 195 159 105 142 77 137 66 88 48 94M134 448C150 370 16 329 13 284M605 167C641 199 724 136 727 91 730 49 784 25 766-20M856 374C889 312 850 230 919 222 949 219 915 163 980 155"/>
+  <!-- Islands below the high bridge -->
+  <use href="#atlas-isles" stroke="#286d70" fill="none" stroke-width="25"/>
+  <use href="#atlas-isles" stroke="#12424b" fill="none" stroke-width="21"/>
+  <use href="#atlas-isles" fill="#a3c986" stroke="#ffefb7" stroke-width="5"/>
+  <path fill="#629678" stroke="#336960" stroke-width="2" d="M465 485C443 470 531 441 544 412 566 385 570 421 559 439 541 467 513 446 503 467 493 487 477 486 465 485ZM843 829C851 810 885 821 905 780 927 751 951 774 914 795 894 807 902 818 887 824 868 834 863 825 843 829Z"/>
+  <path fill="none" stroke="#336960" stroke-width="2" d="M522 442Q550 427 554 411 559 438 522 442ZM464 474Q490 452 497 464 492 479 464 474Z"/>
+  <!-- Navigation by starlight -->
+  <path d="M465 33 452 98 425 157 391 207M387 122 425 157 470 202M571 577 606 539 625 478 702 510 691 565 606 539M804 798 838 744 918 692 897 591" stroke="#71a9a0" stroke-width="1.4" fill="none"/>
+  <g fill="#ffdf85">
+    <use href="#atlas-star" transform="translate(465 33) scale(.77)"/>
+    <use href="#atlas-star" transform="translate(452 98) scale(.5)"/>
+    <use href="#atlas-star" transform="translate(425 157) scale(1.3)"/>
+    <use href="#atlas-star" transform="translate(470 202) scale(.47)"/>
+    <use href="#atlas-star" transform="translate(606 539)"/>
+    <use href="#atlas-star" transform="translate(702 510) scale(.56)"/>
+    <use href="#atlas-star" transform="translate(918 692) scale(.74)"/>
+    <use href="#atlas-star" transform="translate(866 888) scale(.87)"/>
+    <use href="#atlas-star" transform="translate(423 438) scale(.67)"/>
+    <path stroke="#ffeebb" stroke-linecap="round" stroke-width="8" d="M391 207h.1M387 122h.1M625 478h.1M691 565h.1M571 577h.1M838 744h.1M804 798h.1M897 591h.1"/>
+    <path stroke="#fff2c6" stroke-linecap="round" stroke-width="4.5" d="M452 58h.1M492 71h.1M440 128h.1M477 120h.1M422 187h.1M359 218h.1M458 152h.1M496 225h.1M444 229h.1M395 282h.1M349 301h.1M371 326h.1M423 464h.1M410 452h.1M452 508h.1M482 550h.1M519 555h.1M536 539h.1M612 506h.1M610 454h.1M656 499h.1M666 508h.1M643 565h.1M664 621h.1M623 604h.1M702 700h.1M765 777h.1M816 757h.1M928 728h.1M955 666h.1M883 702h.1M917 624h.1M872 559h.1M834 553h.1M727 542h.1M791 846h.1M807 901h.1M899 878h.1M851 923h.1M877 921h.1M778 948h.1"/>
+  </g>
+  <!-- Portolan compass -->
+  <g transform="translate(780 647) rotate(15)" fill="none" stroke="#ffdf85">
+    <circle r="86" stroke-width="2.5"/>
+    <circle r="80"/>
+    <circle r="76" stroke-dasharray="1 5" stroke-width="6"/>
+    <circle r="72"/>
+    <path d="M-109 0H109M0-109V109M-45-45 45 45M45-45-45 45"/>
+    <path fill="#ffdf85" d="M-48-48-5-10 48-48 10 5 48 48 5 10-48 48-10-5Z"/>
+    <path d="M0-115 13-13 92 0 13 13 0 115-13 13-92 0-13-13Z" fill="#ffdf85"/>
+    <path d="M0-115 13-13 0 0ZM92 0 13 13 0 0ZM0 115-13 13 0 0ZM-92 0-13-13 0 0Z" fill="#12424b"/>
+    <circle r="7" fill="#d63820"/>
+  </g>
+  <!-- The railway -->
+  <g fill="none" stroke="#fff0c6" stroke-width="28">
+    <use href="#atlas-branch" stroke="#123a43" stroke-width="11"/>
+    <use href="#atlas-branch" stroke-width="6" stroke-dasharray="18 18"/>
+    <path d="M742 196 790 88" stroke-width="18"/>
+    <path d="M742 196 790 88" stroke-dasharray="13 10" stroke="#e7381d" stroke-width="12"/>
+    <use href="#atlas-route"/>
+    <use href="#atlas-route" stroke="#e7381d" stroke-width="15"/>
+  </g>
+  <use href="#atlas-stop" x="186" y="483"/>
+  <use href="#atlas-stop" x="666" y="243"/>
+  <use href="#atlas-stop" transform="translate(386 594) scale(.68)"/>
+  <use href="#atlas-stop" transform="translate(780 353) scale(.64)"/>
+  <use href="#atlas-stop" transform="translate(889 294) scale(.5)"/>
+  <use href="#atlas-portal" transform="translate(742 196) rotate(-66)"/>
+  <use href="#atlas-portal" transform="translate(790 88) rotate(114)"/>
+  <!-- Viaduct -->
+  <g transform="translate(252 450) rotate(-26.565)">
+    <path fill="#092a3b" d="M0-38H390V38H0Z"/>
+    <path fill="#dd4021" stroke="#ffc266" stroke-width="2" d="M0-38H390V-28H0ZM0 28H390V38H0Z"/>
+    <path stroke="#092a3b" stroke-width="6" stroke-dasharray="3 23" d="M0-33H390M0 33H390"/>
+    <path stroke="#fff0c6" stroke-width="34" stroke-dasharray="5 9" d="M3 0H390"/>
+    <path fill="#e7381d" d="M0-9H390V9H0Z"/>
+    <path fill="#ffe79c" opacity=".7" d="M315-6 397-28V28L315 6Z"/>
+    <use href="#atlas-car" x="10"/>
+    <use href="#atlas-car" x="111"/>
+    <path fill="#09142d" d="M212-26H250V-21H322V21H250V26H212Z"/>
+    <path fill="#284368" d="M215-19H249V19H215ZM256-13H316V13H256Z"/>
+    <path fill="#ffbd47" d="M254-20H311V-16H254ZM254 16H311V20H254ZM212-25H248V-21H212ZM212 21H248V25H212Z"/>
+    <path stroke="#09142d" stroke-width="26" stroke-dasharray="4 13" d="M260 0H304"/>
+    <circle cx="291" r="14" fill="#09142d" stroke="#fff1c0" stroke-width="2"/>
+    <circle cx="322" r="7" fill="#fff3cb" stroke="#ffac32" stroke-width="3"/>
+  </g>
+  <path fill="#fffbdf" d="M517 317Q517 312 508 311C504 298 491 305 487 296 474 276 466 260 443 251 404 196 325 242 288 256 244 274 209 263 162 243 212 268 251 327 337 282 419 239 433 299 475 307Q483 317 498 315 513 323 517 317Z"/>
+  <path fill="#70b59f" d="M209 269C294 305 365 185 432 266 372 207 288 332 209 269ZM393 246C448 247 456 300 480 301 444 299 454 252 393 246Z"/>
+  <path fill="none" stroke="#fff3cb" stroke-width="2" d="M215 279Q257 314 323 297M279 249C345 238 384 190 448 248M375 264Q430 262 454 309"/>
+</svg>

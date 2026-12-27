@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="night" cx="83%" cy="52%" r="82%">
+      <stop stop-color="#264781"/><stop offset=".31" stop-color="#142956"/><stop offset=".77" stop-color="#07142f"/><stop offset="1" stop-color="#050f26"/>
+    </radialGradient>
+    <linearGradient id="river" x2="1" y2=".2">
+      <stop stop-color="#eab768"/><stop offset=".19" stop-color="#fff2ce"/><stop offset=".33" stop-color="#86bde8"/><stop offset=".64" stop-color="#354fa9"/><stop offset=".79" stop-color="#85c9ff"/><stop offset=".92" stop-color="#fff9d3"/><stop offset="1" stop-color="#edd784"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fffde8"/><stop offset=".09" stop-color="#ffefae" stop-opacity=".64"/><stop offset=".4" stop-color="#eaa979" stop-opacity=".19"/><stop offset="1" stop-color="#f6be83" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="235" height="197" patternUnits="userSpaceOnUse" fill="#8aace2">
+      <circle cx="152" cy="84" r="1.8"/><circle cx="132" cy="56" r="1"/><circle cx="144" cy="24" r="1"/>
+      <circle cx="163" cy="104" r=".9"/><circle cx="52" cy="44" r="1.2"/><circle cx="25" cy="64" r=".8"/>
+      <circle cx="110" cy="163" r="1.1"/><circle cx="223" cy="121" r="1.4"/><circle cx="196" cy="184" r="1"/>
+      <circle cx="10" cy="146" r="1.7"/><circle cx="47" cy="134" r=".8"/><circle cx="105" cy="84" r=".8"/>
+    </pattern>
+    <path id="current" d="M-18 604C256 421 603 873 839 479Q937 333 1072 342"/>
+    <path id="ebb" d="M-18 516C194 751 522 445 712 532S923 779 1061 662"/>
+    <g id="light">
+      <circle fill="url(#halo)" r="116"/>
+      <path fill="#fffcee" d="M0-85Q1-2 3-2L58 0 3 2Q1 2 0 85Q-1 2-3 2L-58 0-3-2Q-1-2 0-85Z"/>
+      <circle fill="#fffde2" r="4"/>
+    </g>
+    <g id="points" stroke="url(#river)" stroke-linecap="round" fill="none">
+      <use xlink:href="#current" stroke-width="3.3" stroke-dasharray=".1 7"/>
+      <use xlink:href="#current" stroke-width="2.3" stroke-dasharray=".1 4" transform="translate(0 5)"/>
+      <use xlink:href="#current" stroke-width="1.8" stroke-dasharray=".1 6" transform="translate(0 10)"/>
+      <use xlink:href="#current" stroke-width="1" stroke-dasharray=".1 5" transform="translate(0 15)"/>
+    </g>
+    <g id="type" font-family="monospace" font-size="15" fill="url(#river)">
+      <text><textPath xlink:href="#current" textLength="1190">1011 0100 0011 0111    /v1/subjects:search   { "languages": ["ja"], "limit": 5 }      1.61803    1101  0001</textPath></text>
+      <text dy="17"><textPath xlink:href="#current" textLength="1190">00110 10110 0100110     float y = sin(x * 0.62 + t)   + 0.25 * cos(x + t);    110101  0100    011001</textPath></text>
+    </g>
+    <g id="traces" stroke="url(#river)" fill="none" stroke-linecap="round">
+      <use xlink:href="#ebb" stroke-width="4" stroke-dasharray=".01 8"/>
+      <use xlink:href="#ebb" transform="translate(0 8)" stroke-width="2.4" stroke-dasharray=".01 6"/>
+      <use xlink:href="#ebb" transform="translate(0 15)" stroke-width="1.3" stroke-dasharray=".01 5"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1000v1000H0z"/>
+  <path fill="url(#dots)" opacity=".45" d="M0 0h1000v1000H0z"/>
+  <g opacity=".27">
+    <use xlink:href="#traces" transform="translate(0 -27)"/>
+    <use xlink:href="#traces" transform="translate(44 50)"/>
+    <use xlink:href="#traces" transform="translate(-39 31)"/>
+    <use xlink:href="#traces" transform="translate(0 58)"/>
+  </g>
+  <use xlink:href="#traces" opacity=".55"/>
+  <use xlink:href="#traces" transform="translate(-15 18)" opacity=".8"/>
+  <use xlink:href="#points" transform="translate(0 -92)" opacity=".11"/>
+  <use xlink:href="#points" transform="translate(-31 -45)" opacity=".22"/>
+  <use xlink:href="#points" transform="translate(-13 -22)" opacity=".46"/>
+  <use xlink:href="#points"/>
+  <use xlink:href="#type" transform="translate(0 33)"/>
+  <use xlink:href="#type" transform="translate(7 69)" opacity=".53"/>
+  <use xlink:href="#points" transform="translate(0 98)" opacity=".3"/>
+  <use xlink:href="#points" transform="translate(26 129)" opacity=".12"/>
+  <use xlink:href="#light" transform="translate(824 503)"/>
+  <use xlink:href="#light" transform="translate(147 574) scale(.45)"/>
+  <use xlink:href="#light" transform="translate(586 669) scale(.31)"/>
+  <use xlink:href="#light" transform="translate(882 272) scale(.22)"/>
+  <use xlink:href="#light" transform="translate(774 769) scale(.17)"/>
+</svg>

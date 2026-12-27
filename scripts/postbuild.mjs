@@ -51,21 +51,20 @@ function nameBlock(name, color) {
   return h('div', { color, fontFamily: 'Noto Serif TC', fontSize: chars.length <= 2 ? 120 : chars.length <= 4 ? 76 : 56, fontWeight: 600, lineHeight: 1.15, display: 'flex', flexWrap: 'wrap', width: 360, alignSelf: 'flex-end' }, name);
 }
 
-// The homepage shares its dawn frame, mark and two-line heading with the site.
+// The homepage shares its first frame, mark and two-line heading with the site.
 const homeArt = path.join(root, 'public/images/home');
 const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(homeArt, 'rezics.svg')).toString('base64');
-function lakeCard(lines) {
-  const length = Math.max(...lines.map(line => [...line].length));
-  const fontSize = LATIN ? Math.min(68, 810 / length) : Math.min(76, 470 / length);
+function coverCard(lines) {
   return h('div', {
     width: 1200, height: 630, padding: '0 76px', display: 'flex', flexDirection: 'column',
-    justifyContent: 'center', color: '#162634', fontFamily: 'Noto Serif TC', fontWeight: 600,
+    justifyContent: 'center', color: '#fff8e9', fontFamily: 'Cormorant Garamond', fontWeight: 500,
   }, [
     h('div', { display: 'flex', alignItems: 'center', marginBottom: 36 }, [
       { type: 'img', props: { width: 48, height: 48, src: mark } },
       h('div', { marginLeft: 14, fontFamily: 'Archivo', fontWeight: 900, fontSize: 23, letterSpacing: 5 }, 'REZICS'),
     ]),
-    ...lines.map(line => h('div', { fontSize, letterSpacing: LATIN ? -1 : 2, lineHeight: 1.27 }, line)),
+    h('div', { fontSize: 88, letterSpacing: -4, lineHeight: 1 },lines[0]),
+    h('div', { fontStyle:'italic', fontSize: 102, letterSpacing: -4, lineHeight: 1.04, color: '#f9d7a2' },lines[1]),
   ]);
 }
 
@@ -128,14 +127,19 @@ async function og(dir = dist, locale = 'zh-Hant') {
     { name: 'Noto Sans TC', data: noto400, weight: 400, style: 'normal' },
     { name: 'Archivo', data: archivo900, weight: 900, style: 'normal' },
   ];
+  const titleFonts = await Promise.all(['normal','italic'].map(async style => ({
+    name:'Cormorant Garamond', weight:500, style,
+    data: await subsetFont(fs.readFileSync(path.join(root,'public/fonts','cormorant-garamond-latin-500-'+style+'.woff2')),
+      torii.title.join(' '), {targetFormat:'truetype'}),
+  })));
   let n = 0;
   for (const p of list) {
     if (!p.out) continue;
     const home = p.route === '/';
-    const svg = await satori(home ? lakeCard(torii.title) : card(p), { width: 1200, height: 630, fonts });
+    const svg = await satori(home ? coverCard(torii.title) : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
     const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
     const png = home
-      ? await sharp(path.join(homeArt, 'stills/lacquer-dawn-wide.webp'))
+      ? await sharp(path.join(homeArt, 'stills/gate-wide.webp'))
         .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer()
       : artwork;
     const file = path.join(dist, p.out);

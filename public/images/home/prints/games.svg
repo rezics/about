@@ -1,48 +1,270 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 285">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="700" viewBox="0 0 840 700" preserveAspectRatio="none">
   <defs>
-    <g id="step">
-      <path fill="#102f75" d="M-27 0 0 13V44L-27 31Z"/>
-      <path fill="#6486db" d="M0 13 27 0V31L0 44Z"/>
-      <path fill="#c7e4f0" d="M0-13 27 0 0 13-27 0Z"/>
+    <linearGradient id="game-sky" x2="0" y2="1">
+      <stop stop-color="#101c68"/>
+      <stop offset=".24" stop-color="#1847ba"/>
+      <stop offset=".47" stop-color="#2874ca"/>
+      <stop offset=".73" stop-color="#2547a5"/>
+    </linearGradient>
+    <radialGradient id="game-flare">
+      <stop stop-color="#fff1ab" stop-opacity=".92"/>
+      <stop offset=".25" stop-color="#ffb449" stop-opacity=".45"/>
+      <stop offset=".67" stop-color="#ff7680" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ff8269" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="game-air">
+      <stop stop-color="#fff1c9"/>
+      <stop offset=".58" stop-color="#ffdcce"/>
+      <stop offset="1" stop-color="#f7aabd"/>
+    </linearGradient>
+    <linearGradient id="game-fall" x2=".02" y2="1">
+      <stop stop-color="#3bd1ff"/>
+      <stop offset="1" stop-color="#4199ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="game-jewel" x2=".24" y2="1">
+      <stop stop-color="#fff29d"/>
+      <stop offset=".55" stop-color="#ffa047"/>
+      <stop offset="1" stop-color="#f44341"/>
+    </linearGradient>
+    <path id="game-star" d="M0-20C2-3 2-3 16 0 2 2 2 3 0 20-2 3-2 2-16 0-2-3-2-3 0-20Z"/>
+    <path id="game-sparks" d="M0 0h.1M31-2h.1M19 35h.1M-50 18h.1M22-27h.1M47-46h.1M36 33h.1M-67 18h.1M-25-54h.1M-21 45h.1M56-17h.1M-7-22h.1"/>
+    <path id="game-tread" d="M-50-25 50 25 30 35-70-15Z"/>
+    <g id="game-step">
+      <path fill="#2948aa" d="M50 25 30 35V75L50 57Z"/>
+      <path fill="#6e9ee6" d="M-70-15 30 35V44L-70-6Z"/>
+      <use href="#game-tread" fill="#fff1c9"/>
+      <path fill="#ced7eb" d="M-50-25 50 25 45 28-55-22Z"/>
+      <path fill="#ff9949" d="M-10-5 10 5-10 15-30 5Z"/>
+      <path fill="#cd3764" d="M-30 5-10 15V23L-30 13Z"/>
     </g>
-    <path id="star" d="M0-13Q1-1 10 0 1 1 0 13-1 1-10 0-1-1 0-13Z" fill="#f9dda2"/>
-    <g id="spire">
-      <path fill="#f1c476" d="M0-45 26-4 0 11-26-4Z"/>
-      <path fill="#fff1c9" d="M0-45 0 11-26-4Z"/>
-      <path fill="#f27c53" d="M0 42 26-4 0 11-26-4Z"/>
-      <path fill="#e2482e" d="M0 42 26-4 0 11Z"/>
+    <g id="game-flight">
+      <path fill="#132775" d="M50 25 30 35V73L50 57Z"/>
+      <path fill="#2951b1" d="M-70-15 30 35V42L-70-8Z"/>
+      <use href="#game-tread" fill="#d7e9fb"/>
+      <path fill="#a0c2ec" d="M-50-25 50 25 45 28-55-22Z"/>
+      <path fill="#eb6890" d="M-10-5 10 5-10 15-30 5Z"/>
+      <path fill="#a72c61" d="M-30 5-10 15V21L-30 11Z"/>
     </g>
+    <g id="game-vault">
+      <path fill="#081853" d="M-16 0V-45Q-16-61 0-64 16-60 16-45V0Z"/>
+      <path fill="#498aef" d="M-9 0V-45Q-10-53 0-58 10-53 9-45V0Z"/>
+      <path fill="#ffcc6b" d="M-4-4V-45Q-4-50 0-51 4-50 4-45V-4Z"/>
+      <path fill="#203380" d="M-18-30H18V-24H-18Z"/>
+    </g>
+    <g id="game-block">
+      <path d="M0-15 30 0 0 15-30 0Z"/>
+      <path fill="#132b85" d="M-30 0 0 15V49L-30 34Z"/>
+      <path fill="#609aff" d="M30 0 0 15V49L30 34Z"/>
+      <path fill="#efffff" d="M-30 0 0-15 30 0 0-10Z"/>
+    </g>
+    <g id="game-leaf">
+      <path d="M-22 0 0-11 22 0 0 11Z"/>
+      <path fill="#da477c" d="M-22 0 0 11V36L-22 25Z"/>
+      <path fill="#ff93a2" d="M22 0 0 11V36L22 25Z"/>
+      <path fill="#fff6c0" d="M-22 0 0-11 22 0 0-8Z"/>
+    </g>
+    <g id="game-crown">
+      <use href="#game-leaf" x="-23" y="-13"/>
+      <use href="#game-leaf" x="22" y="-13"/>
+      <use href="#game-leaf" x="0" y="-1"/>
+      <use href="#game-leaf" y="-25" fill="#ffe0bf"/>
+    </g>
+    <path id="game-petal" d="M0 0C11-18 30-24 46-17L40-9 51-9Q24 15 0 0Z"/>
   </defs>
-  <g stroke="#6789d7" fill="none">
-    <ellipse cx="251" cy="152" rx="168" ry="53" transform="rotate(-16 251 152)"/>
-    <ellipse cx="251" cy="152" rx="171" ry="62" transform="rotate(-16 251 152)"/>
-    <path d="m20 199 130-64m201 24 91-44M53 211 284 97"/>
+
+  <path fill="url(#game-sky)" d="M0 0H840V700H0Z"/>
+  <g fill="none" stroke-linecap="round" stroke="#d9eaff" stroke-width="3">
+    <use href="#game-sparks" x="86" y="64"/>
+    <use href="#game-sparks" x="226" y="142"/>
+    <use href="#game-sparks" x="392" y="21"/>
+    <use href="#game-sparks" x="618" y="75"/>
+    <use href="#game-sparks" x="775" y="142"/>
+    <use href="#game-sparks" x="814" y="35"/>
+    <use href="#game-sparks" x="70" y="363"/>
   </g>
-  <use href="#star" transform="translate(152 91)"/>
-  <use href="#star" transform="translate(178 53) scale(.46)"/>
-  <use href="#star" transform="translate(373 124) scale(.77)"/>
-  <use href="#star" transform="translate(304 45) scale(.6)"/>
-  <use href="#star" transform="translate(93 173) scale(.53)"/>
-  <use href="#step" transform="translate(101 112) scale(.34)"/>
-  <use href="#step" transform="translate(151 147) scale(.47)"/>
-  <use href="#step" transform="translate(350 65) scale(.47)"/>
-  <use href="#step" transform="translate(417 173) scale(.42)"/>
-  <use href="#step" transform="translate(210 245) scale(.32)"/>
-  <g transform="translate(243 137)">
-    <path fill="#11317d" d="M-81 40 0-1 108 51 26 103 0 116Z"/>
-    <path fill="#7297e6" d="M0 116 0 82 108 26 108 59Z"/>
-    <use href="#step"/>
-    <use href="#step" transform="translate(-27 22)"/>
-    <use href="#step" transform="translate(-54 44)"/>
-    <use href="#step" transform="translate(-81 66)"/>
-    <use href="#step" transform="translate(-54 83)"/>
-    <use href="#step" transform="translate(-27 98)"/>
-    <use href="#step" transform="translate(27 18)"/>
-    <use href="#step" transform="translate(54 36)"/>
-    <use href="#step" transform="translate(81 54)"/>
-    <use href="#step" transform="translate(54 72)"/>
-    <use href="#step" transform="translate(27 90)"/>
-    <use href="#step" transform="translate(0 108)"/>
+  <g fill="#ffde7d">
+    <use href="#game-star" x="146" y="143"/>
+    <use href="#game-star" transform="translate(262 59) scale(.62)"/>
+    <use href="#game-star" transform="translate(59 33) scale(.46)"/>
+    <use href="#game-star" x="761" y="76"/>
   </g>
-  <use href="#spire" transform="translate(243 72)"/>
+  <path fill="#3c86e3" d="M-5 322Q82 257 145 285 320 278 373 225 271 298 430 277V319ZM721 202Q754 182 779 189 866 117 886 184L869 198Z"/>
+  <path fill="#61bded" d="M715 206Q770 187 807 192L861 154V189ZM740 319Q766 287 793 300L850 260V315Z"/>
+  <path fill="none" stroke="#81c0fa" stroke-width="2" d="M274 129 350 91M756 367 920 289M740 398 813 363M301 145 362 116"/>
+
+  <g fill="#6fb4f1">
+    <path d="M47 150 168 77 155 88Z"/>
+    <path d="M314 83 390 31 389 35Z"/>
+  </g>
+  <g transform="rotate(-17 454 243)" fill="none" stroke="#8db4fe">
+    <ellipse cx="454" cy="243" rx="390" ry="124" stroke-width="1.7"/>
+    <path d="M196 149Q309 102 476 111M217 146Q341 95 490 105M466 371Q606 374 733 337"/>
+  </g>
+  <g fill="#acf3ff">
+    <use href="#game-star" transform="translate(56 293) scale(.4)"/>
+    <use href="#game-star" transform="translate(610 394) scale(.67)"/>
+    <use href="#game-star" transform="translate(791 138) scale(.46)"/>
+    <use href="#game-star" transform="translate(291 109) scale(.35)"/>
+  </g>
+
+  <!-- From the petal to the first tile -->
+  <path fill="url(#game-air)" d="M0 212C89 227 106 169 234 177Q119 201 71 238 108 240 152 213 96 251 189 239L148 253 182 276C115 318 44 284 0 270Z"/>
+  <path fill="#ffabae" d="M0 241Q28 255 54 246L32 261 121 263Q78 281 0 259Z"/>
+  <g fill="none" stroke="#fff0cc">
+    <path stroke-width="3" d="M0 191Q83 201 183 158M0 287Q141 334 200 271"/>
+    <path d="M0 311Q55 345 114 324"/>
+  </g>
+  <g fill="#f95876">
+    <use href="#game-petal" transform="translate(20 233) rotate(15) scale(.74)"/>
+    <use href="#game-petal" transform="translate(73 268) rotate(-19) scale(.56)"/>
+  </g>
+  <g fill="#ffadbc">
+    <use href="#game-leaf" transform="translate(180 201) scale(.42)"/>
+    <use href="#game-leaf" transform="translate(217 238) scale(.5)"/>
+    <use href="#game-leaf" transform="translate(121 241) scale(.34)"/>
+  </g>
+
+  <g fill="#feb0b7">
+    <path d="M85 223H92V230H85ZM145 177H151V183H145ZM160 201H168V209H160ZM138 260H146V268H138ZM212 190H221V199H212ZM206 282H212V288H206Z"/>
+    <use href="#game-leaf" transform="translate(256 177) scale(.3)"/>
+    <use href="#game-leaf" transform="translate(237 271) scale(.35)"/>
+    <use href="#game-leaf" transform="translate(189 222) scale(.27)"/>
+  </g>
+  <g fill="#ffefc0">
+    <path d="M25 155H32V162H25ZM135 230H141V236H135ZM162 231H168V237H162ZM187 266H197V276H187ZM242 222H249V229H242Z"/>
+    <use href="#game-star" transform="translate(193 252) scale(.72)"/>
+    <use href="#game-star" transform="translate(139 271) scale(.52)"/>
+  </g>
+
+  <!-- Twin vaults beneath the stairs -->
+  <path fill="#112579" d="M350 166 450 216V365L350 315Z"/>
+  <path fill="#3365c9" d="M450 216 550 166V315L450 365Z"/>
+  <path fill="#5589f5" d="M350 294 450 344 550 294V301L450 351 350 301Z"/>
+  <use href="#game-vault" transform="translate(415 333) skewY(26.565)"/>
+  <use href="#game-vault" transform="translate(485 333) skewY(-26.565)"/>
+  <path fill="#142669" d="M350 309 450 359 550 309V315L450 365 350 315Z"/>
+  <path fill="#85b8ff" d="M445 236 459 244V349L450 353 445 350Z"/>
+  <path fill="#204084" d="M445 236 450 244V353L442 349Z"/>
+  <path fill="#143385" d="M350 166 450 216V240L350 190Z"/>
+  <path fill="#214eaf" d="M450 216 550 166V190L450 240Z"/>
+  <path fill="#ffefd5" d="M350 166 450 116 550 166 450 216Z"/>
+  <path fill="#94d3f5" d="M373 166 450 127 527 166 450 205Z"/>
+  <path fill="#ff9949" d="M390 186 450 156 510 186 490 196 450 176 410 196Z"/>
+  <ellipse cx="450" cy="163" rx="50" ry="24" fill="#153078"/>
+  <ellipse cx="450" cy="158" rx="50" ry="24" fill="#87bafc" stroke="#fff1c0" stroke-width="4"/>
+  <ellipse cx="450" cy="158" rx="37" ry="18" fill="#2876df"/>
+  <ellipse cx="450" cy="158" rx="23" ry="11" fill="#ffda6a"/>
+  <use href="#game-step" x="400" y="191"/>
+  <use href="#game-step" x="380" y="209"/>
+  <use href="#game-step" x="360" y="227"/>
+  <use href="#game-step" x="340" y="245"/>
+  <use href="#game-step" x="320" y="263"/>
+  <use href="#game-step" x="300" y="281"/>
+  <path fill="none" stroke="#87c0fc" stroke-width="3.5" d="M330 344 450 236"/>
+  <path fill="none" stroke="#d9fbff" stroke-width="3.5" stroke-dasharray="8 7" d="M331 351 450 244"/>
+  <g transform="translate(900 0) scale(-1 1)">
+    <use href="#game-flight" x="400" y="191"/>
+    <use href="#game-flight" x="380" y="207"/>
+    <use href="#game-flight" x="360" y="223"/>
+    <use href="#game-flight" x="340" y="239"/>
+    <use href="#game-flight" x="320" y="255"/>
+  </g>
+  <path fill="none" stroke="#5a96fb" stroke-width="3.5" d="M450 236 550 316"/>
+  <path fill="none" stroke="#c6eaff" stroke-width="3.5" stroke-dasharray="8 7" d="M450 244 550 324"/>
+
+  <!-- Orchard on the waterfall terrace -->
+  <path fill="#102873" d="M550 296 650 346V386L550 336Z"/>
+  <path fill="#598df7" d="M650 346 750 296V336L650 386Z"/>
+  <path fill="#0e2369" d="M550 326 650 376 750 326V336L650 386 550 336Z"/>
+  <path fill="#77aeea" d="M550 307 650 357 750 307V311L650 361 550 311Z"/>
+  <path fill="#fcefc8" d="M550 296 650 246 750 296 650 346Z"/>
+  <path fill="#74c9d8" d="M566 296 650 254 734 296 650 338Z"/>
+  <path fill="#eb6890" d="M590 276 610 266 640 281 620 291Z"/>
+  <path fill="#3372c7" d="M610 297 650 277 708 306 668 326Z"/>
+  <path fill="#45e0fb" d="M609 304 648 285 721 311 677 333Z"/>
+  <path fill="#c1fbff" d="M644 312 675 327 710 309 653 321Z"/>
+  <path fill="url(#game-fall)" d="M677 333 721 311V429L677 451Z"/>
+  <path fill="#b2fcff" d="M677 333 687 328V408L685 388 683 426V369L680 372 679 387ZM712 315 721 311V399L719 377 717 388 716 367 713 364Z"/>
+  <path fill="#83e0ff" d="M695 324 703 320V398L699 365 697 380Z"/>
+  <path fill="#b2fcff" d="M670 382H675V390H670ZM687 425H694V433H687ZM710 399H716V406H710ZM727 352H734V358H727Z"/>
+  <use href="#game-star" transform="translate(683 378) scale(.6)" fill="#fffdda"/>
+  <path fill="#006184" d="M624 306 677 279 697 289 644 316Z"/>
+  <path fill="#14256d" d="M616 303 657 282 683 295 642 316Z"/>
+  <path fill="#45bdb0" d="M616 293 657 272 683 285 642 306Z"/>
+  <path fill="#143860" d="M616 293 642 306V316L616 303Z"/>
+  <path fill="#218589" d="M683 285 642 306V316L683 295Z"/>
+  <path fill="#211b58" d="M642 294V223L599 201V166L612 159V196L642 210V161H658V231L700 210V183L710 188V221L658 247V295L650 299Z"/>
+  <path fill="#904366" d="M642 295V227L650 222V299Z"/>
+  <path fill="#4a264e" d="M650 299V219L707 191V218L658 242V295Z"/>
+  <path fill="#251644" d="M642 226 598 204V191L650 216V261L642 257Z"/>
+  <path fill="#8a4672" d="M598 192 642 214V221L598 199ZM658 230 711 204V214L658 240Z"/>
+  <g fill="#ffacac">
+    <use href="#game-crown" x="651" y="117"/>
+    <use href="#game-crown" x="587" y="155"/>
+    <use href="#game-crown" x="699" y="145"/>
+    <use href="#game-crown" x="633" y="132"/>
+    <use href="#game-crown" transform="translate(733 185) scale(.88)"/>
+    <use href="#game-crown" transform="translate(677 163) scale(1.18)"/>
+    <use href="#game-crown" transform="translate(623 181) scale(.76)"/>
+    <use href="#game-leaf" transform="translate(613 103) scale(.68)"/>
+    <use href="#game-leaf" transform="translate(759 131) scale(.58)"/>
+    <use href="#game-leaf" transform="translate(574 93) scale(.44)"/>
+    <use href="#game-leaf" transform="translate(718 251) scale(.39)"/>
+  </g>
+
+  <path fill="#ffddbd" d="M551 124H562V134H551ZM686 73H697V84H686ZM766 215H773V222H766ZM688 268H693V273H688ZM703 262H709V268H703Z"/>
+  <path fill="#ef7095" d="M631 74H638V81H631ZM722 110H734V122H722ZM773 169H780V176H773ZM608 295L617 290 625 294 616 299Z"/>
+  <use href="#game-star" transform="translate(695 151) scale(.7)" fill="#fff4bb"/>
+
+  <!-- The lower landing -->
+  <path fill="#0f2968" d="M130 324 230 374V431L130 381Z"/>
+  <path fill="#6da9f1" d="M230 374 330 324V381L230 431Z"/>
+  <path fill="#3d66b8" d="M130 375 230 425 330 375V381L230 431 130 381Z"/>
+  <path fill="#6590ea" d="M130 335 230 385 330 335V339L230 389 130 339Z"/>
+  <path fill="#0b205f" d="M233 425 330 377V372L233 420Z"/>
+  <path fill="#214687" d="M230 386 330 336V341L230 391Z"/>
+  <path fill="#ffe299" d="M130 341 230 391 330 341V343L230 393 130 343Z"/>
+  <path transform="translate(130 324) skewY(26.565)" stroke="#5170cc" stroke-width="14" stroke-dasharray="7 11" d="M10 35H91"/>
+  <path transform="translate(230 374) skewY(-26.565)" stroke="#1b4595" stroke-width="14" stroke-dasharray="7 11" d="M10 35H91"/>
+  <path fill="#ffefd5" d="M130 324 230 274 330 324 230 374Z"/>
+  <path fill="#9fc2f4" d="M147 324 230 282 313 324 230 365Z"/>
+  <path fill="#396dcc" d="M161 324 230 289 299 324 230 359Z"/>
+  <path fill="#ff9949" d="M270 294 290 304 220 339 200 329Z"/>
+  <path fill="#ffd39b" d="M194 323 230 305 266 323 230 341Z"/>
+  <path fill="#ff5679" d="M194 319 230 301 266 319 230 337Z"/>
+  <path fill="#fff1bc" d="M230 307 237 316 254 319 237 323 230 331 223 323 206 319 223 316Z"/>
+  <g fill="#d3f4ff">
+    <use href="#game-block" transform="translate(91 341) scale(.8)"/>
+    <use href="#game-block" transform="translate(48 318) scale(.51)"/>
+    <use href="#game-block" transform="translate(362 364) scale(.8)"/>
+    <use href="#game-block" transform="translate(415 387) scale(.68)"/>
+    <use href="#game-block" transform="translate(461 390) scale(.54)"/>
+    <use href="#game-block" transform="translate(507 383) scale(.62)"/>
+    <use href="#game-block" transform="translate(567 364) scale(.89)"/>
+    <use href="#game-block" transform="translate(799 266) scale(.73)"/>
+  </g>
+
+  <g stroke="#84c7fe" stroke-linecap="round" stroke-width="3.5">
+    <use href="#game-sparks" x="582" y="388"/>
+    <use href="#game-sparks" x="116" y="342"/>
+  </g>
+  <use href="#game-star" transform="translate(341 407) scale(.61)" fill="#ffe39a"/>
+  <use href="#game-star" transform="translate(504 375) scale(.51)" fill="#fffddd"/>
+
+  <!-- Beacon -->
+  <g transform="translate(450 77)">
+    <circle r="150" fill="url(#game-flare)"/>
+    <circle r="68" stroke="#f59469" stroke-width="1.6" stroke-dasharray="1 7" fill="none"/>
+    <path fill="none" stroke="#ffbd84" d="M-61-4A62 62 0 0 1-17-59M15-57A63 63 0 0 1 58 21"/>
+    <path fill="url(#game-jewel)" d="M0-49 38 5 0 65-38 5Z"/>
+    <path fill="#ffef9a" d="M0-49 0 21-38 5Z"/>
+    <path fill="#fff7de" d="M0-49-13 15-38 5Z"/>
+    <path fill="#ec4355" d="M-38 5 0 21 38 5 0 65Z"/>
+    <path fill="#c82351" d="M38 5 0 21V65Z"/>
+    <path fill="#ff943c" d="M38 5 13 16 0-49Z"/>
+    <path fill="#fe6a45" d="M0 21 14 16 0 65-11 16Z"/>
+    <path fill="#ffc657" d="M-38 5 0 21 38 5 0 27Z"/>
+    <path fill="#fff7dd" d="M-17-26Q-16 0 6 0-16 3-17 27-18 3-39 0-19 0-17-26Z"/>
+    <use href="#game-star" transform="translate(51 -43) scale(.81)" fill="#fff7dd"/>
+  </g>
 </svg>

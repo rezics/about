@@ -1,4 +1,3 @@
-import { paintings } from './paintings';
 import type { Frame, SceneMessage } from './types';
 
 /** Check support before moving the visible canvas. Software rasterizers benefit
@@ -8,7 +7,8 @@ export function detectGraphics() {
     const gl = document.createElement('canvas').getContext('webgl2', { powerPreference: 'high-performance' });
     if (!gl) return;
     const info = gl.getExtension('WEBGL_debug_renderer_info');
-    const compact = !!info && /swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+    const compact =
+      !!info && /swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
     gl.getExtension('WEBGL_lose_context')?.loseContext();
     return { compact };
   } catch {
@@ -18,11 +18,17 @@ export function detectGraphics() {
 
 /** At most one render is in flight. When the GPU falls behind, keep the latest
  * position, so a fast scroll never leaves the camera replaying stale frames. */
-export async function openStage(canvas: HTMLCanvasElement, atlas: HTMLElement, compact: boolean,
-  drawn: (ms: number) => void, lost: () => void, invalidate: () => void) {
+export async function openStage(
+  canvas: HTMLCanvasElement,
+  compact: boolean,
+  drawn: (ms: number) => void,
+  lost: () => void,
+) {
   let worker: Worker | undefined;
   let local: ReturnType<typeof import('./scene').createScene> | undefined;
-  let closed = false, busy = false, submitted = 0;
+  let closed = false,
+    busy = false,
+    submitted = 0;
   let pending: Frame | undefined;
 
   function send(message: SceneMessage, transfer: Transferable[] = []) {
@@ -58,16 +64,8 @@ export async function openStage(canvas: HTMLCanvasElement, atlas: HTMLElement, c
     local = createScene(canvas, compact);
   }
 
-  const paint = paintings(atlas, (painting, image) => {
-    if (closed) return image.close();
-    atlas.setAttribute('data-ink', '');
-    if (worker) send({ painting, image }, [image]);
-    else local!.paint(painting, image);
-    invalidate();
-  });
   return {
     render(frame: Frame) {
-      paint?.(frame);
       if (busy) pending = frame;
       else submit(frame);
     },

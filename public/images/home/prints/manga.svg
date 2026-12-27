@@ -1,32 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 320" fill="#1b2027" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="720" viewBox="0 0 840 720" preserveAspectRatio="none">
   <defs>
-    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="2.5" cy="2.5" r="1.36"/></pattern>
-    <pattern id="tip" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="3" cy="3" r=".82"/></pattern>
-    <clipPath id="eye"><path d="M70 187Q179 53 332 145 250 255 124 206Z"/></clipPath>
+    <pattern id="panel-tone" patternUnits="userSpaceOnUse" patternTransform="rotate(24)" width="8" height="8">
+      <circle cx="4" cy="4" r="2.45" fill="#1b2027"/>
+    </pattern>
+    <pattern id="panel-light" patternUnits="userSpaceOnUse" patternTransform="rotate(24)" width="8" height="8">
+      <circle cx="4" cy="4" r="1.35" fill="#1b2027"/>
+    </pattern>
+    <pattern id="panel-hatching" patternUnits="userSpaceOnUse" patternTransform="rotate(28)" width="6" height="8">
+      <path fill="#1b2027" d="M0 0H2V8H0Z"/>
+    </pattern>
+    <linearGradient id="panel-iris" x2="0" y2="1">
+      <stop stop-color="#101521"/>
+      <stop offset=".49" stop-color="#111d39"/>
+      <stop offset=".89" stop-color="#295a94"/>
+      <stop offset="1" stop-color="#65c3da"/>
+    </linearGradient>
+    <path id="panel-eye" d="M95 257C227 84 436 21 658 126L710 164C644 237 519 326 358 310Q206 287 95 257Z"/>
+    <clipPath id="panel-aperture"><use href="#panel-eye"/></clipPath>
+    <path id="panel-glint" d="M0-56Q1-8 7-6L40 0 7 5Q1 7 0 56-1 9-7 5L-40 0-7-6Q-2-7 0-56Z"/>
+    <path id="panel-ridges" d="M2 94 7 140 0 130ZM11 103 19 139 14 135ZM16 79 28 123 28 134 24 124ZM27 98 39 132 29 119ZM35 96 47 123 42 117Z"/>
   </defs>
-  <path fill="#fffaf0" d="M-3 32 364 0 470 120 470 239-3 350Z"/>
-  <path fill="url(#screen)" d="M-3 32 420 0 468 128 467 193Q252 122-3 254Z"/>
-  <path fill="url(#tip)" d="M-4 195Q216 279 477 158V320H-4Z"/>
-  <path d="M-3 18 419-6 257 55 306 21 2 177 69 104-5 130ZM31 271Q93 193 201 199 120 218 31 271Z"/>
-  <path fill="#fffaf0" d="M68 190Q165 54 334 145 251 256 121 207Z"/>
-  <g clip-path="url(#eye)">
-    <ellipse cx="221" cy="146" rx="78" ry="84"/>
-    <ellipse cx="222" cy="154" rx="69" ry="74" fill="#97abb6"/>
-    <ellipse cx="222" cy="154" rx="69" ry="74" fill="url(#screen)"/>
-    <path d="M143 120Q158 177 182 192L175 161 211 222 217 185 251 215 247 182 274 193 264 169 291 149 293 84 166 92Z"/>
-    <ellipse cx="222" cy="154" rx="36" ry="48"/>
-    <g fill="#fffaf0">
-      <path d="M240 122Q258 116 265 128 272 143 248 155 225 141 240 122Z"/>
-      <circle cx="272" cy="155" r="5"/><circle cx="182" cy="186" r="10"/><circle cx="195" cy="202" r="4"/>
-      <path d="m245 207 16-24-7 20 16-9-17 18-14 3Z"/>
+  <path fill="#1b2027" d="M0 0H840V720H0Z"/>
+  <!-- A slanted panel -->
+  <path fill="#fff9e9" d="M0 102 462 0H840V290L0 453Z"/>
+  <path fill="url(#panel-light)" d="M0 132 603 0H840V287L0 453Z"/>
+  <path fill="url(#panel-tone)" d="M0 140 537 0H840V192Q420-39 0 361Z"/>
+  <path fill="url(#panel-hatching)" d="M552 1Q597 32 654 128L730 174 621 0ZM0 264Q94 128 289 65L0 169Z"/>
+  <path fill="#1b2027" d="M0 352 158 331 0 360ZM27 405 278 359 109 395ZM840 214 622 241 840 205ZM840 37 603 98 840 26ZM662 198 840 172 840 174Z"/>
+  <path fill="#fff9e9" d="M73 339 326 316 251 329ZM0 390 347 319 0 405ZM568 322 840 237V250Z"/>
+  <!-- Sclera and cast shadows -->
+  <use href="#panel-eye" fill="#fff9e9"/>
+  <g clip-path="url(#panel-aperture)">
+    <path fill="#b8bbc1" d="M84 278Q165 209 251 173L224 189Q395 76 734 185V0H72Z"/>
+    <path fill="url(#panel-light)" d="M74 301Q266 13 743 191V0H72Z"/>
+    <path fill="#1b2027" d="M92 265Q223 108 385 86L286 130 304 118 273 136 282 126 234 148 271 126 193 176 205 161Z"/>
+    <path fill="url(#panel-hatching)" d="M51 299Q154 188 278 150L136 248ZM565 108Q634 131 701 167L562 134Z"/>
+    <!-- The blue of the next frame appears in the iris -->
+    <ellipse cx="434" cy="166" rx="154" ry="163" fill="#131722"/>
+    <ellipse cx="434" cy="164" rx="138" ry="150" fill="url(#panel-iris)"/>
+    <path fill="#0d1422" d="M290 166Q337 142 350 216L367 204 386 254 407 237 419 273 442 252 462 266 482 222 502 236 516 201 535 213 562 155 574 177 600 18H275Z"/>
+    <ellipse cx="441" cy="167" rx="73" ry="100" fill="#090d18"/>
+    <path fill="#101523" d="M299 184Q344 267 452 273L491 262Q475 275 446 288 488 281 521 251L515 263Q571 218 572 149 570 266 452 308 330 293 299 184Z"/>
+    <path fill="#9edff2" d="M302 211Q339 287 446 281L424 292Q496 291 550 232 517 305 434 311 342 305 302 211Z"/>
+    <path fill="url(#panel-tone)" d="M304 182Q368 292 446 273L528 254 568 177Q552 305 421 315 315 291 304 182Z"/>
+    <g fill="#467cb4" transform="translate(434 167)">
+      <use href="#panel-ridges" transform="rotate(-78)"/>
+      <use href="#panel-ridges" transform="rotate(-57)"/>
+      <use href="#panel-ridges" transform="rotate(-36)"/>
+      <use href="#panel-ridges" transform="rotate(-15)"/>
+      <use href="#panel-ridges" transform="rotate(6)"/>
+      <use href="#panel-ridges" transform="rotate(27)"/>
+      <use href="#panel-ridges" transform="rotate(48)"/>
+      <use href="#panel-ridges" transform="rotate(69)"/>
+    </g>
+    <path fill="#b6e1e9" d="M294 172Q297 224 338 257 297 212 294 172ZM324 206 352 237 335 222ZM563 172Q565 235 504 268 551 235 563 172ZM339 250 369 272 349 263ZM370 268 396 279 382 271ZM493 272 512 258 503 267ZM475 262 488 240 480 249Z"/>
+    <g stroke="#090d18" fill="none">
+      <path stroke-width="2" d="M289 192Q291 258 369 299M306 227Q339 295 422 302M444 302Q538 296 575 199M519 285Q571 238 573 193"/>
+      <path d="M289 171Q304 255 384 273M306 163Q302 235 364 264M556 148Q554 210 517 238M558 216Q544 257 506 273M342 279Q424 329 490 296"/>
+    </g>
+    <!-- Reflected flight -->
+    <path fill="#335fa1" d="M333 159 487 112 334 165ZM365 223 531 174 502 189ZM343 205 481 164 379 201Z"/>
+    <path fill="#fff9e9" d="M323 175 435 151 347 174ZM358 194 401 184 375 192ZM439 221 527 193 467 218Z"/>
+    <path fill="#fff9e9" d="M379 159 399 155Q406 149 418 147L404 143 410 142 385 137 391 134 374 127 383 128 369 115 380 119 362 98Q384 116 407 118C426 119 437 126 447 150 466 163 485 134 501 132Q509 129 516 137L530 143 516 142Q503 135 494 144 469 176 447 180L429 190 433 186Q409 209 375 209L380 206Q358 206 342 198L351 198Q336 194 329 185L356 190 345 182Q372 191 398 170L383 169 396 164Z"/>
+    <path fill="#96bfdd" d="M346 198Q385 204 406 180 397 196 377 198ZM357 203Q392 210 424 184 410 198 395 201L401 197Q380 206 357 203ZM383 125Q402 132 414 131L412 126 438 146 409 136 419 136ZM452 174Q471 171 489 146 479 166 452 174Z"/>
+    <path fill="#192234" d="M377 182Q411 153 442 166 411 156 377 182ZM392 136 418 142 407 142Z"/>
+    <g fill="#fff9e9">
+      <path d="M292 143C287 132 302 122 328 119 362 116 354 147 321 153 307 155 294 152 292 143Z"/>
+      <ellipse cx="552" cy="226" rx="21" ry="9" transform="rotate(-37 552 226)"/>
+      <circle cx="318" cy="174" r="6.5"/>
+      <circle cx="357" cy="143" r="4"/>
+      <circle cx="419" cy="257" r="4"/>
+      <circle cx="464" cy="227" r="3"/>
+      <circle cx="528" cy="231" r="6"/>
+      <use href="#panel-glint" transform="translate(544 137) scale(.53)"/>
+      <use href="#panel-glint" transform="translate(490 89) scale(.28)"/>
+    </g>
+    <g fill="#ffe184">
+      <use href="#panel-glint" transform="translate(476 112) scale(.39)"/>
+      <use href="#panel-glint" transform="translate(372 242) scale(.55)"/>
+      <circle cx="451" cy="240" r="3"/>
+      <circle cx="389" cy="223" r="2"/>
+      <circle cx="495" cy="209" r="2.5"/>
     </g>
   </g>
-  <path d="M68 196Q167 51 344 152L330 132Q256 52 99 119L127 121Q92 141 77 161L35 155 65 171 26 182 77 181Z"/>
-  <path d="M88 207Q150 68 360 166 185 47 88 207ZM116 208Q213 251 288 191 245 248 116 208ZM102 117Q203 47 327 107 189 31 102 117ZM83 105Q195 8 327 82 222 12 83 105Z"/>
-  <path d="M-20 339 478 216 478 330Z"/>
-  <path d="M15 315Q70 255 107 147 39 249 0 268L-9 308Q80 203 77 176L-12 265-8 100Q126 93 238-19 184 66 115 155L147 78Q75 267 15 315ZM146 188Q254 39 310-21H245Q225 94 146 188ZM367 284Q332 152 292 69L354 181Q321 58 253-19H462L469 187 397 99 447 226 370 109Z"/>
-  <path fill="#fffaf0" d="M8 196Q92 120 127 89L56 154ZM6 156 162 27 93 101ZM350 18 427 134 374 70ZM251 277 471 212 378 249Z"/>
-  <g fill="none" stroke="#1b2027" stroke-width="2">
-    <path d="M-2 288 110 147M-2 237 104 131M5 324 98 180M390 214 325 97M286 230 340 201M282 226 296 216M310 229 339 215M285 248 318 228M98 277 221 245M0 318 166 264M192 35 101 187M287 33 181 156"/>
-  </g>
+  <!-- Lower lid and tapering lashes -->
+  <path fill="#1b2027" d="M143 267Q452 381 647 220 496 371 243 296L265 301ZM234 301Q363 332 431 317 360 338 234 301ZM197 281 97 287 153 276 122 272 168 271ZM129 310Q161 295 180 276L194 280Q166 299 129 310ZM169 312 208 282 219 287ZM201 317 234 292 244 293ZM243 317 259 295 265 299ZM268 321 287 301 295 304ZM306 323 311 306 317 309ZM560 275 612 256 572 266ZM590 258 619 249 604 249Z"/>
+  <path fill="none" stroke="#1b2027" stroke-width="1.5" d="M143 268 235 285M200 284 253 290M258 300 306 310M308 308Q401 327 498 299M365 328Q453 325 505 303M395 338 479 319M595 263 630 239M109 304 168 281M149 305 185 283M188 307 220 287M194 309 214 293M233 312 245 296M251 317 276 300M289 317 300 307M318 316 321 310"/>
+  <path fill="url(#panel-hatching)" d="M205 316Q291 307 386 319L279 329Z"/>
+  <!-- Upper lid -->
+  <path fill="#1b2027" d="M34 288Q125 219 171 161L156 171C225 102 343 42 474 52 596 58 689 111 735 185L710 161Q613 85 486 82C305 75 197 172 116 252L153 259Z"/>
+  <path fill="#1b2027" d="M122 231Q73 215 32 163 79 204 146 208L105 169 171 190 101 116Q169 162 191 161L155 113 209 146 192 120 217 130 209 96 236 123 239 98 249 110 265 84 265 98 287 75 281 96 324 62 317 82 347 61 343 71 402 44 365 70 432 46 423 62 469 46 459 58 504 51 469 64 191 188Z"/>
+  <path fill="#1b2027" d="M56 298 0 294 91 273 0 261 109 249Q57 237 0 190 76 231 138 224ZM193 154Q133 139 81 78 159 132 219 132ZM248 112Q206 84 191 50 223 78 267 93ZM282 95 231 47 299 92ZM332 82 294 41 343 77ZM462 62Q600 43 721 146 601 32 462 62ZM557 66Q620 69 668 110 615 78 557 66Z"/>
+  <path fill="none" stroke="#1b2027" stroke-width="2" d="M0 205 106 242M0 225 100 245M76 173 132 202M85 150 135 178M134 124 192 153M149 101 208 135M163 88 216 126M198 84 235 120M232 66 277 103M287 53 311 84M308 52 322 76M595 97 687 141M618 92Q685 119 712 163M703 155 738 193"/>
+  <!-- Eyelid crease -->
+  <path fill="#1b2027" d="M152 141Q333-48 607 37 366-22 152 141ZM174 111 274 53 201 90ZM283 53Q420-7 566 36 405-1 283 53ZM203 95Q334 11 498 35 348 19 203 95Z"/>
+  <!-- Flyaway locks cut into the panel -->
+  <path fill="#1b2027" d="M0 0H316Q137 73 0 218L86 116 0 154ZM0 354Q171 196 262 0H308Q211 218 0 372ZM0 383Q122 276 188 184 104 308 0 389ZM170 202Q232 113 257 0H290Q263 98 170 202ZM128 198Q194 100 225 0H248Q205 96 128 198Z"/>
+  <path fill="#1b2027" d="M607 0Q652 43 661 115L578 0ZM688 0Q720 178 801 254L781 218 831 255Q785 146 766 0ZM662 0Q720 118 691 196 690 109 613 0ZM668 0Q737 102 708 164 719 103 668 0ZM787 0Q791 128 840 215V195Q808 129 787 0ZM811 0Q816 77 840 123L838 115Q822 61 811 0Z"/>
+  <path fill="#fff9e9" d="M0 75 193 6 134 31 0 86ZM44 133Q136 37 257 13 161 35 44 133ZM0 327Q148 221 221 90 146 235 0 339ZM0 356 106 277 45 330ZM554 10 622 19 569 9ZM705 14Q723 145 793 224 740 149 705 14ZM712 5 750 113 729 72ZM743 11Q762 117 790 163 752 118 743 11ZM809 192 832 220 815 206ZM181 173 269 120 222 151ZM273 107Q333 68 394 72 328 77 273 107Z"/>
+  <path fill="#9fa3af" d="M0 66 215 0 158 14ZM0 47 107 9 39 28ZM19 129Q77 47 193 26 79 61 19 129ZM0 372 93 308 32 355ZM743 18Q751 62 789 103 769 71 743 18ZM747 128 775 175 757 149Z"/>
+  <!-- The cut becomes a wake -->
+  <path fill="#1b2027" d="M0 418 840 252V720H0Z"/>
+  <path fill="#30343e" d="M0 431 301 375 0 445ZM0 462 740 314 0 487ZM356 422 840 349V366ZM404 436 840 370V372ZM580 434 840 390V407Z"/>
+  <path fill="#fff9e9" d="M169 425 840 273V299ZM305 347 840 229V232ZM249 378 840 256V262ZM518 196 840 131V138Z"/>
+  <path fill="#8fbdc9" d="M378 392 840 311V332Z"/>
+  <path fill="#1b2027" d="M840 259 604 313 840 253ZM840 212 589 276 840 220ZM840 153 668 176 840 149Z"/>
+  <path fill="none" stroke="#fff9e9" d="M402 396 840 306M576 387 840 338M200 392 480 334M498 199 840 147"/>
 </svg>

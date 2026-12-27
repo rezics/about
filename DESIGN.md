@@ -30,42 +30,29 @@ skill differ, this file wins and says why.
 
 ## Homepage on `site/torii-home`
 
-A paper boat crosses a gate at sea. The reader follows it into a moonlit landscape, where the boat opens its folds and takes flight. Rise above the islands and the same sea is the open page of a book. A coloured sheet unfolds beneath it. The book and the glider come to rest on the links to books and anime. The other seven links fill the remaining space.
+**Meet the story you love.** Start with a sea of characters. End with six big letters.
+Following one work from its name to an edition, a passage and the sky makes the index tangible.
 
-### Direction
+### A passage in three materials
 
-- The [approach to a shrine](https://www.jinjahoncho.or.jp/omairi/sandou/) starts at a boundary. [Miyajima's account of the sea crossing](https://www.miyajima.or.jp/sightseeing/ss_daiganji.html) suggested water as the route into the picture. The viewer sees a different sky through the opening from the first frame and crosses slightly off the centre line.
-- [The great gate at Miyajima](https://www.miyajima.or.jp/sightseeing/ss_ootorii.html) informed the four bracing posts, the tide marks and the two small sun and crescent reliefs. This is an original model. The REZICS mark stays on the flat surface of the navigation.
-- The [handscroll](https://www.metmuseum.org/essays/japanese-illustrated-handscrolls) suggested giving the reader direct control over the length of each scene. The route through an illustrated landscape draws on [San Rita's map](https://tympanus.net/codrops/2026/03/24/digital-craft-wild-soul-building-san-ritas-topographic-web-experience/) and the camera choreography of [Ten Years Away](https://tympanus.net/codrops/2026/07/08/ten-years-away-designing-an-interactive-comic-for-studio375s-tenth-anniversary/). The paper boat, changing light, second hinge and pop-up book are our own inventions for REZICS.
-- A work can lead to a translation, a manga, an adaptation or a game. Reusing one piece of paper across media gives the journey its subject. Keep the central passage free of intertitles. The short invitation, product link and direct index shortcut belong in the opening shot.
+- The [approach to a shrine](https://www.jinjahoncho.or.jp/omairi/sandou/) suggested a threshold. The six posts, curved lintel and metal end plates draw on [Miyajima's gate](https://www.miyajima.or.jp/sightseeing/ss_ootorii.html). Our original model stands at a slight angle. Its surface, the scattered type and the waves share a glyph atlas. A fragment of the final search request is already visible here. The red V34 logo belongs to the flat navigation.
+- As the eye crosses the gate, loose type registers in vertical columns. A bound book opens onto Kenji Miyazawa's *Night on the Galactic Railroad*. The first lines of chapter nine in [the Iwanami text](https://www.aozora.gr.jp/cards/000081/files/46322_24347.html#midashi90) and [the Shincho text](https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi90) differ in the character for observation. Link each spelling to its own reading. Keep the excerpts in Japanese in every locale.
+- Move over the train towards the two stars in the paper sky. Their centres register with the blue and gold spheres from the observatory passage. Their overlap draws a green lens. Pair the fiction with [the view of Albireo through a telescope](https://science.nasa.gov/image-article/apod-2022-february-24-beautiful-albireo-ab/). This is an illustration of the passage. It does not simulate the physical orbits of stars.
 
-### Art direction
+### The long spread
 
-The opening pairs vermilion lacquer with the haze of dawn. The other outer lights are `dusk` and `night`. Six finishes use one route. Choose them at the waterline or use a link such as `/zh-Hant/?material=raden&light=dusk`.
+The [handscroll](https://www.metmuseum.org/essays/japanese-illustrated-handscrolls) suggested giving the reader control over the length of each scene. The last two points of light open into native links. Unpin at the first spread. Let the rest of the illustrated catalogue and the footer flow in the document.
 
-| Material | Surface |
-| --- | --- |
-| `lacquer` | Clearcoat, deep vermilion, bronze fasteners and worn waterline |
-| `raden` | Shifting strips of shell set into dark lacquer |
-| `porcelain` | Cobalt brushwork beneath a clear white glaze |
-| `blocks` | Bevelled metal pieces fitted to the round posts and curved beams |
-| `particles` | Pigment and warm metal grains that lift as the eye approaches |
-| `glass` | Blue-green glass, refracted depth and a tinted reflection |
-
-The [Met overview of East Asian lacquer](https://www.metmuseum.org/essays/lacquerware-of-east-asia) and
-[Shibata Zeshin's tiered box](https://www.metmuseum.org/art/collection/search/40491) informed the contrast between
-gloss and scattered metal. [Okada Yūji's wave tray](https://www.metmuseum.org/art/collection/search/77015)
-suggested following a curve with narrow strips of shell. The lines on an
-[Arita vase](https://www.metmuseum.org/art/collection/search/48709) informed the porcelain.
-The geometry, materials and illustrations are local. No reference artwork is served.
+- Pair the prints along real joins. The railway crosses onto the map. Ink from the pen enters the chart. The bird in the eye takes flight. A petal becomes a pixel. Above 1023 px, the whole image on either side of a join must reach its shared edge. Stack the wider plates on phones.
+- `src/torii/mosaic.ts` maps the original nine indexes to their local pages and the other products to their [handbook entries](https://docs.rezics.com/products/). Use the approved, unmodified product marks from `rezics-next/packages/ui/brand`. The illustrated example uses the ordinary Subject request documented in [search conditions](https://docs.rezics.com/search/conditions/). It does not send a request.
+- Use Cormorant Garamond 500 regular and italic for the opening and Latin display names. The self-hosted Latin faces are from Fontsource under the license in `public/fonts/`. Use the site's serif for CJK headings and its interface faces for links. Close on the six red letterforms beneath the sitemap.
 
 ### Motion and verification
 
-- Normalized scroll position drives a single perspective camera in metres. The primary gate is at the origin, the water plane at y = 0 and the binding centred at z = −22. The camera crosses the gate at one quarter of the scroll distance. Check the clipping of both the opening and the mirror at this point. A reverse scroll retraces the flight and every fold.
-- The painted mountain sheets, trees, lanterns and second gate rise on the same curved surface as the page block. The final 10-unit printed sheet matches the native links defined by `src/torii/mosaic.ts`. The book and plane retain their depth and respond to the pointer. Verify the edges in portrait and landscape, after rotation and after history restoration.
-- The main thread owns the links and headings. An OffscreenCanvas worker renders the 3D scene where available. Limit rendering to one outstanding frame, with one replaceable pending pose. Pause freezes wind, lamps and waves while keeping the reader in control of the route.
-- Reduced motion, unavailable WebGL, a lost context or disabled JavaScript leave two ordinary screens with illustrated links. Regenerate the three still crops per light and material with `task torii:stills` after changing the opening. The homepage social image uses the same view.
-- Copy lives in `src/content/torii.ts` and its seven translations. Run `task check`, `task e2e -- torii.e2e.ts` and `task qa -- /zh-Hant/` when reviewing the homepage.
+- Keep headings, links, the comparison and all controls in HTML. Copy lives in `src/content/torii.ts` and its seven translations. The scroll range before the spread is `306svh`, just over three screens. Check both directions at the threshold, the opening fold, the alignment of both stars and the handoff from glass to links.
+- `src/torii/home.ts` maps the engine's scroll updates to reading positions. A worker draws the perspective views and glass with Three.js. Allow a single pending pose. Pause stops the clock and the pointer. Scrolling and chapter navigation still work. The renderer rests beyond the spread.
+- Without script, with reduced motion, on a lost context or without WebGL, the illustrations form three ordinary sections. `?motion=on` is the explicit opt-in. `?motion=off` selects the still edition. Five crops per section cover portrait through ultrawide screens. Run `task torii:stills` after changing the artwork. First paint and social previews use the same opening.
+- Run `task check`, `task e2e -- torii.e2e.ts` and `task qa -- /zh-Hant/`. Check the smallest and widest locales, keyboard focus, rotation and back navigation. Confirm that both edition links land on chapter nine. Read the search example and check the long spread separately from the three opening scenes.
 
 ## v3: paper, serif and one focal point (interior pages on this branch)
 

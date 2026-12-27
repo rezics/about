@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="realm-sky" x2="0" y2="1">
+      <stop stop-color="#252057"/>
+      <stop offset=".35" stop-color="#6752bc"/>
+      <stop offset=".59" stop-color="#b27bd9"/>
+      <stop offset=".83" stop-color="#ffac90"/>
+      <stop offset="1" stop-color="#ffe39b"/>
+    </linearGradient>
+    <linearGradient id="realm-walls" x2="0" y2="1">
+      <stop stop-color="#6a488e"/>
+      <stop offset=".69" stop-color="#97578c"/>
+      <stop offset="1" stop-color="#592c65"/>
+    </linearGradient>
+    <linearGradient id="realm-pane" x2=".05" y2="1">
+      <stop stop-color="#ff8234"/>
+      <stop offset=".61" stop-color="#ffe28e"/>
+      <stop offset="1" stop-color="#ffac3c"/>
+    </linearGradient>
+    <linearGradient id="realm-ground" x2="0" y2="1">
+      <stop stop-color="#46357b"/>
+      <stop offset=".55" stop-color="#241d51"/>
+      <stop offset=".78" stop-color="#211942"/>
+    </linearGradient>
+    <linearGradient id="realm-path" x2="0" y2="1">
+      <stop stop-color="#ffcf75"/>
+      <stop offset=".58" stop-color="#ff8760"/>
+      <stop offset="1" stop-color="#b85588"/>
+    </linearGradient>
+    <path id="realm-walk" d="M353 576C312 591 364 606 459 606 567 606 604 613 513 628 375 651 382 688 588 724 675 739 760 798 800 864V744C674 710 410 700 558 654 721 603 600 594 475 594 389 594 377 590 439 576Z"/>
+    <clipPath id="realm-stones"><use href="#realm-walk"/></clipPath>
+    <path id="realm-star" d="M0-20C2-3 2-3 16 0 2 2 2 3 0 20-2 3-2 2-16 0-2-3-2-3 0-20Z"/>
+    <path id="realm-dust" d="M0 0h.1M71-41h.1M-21 39h.1M19 33h.1M-62 15h.1M61-31h.1M78-19h.1M54 35h.1M-39 57h.1M-40 42h.1M-31-9h.1M-18-33h.1"/>
+    <path id="realm-poplar" d="M-2 0-4-31Q-14-35-15-52L-17-49Q-14-58-16-73L-17-66C-21-81-11-92-14-103L-17-100Q-9-114-12-126L-14-122Q-8-136-9-142L-10-141Q-3-152 0-180Q3-157 8-147L7-149Q5-137 12-133L10-130Q8-116 15-111L12-110Q11-105 17-97L14-98Q17-84 13-73L17-79Q13-70 17-54L15-56C17-44 13-34 4-30L2 0Z"/>
+    <radialGradient id="realm-light">
+      <stop stop-color="#ffec90" stop-opacity=".8"/>
+      <stop offset=".16" stop-color="#ffac4c" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#ff743a" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/>
+    </radialGradient>
+    <g id="realm-hedge">
+      <path d="M-4 2Q-8-26 9-19 4-27 22-32 24-49 37-43 44-52 61-50 78-43 76-29 93-36 99-22 111-28 117-16 130-25 140-4L148 2Z"/>
+      <path fill="#604284" d="M7-19Q7-32 27-29L17-25 25-23ZM84-30Q101-26 101-15L95-19 91-17ZM41-39Q50-54 68-45L52-44 59-42Z"/>
+    </g>
+    <g id="realm-lamp">
+      <path fill="#241747" d="M-4 0V-65Q-8-69-7-76H7Q8-69 4-65V0Z"/>
+      <path fill="#231843" d="M-8 1V-6H-5V-16H5V-6H9V1Z"/>
+      <path fill="#261644" d="M-10-73-14-96-17-98Q-8-102-2-110L0-116 2-110Q7-102 17-98L14-96 10-73Z"/>
+      <path fill="#ffea92" d="M-10-95H10L7-76H-7Z"/>
+      <path fill="#ffaf38" d="M-10-95H-6L-4-76H-7ZM2-95H5L3-76H1Z"/>
+      <circle cy="-86" r="62" fill="url(#realm-light)"/>
+      <path fill="#ffed8e" d="M-8-94H-2V-79H-6ZM2-94H7L6-80H2Z"/>
+    </g>
+    <g id="realm-window">
+      <path d="M-16 0V-52A16 16 0 0 1 16-52V0Z" fill="url(#realm-pane)" stroke="#2a193c" stroke-width="4"/>
+      <path d="M-14-47H14M-14-20H14M0-66V0" stroke="#4c2852" fill="none" stroke-width="3"/>
+      <path d="M-18-48V-54A18 18 0 0 1 18-54V-48M-20 2H20" fill="none" stroke="#e68672" stroke-width="3"/>
+    </g>
+    <g id="realm-house">
+      <path fill="#49245c" d="M0 0V-42H72V0Z"/>
+      <path fill="#995283" d="M0 0V-42L19-65 38-42V0Z"/>
+      <path fill="#27173f" d="M-5-39 19-71H55L79-39H36L19-62 1-39Z"/>
+      <path d="M-5-39 19-71H55L79-39" fill="none" stroke="#ff9571" stroke-width="3"/>
+      <path fill="#ffdb86" d="M9-31H15V-14H9ZM21-31H27V-14H21ZM16-48H22V-40H16ZM47-29H54V-16H47ZM59-29H66V-16H59Z"/>
+    </g>
+    <g id="realm-dormer">
+      <path fill="#442453" d="M-28 0V-32L0-62 26-32V0Z"/>
+      <path fill="#cc5052" d="M-39-28 0-72 38-28H29L0-56-29-28Z"/>
+      <path fill="none" stroke="#ffa663" stroke-width="3" d="M-37-28 0-73 37-28M-29-1H26"/>
+      <path fill="#ffda79" d="M-14-23Q-12-32-3-33V-6H-14ZM14-23Q12-32 3-33V-6H14Z"/>
+      <path stroke="#442453" stroke-width="4" d="M-20-21H20"/>
+    </g>
+    <g id="realm-shelf">
+      <path fill="#ffeab2" d="M0 0H29V14H0Z"/>
+      <path fill="#ff772f" d="M0 2H4V14H0ZM13 1H18V14H13ZM24 3H29V14H24Z"/>
+      <path fill="#ab3c36" d="M6 4H9V14H6ZM17 0H20V14H17Z"/>
+    </g>
+  </defs>
+
+  <!-- A crescent above the last ridge -->
+  <path fill="url(#realm-sky)" d="M0 0H800V552H0Z"/>
+  <g fill="#ffeda9">
+    <path d="M217 68A94 94 0 1 0 310 199 81 81 0 1 1 217 68Z"/>
+    <use href="#realm-star" transform="translate(256 135) scale(1.68)"/>
+    <use href="#realm-star" x="88" y="181"/>
+    <use href="#realm-star" x="614" y="218"/>
+    <use href="#realm-star" transform="translate(510 67) scale(.69)"/>
+    <use href="#realm-star" transform="translate(358 49) scale(.46)"/>
+    <use href="#realm-star" transform="translate(691 169) scale(.44)"/>
+    <use href="#realm-star" transform="translate(49 58) scale(.61)"/>
+  </g>
+  <g fill="#adf5ff">
+    <use href="#realm-star" transform="translate(320 114) scale(.9)"/>
+    <use href="#realm-star" transform="translate(557 151) scale(.65)"/>
+  </g>
+  <g fill="none" stroke="#ffe7a2">
+    <path d="M121 173A99 99 0 0 1 206 64M166 252Q239 293 299 226" stroke-width="2"/>
+    <path d="M202 66A100 100 0 0 0 279 246"/>
+    <path d="M359 151 508 12 374 142Z" fill="#ffe9a6"/>
+    <path d="M401 108 484 33M419 132 495 50"/>
+    <g stroke-linecap="round" stroke-width="3">
+      <use href="#realm-dust" x="78" y="86"/>
+      <use href="#realm-dust" x="183" y="2"/>
+      <use href="#realm-dust" x="291" y="76"/>
+      <use href="#realm-dust" x="397" y="167"/>
+      <use href="#realm-dust" x="474" y="65"/>
+      <use href="#realm-dust" x="630" y="143"/>
+      <use href="#realm-dust" x="712" y="28"/>
+      <use href="#realm-dust" x="38" y="153"/>
+      <use href="#realm-dust" x="731" y="212"/>
+    </g>
+  </g>
+  <!-- Clouds catch the sun from below -->
+  <path fill="#e787ad" d="M0 174C70 177 83 218 185 220S298 184 392 194C286 194 298 245 179 245 71 245 80 211 0 231ZM800 206C714 219 740 258 627 262Q572 264 542 278C670 252 708 330 800 293Z"/>
+  <path fill="#ffc097" d="M0 214C55 201 121 260 236 234 103 284 45 215 0 250ZM800 234C765 248 753 285 633 270 733 294 771 278 800 266ZM800 322C745 332 715 307 638 321Q714 314 757 338C678 328 599 339 512 370 674 353 719 386 800 366Z"/>
+  <path fill="#ffd98c" d="M0 297C69 285 115 326 273 304 181 334 99 320 61 329Q145 323 228 343 175 339 0 372ZM800 341Q733 369 664 354 716 368 800 359Z"/>
+
+  <!-- The distant valley -->
+  <path fill="#ad699c" d="M0 407 61 382 120 396 157 382 170 384 271 333 306 370 405 349 466 395 590 410 663 390 692 393 798 368 830 420V633H0Z"/>
+  <path fill="#79549d" d="M0 458 58 430 138 437 214 409 231 422 334 388 458 432 633 458 661 430 687 426 803 389V654H0Z"/>
+  <path fill="#563375" d="M0 511Q120 489 232 487L574 513 734 448 800 454V659H0Z"/>
+  <g fill="#412568">
+    <use href="#realm-poplar" transform="translate(758 553) scale(.89 .85)"/>
+    <use href="#realm-poplar" transform="translate(730 516) scale(.64 .55)"/>
+    <use href="#realm-poplar" transform="translate(61 560) scale(.66 .76)"/>
+    <use href="#realm-poplar" transform="translate(40 560) scale(.61 .5)"/>
+    <use href="#realm-poplar" transform="translate(716 529) scale(.42 .41)"/>
+  </g>
+  <use href="#realm-house" transform="translate(-4 530) scale(.66)"/>
+  <use href="#realm-house" transform="translate(74 532) scale(.89)"/>
+  <use href="#realm-house" transform="translate(132 508) scale(.7)"/>
+  <use href="#realm-house" transform="translate(739 527) scale(.7)"/>
+  <use href="#realm-house" transform="translate(676 531) scale(.78)"/>
+
+  <!-- Reading room and clock tower -->
+  <path fill="url(#realm-ground)" d="M0 549C202 522 298 541 410 526S617 508 800 540V1000H0Z"/>
+  <path fill="url(#realm-walls)" d="M156 560V427H646V560Z"/>
+  <path fill="#472651" d="M145 503V438H650V497L625 473 537 472 572 560H497V454H291V469H175Z"/>
+  <path fill="#c6505d" d="M215 411V344H245V412Z"/>
+  <path fill="#452253" d="M233 411V346H245V412ZM209 343H250V355H209Z"/>
+  <path fill="#ffad66" d="M209 341H250V344H209Z"/>
+
+  <g transform="translate(63 -30)">
+    <path fill="#502659" d="M393 446V283H558V445Z"/>
+    <path fill="#bc596f" d="M398 415V288H501V415Z"/>
+    <path fill="#76336a" d="M400 414V293H498V317L444 300Z"/>
+    <path fill="#d77a76" d="M397 400V289H402V400ZM497 400V289H502V400Z"/>
+    <path fill="#3b214f" d="M506 293H553V429H506Z"/>
+    <path fill="#f49170" d="M521 381V337Q525 323 529 337V381ZM535 381V337Q540 323 543 337V381Z"/>
+    <path fill="#7d3b76" d="M513 335Q524 298 550 323V328Q525 310 517 339Z"/>
+    <path fill="#ffb767" d="M496 390H553V394H496Z"/>
+    <path fill="#281a42" d="M391 280H566V294H391Z"/>
+    <path fill="#2a1647" d="M370 286C437 261 459 193 470 144 482 199 521 267 584 286Z"/>
+    <path fill="#c74e5c" d="M379 283Q432 266 470 139 474 211 510 283Z"/>
+    <path fill="#ff9467" d="M388 279Q447 245 470 139 445 237 434 262Z"/>
+    <path fill="#713771" d="M488 222Q513 270 566 283H512Z"/>
+    <path fill="none" stroke="#df625e" stroke-width="3" d="M535 281Q489 229 468 140M393 279Q453 239 469 149M414 275H549"/>
+    <path d="M455 244Q456 234 462 233 472 234 472 244V266H454Z" fill="#41224e" stroke="#fee793" stroke-width="3"/>
+    <path fill="#ffdc7f" d="M461 244H466V256H461Z"/>
+    <path fill="#d74b48" d="M446 246 462 223 480 246 462 238Z"/>
+    <path d="M470 158V88L474 125H465Z" fill="#30183e" stroke="#30183e" stroke-width="3"/>
+    <path fill="#ffe686" d="M470 94Q491 78 520 95L503 98 515 104Q492 94 470 111Z"/>
+    <circle cx="470" cy="137" r="7" fill="#ffcf75"/>
+    <path d="M376 284H577" stroke="#ffb45e" stroke-width="4"/>
+    <path d="M392 289H561" stroke="#ad574e" stroke-width="4" stroke-dasharray="8 7"/>
+    <circle cx="450" cy="338" r="47" fill="#392049" stroke="#f89361" stroke-width="5"/>
+    <circle cx="450" cy="338" r="39" fill="#ffe191"/>
+    <circle cx="450" cy="338" r="34" fill="none" stroke="#9a4b51" stroke-width="6" stroke-dasharray="3 14.8"/>
+    <path fill="none" stroke="#392049" stroke-width="5.5" d="M426 328 450 338 464 318"/>
+    <circle cx="450" cy="338" r="4.5" fill="#392049"/>
+  </g>
+
+  <!-- Tiled roof, gable, cornice and dormers -->
+  <path fill="#251845" d="M117 467 202 378H610L685 467Z"/>
+  <path fill="#823462" d="M197 383H614L680 460H122Z"/>
+  <path fill="#d55155" d="M193 373H609L632 397H171Z"/>
+  <path fill="#eb805c" d="M193 372H608L613 378H188Z"/>
+  <path fill="none" stroke="#521e49" stroke-width="3" d="M181 401H626M168 415H641M154 431H654M139 447H665M203 382 134 460M225 380 166 460M260 380 222 460M291 380 258 460M549 380 564 460M579 380 619 460M601 380 660 460"/>
+  <path fill="none" stroke="#ff945c" stroke-width="3" d="M199 383 135 455M576 380 619 460M261 380 225 460"/>
+  <path fill="#301945" d="M118 456H686V470H118Z"/>
+  <path fill="none" stroke="#ed8659" stroke-width="3" d="M110 455H690"/>
+  <path fill="none" stroke="#944574" stroke-width="6" stroke-dasharray="9 7" d="M117 464H685"/>
+  <use href="#realm-dormer" x="230" y="426"/>
+  <use href="#realm-dormer" x="569" y="426"/>
+
+  <use href="#realm-window" x="191" y="550"/>
+  <use href="#realm-window" x="249" y="550"/>
+  <use href="#realm-window" x="548" y="550"/>
+  <use href="#realm-window" x="606" y="550"/>
+  <path fill="#ce6872" stroke="#301841" stroke-width="7" d="M290 564V419L395 331 509 419V564Z"/>
+  <path fill="#994364" d="M292 539 299 388 395 331 504 420V443L393 349 320 419V538Z"/>
+  <path fill="#35214c" d="M247 426 395 285 540 426H505L395 338 284 426Z"/>
+  <path fill="#e75e4b" d="M242 423 395 280 545 424H524L395 305 263 423Z"/>
+  <path fill="#31183c" d="M256 436 395 308 539 436H516L395 328 274 436Z"/>
+  <path fill="#ffa359" d="M240 425 395 278 548 426 395 286Z"/>
+  <path stroke="#ffac65" fill="none" stroke-width="3.5" d="M264 431 395 312 530 431"/>
+  <path stroke="#fc954f" fill="none" stroke-width="6" stroke-dasharray="6 7" d="M270 432 395 320 522 432"/>
+  <path fill="#321939" d="M297 427H504V440H297ZM313 436H323V561H313ZM479 436H489V561H479Z"/>
+  <path fill="#a1435b" d="M293 440H501V449H293Z"/>
+  <circle cx="395" cy="371" r="22" fill="#41224c" stroke="#ffa067" stroke-width="3"/>
+  <use href="#realm-star" transform="translate(395 371) scale(.98)" fill="#ffe68f"/>
+
+  <!-- Leaded fanlight and bookshelves lit from within -->
+  <path fill="url(#realm-pane)" stroke="#302046" stroke-width="8" d="M334 560V468A63 63 0 0 1 460 468V560Z"/>
+  <path fill="none" stroke="#ffc365" stroke-width="4" d="M329 469A68 68 0 0 1 465 469"/>
+  <path fill="none" stroke="#4a2751" stroke-width="5" d="M334 468H460M334 486H460M397 405V560M349 430 397 468 445 430M371 410 397 468 421 410"/>
+  <path fill="none" stroke="#341c44" stroke-width="8" d="M371 466V561M423 466V561"/>
+  <path fill="#ffbc57" d="M380 488H415V548H380Z"/>
+  <path fill="#ffed95" d="M380 488H415V508H380Z"/>
+  <path fill="#632442" d="M379 506H416V510H379ZM395 487H399V551H395ZM384 516H390V526H384ZM404 516H410V526H404Z"/>
+  <path fill="#f79045" d="M297 444H304V556H297ZM495 444H502V556H495Z"/>
+  <path fill="#642544" d="M331 490H368V554H331ZM427 490H464V554H427Z"/>
+  <use href="#realm-shelf" x="336" y="497"/>
+  <use href="#realm-shelf" x="336" y="518"/>
+  <use href="#realm-shelf" x="336" y="539"/>
+  <use href="#realm-shelf" x="429" y="497"/>
+  <use href="#realm-shelf" x="429" y="518"/>
+  <use href="#realm-shelf" x="429" y="539"/>
+  <path d="M278 556H521V570H278ZM159 550H285V560H159ZM519 550H646V560H519Z" fill="#321843"/>
+  <path d="M160 554H650M285 565H511" stroke="#ffac5a" stroke-width="3"/>
+  <path d="M354 561H438L453 576H337Z" fill="#cb6755"/>
+  <path d="M348 565H442M343 571H448M335 576H456" stroke="#ffe878" stroke-width="3"/>
+
+  <!-- A footpath folds up to the front door. -->
+  <path fill="#322967" d="M0 541Q105 521 183 562C244 596 357 578 401 614Q272 653 318 709H0ZM560 550Q700 492 810 556L823 707Q750 651 630 647Z"/>
+  <path fill="#271d53" d="M0 535Q148 546 237 634 307 701 477 727L596 810H0ZM800 582Q761 556 637 602C771 622 698 713 800 709Z"/>
+  <path fill="#211942" d="M0 599C110 586 225 682 326 703 515 733 750 787 800 914V1000H0Z"/>
+  <use href="#realm-walk" fill="url(#realm-path)"/>
+  <path fill="#f7c75f" d="M605 629C571 639 534 643 501 652 425 672 462 684 510 697 426 684 408 661 559 639Z"/>
+  <path fill="none" stroke="#ffb268" stroke-width="3" d="M341 578Q272 607 479 615M415 679Q442 713 593 736M591 679Q635 688 726 700"/>
+  <path clip-path="url(#realm-stones)" fill="none" stroke="#bb5057" stroke-width="2" d="M336 585H395M380 603 408 591M441 607 447 592M491 593 497 609M540 594 551 608M566 594 584 609M571 610 642 608M548 612 626 629M556 615 585 649M513 623 544 672M471 631 523 677M423 645 511 679M425 678 523 690M596 685 512 706M635 697 554 724M680 710 614 735M731 706 659 758M774 703 701 792M808 722 740 830"/>
+
+  <!-- Long tree shadows, shrubs and the iron garden fence -->
+  <path fill="#201c47" d="M15 654 101 590 92 583 211 566 233 573 189 581 306 578 143 599 178 606 123 668ZM655 566 741 579 677 583 800 608V572L718 545Z"/>
+  <g fill="#291c4e">
+    <use href="#realm-poplar" transform="translate(113 647) scale(1.47 1.79)"/>
+    <use href="#realm-poplar" transform="translate(72 641) scale(1.04 1.39)"/>
+    <use href="#realm-poplar" transform="translate(159 653) scale(.9 1.13)"/>
+    <use href="#realm-poplar" transform="translate(698 599) scale(1.53 1.82)"/>
+    <use href="#realm-poplar" transform="translate(654 598) scale(1.2 1.4)"/>
+  </g>
+  <g fill="#b35f92">
+    <path d="M118 396Q143 498 130 562 132 544 127 521L123 529Q127 445 118 396ZM164 484Q177 545 163 596L167 575 165 567Z"/>
+    <path d="M692 320Q660 417 690 536L682 462 687 475Q677 434 692 320ZM651 393Q631 481 648 551L645 515 649 524Z"/>
+  </g>
+  <g fill="#2c2051">
+    <use href="#realm-hedge" transform="translate(169 569) scale(.72)"/>
+    <use href="#realm-hedge" transform="translate(560 564) scale(.55)"/>
+  </g>
+  <g fill="#201740" stroke="#201740">
+    <path d="M670 525H812M670 539H812M10 534H127M10 544H127" stroke-width="5"/>
+    <path d="M670 536H812" stroke-width="54" stroke-dasharray="6 11"/>
+    <path d="M10 535H152" stroke-width="48" stroke-dasharray="5 10"/>
+  </g>
+  <g fill="#251844">
+    <use href="#realm-hedge" transform="translate(-11 599) scale(1.2)"/>
+    <use href="#realm-hedge" transform="translate(684 564) scale(1.12)"/>
+    <use href="#realm-hedge" transform="translate(177 666) scale(1.05)"/>
+    <use href="#realm-hedge" transform="translate(705 672) scale(1.18)"/>
+  </g>
+  <g fill="#f8b262">
+    <path d="M256 581Q281 571 318 578ZM205 598Q231 591 297 597ZM426 616Q373 615 338 610ZM620 664Q643 674 733 677ZM637 568Q557 573 546 567Z"/>
+    <path d="M722 694Q740 686 790 703ZM406 683Q362 677 312 685ZM481 713Q510 721 554 731Z"/>
+  </g>
+  <use href="#realm-lamp" transform="translate(308 583) scale(.54)"/>
+  <use href="#realm-lamp" transform="translate(488 584) scale(.54)"/>
+  <use href="#realm-lamp" transform="translate(582 584) scale(.54)"/>
+  <use href="#realm-lamp" transform="translate(251 666) scale(1.06)"/>
+  <use href="#realm-lamp" transform="translate(699 692) scale(1.36)"/>
+
+  <g fill="#30265b">
+    <path d="M211 665 222 643 222 666 232 648 231 668 255 658 234 674ZM647 775Q639 755 614 742L648 760 640 745 667 769 681 758 667 778Z"/>
+    <path d="M43 693Q54 667 81 651L62 678 83 670 77 684 91 681 88 686 67 694Z"/>
+  </g>
+  <g stroke-linecap="round">
+    <path stroke="#ffde75" stroke-width="5" d="M159 609h.1M221 589h.1M633 628h.1M303 654h.1M625 610h.1M744 568h.1M87 671h.1M669 704h.1M263 667h.1M567 675h.1M179 626h.1M749 602h.1M663 784h.1"/>
+    <path stroke="#e78398" stroke-width="3.5" d="M97 640h.1M168 654h.1M373 619h.1M609 687h.1M322 627h.1M712 593h.1M246 671h.1M229 612h.1M370 685h.1M778 683h.1M717 807h.1M802 700h.1"/>
+  </g>
+</svg>

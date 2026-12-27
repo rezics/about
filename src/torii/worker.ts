@@ -9,8 +9,6 @@ self.onmessage = ({ data }: MessageEvent<SceneMessage>) => {
     data.canvas.addEventListener('webglcontextlost', () => postMessage('lost'));
     warming = data.canvas;
     scene = createScene(data.canvas, data.compact);
-  } else if ('painting' in data) {
-    scene.paint(data.painting, data.image);
   } else {
     scene.render(data.frame);
     // Wait for the first pixel here once. Revealing the canvas while the GPU

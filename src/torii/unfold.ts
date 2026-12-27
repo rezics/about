@@ -1,0 +1,55 @@
+import { composition, step } from './framing';
+
+// The first two links grow out of the stars. Measurements are taken from
+// layout, before transforms, so resizing never uses an in-flight pose.
+export function unfold(mural: HTMLElement) {
+  const spread = [...mural.querySelectorAll<HTMLElement>('[data-band="0"] .print, .band:not([data-band="0"])')];
+  let width = 0,
+    height = 0;
+  let centers: { x: number; y: number }[] = [];
+  let last = -1;
+
+  function measure(w: number, h: number) {
+    width = w;
+    height = h;
+    centers = spread.map((el) => ({
+      x: el.offsetLeft + el.offsetWidth / 2,
+      y: el.offsetTop + el.offsetHeight / 2,
+    }));
+    last = -1;
+  }
+
+  function position(p: number, top: number) {
+    const t = p < 0.785 ? 0 : p;
+    if (t === last) return;
+    last = t;
+    mural.toggleAttribute('data-folded', t === 0);
+    mural.inert = t < 0.955;
+    const frame = composition(width / height);
+    for (const [i, el] of spread.entries()) {
+      if (t === 0 || t === 1) {
+        el.style.removeProperty('transform');
+        el.style.removeProperty('opacity');
+        continue;
+      }
+      if (i >= 2) {
+        const settle = step(0.864, 1, p);
+        el.style.transform = `perspective(${height * 1.4}px) translateY(${(1 - settle) * height * 0.31}px) rotateX(${(settle - 1) * 43}deg)`;
+        el.style.opacity = String(settle);
+        continue;
+      }
+      const u = step(0.794 + i * 0.02, 0.997, p);
+      const arc = Math.sin(u * Math.PI);
+      const k = i ? 1 : -1;
+      const center = centers[i]!;
+      const x = (frame.x * width + k * frame.span * height * 0.225 - center.x) * (1 - u);
+      const y = ((frame.y + k * frame.span * 0.09) * height - top - center.y) * (1 - u);
+      const pitch = (1 - u) * -48;
+      const yaw = (1 - u) * k * 48;
+      const roll = (1 - u) * (i ? 19 : -14);
+      el.style.transform = `translate3d(${x}px,${y - arc * 0.062 * height}px,0) perspective(${width * 1.32}px) rotateY(${yaw}deg) rotateX(${pitch}deg) rotateZ(${roll}deg) scale(${0.015 + 0.985 * u})`;
+      el.style.opacity = String(step(0.795 + i * 0.019, 0.861 + i * 0.012, p));
+    }
+  }
+  return { measure, position };
+}

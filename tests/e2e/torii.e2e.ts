@@ -1,87 +1,129 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function checkAtlas(page: Page) {
-  const tiles = page.locator('[data-print]');
-  await expect(tiles).toHaveCount(9);
-  await expect.poll(() => page.evaluate(() => {
-    const index = document.querySelector<HTMLElement>('.atlas')!;
-    const r = index.getBoundingClientRect();
-    const fillsViewport = Math.abs(r.top) < 1 && Math.abs(r.bottom - innerHeight) < 1;
-    const links = [...index.querySelectorAll('[data-print]')];
-    // Fractional grid tracks round to shared pixel boundaries when painted.
-    const px = (n: number) => Math.round(n * devicePixelRatio);
-    const area = links.reduce((sum, item) => {
-      const b = item.getBoundingClientRect();
-      return sum + (px(b.right) - px(b.left)) * (px(b.bottom) - px(b.top));
-    }, 0);
-    return !index.inert && fillsViewport && area === px(innerHeight) * px(innerWidth);
-  })).toBe(true);
+const waitForArt = (page: Page) =>
+  expect(page.locator('[data-voyage][data-ready]')).toHaveCount(1, { timeout: 18_000 });
+
+async function checkSpread(page: Page) {
+  await expect(page.locator('[data-print]')).toHaveCount(18);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const index = document.getElementById('products')!;
+        const r = index.getBoundingClientRect();
+        if (index.inert || Math.abs(r.top) > 1 || r.height < 2 * innerHeight) return false;
+        const px = (n: number) => Math.round(n * devicePixelRatio);
+        const area = [...index.querySelectorAll('[data-print]')].reduce((sum, item) => {
+          const b = item.getBoundingClientRect();
+          return sum + (px(b.right) - px(b.left)) * (px(b.bottom) - px(b.top));
+        }, 0);
+        return area === px(innerWidth) * (px(r.bottom) - px(r.top));
+      }),
+    )
+    .toBe(true);
 }
 
-test('the keyboard can enter the full-screen index and return to the lake', async ({ page }) => {
-  await page.setViewportSize({ width: 920, height: 660 });
+test('the cover, both readings and the observatory are reachable in both directions', async ({ page }) => {
+  await page.goto('/zh-Hant/');
+  await waitForArt(page);
+  await page.locator('.chapter-gate .journey-link').press('Enter');
+  const heading = page.locator('#library .rubric a');
+  await expect(heading).toBeFocused();
+  await expect(page.locator('.editions mark')).toHaveText(['觀', '観']);
+  const editions = await page.locator('.editions a').evaluateAll((lines) => lines.map((a) => a.getAttribute('href')));
+  expect(new Set(editions).size).toBe(2);
+  for (const url of editions) expect(url).toMatch(/aozora\.gr\.jp.*#midashi90$/);
+  await page.locator('.track a[href="#observatory"]').press('Enter');
+  await expect(page.locator('#observatory .rubric a')).toBeFocused();
+  await page.locator('.track a[href="#library"]').press('Enter');
+  await expect(heading).toBeFocused();
+  await page.locator('#library .journey-link').click();
+  await expect(page).toHaveURL(/\/zh-Hant\/books\/$/);
+  await page.goBack();
+  await waitForArt(page);
+  await expect(page.locator('#library')).not.toHaveAttribute('inert');
+});
+
+test('the keyboard can skip to the full-bleed spread, open a title and return', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 810 });
   await page.goto('/');
-  await expect(page.locator('[data-ready], [data-fallback]')).toHaveCount(1, { timeout: 15_000 });
-  await page.locator('.toward').press('Enter');
-  await checkAtlas(page);
+  await waitForArt(page);
+  await page.locator('.instruments .toward').press('Enter');
+  await checkSpread(page);
   await expect(page.locator('[data-print]').first()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/zh-Hant\/books\/$/);
   await page.goBack();
-  await expect(page.locator('[data-ready], [data-fallback]')).toHaveCount(1, { timeout: 15_000 });
-  await checkAtlas(page);
+  await waitForArt(page);
+  await checkSpread(page);
+  await page.keyboard.press('End');
+  await expect(page.locator('footer .signature')).toBeInViewport();
   await page.locator('.return').press('Enter');
-  await expect(page.locator('.journey-link')).toBeFocused();
+  await expect(page.locator('.chapter-gate .journey-link')).toBeFocused();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
 
-test('pause, finish and framing follow a switch and a screen rotation', async ({ page }) => {
+test('a rotation and a change of motion preference preserve the chosen chapter', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.goto('/zh-Hans/?material=glass&light=dusk');
-  await expect(page.locator('[data-ready]')).toHaveCount(1, { timeout: 15_000 });
-  const pause = page.locator('.stillness');
-  await pause.click();
-  await page.locator('[data-material-select]').selectOption('porcelain');
-  await expect(page.locator('.voyage')).toHaveAttribute('data-material', 'porcelain');
-  expect(new URL(page.url()).searchParams.get('material')).toBe('porcelain');
-  expect(new URL(page.url()).searchParams.get('light')).toBe('dusk');
-  await expect(pause).toHaveAttribute('data-still');
-  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-  await checkAtlas(page);
+  await page.goto('/zh-Hans/');
+  await waitForArt(page);
+  await page.locator('.stillness').click();
+  await page.locator('.chapter-gate .journey-link').press('Enter');
+  await expect(page.locator('#library .rubric a')).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
-  await checkAtlas(page);
+  await expect(page.locator('.stillness')).toHaveAttribute('data-still');
+  await expect(page.locator('#library')).not.toHaveAttribute('inert');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await checkAtlas(page);
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-fallback', 'static');
+  await expect(page.locator('#library .editions')).toBeInViewport();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await checkAtlas(page);
+  await expect(page.locator('#library')).not.toHaveAttribute('inert');
+  await expect(page.locator('.track a[href="#library"]')).toHaveAttribute('aria-current', 'step');
 });
 
-test('a small screen without WebGL can still change material and browse', async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null }));
+test('without WebGL a small screen can still read, browse and follow links', async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null }),
+  );
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto('/de/?light=night&material=glass');
-  await expect(page.locator('[data-fallback]')).toHaveCount(1);
-  await expect(page.locator('.scene')).toHaveCSS('background-image', /glass-night-tall\.webp/);
-  await page.locator('[data-material-select]').selectOption('particles');
-  await expect(page.locator('.scene')).toHaveCSS('background-image', /particles-night-tall\.webp/);
+  await page.goto('/de/?motion=on');
+  await expect(page.locator('[data-voyage]')).toHaveAttribute('data-fallback', 'webgl');
   await expect(page.locator('.stillness')).toBeHidden();
+  await expect(page.locator('.enable-motion')).toBeHidden();
   await expect(page.locator('h1')).toBeInViewport();
-  const title = await page.locator('h1').boundingBox();
-  const header = await page.locator('[data-header]').boundingBox();
-  expect(title!.y).toBeGreaterThanOrEqual(header!.height);
-  await page.locator('.toward').click();
-  await checkAtlas(page);
+  await expect(page.locator('.plate img').first()).toHaveJSProperty('complete', true);
+  await page.locator('.chapter-gate .journey-link').click();
+  await expect(page.locator('.editions')).toBeInViewport();
+  await page.locator('[data-print="anime"]').click();
+  await expect(page).toHaveURL(/\/de\/anime\/$/);
 });
 
-test('reduced motion uses two natural screen heights and linked prints', async ({ page }) => {
+test('reduced motion skips the 3D download and has an explicit opt-in', async ({ page }) => {
+  const workers: string[] = [];
+  page.on('worker', (w) => workers.push(w.url()));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/zh-Hans/?material=raden');
+  await page.goto('/zh-Hans/');
   await expect(page.locator('.stillness')).toBeHidden();
-  await expect(page.locator('[data-material-select]')).toHaveValue('raden');
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(1688);
-  await page.locator('.toward').click();
-  await checkAtlas(page);
-  await page.locator('[data-print="anime"]').click();
-  await expect(page).toHaveURL(/\/zh-Hans\/anime\/$/);
+  await expect(page.locator('.chapter .plate')).toHaveCount(3);
+  await expect(page.locator('.static-tools .toward')).toBeInViewport();
+  expect(workers).toHaveLength(0);
+  await page.locator('.enable-motion').click();
+  await waitForArt(page);
+  expect(new URL(page.url()).searchParams.get('motion')).toBe('on');
+  await page.locator('.disable-motion').click();
+  await expect(page.locator('.enable-motion')).toBeVisible();
+  await page.goto('/zh-Hans/#products');
+  await checkSpread(page);
+});
+
+test('script-free pages link the editorial chapters, the mural and the footer', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 390, height: 844 } });
+  await page.goto('/en/');
+  await expect(page.locator('h1')).toHaveText('Meet the story you love.');
+  await page.locator('.chapter-gate .journey-link').click();
+  await expect(page.locator('.editions')).toBeInViewport();
+  await expect(page.locator('.enable-motion')).toBeHidden();
+  await page.locator('.return').click();
+  await expect(page.locator('h1')).toBeInViewport();
+  await page.close();
 });

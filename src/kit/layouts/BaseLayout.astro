@@ -71,7 +71,7 @@ const jsonLd = isHome
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={isHome ? '#cfe2e7' : '#efe9e0'} />
+    <meta name="theme-color" content={isHome ? '#060b1b' : '#efe9e0'} />
     <link rel="icon" href={isHome ? '/images/home/rezics.svg' : '/favicon.svg'} type="image/svg+xml" />
     <link rel="icon" href={isHome ? '/images/home/icon.png' : '/favicon-32.png'} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={isHome ? '/images/home/touch.png' : '/apple-touch-icon.png'} />
@@ -110,7 +110,7 @@ const jsonLd = isHome
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {!isHome && <Footer action={action} />}
+    {isHome ? <slot name="footer" /> : <Footer action={action} />}
     <HeaderPanels path={path} />
     <script>
       import { start } from '../../engine/astro';

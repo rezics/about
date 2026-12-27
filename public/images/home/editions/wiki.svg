@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="wiki-paper" x2="0" y2="1">
+      <stop stop-color="#ffeaa9"/>
+      <stop offset=".65" stop-color="#ffcc62"/>
+    </linearGradient>
+    <linearGradient id="wiki-metal" x2=".28" y2=".94">
+      <stop stop-color="#fff8c3"/>
+      <stop offset=".35" stop-color="#ffcc63"/>
+      <stop offset=".62" stop-color="#f4a62d"/>
+      <stop offset="1" stop-color="#9d481d"/>
+    </linearGradient>
+    <radialGradient id="wiki-sky" cx=".27" cy=".08" r=".96">
+      <stop stop-color="#1076d1"/>
+      <stop offset=".52" stop-color="#17388f"/>
+      <stop offset="1" stop-color="#0a1844"/>
+    </radialGradient>
+    <clipPath id="wiki-lens"><circle r="215"/></clipPath>
+    <path id="wiki-star" d="M0-20C2-3 2-3 16 0 2 2 2 3 0 20-2 3-2 2-16 0-2-3-2-3 0-20Z"/>
+    <path id="wiki-dust" d="M0 0h.1M-7 29h.1M19 33h.1M-62 15h.1M61-31h.1M78-19h.1M54 35h.1M-40 42h.1M-31-9h.1M-18-33h.1"/>
+    <path id="wiki-flare" d="M0-89 5-12 32-32 13-5 78 0 13 5 32 32 5 12 0 89-5 12-32 32-13 5-78 0-13-5-32-32-5-12Z"/>
+    <g id="wiki-chart" fill="none">
+      <circle r="170"/><circle r="280"/><circle r="390"/><circle r="500"/><circle r="610"/><circle r="720"/><circle r="830"/>
+      <path d="M0 0V830M0 0 130 820M0 0 257 790M0 0 377 740M0 0 488 672M0 0 587 587M0 0 672 488M0 0 740 377M0 0 790 257"/>
+    </g>
+    <pattern id="wiki-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path stroke="#c85316" stroke-width="2.5" d="M0 0V8"/>
+    </pattern>
+  </defs>
+
+  <!-- Fine rulers of the star chart -->
+  <path fill="url(#wiki-paper)" d="M0 0H800V1000H0Z"/>
+  <g transform="translate(738 -138) rotate(12)">
+    <use href="#wiki-chart" transform="scale(-1 1)" stroke="#c68339" stroke-width="1.35"/>
+    <use href="#wiki-chart" stroke="#c68339" stroke-width="1.35"/>
+    <g fill="none" stroke="#ef9d34">
+      <circle r="698" stroke-width="5" stroke-dasharray="3 1.8"/>
+      <circle r="712" stroke-width="15" stroke-dasharray="2 11"/>
+      <circle r="708" stroke-width="24" stroke-dasharray="4 61"/>
+      <circle r="828" stroke-width="3"/>
+      <circle r="798" stroke-dasharray="4 5" stroke-width="2"/>
+      <circle r="953" stroke="#edb24d" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g fill="#ac521e" stroke="#ac521e">
+    <path fill="none" stroke-width="1.8" d="M48 32 86 128 148 97 188 123M455-15 624 119 603 243 667 283 820 161M590 552 698 508 767 533 792 481"/>
+    <circle cx="48" cy="32" r="6"/><circle cx="148" cy="97" r="6"/>
+    <circle cx="624" cy="119" r="6"/><circle cx="667" cy="283" r="4"/>
+    <circle cx="767" cy="533" r="6"/><circle cx="792" cy="481" r="4"/>
+    <use href="#wiki-star" x="86" y="128"/>
+    <use href="#wiki-star" transform="translate(603 243) scale(1.32)"/>
+    <use href="#wiki-star" transform="translate(698 508) scale(.7)"/>
+    <g stroke-linecap="round" stroke-width="3">
+      <use href="#wiki-dust" x="174" y="46"/>
+      <use href="#wiki-dust" x="619" y="181"/>
+      <use href="#wiki-dust" x="668" y="464"/>
+    </g>
+  </g>
+
+  <!-- The stroke of the quill continues from Studio. -->
+  <path fill="#09142d" d="M0 730C68 703-7 503 147 367 265 263 699 491 749 196 764 399 611 506 335 504 56 501 61 619 37 811Q28 896 0 901Z"/>
+  <path fill="none" stroke="#09142d" stroke-width="3" d="M7 713C62 682-17 516 125 376M2 909C66 899 19 660 99 587M387 514C555 510 693 467 730 347M561 434Q743 374 740 248"/>
+  <g stroke="#fec966" stroke-width="2" fill="none">
+    <path d="M42 622Q49 692 16 755M590 454Q695 419 737 301"/>
+    <path stroke-width="3" d="M528 479Q692 439 735 314"/>
+    <path stroke-dasharray="6 9" d="M65 578Q103 429 168 404M558 384Q657 383 732 302"/>
+  </g>
+  <g fill="#ffe9a4">
+    <use href="#wiki-star" transform="translate(40 663) scale(.71)"/>
+    <use href="#wiki-star" transform="translate(91 533)"/>
+    <use href="#wiki-star" transform="translate(634 398) scale(1.3)"/>
+  </g>
+
+  <g fill="#09142d">
+    <use href="#wiki-star" transform="translate(743 171) scale(.83)"/>
+    <circle cx="716" cy="203" r="4"/>
+    <circle cx="744" cy="135" r="3"/>
+  </g>
+
+  <!-- Cast in two inks -->
+  <path fill="#e78029" d="M690 749Q695 804 648 802L618 777 459 603 417 581Q271 637 157 531C33 429 64 233 167 171 405 25 613 253 482 494Z"/>
+  <path fill="url(#wiki-hatch)" d="M266 572Q395 617 474 550L697 766Q681 862 598 815L412 603Q350 631 266 572Z"/>
+
+  <g transform="translate(336 322)">
+    <!-- Ebonized handle and brass ferrules -->
+    <g transform="rotate(49) scale(.966 1)">
+      <path fill="#09142d" d="M214-35H256Q263-35 264-27H290Q306-55 332-44L517-53C554-80 592-28 589 0 592 28 554 80 517 53L332 44Q306 55 290 27H264Q263 35 256 35H214Z"/>
+      <path fill="#fff1b4" d="M239-29H257V29H239ZM269-21H301V21H269ZM300-19Q319-60 345-19V19Q319 60 300 19ZM517-45C555-70 584-30 582 0 582 26 555 72 517 45Z"/>
+      <path fill="#e8821e" d="M239-7H257V29H239ZM269-7H301V21H269ZM300-7H345V19Q319 60 300 19ZM517-7H581Q570 78 517 45Z"/>
+      <path fill="#1a3864" d="M338-32 514-45V9Q435-6 338 1Z"/>
+      <path fill="#32649a" d="M346-28 506-39V-31L346-15Z"/>
+      <g stroke="#ffcc62" fill="none">
+        <path stroke-width="10" d="M348-41V41M504-47V47"/>
+        <path stroke-width="3" d="M360-39V39M492-46V46"/>
+        <path stroke-width="2.5" d="M367 6 385-9 412 6 460-18 483 1"/>
+      </g>
+      <use href="#wiki-star" transform="translate(412 6)" fill="#ffe19c"/>
+      <circle cx="385" cy="-9" r="5" fill="#ffe19c"/>
+      <circle cx="460" cy="-18" r="4" fill="#ffe19c"/>
+      <path stroke="#09142d" stroke-width="4" d="M554-48V48M565-40V40M320-39V39M239 10H257M269 7H300"/>
+      <path fill="none" stroke="#fff5c6" stroke-width="6" stroke-linecap="round" d="M525-35Q537-42 547-39"/>
+    </g>
+    <!-- Calibrated rim -->
+    <circle cy="15" r="247" fill="#09142d"/>
+    <circle r="247" fill="url(#wiki-metal)" stroke="#09142d" stroke-width="8"/>
+    <circle r="238" fill="none" stroke="#fff0a9" stroke-width="4"/>
+    <circle r="229" fill="none" stroke="#09142d" stroke-width="9" stroke-dasharray="1.6 8.4"/>
+    <circle r="230" fill="none" stroke="#09142d" stroke-width="15" stroke-dasharray="3.4 46.6"/>
+    <circle r="219" fill="#09142d" stroke="#09142d" stroke-width="8"/>
+    <circle r="215" fill="url(#wiki-sky)"/>
+    <g clip-path="url(#wiki-lens)">
+      <!-- The two colors of Albireo resolve under the lens. -->
+      <g transform="translate(428 -499) scale(-1.48 1.48)">
+        <use href="#wiki-chart" stroke="#6bb5ef" stroke-width="1" opacity=".55"/>
+        <circle r="495" stroke="#dbf9ff" fill="none" stroke-dasharray="4 5"/>
+      </g>
+      <path fill="#1864b5" d="M-237 152C-123-68 82 66 232-125L245-39C85 130-44 1-209 199Z"/>
+      <path fill="#327ad5" d="M-239 204C-102-29 102 124 223-104 74 86-121-82-239 204Z"/>
+      <path fill="none" stroke="#94d5fe" stroke-width="1.8" d="M-226 150C-127-32 101 60 224-73M-232 205C-97 1 66 125 238-41M-257 124C-151-44 74 34 226-113"/>
+      <g transform="rotate(23)">
+        <path fill="none" stroke="#ffe798" stroke-width="2" d="M-245-11-167-48-76 0H79L154 71 235 44M-76 0-10-116 28-124 124-219M79 0 165-33 211-101M-76 0-88 63-48 107-64 248"/>
+        <g fill="#ffe798">
+          <circle cx="-167" cy="-48" r="6"/><circle cx="154" cy="71" r="6"/>
+          <circle cx="-10" cy="-116" r="7"/><circle cx="28" cy="-124" r="4"/>
+          <circle cx="165" cy="-33" r="6"/><circle cx="-88" cy="63" r="3"/>
+          <circle cx="-48" cy="107" r="6"/>
+        </g>
+      </g>
+      <g stroke="#cff5ff" stroke-linecap="round">
+        <g stroke-width="3.5">
+          <use href="#wiki-dust" x="97" y="-133"/>
+          <use href="#wiki-dust" x="42" y="146"/>
+          <use href="#wiki-dust" x="-109" y="131"/>
+          <use href="#wiki-dust" x="-142" y="50"/>
+          <use href="#wiki-dust" x="-24" y="-166"/>
+        </g>
+        <g stroke-width="2.3" transform="rotate(-32)">
+          <use href="#wiki-dust" x="125" y="-53"/>
+          <use href="#wiki-dust" x="114" y="126"/>
+          <use href="#wiki-dust" x="51" y="93"/>
+          <use href="#wiki-dust" x="-123" y="2"/>
+          <use href="#wiki-dust" x="-47" y="-107"/>
+        </g>
+      </g>
+      <g fill="#fff4b5">
+        <use href="#wiki-star" transform="translate(114 -113) scale(.5)"/>
+        <use href="#wiki-star" transform="translate(-101 116) scale(.79)"/>
+        <use href="#wiki-star" transform="translate(-22 -164) scale(.5)"/>
+        <use href="#wiki-star" transform="translate(6 139) scale(.53)"/>
+        <use href="#wiki-star" transform="translate(188 -58) scale(.36)"/>
+      </g>
+      <g transform="translate(-70 -29)">
+        <circle r="63" fill="#66d1ff" opacity=".29"/>
+        <circle r="42" fill="#66d1ff" opacity=".72"/>
+        <circle r="68" stroke="#a7dcff" stroke-width="2" fill="none"/>
+        <use href="#wiki-flare" transform="scale(1.3)" fill="#6edffc"/>
+        <use href="#wiki-flare" fill="#fffadc"/>
+      </g>
+      <g transform="translate(73 31)">
+        <circle r="78" fill="#ffb326" opacity=".22"/>
+        <circle r="54" fill="#f7931c" opacity=".72"/>
+        <circle r="84" stroke="#ffcb48" stroke-width="2" fill="none"/>
+        <use href="#wiki-flare" transform="scale(1.42)" fill="#ffbf2c"/>
+        <use href="#wiki-flare" transform="scale(1.19)" fill="#fff4ae"/>
+      </g>
+      <path fill="#d4f2ff" opacity=".28" d="M-205-79Q-81-273 104-199C-44-169-183-103-216 51Z"/>
+      <path fill="#abcdef" opacity=".18" d="M-179-72Q-109-169 75-164L-140 36Q-192 100-193 146-217 7-179-72Z"/>
+      <path fill="#60c6ff" opacity=".26" d="M83 206Q198 120 203-101L276 106Z"/>
+      <path fill="#fff7c1" d="M-177-79A191 191 0 0 1-59-186Q-140-147-177-79Z"/>
+      <path fill="#fff0a5" d="M151 120Q190 58 199 20A202 202 0 0 1 145 148Z"/>
+    </g>
+    <path fill="none" stroke="#fff8c3" stroke-width="5" d="M-182 115A215 215 0 0 1-14-214M58 207A215 215 0 0 0 213 29"/>
+    <use href="#wiki-star" transform="translate(-139 -201) scale(.95 1.46)" fill="#fffed3"/>
+  </g>
+</svg>

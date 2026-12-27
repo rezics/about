@@ -1,287 +1,335 @@
 import { gsap } from 'gsap';
-import { scrollToTarget } from '../engine';
-import type { Frame } from './types';
+import { onScroll, scrollToTarget } from '../engine';
+import { step } from './framing';
 import { detectGraphics, openStage } from './stage';
+import { unfold } from './unfold';
+import type { Frame } from './types';
 
-function step(a: number, b: number, p: number) {
-  const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-}
+const stops = [0, 0.412, 0.735, 1];
+const nearest = (p: number) => (p < 0.211 ? 0 : p < 0.569 ? 1 : p < 0.9 ? 2 : 3);
 
 export function mountVoyage(root: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
-  const light = root.querySelector<HTMLSelectElement>('[data-light-select]')!;
-  const material = root.querySelector<HTMLSelectElement>('[data-material-select]')!;
+  const mural = document.getElementById('products')!;
+  const book = unfold(mural);
+  const chapters = [...root.querySelectorAll<HTMLElement>('.chapter')];
+  const tools = root.querySelector<HTMLElement>('.instruments')!;
+  const track = [...tools.querySelectorAll<HTMLAnchorElement>('.track a')];
+  const play = root.querySelector<HTMLButtonElement>('.enable-motion')!;
+  const stop = root.querySelector<HTMLButtonElement>('.disable-motion')!;
   const still = root.querySelector<HTMLButtonElement>('.stillness')!;
-  const intro = root.querySelector<HTMLElement>('.prologue')!;
-  const controls = root.querySelector<HTMLElement>('.instruments')!;
-  const atlas = root.querySelector<HTMLElement>('.atlas')!;
+  const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const abort = new AbortController();
   const { signal } = abort;
-  const search = new URLSearchParams(location.search);
-  function readChoice(field: HTMLSelectElement, name: string) {
-    const requested = search.get(name);
-    field.value = [...field.options].find(o => o.value === requested)?.value ?? field.options[0]!.value;
-  }
-  readChoice(light, 'light');
-  readChoice(material, 'material');
-
-  const graphics = detectGraphics();
-  let scene: Awaited<ReturnType<typeof openStage>> | undefined;
-  let paused = false, dirty = 2, span = 1, position = 0;
-  let baseRatio = 1, slowFrames = 0, sampled = 0;
-  let lastMove = -Infinity;
-  let focusAtEnd: 'top' | 'index' | undefined;
+  const request = new URLSearchParams(location.search).get('motion');
   const frame: Frame = {
-    progress: 0, time: 0, light: 'dawn', material: 'lacquer', reduced: reduced.matches,
-    quality: 1, dpr: 1, width: 1, height: 1,
+    time: 2.41,
+    width: 1,
+    height: 1,
+    dpr: 1,
+    quality: 1,
+    progress: 0,
+    pointer: { x: 0, y: 0, pressure: 0 },
   };
+  let scene: Awaited<ReturnType<typeof openStage>> | undefined;
+  let live = request === 'on' || (request !== 'off' && !reduced.matches);
+  let paused = false,
+    unavailable = false,
+    compact = false,
+    pending = false;
+  let baseRatio = 1,
+    dirty = 2,
+    slowFrames = 0,
+    sampled = 0;
+  let span = 1,
+    lastY = 0,
+    top = 0,
+    chapter = -1,
+    inMotion = -Infinity,
+    lastPaint = -Infinity;
+  let x = 0,
+    y = 0,
+    heat = 0;
+  let focus: { index: number; at: number } | undefined;
 
-  function choose() {
-    frame.light = light.value as Frame['light'];
-    frame.material = material.value as Frame['material'];
-    root.dataset.light = light.value;
-    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (theme) theme.content = { dawn: '#cfe2e7', dusk: '#e2b9a4', night: '#0c182f' }[frame.light];
-    root.dataset.material = material.value;
-    for (const crop of ['wide', 'square', 'tall']) {
-      root.style.setProperty('--' + crop, 'url("/images/home/stills/' + material.value + '-' + light.value + '-' + crop + '.webp")');
-    }
-    dirty = 2;
-  }
-
-  function change() {
-    choose();
-    const url = new URL(location.href);
-    url.searchParams.set('light', light.value);
-    url.searchParams.set('material', material.value);
-    history.replaceState(history.state, '', url);
-  }
-  choose();
-  light.addEventListener('change', change, { signal });
-  material.addEventListener('change', change, { signal });
-  still.addEventListener('click', () => {
-    paused = !paused;
-    still.toggleAttribute('data-still', paused);
-    still.setAttribute('aria-label', paused ? still.dataset.play! : still.dataset.pause!);
-  }, { signal });
-
-  // Use normalized viewport coordinates. The lake intersects the ray with
-  // the actual water plane after the camera moves, so the rings stay put.
-  let lastTouch = -1, touchId = 0;
-  function wake(event: PointerEvent) {
-    if (!scene || paused || frame.reduced || frame.progress > .59) return;
-    const press = event.type === 'pointerdown';
-    const x = event.clientX / frame.width * 2 - 1;
-    const y = 1 - event.clientY / frame.height * 2;
-    if (!press) {
-      if (event.pointerType !== 'mouse' || frame.time - lastTouch < .22) return;
-      if (frame.touch && Math.hypot(x - frame.touch.x, y - frame.touch.y) < .08) return;
-    }
-    lastTouch = frame.time;
-    frame.touch = { id: ++touchId, x, y, strength: press ? 1 : .38 };
-  }
-  canvas.addEventListener('pointermove', wake, { signal, passive: true });
-  canvas.addEventListener('pointerdown', wake, { signal, passive: true });
-
-  const entries = [...atlas.querySelectorAll<HTMLElement>('.print')];
-  let active = -1, lookX = 0, lookY = 0;
-  for (const [index, entry] of entries.entries()) {
-    entry.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      const r = entry.getBoundingClientRect();
-      active = index;
-      lookX = 2 * (event.clientX - r.left) / r.width - 1;
-      lookY = 2 * (event.clientY - r.top) / r.height - 1;
-    }, { signal, passive: true });
-    entry.addEventListener('focus', () => {
-      active = index;
-      lookX = lookY = 0;
-    }, { signal });
-    const leave = () => { if (active === index) active = -1; };
-    entry.addEventListener('pointerleave', leave, { signal });
-    entry.addEventListener('blur', leave, { signal });
-  }
-
-  function inspectPrint(elapsed: number) {
-    if (frame.progress < .94 || frame.reduced || paused) {
-      if (frame.focus) dirty = 2;
-      frame.focus = undefined;
-      return;
-    }
-    if (!frame.focus && active < 0) return;
-    const current = frame.focus ??= { index: active, x: 0, y: 0, amount: 0 };
-    const leaving = active !== current.index;
-    const move = (from: number, to: number) => {
-      if (Math.abs(to - from) < .001) return to;
-      dirty = 2;
-      return to + (from - to) * Math.exp(-elapsed / (leaving ? 42 : 102));
-    };
-    current.x = move(current.x, lookX);
-    current.y = move(current.y, lookY);
-    current.amount = move(current.amount, leaving ? 0 : 1);
-    if (leaving && !current.amount) {
-      frame.focus = undefined;
-      dirty = 2;
-    }
+  function finishFocus() {
+    if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
+    const destination = chapters[focus.index]?.querySelector('a') ?? mural.querySelector('a');
+    destination?.focus({ preventScroll: true });
+    focus = undefined;
   }
 
   function sync() {
-    const hold = !frame.reduced && !root.hasAttribute('data-fallback');
-    position = Math.min(1, Math.max(0, scrollY / span));
-    const p = hold ? position : 0;
-    const vanish = step(.018, .078, p);
-    const reveal = step(.941, .976, p);
-    intro.inert = vanish > .5;
-    light.inert = material.inert = p >= .091;
-    const landed = p >= .947;
-    controls.inert = landed;
-    atlas.inert = hold && !landed;
-    root.toggleAttribute('data-deep', hold ? p > .039 : scrollY > innerHeight * .45);
-    root.toggleAttribute('data-inside', hold && p > .17);
-    root.style.setProperty('--treatments', String(1 - step(.044, .121, p)));
-    root.toggleAttribute('data-landing', reveal > 0);
-    root.toggleAttribute('data-atlas', !atlas.inert);
-    root.style.setProperty('--rise', (-34 * vanish) + 'px');
-    root.style.setProperty('--intro', String(1 - vanish));
-    root.style.setProperty('--controls', String(1 - step(.911, .948, p)));
-    root.style.setProperty('--atlas', String(reveal));
-    if (frame.progress !== p) {
-      lastMove = performance.now();
-      dirty = 2;
+    lastY = scrollY;
+    const p = Math.max(0, Math.min(1, (lastY - top) / span));
+    const j = live
+      ? nearest(p)
+      : chapters.filter((el) => lastY + frame.height / 2 > el.offsetTop + el.offsetHeight).length;
+    if (j !== chapter) {
+      chapter = j;
+      root.dataset.chapter = String(j);
+      track.forEach((link, i) => {
+        if (j === i) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      if (theme) theme.content = j === 1 ? '#f7efde' : j === 3 ? '#111c3b' : '#060b1b';
     }
-    frame.progress = p;
-    if (focusAtEnd === 'index' && scrollY >= span - 1) {
-      atlas.querySelector<HTMLElement>('.print')!.focus({ preventScroll: true });
-      focusAtEnd = undefined;
-    } else if (focusAtEnd === 'top' && scrollY <= 1) {
-      intro.querySelector<HTMLElement>('a')!.focus({ preventScroll: true });
-      focusAtEnd = undefined;
+    root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
+    if (live) {
+      if (frame.progress !== p) {
+        dirty = 2;
+        inMotion = performance.now();
+      }
+      frame.progress = p;
+      const reveal = [
+        1 - step(0.031, 0.106, p),
+        step(0.273, 0.323, p) - step(0.471, 0.525, p),
+        step(0.622, 0.67, p) - step(0.79, 0.847, p),
+      ];
+      chapters.forEach((el, i) => {
+        const ink = reveal[i]!;
+        const side = p > stops[i]! ? -1 : 1;
+        el.style.setProperty('--show', String(ink));
+        el.style.setProperty('--slide', side * (1 - ink) * 40 + 'px');
+        el.inert = ink < 0.38;
+        el.toggleAttribute('data-concealed', ink === 0);
+      });
+      const reading = p > 0.228 && p < 0.534;
+      tools.toggleAttribute('data-ink', reading);
+      tools.style.opacity = String(1 - step(0.808, 0.889, p));
+      tools.inert = p > 0.866;
+      book.position(p, top + span - lastY);
     }
+    finishFocus();
   }
 
-  function resize() {
-    const previous = span;
-    const staticView = reduced.matches || root.hasAttribute('data-fallback');
-    const turned = frame.width !== canvas.clientWidth;
-    const motionChanged = frame.reduced !== reduced.matches;
-    frame.reduced = reduced.matches;
-    frame.width = Math.max(1, canvas.clientWidth);
-    frame.height = Math.max(1, canvas.clientHeight);
-    const budget = graphics?.compact ? 1_650_000 : 3_200_000;
-    baseRatio = Math.min(graphics?.compact ? 1.5 : 2, window.devicePixelRatio, Math.sqrt(budget / (frame.width * frame.height)));
+  function resize(restore = false) {
+    const turned = frame.width !== innerWidth;
+    const previous = lastY - top;
+    const oldRange = span;
+    const position = frame.progress;
+    const following = previous >= oldRange - 1;
+    frame.width = Math.max(1, root.clientWidth);
+    frame.height = Math.max(1, live ? canvas.clientHeight : innerHeight);
+    baseRatio = Math.min(
+      compact ? 1.5 : 2,
+      devicePixelRatio,
+      Math.sqrt((compact ? 1_550_000 : 3_300_000) / (frame.width * frame.height)),
+    );
     frame.dpr = baseRatio * frame.quality;
-    span = Math.max(1, root.offsetHeight - innerHeight);
-    // Keep the same view through rotation and motion preference changes.
-    // A phone hiding its address bar mid-scroll must still track the finger.
-    if (previous > 1 && previous !== span && position > 0 &&
-        (turned || motionChanged || position >= .925 || staticView)) {
-      const fraction = staticView && previous > innerHeight * 2 ? Math.round(position) : position;
-      scrollTo({ top: fraction * span, behavior: 'instant' });
+    top = root.offsetTop;
+    span = Math.max(1, mural.offsetTop - top);
+    book.measure(frame.width, frame.height);
+    if (!restore && oldRange > 1 && oldRange !== span && previous > 0 && (turned || following)) {
+      const at = following ? span + previous - oldRange : live ? span * position : (span * previous) / oldRange;
+      scrollToTarget(top + at, true, 0);
     }
     dirty = 2;
     sync();
   }
 
-  function jump(e: MouseEvent) {
-    if (e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-    e.preventDefault();
-    // Lenis handles ordinary in-page links with an 80px header inset. The atlas fills the viewport.
-    e.stopPropagation();
-    const link = e.currentTarget as HTMLAnchorElement;
-    link.closest<HTMLElement>('[popover]:popover-open')?.hidePopover();
-    const top = link.matches('.return');
-    if (top && location.hash === '#products') history.replaceState(history.state, '', location.pathname + location.search);
-    focusAtEnd = e.detail === 0 ? (top ? 'top' : 'index') : undefined;
-    scrollToTarget(top ? 0 : span, reduced.matches, 0);
+  function locate(index: number) {
+    return live ? top + span * stops[index]! : (chapters[index]?.offsetTop ?? mural.offsetTop);
   }
-  document.querySelectorAll<HTMLAnchorElement>('.toward, .return, a[href$="#products"]').forEach(el => {
-    el.addEventListener('click', jump, { signal });
-  });
-  const observer = new ResizeObserver(resize);
-  observer.observe(root);
-  observer.observe(canvas);
-  resize();
-  window.addEventListener('scroll', () => {
-    // When the page shortens, a clamped scroll can arrive before resize
-    // or the media query change. Keep the position in the old coordinates.
-    if (frame.reduced === reduced.matches &&
-        frame.width === canvas.clientWidth && frame.height === canvas.clientHeight) sync();
-  }, { signal, passive: true });
-  atlas.addEventListener('load', () => { dirty = 2; }, { signal, capture: true });
-  reduced.addEventListener('change', resize, { signal });
 
-  function invalidate() {
+  function jump(event: MouseEvent) {
+    if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const a = event.currentTarget as HTMLAnchorElement;
+    const index = ['#threshold', '#library', '#observatory', '#products'].indexOf(a.hash);
+    if (index < 0 && a.hash !== '#main') return;
+    event.preventDefault();
+    // The shared navigation uses an inset for ordinary anchors. The timeline
+    // and the first spread occupy the entire viewport.
+    event.stopPropagation();
+    a.closest<HTMLElement>('[popover]:popover-open')?.hidePopover();
+    a.closest('dialog[open]')?.querySelector<HTMLElement>('[data-menu-close]')?.click();
+    const n = Math.max(0, index);
+    const at = locate(n);
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    focus = event.detail === 0 ? { index: n, at } : undefined;
+    // An explicit 3D opt-in also enables the journey between chapters when the
+    // site uses native scrolling for a system preference of reduced motion.
+    if (live && reduced.matches && !paused) window.scrollTo({ top: at, behavior: 'smooth' });
+    else scrollToTarget(at, !live || paused, 0);
+    finishFocus();
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.voyage a[href^="#"], .return, a[href$="#products"]').forEach((a) => {
+    a.addEventListener('click', jump, { signal });
+  });
+
+  function updateMotion(next: boolean, save = false) {
+    if (next && unavailable) return;
+    const changing = root.hasAttribute('data-live') !== next;
+    const section = Math.max(0, chapter);
+    const past = lastY - (top + span);
+    if (save) {
+      const url = new URL(location.href);
+      if (next !== reduced.matches) url.searchParams.delete('motion');
+      else url.searchParams.set('motion', next ? 'on' : 'off');
+      history.replaceState(history.state, '', url);
+    }
+    live = next;
+    chapter = -1;
+    focus = undefined;
+    root.toggleAttribute('data-live', live);
+    if (!live) {
+      root.dataset.fallback = unavailable ? 'webgl' : 'static';
+      for (const el of chapters) {
+        el.inert = false;
+        el.removeAttribute('data-concealed');
+      }
+      book.position(1, 0);
+    } else {
+      delete root.dataset.fallback;
+      if (!scene && !pending) void connect();
+    }
+    if (unavailable) play.hidden = true;
+    resize(true);
+    if (changing) {
+      scrollToTarget(past >= -1 ? top + span + past : locate(section), true, 0);
+      sync();
+    }
+  }
+
+  function pause() {
+    paused = !paused;
+    still.toggleAttribute('data-still', paused);
+    still.title = paused ? still.dataset.play! : still.dataset.pause!;
+    still.setAttribute('aria-label', still.title);
     dirty = 2;
   }
+  still.addEventListener('click', pause, { signal });
+  play.addEventListener(
+    'click',
+    () => {
+      updateMotion(true, true);
+      if (live) still.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  stop.addEventListener(
+    'click',
+    () => {
+      updateMotion(false, true);
+      if (!chapter) play.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  reduced.addEventListener('change', () => updateMotion(!reduced.matches, true), { signal });
+
+  function touch(event: PointerEvent) {
+    if (!live || paused || (event.pointerType === 'touch' && event.type === 'pointermove')) return;
+    x = (2 * event.clientX) / frame.width - 1;
+    y = 1 - (2 * event.clientY) / frame.height;
+    heat = event.type === 'pointerdown' ? 1 : Math.max(heat, 0.43);
+  }
+  root.addEventListener('pointerdown', touch, { signal, passive: true });
+  root.addEventListener('pointermove', touch, { signal, passive: true });
+  root.addEventListener(
+    'pointerleave',
+    () => {
+      x = y = 0;
+    },
+    { signal },
+  );
+
   function drawn(elapsed: number) {
-    if (signal.aborted) return;
+    if (signal.aborted || unavailable) return;
     if (!root.hasAttribute('data-ready')) {
       root.setAttribute('data-ready', '');
-      invalidate();
+      dirty = 2;
       return;
     }
-    // Separate GPU latency from page scrolling. Ignore isolated compilation
-    // spikes, hidden tabs and the first frame after a long pause.
-    if (graphics?.compact || document.hidden || paused || frame.reduced || frame.quality <= .6 || elapsed > 400) return;
+    if (compact || !live || document.hidden || paused || frame.quality <= 0.6 || elapsed > 400) return;
     if (elapsed > 38) slowFrames++;
     if (++sampled >= 24) {
       if (slowFrames > 16) {
-        frame.quality = Math.max(.58, frame.quality - .21);
+        frame.quality = Math.max(0.58, frame.quality - 0.21);
         frame.dpr = baseRatio * frame.quality;
-        invalidate();
+        dirty = 2;
       }
-      sampled = slowFrames = 0;
+      slowFrames = sampled = 0;
     }
   }
+
   function tick(_time: number, elapsed: number) {
-    if (!scene || document.hidden) return;
-    inspectPrint(elapsed);
-    if (graphics?.compact) {
-      // On software rendering, spend the full pixel budget on held poses.
-      const moving = frame.progress < .96 && !frame.reduced && performance.now() - lastMove < 220;
-      const dpr = moving ? Math.min(baseRatio, Math.sqrt(445_000 / (frame.width * frame.height))) : baseRatio;
+    if (!live || !scene || document.hidden) return;
+    const now = performance.now();
+    if (compact) {
+      const moving = frame.progress < 1 && now - inMotion < 225;
+      const dpr = moving ? Math.min(baseRatio, Math.sqrt(412_000 / (frame.width * frame.height))) : baseRatio;
       if (dpr !== frame.dpr) {
-        frame.quality = moving ? .83 : 1;
+        frame.quality = moving ? 0.83 : 1;
         frame.dpr = dpr;
-        invalidate();
+        dirty = 2;
       }
     }
-    const animated = !paused && !frame.reduced && frame.progress < .96;
-    if (!animated && !dirty) return;
-    if (animated) frame.time += Math.min(65, elapsed) * .001;
+    const animate = !paused && frame.progress < 1;
+    if (!dirty && (!animate || now - lastPaint < (compact ? 85 : 15))) return;
+    const dt = Math.min(80, Math.max(elapsed, now - lastPaint));
+    lastPaint = now;
+    if (animate) {
+      frame.time += dt * 0.001;
+      const follow = 1 - Math.exp(-dt * 0.008);
+      frame.pointer.x += (x - frame.pointer.x) * follow;
+      frame.pointer.y += (y - frame.pointer.y) * follow;
+      frame.pointer.pressure += (heat - frame.pointer.pressure) * follow;
+      heat *= Math.exp(-dt * 0.0033);
+    }
     scene.render(frame);
-    // Some compositors drop the first buffer after resizing or changing materials.
     if (dirty) dirty--;
   }
+
   function fallback() {
-    if (signal.aborted) return;
+    if (signal.aborted || unavailable) return;
+    unavailable = true;
     gsap.ticker.remove(tick);
     scene?.dispose();
     scene = undefined;
     root.removeAttribute('data-ready');
-    root.setAttribute('data-fallback', '');
-    canvas.hidden = true;
-    resize();
-    if (location.hash === '#products') scrollToTarget(span, true, 0);
+    updateMotion(false);
+  }
+  async function connect() {
+    pending = true;
+    try {
+      const graphics = detectGraphics();
+      if (!graphics) return fallback();
+      compact = graphics.compact;
+      const stage = await openStage(canvas, compact, drawn, fallback);
+      if (signal.aborted || unavailable) return stage.dispose();
+      scene = stage;
+      resize();
+      gsap.ticker.add(tick);
+      tick(0, 0);
+    } catch {
+      fallback();
+    } finally {
+      pending = false;
+    }
   }
   canvas.addEventListener('webglcontextlost', fallback, { signal });
-  if (graphics) {
-    openStage(canvas, atlas, graphics.compact, drawn, fallback, invalidate).then(stage => {
-      if (signal.aborted) return stage.dispose();
-      scene = stage;
-      tick(0, 0);
-      gsap.ticker.add(tick);
-    }).catch(error => {
-      console.warn('The still version of the gate is active.', error);
-      fallback();
-    });
-  } else fallback();
-
+  const observer = new ResizeObserver(() => resize());
+  observer.observe(root);
+  observer.observe(canvas);
+  observer.observe(mural);
+  const release = onScroll(() => {
+    if (frame.width === root.clientWidth && (!live || frame.height === canvas.clientHeight)) sync();
+  });
+  // The router already restored the last scroll position in live coordinates.
+  // Avoid treating an incoming document as a request to switch presentation.
+  root.toggleAttribute('data-live', live);
+  resize(true);
+  updateMotion(live);
+  const deep = ['#threshold', '#library', '#observatory', '#products'].indexOf(location.hash);
+  if (deep > 0) {
+    scrollToTarget(locate(deep), true, 0);
+    sync();
+  }
   return () => {
     abort.abort();
     observer.disconnect();
+    release();
     gsap.ticker.remove(tick);
     scene?.dispose();
   };

@@ -1,39 +1,45 @@
+import { existsSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
 import { contrast } from '../../src/kit/color';
-import { endView, indexZ, positionCamera } from '../../src/torii/camera';
-import { prints } from '../../src/torii/mosaic';
+import { positionCamera } from '../../src/torii/camera';
+import { bands, subjects } from '../../src/torii/mosaic';
+import { readPage, telescope } from '../../src/torii/scene';
 import type { Frame } from '../../src/torii/types';
 
-describe('the folding index', () => {
-  test('each kind has one print with legible small type', () => {
-    expect(prints.map(p => p.id).sort()).toEqual(kinds.map(k => k.id).sort());
-    for (const print of prints) expect(contrast(print.ink, print.color), print.id).toBeGreaterThanOrEqual(4.5);
-  });
-
-  test.each([false, true])('each track belongs to exactly one link, portrait %s', portrait => {
-    const [cols, rows] = portrait ? [12, 24] : [24, 16];
-    const owners = Array<number>(cols * rows).fill(0);
-    for (const print of prints) {
-      const [x, y, w, h] = portrait ? print.tall : print.wide;
-      expect(x + w).toBeLessThanOrEqual(cols);
-      expect(y + h).toBeLessThanOrEqual(rows);
-      for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) owners[j * cols + i]!++;
-    }
-    expect(new Set(owners)).toEqual(new Set([1]));
-  });
+test('the long spread has one illustrated destination per subject', () => {
+  const links = bands.flat();
+  expect(links.map((p) => p.id).sort()).toEqual(
+    [...kinds.map((k) => k.id), ...Object.keys(subjects), 'developers'].sort(),
+  );
+  expect(new Set(links.map((p) => p.href)).size).toBe(links.length);
+  for (const print of links) {
+    expect(contrast(print.ink, print.color), print.id).toBeGreaterThanOrEqual(4.5);
+    expect(existsSync('public' + print.src), print.id).toBe(true);
+  }
 });
 
-describe.each([[390, 844], [900, 900], [1440, 900], [2560, 1080]])('passage at %i × %i', (width, height) => {
+describe.each([
+  [390, 844],
+  [900, 900],
+  [1440, 900],
+  [2560, 1080],
+])('passage at %i × %i', (width, height) => {
   const scene: Frame = {
-    width, height, progress: 0, dpr: 1, time: 0, material: 'lacquer', light: 'dawn', quality: 1, reduced: false,
+    width,
+    height,
+    progress: 0,
+    dpr: 1,
+    time: 0,
+    quality: 1,
+    pointer: { x: 0, y: 0, pressure: 0 },
   };
 
   test('the camera actually crosses the opening, clears the lintel and returns on the same route', () => {
     const view = new PerspectiveCamera();
     const at = (progress: number) => positionCamera(view, { ...scene, progress });
-    at(.25);
+    at(0.198);
     expect(view.position.z).toBeCloseTo(0, 6);
     const crossing = view.matrixWorld.clone();
     const prev = new Vector3();
@@ -42,25 +48,28 @@ describe.each([[390, 844], [900, 900], [1440, 900], [2560, 1080]])('passage at %
     for (let i = 1; i <= 1000; i++) {
       prev.copy(view.position);
       at(i / 1000);
-      expect(prev.distanceTo(view.position)).toBeLessThan(.31);
-      expect(view.position.y).toBeGreaterThan(.1);
+      expect(prev.distanceTo(view.position)).toBeLessThan(0.48);
+      expect(view.position.y).toBeGreaterThan(0.1);
       if (Math.abs(view.position.z) < 1.4) {
         expect(Math.abs(view.position.x)).toBeLessThan(1.8);
         expect(view.position.y).toBeLessThan(2.6);
       }
-      if (i > 250) expect(view.position.z).toBeLessThan(0);
+      if (i > 198) expect(view.position.z).toBeLessThan(0);
     }
-    at(.25);
+    at(0.198);
     expect(view.matrixWorld.equals(crossing)).toBe(true);
   });
 
-  test('the final 3D sheet and the HTML index fill the same viewport', () => {
+  test('the glass starts on the two stars cut into the page', () => {
     const camera = new PerspectiveCamera();
-    positionCamera(camera, { ...scene, progress: 1 });
-    for (const x of [-1, 1]) for (const y of [-1, 1]) {
-      const corner = new Vector3(x * 5 * width / height, endView.y + y * 5, indexZ).project(camera);
-      expect(corner.x).toBeCloseTo(x, 6);
-      expect(corner.y).toBeCloseTo(y, 6);
+    const progress = 0.584;
+    readPage(camera, { ...scene, progress }, new Vector3());
+    const { x, y, span } = telescope(width / height, progress);
+    for (const k of [-1, 1]) {
+      const star = new Vector3(0.085 + 0.885 * k, 2.7 - 0.35 * k, -2.032 + 0.013 * k).project(camera);
+      const dx = ((0.5 + 0.5 * star.x - x) * width) / height - k * span * 0.225;
+      const dy = 0.5 - 0.5 * star.y - y - k * span * 0.09;
+      expect(Math.hypot(dx, dy)).toBeLessThan(0.018);
     }
   });
 });
