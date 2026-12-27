@@ -25,7 +25,7 @@ body[data-site="railway"]:has(.railway[data-deep]) .header:is(:focus-within,:has
   color: var(--blue);
   background: var(--snow);
 }
-.railway[data-live] { height: calc(100dvh + 700svh); }
+.railway[data-live] { height: calc(100dvh + 1000svh); }
 .railway .chapter { padding: 0; --accent: var(--vermilion); }
 .railway .chapter[data-hour="night"], .railway[data-night] .instruments {
   --accent: var(--amber);
@@ -172,30 +172,6 @@ html.js .railway:not([data-live],[data-fallback]) .chapter:not(.chapter-gate,:ta
   text-shadow: 0 0 1px #08172e, 0 0 .18em #08172e;
 }
 .railway .chapter[data-hour="day"] .stop-name { text-shadow: 0 0 1px #fff, 0 0 .2em #fff; }
-.railway .stops {
-  position: absolute;
-  left: 70.5%;
-  top: 47.9%;
-  width: min(53vw,94dvh);
-  aspect-ratio: 1;
-  transform: translate(-50%,-50%);
-  z-index: 2;
-  pointer-events: none;
-  font: 500 clamp(17px, min(1.66vw,2.85svh),36px)/1.16 var(--title);
-  letter-spacing: -.015em;
-}
-.railway[data-live] .stops { opacity: var(--show,0); transition: opacity .24s; }
-.railway[data-live] [data-concealed] .stops { visibility: hidden; }
-.railway .stops li {
-  position: absolute;
-  transform: translate(.9em,-50%);
-  text-shadow: 0 0 1px #06132c, 0 0 1px #06132c, 0 0 3px #06132c, 0 0 .45em #06132c;
-  white-space: nowrap;
-  transition: opacity .4s, color .4s, translate .4s;
-}
-.railway .stops li:nth-child(odd) { transform: translate(calc(-100% - .9em),-50%); }
-.railway[data-live] .stops li:not([data-seen]) { opacity: 0; translate: 0 .6em; }
-.railway[data-live] .stops li[data-current] { color: #ffd198; }
 .railway .passage-film dl { display: flex; gap: 2.3em; margin-top: 1.35em; }
 .railway .passage-film dt { color: #d0d8e6; font-size: .74em; }
 .railway .passage-film dd { font: 500 1.32em/1.25 var(--title); letter-spacing: -.01em; }
@@ -283,6 +259,10 @@ html.js .railway.voyage:not([data-fallback]) .instruments {
   justify-content: space-between;
   transition: color .4s, opacity .2s;
 }
+html.js .railway.voyage:not([data-live],[data-fallback]) .instruments {
+  top: calc(100svh - var(--foot) - var(--reading-bar,42px));
+  bottom: auto;
+}
 html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: var(--ivory); }
 .railway :is(.static-tools,.instruments)::after {
   content: '';
@@ -316,7 +296,7 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
   box-shadow: none;
 }
 .railway .instruments .track { position: absolute; left: 50%; transform: translateX(-50%); }
-.railway .track a { padding: 0; width: clamp(25px,3.4vw,70px); }
+.railway .track a { padding: 0; width: clamp(24px,3.06vw,63px); }
 .railway .track a span { opacity: .32; height: 1px; }
 .railway .track a:first-child span { margin-left: 50%; }
 .railway .track a:last-child span { margin-right: 50%; }
@@ -354,13 +334,6 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
   .railway .editions { position: static; width: 100%; max-width: 32em; margin-top: 1.67svh; }
   .railway .editions a { font-size: .84em; gap: .12em; padding: .88svh 0; }
   .railway .editions a i { font-size: min(5.43vw, 2.84svh); }
-  .railway .chapter .stops {
-    left: 50%;
-    top: 65.3%;
-    width: min(94vw,58.3dvh);
-    font-size: clamp(14px,min(3.96vw, 2.2svh),27px);
-  }
-  .railway .stops li:last-child { white-space: normal; width: 6em; }
   .railway .passage-film dl { margin-top: 1.65svh; }
 }
 @media (min-aspect-ratio:27/25) and (max-height:760px) {
@@ -372,7 +345,7 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
 }
 @media (max-width:650px) {
   .voyage.railway { --foot:max(1.9svh, env(safe-area-inset-bottom)); }
-  .railway .track a { width: clamp(24px,6.36vw,32px); }
+  .railway .track a { width: clamp(24px,4.4vw,30px); }
   .railway .instruments .reader-controls { gap: 4px; }
   .railway .instruments .stillness { width: 34px; min-height: 34px; }
   .railway .instruments .disable-motion { width: 32px; padding: 0; }
@@ -420,6 +393,7 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
 .railway .instruments .disable-motion .short-label { display: none; }
 .railway .instruments .track a:active::before { opacity: 1; translate: -50% 0; }
 @media (max-width: 1023px) {
+  .railway { --reading-bar: 38px; }
   .railway .instruments .disable-motion { width: auto; gap: 5px; font-size: 12px; }
   .railway .instruments .disable-motion .short-label { display: inline; }
 }
@@ -438,6 +412,7 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
 }
 @media (min-aspect-ratio:27/25) and (max-height:530px) {
   .voyage.railway { --foot: 4px; }
+  @media (max-height:420px) { .railway { --reading-bar: 32px; } }
   .railway .chapter .chapter-text { font-size: 12px; line-height: 1.36; width: 36vw; }
   .railway .chapter .chapter-text h2 { font-size: min(6.2vw, 9svh); }
   .railway :is(.passage-books,.passage-train) .chapter-text { top: 3%; width: 44vw; }
@@ -454,6 +429,12 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
   .railway .chapter.passage-studio .journey-link { margin-top: 2.75svh; }
   .railway .chapter.passage-realms .chapter-text { top: 44%; }
   .railway .chapter.passage-realms .synopsis { margin-top: 2.47svh; }
+}
+
+@media (min-aspect-ratio: 13/10) and (max-width: 620px) {
+  .railway .chapter.passage-realms .chapter-text { left:58.4%; width:38.6vw; }
+  .railway .next-stop { gap: .7em; }
+  .railway .next-stop .journey-link:last-child svg { display:none; }
 }
 
 /* Between the circular instruments, the line passes through each print
@@ -474,4 +455,159 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
       linear-gradient(#10244062 0 0) 0 66.68% / 100% 1px no-repeat;
     mask-image: repeating-linear-gradient(90deg,#000 0 8.75%,transparent 8.75% 41.25%,#000 41.25% 50%);
   }
+}
+
+/* The world runs off all four edges. Place names stay registered with the
+   chart as it moves underneath the chapter text. */
+.railway .celestial, .railway .place-names {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  margin: 0;
+}
+/* A distant plate cannot animate across the viewport when the worker takes over. */
+.railway:not([data-live]) .chapter[data-chart] { overflow:clip; }
+html.js .railway:not([data-live],[data-fallback]) .celestial,
+.railway[data-live] .chapter[data-concealed] { display:none; }
+.railway[data-live] .celestial { opacity: var(--show,0); transition: opacity .26s; }
+.railway:not([data-live]) .place-names { display: none; }
+.railway .place-names li, .railway .stellar-name, .railway .star-type {
+  position: absolute;
+  text-shadow: 0 0 .22em #030f25,0 0 .45em #030f25,0 0 .65em #030f25,0 0 .04em #030f25;
+  color: #fcf6e9;
+  white-space: nowrap;
+  font: 500 clamp(16px,min(1.55vw,2.42svh),32px)/1.1 var(--title);
+}
+.railway :is(.stellar-name,.star-type,.place-names li)::before {
+  content:'';
+  position:absolute;
+  inset:-55% -38%;
+  background:radial-gradient(ellipse closest-side,#051125df 0%, #051125ad 56%, transparent);
+  z-index:-1;
+}
+.railway .place-names li { list-style: none; opacity: 0; transform: translate(-50%,min(3svh,2.7vw)); font-style: italic; }
+.railway .place-names .departing { display:block; text-align:center; color:var(--amber); font-style:normal; opacity: var(--departure,0); }
+.railway .wing-map,.railway .scope {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  left: 70.4%;
+  width: min(53.4vw,87.3svh);
+  top: calc(69.1% - min(18.37vw,30.03svh));
+}
+.railway .stellar-name { transform: translate(1em,-50%); }
+.railway .stellar-name:last-child { transform: translate(calc(-100% - 1em),-50%); color: var(--amber); }
+.railway .scope {
+  left: 67.5%;
+  top: 48.4%;
+  width: min(56.11vw,96.72svh);
+  color:#a2cde4;
+  opacity:.8;
+}
+.railway .reticle { opacity: .55; overflow: visible; width: 100%; height: 100%; }
+.railway .star-type { font-style: italic; color: #ffda97; left:19.5%; top:62.5%; transform:translate(-50%,calc(min(9vw,15svh) + .8em)); }
+.railway .star-type[data-color="1"] { color:#bce9ff; left:80.5%; top:37.5%; transform: translate(-50%,calc(min(9vw,15svh) * -1 - 1.8em)); }
+.railway .chapter[data-chart] .chapter-text {
+  width: 40vw;
+  z-index: 3;
+  left: 6.7%;
+  top: 12.6%;
+  transform: none;
+}
+/* Dim the rising Milky Way under the copy during the climb. */
+.railway[data-live] :is(.passage-train,.passage-film,.passage-realms) .chapter-text::before,
+.railway .chapter[data-chart] .chapter-text::before {
+  content: "";
+  position: absolute;
+  pointer-events:none;
+  z-index: -1;
+  inset: -38% -24% -41% -33%;
+  background: radial-gradient(ellipse closest-side, #061124ef 0%, #061124c9 54%, #07132666 72%, transparent);
+}
+@media (min-aspect-ratio: 27/25) {
+  .railway[data-live] .passage-train .chapter-text::before {
+    inset: -72% -27% -56% -43%;
+    background:radial-gradient(ellipse closest-side,#061124ee 54%,#061124bb 68%,transparent);
+  }
+  .railway .chapter.passage-station .chapter-text::before {
+    inset: -45% -34% -52% -36%;
+    background:linear-gradient(90deg,transparent 1%,#061124eb 23%,#061124ba 59%,transparent);
+    mask-image:linear-gradient(transparent,#000 23% 71%,transparent);
+  }
+}
+@media (min-aspect-ratio: 13/10) {
+  .railway[data-live] .passage-realms .chapter-text::before {
+    inset:-39% -46% -29% -47%;
+    background:radial-gradient(ellipse closest-side,#061124e5 38%,#061124bf 60%,transparent);
+  }
+}
+.railway .chapter[data-chart] .chapter-text h2 {
+  font-size: min(6.58vw,11.96svh);
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  line-height: 1;
+}
+.railway .chapter[data-chart] h2 em { display:inline; }
+.railway .chapter[data-chart] .synopsis { max-width: min(32.8vw,25em); margin-top: 2.2svh; line-height:1.57; }
+.railway .chapter.passage-station .chapter-text { left: 62.6%; top:13.1%; width:32.5vw; }
+.railway .chapter.passage-station h2#station-title { font-size:min(12.6vw,20.3svh); line-height:.98; margin-top:-.07em; letter-spacing:-.067em; margin-left:-.009em; }
+.railway .time-note { font: italic 500 min(2.24vw,4.16svh)/1.2 var(--title); color:var(--amber); margin-top: min(4.2svh,.89em); letter-spacing:-.016em; }
+.railway .chapter .return-time {
+  font-size: .78em;
+  display:flex; gap:1em; align-items:center;
+  margin-top:min(2.4svh,1.5em);
+  color:#faddb0;
+  font-variant-numeric:tabular-nums;
+}
+.railway .return-time time { font-size:1.44em; letter-spacing: .03em; font-weight:570; color:#ffcf8b; }
+.railway .return-time time::after { content:''; display:inline-block; width:1.8em; background:currentColor; margin-left:.77em; height:1px; vertical-align:.32em; }
+.railway .chapter.passage-wiki .chapter-text { top: 25%; }
+.railway .chapter.passage-wiki h2#wiki-title { font-style:italic; font-size:min(9vw,16.1svh); }
+.railway .destinations { display:flex; align-items:baseline; gap:1.8em; }
+.railway .destinations a { white-space:nowrap; }
+.railway .destinations a + a { color:var(--amber); }
+.railway .passage-coast .chapter-text { top: 13%; }
+.railway .chapter.passage-studio .chapter-text h2 { font-size:min(5.91vw,10.2svh); }
+@media (aspect-ratio < 27/25) {
+  .railway .wing-map {
+    left:50%; top:calc(77.3% - min(34.87vw,22.11svh)); width:min(94vw,59.6svh);
+  }
+  .railway .scope { left:50%; top:63.1%; width:min(97.96vw,96.72svh); }
+  .railway .star-type { transform:translate(-50%,min(21vw,17svh)); }
+  .railway .star-type[data-color="1"] { transform:translate(-50%,max(-25vw,-18svh)); }
+  .railway .place-names li { font-size:clamp(14px,4.2vw,22px); transform:translate(-50%,2.72svh); }
+  .railway .stellar-name, .railway .star-type { font-size:clamp(14px,3.95vw,22px); }
+  .railway[data-live] :is(.passage-train,.passage-film,.passage-realms) .chapter-text::before,
+  .railway .chapter[data-chart] .chapter-text::before {
+    inset:-85% -37% -48%;
+    background:linear-gradient(#061124db 0 68%, #061124b0 80%, transparent);
+  }
+  .railway .chapter[data-chart] .chapter-text,.railway .chapter.passage-wiki .chapter-text {
+    top:5%; left:7%; width:86vw; transform:none;
+  }
+  .railway .chapter[data-chart] .chapter-text h2, .railway .chapter.passage-studio .chapter-text h2 { font-size: min(11.6vw,7.1svh); }
+  .railway .chapter.passage-wiki h2#wiki-title { font-size: min(13.76vw,7.85svh); }
+  .railway .chapter[data-chart] .synopsis { max-width:32em; line-height:1.48; margin-top: 1.45svh; }
+  .railway .chapter .return-time { margin-top:1.18svh; font-size: .87em; }
+  .railway .chapter.passage-station h2#station-title { font-size: min(18.7vw,10.8svh); }
+  .railway .time-note { font-size:min(6.67vw,3.8svh); margin-top:1.89svh; }
+}
+@media (2/3 <= aspect-ratio < 27/25) {
+  .railway .star-type[data-color="0"] { transform:translate(3svh,min(12vw,8svh)); }
+}
+@media (max-width: 420px) {
+  .railway .destinations { gap: 1.5em; }
+  .railway .destinations .journey-link { font-size: clamp(12px,min(3.57vw,.97em),15px); gap: .72em; }
+  .railway .now-reading { font-size:clamp(14px,4vw,16px); }
+}
+@media (aspect-ratio >= 27/25) and (max-height:585px) {
+  .railway .chapter[data-chart] .chapter-text { top:7.2%; }
+  .railway .chapter[data-chart] .chapter-text .synopsis { max-width:36vw; line-height:1.4; }
+  .railway .chapter[data-chart] .chapter-text .journey-link { margin-top: 1.8svh; }
+  .railway .chapter.passage-wiki .chapter-text { top: 12.5%; }
+  .railway .destinations { gap: 1.1em; }
+  .railway .destinations .journey-link { gap: .52em; }
+  .railway .place-names li { transform:translate(-50%,3.4svh); }
 }

@@ -4,13 +4,16 @@ import { torii } from '../content/torii';
 import { kindHref } from '../kit/content';
 import Arrow from '../torii/Arrow.astro';
 import { guideHref } from '../torii/mosaic';
-import { stations } from './layout';
+import SkyNotes from './SkyNotes.astro';
 
 const scenes = [
   { id:'threshold', image:'gate' },
   { id:'library', image:'books', about:copy.books, href:kindHref('books') },
   { id:'reader', image:'train', about:copy.reader, href:guideHref('reader') },
   { id:'atlas', image:'atlas', about:copy.atlas, href:guideHref('atlas') },
+  { id:'station', image:'station', about:copy.station, href:'#coast' },
+  { id:'coast', image:'coast', about:copy.coast, href:copy.sources.coast },
+  { id:'wiki', image:'wiki', about:copy.wiki, href:guideHref('wiki') },
   { id:'adaptations', image:'film', about:copy.adaptations, href:kindHref('anime') },
   { id:'realms', image:'realms', about:copy.realms, href:guideHref('realms') },
   { id:'studio', image:'studio', about:copy.studio, href:guideHref('studio') },
@@ -22,8 +25,8 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
     <div role="img" class="sr-only" aria-label={copy.alt}></div>
     <div class="scene"><canvas aria-hidden="true"></canvas></div>
     {scenes.map(({id,image,about,href},i) =>
-      <section id={id} class={'chapter passage-' + image + (i === 0 ? ' chapter-gate' : '')}
-        data-hour={i >= 2 && i <= 5 ? 'night' : 'day'} aria-labelledby={id+'-title'}>
+      <section id={id} data-chart={i >= 3 && i <= 6 ? i : undefined} class={'chapter passage-' + image + (i === 0 ? ' chapter-gate' : '')}
+        data-hour={i >= 2 && id !== 'studio' ? 'night' : 'day'} aria-labelledby={id+'-title'}>
         <picture class="plate" aria-hidden="true">
           <source media="(aspect-ratio < 2/3)" srcset={poster(image,'tall')}/>
           <source media="(2/3 <= aspect-ratio < 27/25)" srcset={poster(image,'square')}/>
@@ -33,45 +36,53 @@ const poster = (name: string, shape: string) => '/images/home/railway/' + name +
         </picture>
         <div class="chapter-text">
           {about ? <>
-            <p class="stop-name">{copy.labels[i]}</p>
-            <h2 id={id+'-title'}>{about.heading[0]}{' '}<em>{about.heading[1]}</em></h2>
+            <p class="stop-name">{'kicker' in about ? about.kicker : copy.labels[i]}</p>
+            {id === 'station' ? <>
+              <h2 id="station-title"><span class="sr-only">{copy.stops[1]} </span>{copy.hour}<span data-minute>{copy.arrival}</span></h2>
+              <p class="time-note"><span data-remaining>{copy.station.duration}</span> {copy.station.note}</p>
+            </> : <h2 id={id+'-title'}>{about.heading[0]}{about.heading[1] && <>{' '}<em>{about.heading[1]}</em></>}</h2>}
+            {id === 'coast' && <p class="return-time"><time>{copy.hour}<span data-minute>{copy.atCoast}</span></time>{copy.returnAt}</p>}
             <p class="synopsis">
-              {i===6 && <><span class="swan-opening">{copy.studio.swan}</span><span class="coast-opening">{copy.studio.coast}</span>{' '}</>}
+              {id==='studio' && <><span class="swan-opening">{copy.studio.swan}</span><span class="coast-opening">{copy.studio.coast}</span>{' '}</>}
               {about.text}
             </p>
             {i===2 && <figure class="saved-line">
               <blockquote cite={copy.reader.source}>{copy.reader.passage}</blockquote>
               <figcaption>{copy.reader.chapter}</figcaption>
             </figure>}
-            {i===5 && <fieldset class="writing-choice">
+            {id==='realms' && <fieldset class="writing-choice">
               <legend>{copy.realms.prompt}</legend>
-              <label><input type="radio" name="station" value="swan" checked />{copy.atlas.stops[1]}</label>
-              <label><input type="radio" name="station" value="coast" />{copy.atlas.stops[2]}</label>
+              <label><input type="radio" name="station" value="swan" checked />{copy.stops[1]}</label>
+              <label><input type="radio" name="station" value="coast" />{copy.stops[2]}</label>
             </fieldset>}
             {i===1 && <ul class="editions" role="list">
               {copy.books.titles.map(([title,edition,url]) =>
                 <li><a href={url}><i>{title}</i><span>{edition}</span><Arrow/></a></li>)}
             </ul>}
-            {i===4 && <dl>{copy.adaptations.credits.map(([role,name]) => <div><dt>{role}</dt><dd>{name}</dd></div>)}</dl>}
-            {i === 5 ? <div class="next-stop">
+            {id==='adaptations' && <dl>{copy.adaptations.credits.map(([role,name]) => <div><dt>{role}</dt><dd>{name}</dd></div>)}</dl>}
+            {id === 'realms' ? <div class="next-stop">
               <a class="journey-link" href="#studio">{copy.realms.continue}<Arrow direction="down"/></a>
               <a class="journey-link" href={href}>{about.action}<Arrow/></a>
-            </div> : <a href={href} class="journey-link" hreflang={href?.startsWith('https:')?'en':undefined}>{about.action}<Arrow/></a>}
+            </div> : <div class="destinations">
+              <a href={href} class="journey-link" hreflang={id === 'coast' ? 'ja' : href?.startsWith('https:')?'en':undefined}>{about.action}<Arrow direction={id==='station'?'down':undefined}/></a>
+              {id==='wiki' && <a href={copy.sources.stars} class="journey-link">{copy.wiki.reference}<Arrow/></a>}
+            </div>}
           </> : <>
             <h1 id={id+'-title'} aria-describedby="rail-intro">{copy.title[0]}{' '}<em>{copy.title[1]}</em></h1>
             <p id="rail-intro">{copy.intro}</p>
             <a class="journey-link" href="#library">{copy.start}<Arrow direction="down"/></a>
           </>}
         </div>
-        {i === 3 && <ol role="list" class="stops">
-          {stations.map(([x,y],k)=><li style={{left:50*(1+x)+'%',top:50*(1-y)+'%'}}>{copy.atlas.stops[k]}</li>)}
-        </ol>}
+        {(i === 3 || i === 6) && <SkyNotes page={i} />}
         {i === 0 && <div class="static-tools">
           <a class="toward" href="#products">{copy.jump}<Arrow direction="down"/></a>
           <button type="button" class="enable-motion">{copy.again}</button>
         </div>}
       </section>
     )}
+    <ol class="place-names" aria-hidden="true">
+      {copy.stops.map((name,i) => <li data-place={i}>{name}{i === 1 && <time class="departing">{copy.station.departure}</time>}</li>)}
+    </ol>
     <div class="instruments">
       <div class="reader-controls">
         <button type="button" class="stillness" title={torii.pause} aria-label={torii.pause} data-pause={torii.pause} data-play={torii.play}>

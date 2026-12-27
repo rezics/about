@@ -1,29 +1,45 @@
 import { step } from '../torii/framing';
 
-// Seven equal lengths of track. The chapter holds are shorter than a screen so a
-// reader can look around on a wheel or a touchpad without losing the text.
-export const stops = [0, 1 / 7, 2 / 7, 3 / 7, 4 / 7, 5 / 7, 6 / 7, 1];
-export const nightAt = (t: number) => step(1.28, 1.86, t) * (1 - step(5.34, 5.76, t));
-export const stationAt = (t: number) => step(2.705, 2.786, t) + step(2.786, 2.901, t) + step(2.901, 3, t);
+export const journeyLength = 10;
+export const stops = Array.from({ length: journeyLength + 1 }, (_, i) => i / journeyLength);
 export const tall = (a: number) => a < 1.08;
+export const nightAt = (t: number) => step(1.28, 1.86, t) * (1 - step(5.34, 5.76, t));
 
-export const readingWindows = [
-  [-1, 0.279],
-  [0.452, 1.398],
-  [1.663, 2.366],
-  [2.574, 3.425],
-  [3.54, 4.393],
-  [4.591, 5.348],
-  [5.653, 6.34],
-] as const;
-
-// The current chapter changes before its text appears, during the camera move.
-export function currentStop(progress: number) {
-  return progress * 7 < 0.42 ? 0 : Math.max(1, Math.round(progress * 7));
+// The chart advances through four places while the sky remains at midnight.
+// Artwork outside the chart follows the shorter clock of the book's seven plates.
+export function artTime(q: number) {
+  const a = 2.81,
+    b = 6.27;
+  if (q <= a) return q;
+  if (q >= b) return q - 3;
+  return a + ((q - a) / (b - a)) * (b - 3 - a);
 }
 
-export function visibility(t: number) {
-  return readingWindows.map(([a, b]) => step(a - 0.09, a + 0.09, t) - step(b - 0.09, b + 0.09, t));
+const readingWindows = [
+  [-1, 0.306],
+  [0.452, 1.405],
+  [1.655, 2.5],
+  [2.5, 3.5],
+  [3.5, 4.5],
+  [4.5, 5.5],
+  [5.5, 6.5],
+  [6.5, 7.5],
+  [7.5, 8.348],
+  [8.653, 9.34],
+] as const;
+
+export function currentStop(progress: number) {
+  const q = progress * journeyLength;
+  return q < 0.42 ? 0 : Math.max(1, Math.round(q));
+}
+
+export function visibility(q: number) {
+  // At a shared boundary, the incoming caption owns the links even when
+  // both captions are halfway through the movement.
+  return readingWindows.map(([a, b]) => ({
+    ink: step(-0.09, 0.09, Math.min(q - a, b - q)),
+    readable: q >= a && q < b,
+  }));
 }
 
 export function printArea(width: number, height: number) {
@@ -35,10 +51,3 @@ export function printArea(width: number, height: number) {
     span,
   };
 }
-
-export const stations = [
-  [-0.153, -0.58],
-  [0.162, -0.22],
-  [-0.14, 0.17],
-  [0.04, 0.57],
-] as const;

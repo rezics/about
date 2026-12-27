@@ -90,7 +90,12 @@ export const vertexShader = /* glsl */ `
     cloud.xy = turn(cloud.xy, (aa-bb)*.43);
     cloud.z += (.53*seed.w - .281)*surge;
     cloud.xy += surge*vec2(cos(7.*seed.x+wave),sin(7.*seed.x+wave))*(.02+.1*seed.z);
-    vec3 field = vec3(4.49*(seed.x-.5),3.61*(seed.w-.5),2.*(seed.y-.5));
+    // The engraved ellipses of the eyepiece unwind into the film leader.
+    float azimuth = seed.w * 6.283185;
+    float band = .679 + bundle * .067 + .023 * (seed.y - .5);
+    float plane = step(.5, seed.z);
+    vec2 circle = band * vec2(cos(azimuth), .58*sin(azimuth));
+    vec3 field = vec3(turn(circle,mix(.55,-.489,plane)), .13*sin(azimuth));
     cloud = mix(field,cloud,first);
     // Let the two streams of type run past the outer edges of the
     // Library and Atlas covers as the camera pulls back.
@@ -126,7 +131,7 @@ export const vertexShader = /* glsl */ `
     float alpha = mix(mix(printInk.x,strength,a),nib.x,b);
     alpha *= (.9 + .17*lively) * (.68 + .46*seed.w);
     alpha *= 1. - .29*surge;
-    alpha *= mix(.28,1.,first);
+    alpha *= mix(.145,1.,first);
     alpha *= 1. - .28*last;
 
     float scale = .5*height*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);

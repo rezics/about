@@ -171,6 +171,7 @@ test('script-free pages link the editorial chapters, the mural and the footer', 
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 390, height: 844 } });
   await page.goto('/en/');
   await expect(page.locator('h1')).toHaveText('Meet the story you love.');
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBe(390);
   await page.locator('.chapter-gate .journey-link').click();
   await expect(page.locator('.editions')).toBeInViewport();
   await expect(page.locator('.enable-motion')).toBeHidden();
@@ -183,14 +184,36 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en/?motion=on');
   await waitForArt(page);
-  const stops = ['threshold', 'library', 'reader', 'atlas', 'adaptations', 'realms', 'studio'];
+  const stops = [
+    'threshold',
+    'library',
+    'reader',
+    'atlas',
+    'station',
+    'coast',
+    'wiki',
+    'adaptations',
+    'realms',
+    'studio',
+  ];
   const current = page.locator('.track [aria-current=step]');
   for (const [n, stop] of stops.entries()) {
     await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
     await expect(current).toHaveAttribute('href', '#' + stop);
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
     for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
-    if (stop === 'atlas') await expect(page.locator('.stops li[data-seen]')).toHaveCount(4);
+    if (stop === 'atlas') await expect(page.locator('.wing-map .stellar-name')).toHaveCount(3);
+    if (stop === 'station') {
+      const minute = page.locator('#station [data-minute]');
+      await expect(minute).toHaveText('00');
+      await page.evaluate(() => window.scrollTo({ top: 4.4 * innerHeight, behavior: 'instant' }));
+      await expect(minute).toHaveText('03');
+      await expect(page.locator('.time-note')).toHaveText('17 minutes until departure.');
+      await page.evaluate(() => window.scrollTo({ top: 4 * innerHeight, behavior: 'instant' }));
+      await expect(minute).toHaveText('00');
+    }
+    if (stop === 'coast') await expect(page.locator('#coast time')).toHaveText('11:13');
+    if (stop === 'wiki') await expect(page.locator('#wiki [data-color]')).toHaveCount(2);
     if (stop === 'realms') {
       const choice = page.getByRole('radio', { name: 'Pliocene Coast' });
       await expect(page.getByRole('radio', { name: 'Swan Station' })).toBeChecked();
@@ -215,6 +238,7 @@ test('the English static route opens the requested chapter and keeps it when mot
   await page.goto('/en/?motion=off#realms');
   await expect(page.locator('[data-railway]')).toHaveAttribute('data-fallback', 'static');
   await expect(page.locator('#realms-title')).toBeInViewport();
+  expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('#realms img')).toHaveJSProperty('complete', true);
   await expect
     .poll(() => page.locator('#realms img').evaluate((el) => (el as HTMLImageElement).naturalWidth))

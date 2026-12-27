@@ -2,28 +2,21 @@ import { BufferAttribute, BufferGeometry, DynamicDrawUsage, Group, Points, Shade
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { baseline, filmSurface, noteX, ring, shaft, staff } from './crossings/plates';
-import { nightAt, stations } from './layout';
+import { nightAt } from './layout';
 
 const departure = 3.27;
-const [startX, startY] = stations[3];
+
 const { sin, cos } = Math;
 const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
 const Z = new Vector3(0, 0, 1);
 const [tilt, radius] = ring(7, 1);
 
-// Follow the pin through the first part of the map's turn into the reel.
+// Lift the first strand out of the middle of the observatory's orbit.
 function observatory(p: Vector3, t: number, { pointer }: Frame) {
-  const turn = step(0, 1, step(3.3, 3.72, t));
+  const turn = step(3.27, 3.67, t);
   const arc = sin(Math.PI * turn);
-  const up = startY * 1.36;
-  p.set(startX, startY, 0).applyAxisAngle(Z, turn * 1.32);
-  p.x += (-up - p.x) * turn;
-  p.y += (0.22 * sin(5 * up) + startX * 0.24 - p.y) * turn + arc * startX * 0.38;
-  p.z = arc * (0.46 * cos(3 * startY) + 0.74 * startX);
-  p.x += pointer.x * p.z * 0.142;
-  p.y += pointer.y * p.z * 0.142;
-  return p;
+  return p.set(-0.836 * turn + pointer.x * arc * 0.037, -0.165 * turn + arc * 0.147, arc * 0.28);
 }
 
 // Apply the same pointer tilt and clock as the prints in crossings/shaders.ts.

@@ -8,9 +8,9 @@ export const distanceFade = /* glsl */ `
   float distanceFade(vec4 clip,float s, float depth) {
     float flatness = progress.y;
     float falloff = 1.-smoothstep(progress.z-mix(8.,31.,sky),progress.z,s);
-    float edge = smoothstep(88.,122.,s)*(1.-smoothstep(241.,259.,s));
+    float edge = smoothstep(1.,37.,s)*(1.-smoothstep(422.,474.,s));
     float fold = smoothstep(3.187,3.36,page);
-    float off = smoothstep(fold*1.16,fold*1.16+.08,(s-75.)/166.)*(1.-smoothstep(3.30,3.37,page));
+    float off = smoothstep(fold*1.16,fold*1.16+.08,(s-7.)/393.)*(1.-smoothstep(3.30,3.37,page));
     float a=screenPx.x/screenPx.y;
     vec2 screen=clip.xy/max(.01,clip.w)*.5+.5;
     float title=mix(.55,.43,step(1.08,a));
@@ -54,7 +54,7 @@ const vertexShader = /* glsl */ `
     vec4 axis=projectionMatrix*modelViewMatrix*vec4(direction,0.);
     vec2 along=(axis.xy*clip.w-clip.xy*axis.w)*screenPx.xy;
     vec2 face=vec2(-along.y,along.x)/max(.0001,length(along));
-    float width=clamp(.027*px,.61,9.);
+    float width=clamp(.027*px,.61,9.)+.29*stamped;
     if(brace>.5) width*=.54;
     if(tie>.5) width=clamp(.015*px,.37,4.8);
     if(trail>.5) width=clamp(.007*px,.7,2.05);
@@ -140,7 +140,7 @@ export function engrave(ink: Ink, progress: { value: Vector4 }) {
   const places: number[] = [];
   const sleepers: number[] = [];
   let gap = 0;
-  for (let s = -3; s < 269;) {
+  for (let s = -3; s < 480;) {
     const run = Math.hypot(1, (trackX(s + 0.01) - trackX(s - 0.01)) * 50);
     places.push(s);
     if (gap <= 0) {

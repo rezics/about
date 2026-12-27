@@ -4,7 +4,8 @@ import { step } from './framing';
 import { detectGraphics, openStage } from './stage';
 import { unfold } from './unfold';
 import type { Frame } from './types';
-import { stops as railStops, currentStop, visibility, nightAt, stationAt } from '../railway/layout';
+import { stops as railStops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
+import { captions } from '../railway/captions';
 
 const bookStops = [0, 0.412, 0.735, 1];
 const closestPage = (p: number) => (p < 0.211 ? 0 : p < 0.569 ? 1 : p < 0.9 ? 2 : 3);
@@ -13,7 +14,7 @@ export function mountVoyage(root: HTMLElement) {
   const rail = root.hasAttribute('data-railway');
   const stops = rail ? railStops : bookStops;
   const nearest = rail ? currentStop : closestPage;
-  const stations = rail ? [...root.querySelectorAll<HTMLLIElement>('.stops li')] : [];
+  const chart = rail ? captions(root) : undefined;
   const canvas = root.querySelector('canvas')!;
   const mural = document.getElementById('products')!;
   const book = unfold(mural, rail);
@@ -93,7 +94,7 @@ export function mountVoyage(root: HTMLElement) {
       if (label) label.textContent = track[j]?.getAttribute('aria-label') ?? '';
       if (theme)
         theme.content = rail
-          ? j > 1 && j < 6
+          ? j > 1 && j < 9
             ? '#08172e'
             : '#fafbfc'
           : j === 1
@@ -109,35 +110,29 @@ export function mountVoyage(root: HTMLElement) {
         inMotion = performance.now();
       }
       frame.progress = p;
-      const t = p * 7;
+      const q = p * journeyLength;
       const reveal = rail
-        ? visibility(t)
+        ? visibility(q)
         : [
             1 - step(0.031, 0.106, p),
             step(0.273, 0.323, p) - step(0.49, 0.532, p),
             step(0.587, 0.613, p) - step(0.79, 0.847, p),
-          ];
+          ].map((ink) => ({ ink, readable: ink >= 0.5 }));
       chapters.forEach((el, i) => {
-        const ink = reveal[i]!;
+        const { ink, readable } = reveal[i]!;
         const side = p > stops[i]! ? -1 : 1;
         // Let the ink finish appearing even if the reader stops mid-turn.
         // Keep the position tied to the scroll, including on the return trip.
-        const readable = ink >= 0.5;
         el.style.setProperty('--show', readable ? '1' : '0');
         el.style.setProperty('--slide', side * (1 - ink) * 40 + 'px');
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
       if (rail) {
+        const t = artTime(q);
         root.toggleAttribute('data-night', nightAt(t) > 0.49);
         tools.inert = t > 6.47;
-        if (t > 2.44 && t < 3.56) {
-          const focus = stationAt(t);
-          stations.forEach((el, i) => {
-            el.toggleAttribute('data-current', Math.abs(i - focus) <= 0.5);
-            el.toggleAttribute('data-seen', t > 2.705 && t < 3.36 && i <= focus + 0.16);
-          });
-        }
+        chart!.update(q, frame.width, frame.height);
         // The quill scatters into print as the surface of the first two
         // covers turns to face the reader. Unpin when their edges touch.
         book.position(Math.max(0, 1 - (7 - t) * 0.3), top + span - lastY);
@@ -224,6 +219,7 @@ export function mountVoyage(root: HTMLElement) {
     focus = undefined;
     root.toggleAttribute('data-live', live);
     if (!live) {
+      chart?.reset();
       root.dataset.fallback = unavailable ? 'webgl' : 'static';
       for (const el of chapters) {
         el.inert = false;

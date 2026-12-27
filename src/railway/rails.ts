@@ -88,7 +88,7 @@ export function createRails(ink: Ink, compact: boolean) {
   const chars = [...ink.type.values()];
   let rest = 0;
   const spacing = compact ? 0.049 : 0.031;
-  for (let s = -4; s < 274;) {
+  for (let s = -4; s < 399;) {
     const dx = (trackX(s + 0.01) - trackX(s - 0.01)) / 0.02;
     const dz = 1 / Math.hypot(1, dx);
     const x = trackX(s),
@@ -110,7 +110,7 @@ export function createRails(ink: Ink, compact: boolean) {
     }
     put(3, (random() - 0.5) * 0.177, (random() - 0.5) * 0.13);
     if (rest <= 0) {
-      const n = compact ? 45 : 86;
+      const n = s > 201 ? 0 : compact ? 45 : 86;
       for (let j = 0; j < n; j++) {
         put(1, 2.5 * (random() - 0.5), -0.073 - random() * 0.055, j % 4 === 0, (random() - 0.5) * 0.173);
       }

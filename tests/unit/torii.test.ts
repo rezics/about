@@ -3,7 +3,8 @@ import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
 import { createFlight, gateAt, mileposts, trackX } from '../../src/railway/flight';
-import { currentStop, nightAt, printArea, stationAt, stations, stops, visibility } from '../../src/railway/layout';
+import { artTime, currentStop, journeyLength, nightAt, stops, visibility } from '../../src/railway/layout';
+import { chartView, footpath, landmarks, swan, coast, walkAt, minutesAt, pairAt } from '../../src/railway/route';
 import { contrast } from '../../src/kit/color';
 import { positionCamera } from '../../src/torii/camera';
 import { bands, subjects } from '../../src/torii/mosaic';
@@ -64,7 +65,7 @@ describe.each([
 
   test('the lens passes under the gate and keeps the light in frame through the climb', () => {
     const flight = createFlight();
-    const at = (t: number) => flight.pose({ ...scene, progress: t / 7 });
+    const at = (q: number) => flight.pose({ ...scene, progress: artTime(q) / 7 }, q, chartView(q, width, height));
     at(2);
     const before = flight.camera.matrixWorld.clone();
     let passed = false,
@@ -90,17 +91,32 @@ describe.each([
     expect(flight.camera.matrixWorld.equals(before)).toBe(true);
   });
 
-  test('the same track runs through each station label after flattening', () => {
+  test('the rendered railway, light and chart agree at each stop', () => {
     const flight = createFlight();
-    const { x, y, span } = printArea(width, height);
-    flight.pose({ ...scene, progress: 3 / 7 });
-    expect(flight.field.flatten).toBe(1);
-    for (const [i, { s }] of mileposts.entries()) {
-      const pin = new Vector3(trackX(s), 0, -s).project(flight.camera);
-      const [east, north] = stations[i]!;
-      expect(((1 + pin.x) * width) / 2).toBeCloseTo(x + (span * east) / 2, 3);
-      expect(((1 - pin.y) * height) / 2).toBeCloseTo(y - (span * north) / 2, 3);
-      if (i === 3) expect(flight.screen.distanceTo(pin)).toBeLessThan(1e-6);
+    for (const [i, destination] of landmarks.entries()) {
+      const q = i + 3;
+      const view = chartView(q, width, height);
+      flight.pose({ ...scene, progress: artTime(q) / 7 }, q, view);
+      expect(flight.field.flatten).toBe(1);
+      for (const place of mileposts) {
+        const pin = new Vector3(trackX(place.s), 0, -place.s).project(flight.camera);
+        const { x, y } = view.project(place);
+        expect(((1 + pin.x) * width) / 2).toBeCloseTo(x, 3);
+        expect(((1 - pin.y) * height) / 2).toBeCloseTo(y, 3);
+        if (place === destination) expect(flight.screen.distanceTo(pin)).toBeLessThan(1e-6);
+      }
+      if (destination === coast) expect(view.project(footpath(walkAt(q)))).toEqual(view.pins[i]);
+      if (q === 6) {
+        const { warm, cool, span, strength } = pairAt(q, view);
+        expect(strength).toBe(1);
+        expect(cool.x - warm.x).toBeGreaterThan(span);
+        for (const star of [warm, cool]) {
+          expect(star.x).toBeGreaterThan(0);
+          expect(star.x).toBeLessThan(width);
+          expect(star.y).toBeGreaterThan(0);
+          expect(star.y).toBeLessThan(height);
+        }
+      }
     }
   });
 
@@ -119,18 +135,29 @@ describe.each([
 });
 
 test('each readable railway stop has a single matching marker and a contrasting sky', () => {
-  for (let n = 0; n <= 700; n++) {
+  for (let n = 0; n <= journeyLength * 100; n++) {
     const t = n / 100;
-    const visible = visibility(t).flatMap((opacity, i) => (opacity >= 0.5 ? [i] : []));
+    const visible = visibility(t).flatMap(({ readable }, i) => (readable ? [i] : []));
+    if (t >= 2 && t <= 8) expect(visible).toHaveLength(1);
     if (!visible.length) continue;
-    const current = currentStop(t / 7);
+    const current = currentStop(t / journeyLength);
     expect(visible, 'at ' + t).toEqual([current]);
-    expect(nightAt(t) > 0.5, 'at ' + t).toBe(current >= 2 && current <= 5);
+    expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 2 && current <= 8);
   }
   for (const [i, stop] of stops.entries()) {
     expect(currentStop(stop)).toBe(i);
-    if (i < stops.length - 1) expect(visibility(stop * 7)[i]).toBe(1);
+    if (i < stops.length - 1) expect(visibility(stop * journeyLength)[i]).toEqual({ ink: 1, readable: true });
   }
-  // The last station must already be visible when navigating directly to the map.
-  expect(stationAt(3)).toBeGreaterThan(2.8);
+});
+
+test('the two travellers make the twenty-minute round trip on foot', () => {
+  expect(minutesAt(4)).toBe(0);
+  expect(minutesAt(5.62)).toBe(20);
+  for (let q = 4; q < 5.62; q += 0.01) expect(minutesAt(q)).toBeLessThanOrEqual(minutesAt(q + 0.01));
+  for (const side of [-1, 1]) {
+    expect(footpath(walkAt(4), side)).toEqual(swan);
+    expect(footpath(walkAt(5), side)).toEqual(coast);
+    expect(footpath(walkAt(5.56), side)).toEqual(swan);
+  }
+  expect(footpath(walkAt(4.5), -1)).not.toEqual(footpath(walkAt(4.5), 1));
 });
