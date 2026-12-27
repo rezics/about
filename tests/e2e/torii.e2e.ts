@@ -93,6 +93,13 @@ test('stopping between scenes never strands a live reading link at partial contr
   await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
   await expect(reading.locator('.editions a').first()).toBeInViewport();
   await expect(page.getByRole('navigation', { name: '故事章節' })).toBeVisible();
+  // While the name is in view, the telescope links wait until the stars clear the text.
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.getElementById('products')!.offsetTop * 0.614, behavior: 'instant' }),
+  );
+  await expect(page.locator('#observatory .chapter-text')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#observatory-title')).toBeInViewport();
+  await expect(page.locator('#observatory .citations')).toBeHidden();
 });
 
 test('without WebGL a small screen can still read, browse and follow links', async ({ page }) => {
@@ -148,6 +155,7 @@ test('the story link works before the page scripts arrive and keeps its place af
   });
   try {
     await page.goto('/zh-Hant/', { waitUntil: 'commit' });
+    await expect(page.locator('.track a[href="#observatory"]')).toBeInViewport();
     await page.locator('.chapter-gate .journey-link').click();
     await expect(page.locator('.editions')).toBeInViewport();
     await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');

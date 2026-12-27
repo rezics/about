@@ -123,10 +123,15 @@ const directory = {
       <div class="band" data-band={i}>
         {band.map(({ id, color, ink, title, description, href, src }) =>
           <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}
+            title={href.startsWith('https:') ? title + ' · ' + torii.guides : undefined}
             style={{'--paper':color,'--ink':ink}}>
             <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={i === 0 ? 'eager' : 'lazy'} />
             {id === 'developers' && <pre class="request-example" dir="ltr"><code><b>{endpoint}</b>{'\n' + request}</code></pre>}
-            <div class="print-copy"><span class="print-name">{title}</span><span class="print-line">{description}</span></div>
+            <div class="print-copy">
+              <span class="print-name">{title}</span>
+              <span class="print-line">{description}</span>
+              {href.startsWith('https:') && <span class="sr-only">{torii.guides}</span>}
+            </div>
             <Arrow />
           </a>
         )}

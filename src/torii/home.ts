@@ -85,7 +85,7 @@ export function mountVoyage(root: HTMLElement) {
       const reveal = [
         1 - step(0.031, 0.106, p),
         step(0.273, 0.323, p) - step(0.49, 0.532, p),
-        step(0.622, 0.67, p) - step(0.79, 0.847, p),
+        step(0.587, 0.613, p) - step(0.79, 0.847, p),
       ];
       chapters.forEach((el, i) => {
         const ink = reveal[i]!;
@@ -98,6 +98,11 @@ export function mountVoyage(root: HTMLElement) {
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
+      // The name appears in the empty space beneath the blue star, then
+      // rises into place as the two stars cross to the right of the page.
+      const star = chapters[2]!;
+      star.style.setProperty('--approach', String(1 - step(0.626, 0.664, p)));
+      star.toggleAttribute('data-naming', p < 0.646);
       const reading = p > 0.228 && p < 0.534;
       tools.toggleAttribute('data-ink', reading);
       tools.inert = p > 0.846;

@@ -117,7 +117,7 @@ html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { 
   flex-direction: row-reverse;
   gap: 7px;
 }
-[data-live] .static-tools { display: none; }
+html.js .voyage:not([data-fallback]) .static-tools { display: none; }
 .voyage[data-fallback="static"] .static-tools .enable-motion:not([hidden]) {
   display: inline-flex;
   align-items: center;
@@ -219,6 +219,11 @@ html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { 
 }
 .chapter-star h2 { font-style: italic; color: #f9dca7; }
 .chapter-star .chapter-text { width: min(33vw, 570px); }
+[data-live] .chapter-star .chapter-text > :is(p:not(.rubric),.citations) { transition: opacity .21s var(--ease-snap); }
+[data-live] .chapter-star[data-naming] .chapter-text > :is(p:not(.rubric),.citations) { opacity: 0; visibility: hidden; }
+@media (min-aspect-ratio: 27/25) {
+  [data-live] .chapter-star .chapter-text { translate: 0 calc(var(--slide,0px) + (50% + 8svh) * var(--approach,0)); }
+}
 .chapter-text .editions {
   margin-top: 1.36em;
   border-top: 1px solid #633d2c4a;
@@ -238,7 +243,8 @@ html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { 
 .editions .serif { font-family: var(--f-serif); white-space: nowrap; }
 .editions mark { font-size: 1.12em; line-height: 1; font-weight: 600; color: var(--accent); background: #bc392514; border-bottom: 1px solid; padding-inline: .08em; }
 .editions svg { width: .8em; }
-.editions a:hover { color: var(--accent); }
+.editions a:is(:hover,:focus-visible) { background-color: #bc39250c; }
+.editions a:is(:hover,:focus-visible) :is(span:first-child,svg) { color: var(--accent); }
 .journey-link {
   display: inline-flex;
   align-items: center;
@@ -260,7 +266,7 @@ html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { 
 .citations { display: flex; align-items: center; gap: 2.22em; }
 .citations .journey-link { gap: .84em; font-size: .87em; }
 
-[data-live] .instruments {
+:where(html.js) .voyage:where(:not([data-fallback])) .instruments {
   position: absolute;
   z-index: 3;
   inset: auto var(--gutter) clamp(18px, 4.7svh, 62px);
@@ -272,6 +278,13 @@ html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { 
   text-shadow: 0 1px 4px #08132e;
   transition: opacity .16s;
 }
+/* While scripts are in flight the chapter markers are ordinary anchors. */
+html.js .voyage:not([data-live],[data-fallback]) .instruments {
+  top: calc(100svh - clamp(18px,4.7svh,62px) - 42px);
+  bottom: auto;
+}
+.voyage:not([data-live]) .instruments button { display: none; }
+.voyage:not([data-live]) .reader-controls { padding-inline: 10px; }
 [data-live] .instruments[inert] { opacity: 0; visibility: hidden; transition: opacity .16s, visibility 0s .16s; }
 .toward .short-label { display: none; }
 .instruments[data-ink] { --focus:#922f27; color: #452f24; text-shadow: none; }
