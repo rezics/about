@@ -107,149 +107,18 @@ export const site: Site = {
       body: 'Create an account to bring your library, lists, and ratings into the same graph.',
     },
   },
-  engine: {
-    meta: {
-      title: 'REZICS engine: modules and parts',
-      description:
-        'All nine kinds on REZICS use the same parts, drawn from five modules. See which eight parts each kind uses and what each module does.',
-    },
-    hero: {
-      headline: 'One engine, nine kinds.',
-      lede: 'Adding a kind takes vocabulary, mappings, seed data, and a Zone, not another application. Each part is built once, so the tenth kind uses the same parts as the first.',
-    },
-    parts: {
-      headline: 'Fifteen parts, eight for each kind.',
-      body: 'Each kind uses eight parts, with identity always first. When you switch kinds, shared parts stay in place and only the different parts change.',
-      pick: 'Choose a kind',
-    },
-    modules: {
-      headline: 'Parts come from five modules.',
-      body: 'The universal index handles identity, community handles people, Zones handle sites, creation and publishing handle how works are made and distributed, and trust handles sources, rights, and privacy.',
-    },
-  },
-  kindPage: {
-    featuresHeading: 'What you can do here',
-    partsHeading: 'Built from these eight parts',
-    partsCaption: 'Every kind is assembled from the same set of parts.',
-    connectionsHeading: 'Related kinds',
-    next: 'Next kind',
-  },
-  modulePage: { usedByHeading: 'Kinds that use it most', next: 'Next module' },
-  developers: {
-    meta: {
-      title: 'REZICS developers: API and MCP',
-      description:
-        'Every REZICS feature begins as an API operation. This section covers the OpenAPI specification, MCP server, OAuth apps, local Wiki toolkit, and open source.',
-    },
-    hero: {
-      headline: 'If the website can do it, the API can too.',
-      lede: 'Every feature begins as an API operation, and the website is just one client. Your app, scripts, and AI agents use the same operations and permissions and get the same results.',
-    },
-    facts: [
-      {
-        title: 'HTTP API',
-        body: 'Paths, parameters, and every response are defined in the public OpenAPI specification. Errors use the Problem Details format and stable codes that programs can act on.',
-      },
-      {
-        title: 'MCP server',
-        body: 'The remote MCP server exposes API operations as tools. Every call uses the same HTTP path, permissions, receipts, and rate limits. AI agents can register as clients, but registration alone grants no access to resources.',
-      },
-      {
-        title: 'TypeScript SDK',
-        body: 'Client types come directly from the API definition, so fields, results, and errors match the server.',
-      },
-      {
-        title: 'OAuth apps',
-        body: 'External apps use the authorization code flow with PKCE. Permissions are listed individually, and users can revoke access at any time.',
-      },
-      {
-        title: 'Local Wiki toolkit',
-        body: 'People with a text can use an AI agent of their choice on their own machine to read TXT, EPUB, and visual novel scripts, extract people, places, and events by chapter, and submit proposals with source locations. The toolkit is licensed under Apache-2.0, requires no REZICS account, and sends no telemetry.',
-      },
-      {
-        title: 'Open source',
-        body: 'The platform core is open source under AGPL-3.0. You can study it, host it yourself, and submit changes.',
-      },
-    ],
-    sample: {
-      caption: 'Public search needs no token. Search for “light novel” to get ranked results, an exact result count, and a cursor for the next page.',
-      language: 'sh',
-      code: [
-        'curl -G "$REZICS_API/v1/search/catalogue" \\',
-        '  --data-urlencode "q=light novel" \\',
-        '  -d language=en \\',
-        '  -d limit=5',
-      ].join('\n'),
-    },
-    statement: 'One click or one call, the same operation.',
-  },
-  roadmap: {
-    meta: {
-      title: 'REZICS roadmap',
-      description:
-        'REZICS opens one community at a time on a single engine. It starts with light novels and visual novels, then extends to Wiki+ for every work, serialized writing, more kinds, events and places, and direct publishing.',
-    },
-    hero: {
-      headline: 'From light novels to every kind.',
-      lede: 'REZICS opens one community at a time, each built on the same graph and parts. Each step builds on the identities and relations established before it.',
-    },
-    steps: [
-      {
-        title: 'One graph, one engine',
-        body: 'Every work, person, and organization has one identity in a shared graph. Each capability is built once and used by the kinds that need it.',
-      },
-      {
-        title: 'Light novels and visual novels',
-        body: 'First for readers who follow series across languages and players looking for a version they can play. They are two views of the same catalogue and library, each with a Wiki for every work. The site supports eight interface languages on phones and computers.',
-      },
-      {
-        title: 'Wiki+ for every work',
-        body: 'The same workflow extends to every work. People with a text use their own AI agent to submit chapter by chapter. Approved facts are published to the work’s Wiki Zone, where readers browse according to their progress.',
-      },
-      {
-        title: 'Serials and creators',
-        body: 'Small serialized fiction communities and visual novel creators bring their works and release schedules. Authors maintain worldbuilding notes beside their drafts, and readers discuss each chapter.',
-      },
-      {
-        title: 'One kind at a time',
-        body: 'Science fiction and fantasy catalogues, interactive fiction, MCP servers and agent skills, models, and evaluations are added in turn. Each kind needs vocabulary, mappings, seed data, and a Zone, with no kind specific backend code.',
-      },
-      {
-        title: 'Into the real world',
-        body: 'Conventions, signings, and release events linked to works, along with public locations from those works. Pilgrimage locations avoid spoilers based on your progress.',
-      },
-      {
-        title: 'Direct publishing',
-        body: 'REZICS publishes DRM free ebooks and small games for contracted creators. Readers pay once and can download again under the purchase terms. Creators can see every deduction.',
-      },
-      {
-        title: 'A site for every community',
-        body: 'Community operators and small publishers use Zones to run complete sites, import data, and manage releases. Developers use the API and update streams.',
-      },
-    ],
-    statement: 'Each new community adds another layer of links to the graph for the next community to use.',
-  },
-  product: {
-    headline: 'Nine kinds, all on REZICS.',
-    body: 'Use one account to follow books and anime, track games, write ratings, and make lists. You can also build a site for your community in a Zone.',
-  },
   notFound: {
     meta: {
       title: 'Page not found',
       description:
-        'There is no page at this address. The URL may be mistyped, or the page may have moved. Return to the REZICS home page to explore the nine kinds and five modules.',
+        'This address does not lead to a page on REZICS. Return home, explore a catalogue or choose a guide to find a work, a release or a developer tool.',
     },
     eyebrow: '404',
     headline: 'This page is not here.',
-    body: 'The URL may be mistyped, or the page may have moved. Return home or explore the nine kinds.',
+    body: 'The link may have changed. Go back to the homepage or choose a subject below.',
     back: 'Back to home',
     imageAlt: 'A square has been cut from the center of a pale blue sheet, revealing the paper beneath. The cutout is gone.',
-    restart: 'Explore the nine kinds',
-  },
-  ui: {
-    pause: 'Pause animation',
-    play: 'Play animation',
-    pick: 'Switch kind',
+    restart: 'Pick up your search',
   },
   footer: {
     tagline: 'An open universal index and community',

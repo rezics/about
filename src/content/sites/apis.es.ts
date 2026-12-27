@@ -1,184 +1,80 @@
-// API Hub (`apis`): every visible string of /apis/ and its six inner pages. Design record and
-// sources: src/sites/apis/SITE.md and src/sites/apis/facts.md.
-import type { MiniSite, PartId } from '../schema';
-import { kinds } from '../kinds';
-
-const kind = kinds.find((k) => k.id === 'apis')!;
-
-/** A row of a facts list: title on the left, text on the right. */
-export interface ApisRow {
-  title: string;
-  body: string;
-}
-/** An invented example shown as a flat tile: name, a note at the top, one line. */
-export interface ApisTile {
-  name: string;
-  rel?: string;
-  line: string;
-}
-/** A page's first screen: one sentence and one short paragraph. */
-export interface ApisHero {
-  headline: string;
-  lede: string;
-}
-/** A section head: the eyebrow label, the h2 and an optional lead paragraph. */
-export interface ApisSection {
-  eyebrow: string;
-  headline: string;
-  lead?: string;
-}
-/** A large statement: the first half in ink, the second in muted ink, an optional note. */
-export interface ApisStatement {
-  lead: string;
-  rest: string;
-  note?: string;
-}
-
-export interface ApisStrings {
-  /** Prefix of every caption under an invented example. */
-  example: string;
-  /** The row of further pages at the foot of every inner page. */
-  next: { label: string; aria: string };
-  /** The sentence under every page's closing statement. */
-  closingBody: string;
-  /** Text alternatives of the five photographs. */
-  pictures: { hero: string; request: string; versions: string; specs: string; connections: string };
-  home: {
-    hero: ApisHero;
-    pages: ApisSection & { rows: Record<string, string> };
-    directory: ApisSection & { link: string };
-    statement: ApisStatement;
-    parts: ApisSection & { notes: Partial<Record<PartId, string>> };
-    connections: ApisSection & { link: string };
-    closing: string;
-  };
-  directory: {
-    hero: ApisHero;
-    facets: ApisSection & { rows: ApisRow[] };
-    complete: ApisStatement;
-    identity: ApisSection & { rows: ApisRow[] };
-    views: ApisSection & { tiles: ApisTile[]; caption: string };
-    closing: string;
-  };
-  versions: {
-    hero: ApisHero;
-    closed: ApisStatement;
-    sequence: ApisSection & { tiles: ApisTile[]; caption: string };
-    events: ApisSection & { rows: ApisRow[] };
-    follow: ApisSection & { rows: ApisRow[]; footnote: string };
-    closing: string;
-  };
-  specs: {
-    hero: ApisHero;
-    facts: ApisSection & { rows: ApisRow[] };
-    measure: ApisStatement;
-    fields: ApisSection & { rows: ApisRow[]; footnote: string };
-    absent: ApisSection;
-    closing: string;
-  };
-  connections: {
-    hero: ApisHero;
-    relations: ApisSection & { rows: ApisRow[] };
-    both: ApisStatement;
-    provider: ApisSection & { more: string };
-    neighbours: ApisSection & {
-      lines: { mcp: string; skills: string; software: string };
-      developers: { name: string; line: string };
-    };
-    closing: string;
-  };
-  community: {
-    hero: ApisHero;
-    rating: ApisSection & { rows: ApisRow[] };
-    discussion: ApisStatement;
-    lists: ApisSection & { tiles: (ApisTile & { kind: 'apis' | 'software' | 'mcp' | 'skills' })[]; caption: string };
-    zone: ApisSection & { link: string };
-    closing: string;
-  };
-  publishing: {
-    hero: ApisHero;
-    path: ApisSection & { rows: ApisRow[] };
-    proposal: ApisSection & { rows: ApisRow[] };
-    paid: ApisStatement;
-    provider: ApisSection & { more: string };
-    closing: string;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { ApisStrings } from './apis';
 
 export default {
   id: 'apis',
   base: '/apis/',
-  name: kind.name,
+  name: 'API',
   theme: { kind: 'apis' },
   pages: [
     {
       slug: '',
       label: 'Inicio',
       meta: {
-        title: 'API Hub: una entrada por cada API pública',
+        title: 'Comprueba la versión de una API antes de actualizar',
         description:
-          'REZICS crea una entrada para cada API pública. Los proveedores, las versiones, la documentación y los métodos de autenticación indican su fuente y fecha. Filtra por los campos disponibles, sigue las actualizaciones y consulta las valoraciones y los debates vinculados a cada versión.',
+          'Descubre cómo afecta un cambio de autenticación a una aplicación de horarios y sigue una operación real en el Kernel de REZICS.',
       },
     },
     {
       slug: 'directory',
-      label: 'Directorio',
+      label: 'Exploración',
       meta: {
-        title: 'Directorio de API Hub: encuentra API según sus datos',
+        title: 'Busca una operación de API',
         description:
-          'En el directorio de API Hub, puedes filtrar por proveedor, autenticación, documentación y estado de la versión. Los resultados llegan hasta el final e indican si el recuento es exacto. Guarda y sigue tus filtros como vistas.',
+          'Consulta subject.get en el contrato instalado de REZICS. Comprueba el usuario, la versión y la documentación de una solicitud.',
       },
     },
     {
       slug: 'versions',
       label: 'Versiones',
       meta: {
-        title: 'Versiones de API Hub: un registro por versión',
+        title: 'Compara versiones de API y pruebas de lanzamiento',
         description:
-          'Cada versión de una API tiene su propio registro con el contenido publicado en ese momento. Los anuncios, las fechas previstas, la disponibilidad, los retrasos y las retiradas se registran por separado. Si sigues una API, recibirás los avisos que elijas.',
+          'Un servicio ficticio de horarios cambia sus requisitos de acceso. Averigua qué versión puede seguir usando un panel de estación.',
       },
     },
     {
       slug: 'specs',
-      label: 'Especificaciones y autenticación',
+      label: 'Especificaciones',
       meta: {
-        title: 'Especificaciones y autenticación de API Hub',
+        title: 'Consulta los requisitos y mediciones de una API',
         description:
-          'Cada versión registra sus métodos de autenticación y documentación, e indica si proceden del proveedor, de una fuente importada o de la comunidad. Las mediciones incluyen la métrica, el método, las condiciones, la unidad y la fecha. Los valores desconocidos, cero y no aplicables se muestran por separado.',
+          'Comprueba el método, la ruta, el acceso y las respuestas de una operación. Aprende qué revela una medición de tiempo sobre una instalación.',
       },
     },
     {
       slug: 'connections',
       label: 'Integraciones',
       meta: {
-        title: 'API Hub: servicios creados sobre API',
+        title: 'Sigue una API del cliente al servicio',
         description:
-          'Los proveedores, las bibliotecas cliente, los servidores MCP que integran una API y las habilidades que la usan se conectan mediante relaciones visibles desde cualquiera de sus páginas. Cada proveedor también tiene una página con todo lo que ofrece.',
+          'Sigue una consulta de Subject por una guía para agentes, el host MCP local, un cliente tipado y el Kernel.',
       },
     },
     {
       slug: 'community',
       label: 'Comunidad',
       meta: {
-        title: 'Comunidad de API Hub: valoraciones, debates y listas',
+        title: 'Documenta una integración de API',
         description:
-          'Las valoraciones de una API indican qué pregunta se hizo, qué versión se evaluó y quién participó. También muestran el número de respuestas y su distribución. Los debates corresponden a una entrada o versión, y las listas pueden reunir API, software y servidores MCP.',
+          'Comenta una versión concreta, reseña la documentación y enumera las dependencias de un panel de estación.',
       },
     },
     {
       slug: 'publishing',
-      label: 'Incorporación',
+      label: 'Correcciones',
       meta: {
-        title: 'API Hub: añadir y corregir entradas',
+        title: 'Corrige un ejemplo de API con pruebas',
         description:
-          'Antes de añadir una API, busca si ya existe y especifica si se trata de una API nueva, una versión o un alias. Las propuestas incluyen pruebas y se aplican después de que una persona las revise. Los proveedores y los agentes de IA siguen el mismo proceso.',
+          'Identifica la versión afectada y cita la especificación que respalda el cambio. Separa las observaciones de ejecución.',
       },
     },
   ],
   strings: {
-    example: 'Ejemplo: ',
-    next: { label: 'Página siguiente', aria: 'Otras páginas de API Hub' },
-    closingBody: 'Usa una cuenta para encontrar API, seguir sus versiones y compartir tu experiencia de integración.',
+    example: 'Ejemplo · ',
+    next: { label: 'Página siguiente', aria: 'Otras guías de API' },
+    closingBody: 'REZICS está en desarrollo. La primera versión pública se centra en libros y novelas alojadas. La API general para socios queda para más adelante.',
     pictures: {
       hero: 'Varias hojas azul claro se superponen sobre un fondo blanco cálido. Tienen filas ordenadas de agujeros redondos y dejan ver una hoja azul oscuro debajo.',
       request: 'Cinco hojas azul claro forman una fila de compuertas. Una tira de papel azul grisáceo oscuro pasa por las ranuras de cada una.',
@@ -188,318 +84,318 @@ export default {
     },
     home: {
       hero: {
-        headline: 'Una entrada por API y una fuente para cada dato.',
-        lede: 'Cada entrada reúne el proveedor, las versiones, la documentación y la autenticación, e indica quién aportó cada dato y cuándo.',
+        headline: 'Comprueba qué versión usa tu aplicación.',
+        lede: 'Un panel de estación puede consultar las salidas sin clave. La siguiente versión de la API exige una. Sigue esta actualización ficticia y descubre cómo consultar la API de desarrollo de REZICS.',
       },
       pages: {
-        eyebrow: 'Seis páginas',
-        headline: 'Desde encontrar una API hasta seguir cada versión.',
+        eyebrow: 'Guía de integración',
+        headline: 'Sigue una solicitud desde el código hasta las pruebas',
         rows: {
-          directory: 'Filtra por datos y consulta todos los resultados',
-          versions: 'Conserva las versiones anteriores y encuentra las nuevas',
-          specs: 'Fuentes para la autenticación y la documentación',
-          connections: 'Conecta bibliotecas, servidores MCP y habilidades',
-          community: 'Las valoraciones y los debates indican su objeto',
-          publishing: 'Añade y corrige con el mismo proceso',
+          directory: 'Busca una operación en el contrato instalado',
+          versions: 'Compara versiones',
+          specs: 'Consulta los requisitos de acceso',
+          connections: 'Sigue una consulta de Subject',
+          community: 'Explica un resultado a tu equipo',
+          publishing: 'Corrige un ejemplo obsoleto',
         },
       },
       directory: {
-        eyebrow: 'Directorio',
-        headline: 'Cada filtro corresponde a un dato con fuente en la entrada.',
-        lead: 'Filtra por autenticación, documentación, estado de la versión y los servidores MCP o las habilidades relacionadas. Combina los filtros disponibles y consulta todos los resultados.',
-        link: 'Ver el directorio',
+        eyebrow: 'Kernel de REZICS',
+        headline: 'Consulta una operación sin ejecutarla',
+        lead: 'En una instalación configurada, empieza por el índice OpenAPI del usuario actual. Busca subject.get y consulta su definición. Aunque la operación aparezca en la lista, se comprueba el acceso cuando el cliente la usa.',
+        link: 'Busca una operación de Subject',
       },
       statement: {
-        lead: 'Las API cambian de versión, de nombre y pueden retirarse.',
-        rest: 'La entrada registra cada cambio e indica quién lo comunicó.',
+        lead: 'La versión dos aún sirve a la estación.',
+        rest: 'La versión tres exige una clave que el panel no tiene.',
       },
       parts: {
-        eyebrow: 'Ocho partes',
-        headline: 'Una entrada de API se compone de ocho partes.',
-        lead: 'La identidad va siempre en primer lugar. API Hub elige las otras siete entre quince partes compartidas. La biblioteca y el anime usan las mismas partes.',
+        eyebrow: 'Revisión de versiones',
+        headline: 'Qué comprobar antes de cambiar',
+        lead: 'En nuestro ejemplo de horarios, el equipo de la estación debe decidir si el panel actual puede seguir consultando las salidas. Un pequeño cambio en la documentación del proveedor afecta a todo el proyecto.',
         notes: {
-          identity: 'Aunque cambien el nombre o el identificador, la entrada sigue siendo la misma y también se encuentra con sus nombres anteriores.',
-          editions: 'Cada versión tiene su propio registro y describe el contenido que se publicó en ese momento.',
-          specs: 'Los métodos de autenticación, la documentación técnica y los resultados de medición incluyen su fuente y fecha.',
-          credits: 'Las organizaciones que ofrecen cada API y las personas que la mantienen aparecen con su función y tienen su propia página.',
-          ratings: 'Cada valoración indica a qué versión corresponde y qué se pregunta.',
-          discussion: 'Los hilos de debate pueden tratar sobre toda la API o sobre una versión concreta.',
-          follow: 'Recibes avisos sobre nuevas versiones y retiradas según el nivel que elijas.',
-          lists: 'Una misma lista puede incluir API, software y habilidades, con una nota para cada elemento.',
+          identity: 'Comprueba si la nueva documentación corresponde al mismo proveedor y servicio de horarios.',
+          editions: 'Guarda la llamada actual a v2 junto a la propuesta para v3. Anota qué versión usa hoy el panel.',
+          specs: 'Compara la autenticación de la operación de salidas. La nueva versión exige una clave de API.',
+          credits: 'La autoridad de transporte publica la especificación. Otro equipo mantiene el software del panel.',
+          ratings: 'Una puntuación sobre la calidad de la documentación no permite saber si funciona el cliente antiguo.',
+          discussion: 'Indica la versión exacta al preguntar a otras estaciones cómo hicieron el cambio.',
+          follow: 'Antes de seguir con v2, busca una fecha de retirada en los avisos del proveedor.',
+          lists: 'Anota juntos el panel, la biblioteca cliente y la versión de la API para que quien se encargue después del mantenimiento pueda repetir la comprobación.',
         },
       },
       connections: {
         eyebrow: 'Integraciones',
-        headline: 'Los servicios creados sobre las API están conectados.',
-        lead: 'Las bibliotecas cliente, los servidores MCP que integran una API, las habilidades que la usan y las organizaciones proveedoras tienen sus propias entradas e identidades. Las relaciones las conectan y se pueden recorrer desde cualquier página.',
-        link: 'Ver integraciones',
+        headline: 'Sigue una solicitud real',
+        lead: 'Un asistente puede usar una guía para elegir una herramienta. El host local de REZICS ofrece la herramienta, un cliente envía la solicitud y el Kernel decide qué puede ver quien lee.',
+        link: 'Sigue la consulta',
       },
-      closing: 'Consulta las versiones y las pruebas antes de elegir una API.',
+      closing: 'Elige la integración mínima que necesita tu proyecto.',
     },
     directory: {
       hero: {
-        headline: 'Encuentra API según sus datos y consulta todos los resultados.',
-        lede: 'Cada filtro corresponde a un dato con fuente en la entrada. Combina los filtros disponibles y consulta todos los resultados en orden, no solo las primeras páginas.',
+        headline: 'Consulta una sola operación.',
+        lede: 'Tienes el ID de una edición de REZICS y buscas su ficha de catálogo. Empieza por el contrato de tu instalación. Puede diferir de un ejemplo del repositorio.',
       },
       facets: {
-        eyebrow: 'Condiciones',
-        headline: 'Combina los campos disponibles para filtrar.',
-        lead: 'Cada filtro tiene su nombre y valor. Los valores también son entradas que puedes abrir para seguir explorando.',
+        eyebrow: 'Exploración',
+        headline: 'Busca subject.get',
+        lead: 'Estas lecturas usan el origen del Kernel indicado por quien gestiona la instalación. La primera versión pública no incluye una API general para socios.',
         rows: [
-          { title: 'Proveedor', body: 'La organización o persona que ofrece la API. Consulta todas sus API juntas.' },
-          { title: 'Autenticación', body: 'Sin autenticación, con clave de API o con autorización de usuario. Cada versión se registra por separado.' },
-          { title: 'Documentación', body: 'Si hay documentación, dónde está y quién la proporciona.' },
-          { title: 'Estado de la versión', body: 'Anunciada, disponible, retirada o cancelada.' },
-          { title: 'Relaciones', body: 'Si tiene servidores MCP que la integran, bibliotecas cliente que la llaman o habilidades que la usan.' },
-          { title: 'Nombre e idioma', body: 'Busca por nombres y alias en cualquier idioma.' },
-          { title: 'Valoraciones', body: 'Filtra por una pregunta de valoración y consulta el número de respuestas.' },
-          { title: 'Fecha', body: 'Filtra por la fecha de publicación de una versión o de confirmación de un dato.' },
+          { title: 'Empieza por el usuario', body: 'Usa el mismo usuario para explorar y para leer después. Otra persona del equipo puede tener permisos distintos.' },
+          { title: 'Consulta el índice', body: 'GET /v1/openapi.json?view=index enumera las operaciones visibles para ese usuario en esta instalación.' },
+          { title: 'Elige el ID', body: 'Busca subject.get. Comprueba la ruta y el método junto al ID de la operación.' },
+          { title: 'Pide la definición', body: 'GET /v1/openapi.json?operationId=subject.get limita el contrato a esta operación.' },
+          { title: 'Comprueba la acción', body: 'La lectura de Subject indica subject:read. El servicio también comprueba el acceso al recurso.' },
+          { title: 'Identifica la entrada', body: 'GET /v1/subjects/{id} espera un UUID de Subject. Sustituye el marcador entre llaves por el ID de la edición elegida.' },
+          { title: 'Consulta las respuestas', body: 'Comprueba la estructura de la respuesta correcta y las variantes de error. Tu aplicación debe prever que la edición no esté disponible.' },
+          { title: 'Anota el contexto', body: 'Guarda la versión de la instalación y la fecha junto a tus conclusiones. Excluye credenciales y datos privados de las notas compartidas.' },
         ],
       },
       complete: {
-        lead: 'Una vista previa, una clasificación y una lista completa ofrecen cosas distintas.',
-        rest: 'La lista completa llega hasta el último resultado.',
-        note: 'Cada resultado indica la precisión del recuento y la fecha de actualización de los datos. El tamaño de una página no limita la lista.',
+        lead: 'Si no aparecen rutas, hay dos posibilidades.',
+        rest: 'La operación puede ser desconocida o estar fuera del alcance de este usuario.',
+        note: 'Verifica cómo se escribe y la revisión instalada. Evita sustituirla por una operación distinta solo porque el nombre se parece.',
       },
       identity: {
-        eyebrow: 'Identidad',
-        headline: 'Una misma API tiene una sola entrada.',
-        lead: 'Cambiar de nombre o de identificador, o aparecer duplicada, no crea otra entrada.',
+        eyebrow: 'Herramientas para agentes',
+        headline: 'Pide a un asistente que compruebe la misma definición',
+        lead: 'Con un host de REZICS conectado, empieza por enumerar las herramientas disponibles. Los pasos siguientes solo leen el contrato.',
         rows: [
-          { title: 'Los identificadores conservan su fuente', body: 'Cada identificador indica su espacio de nombres y su fuente. Dos nombres iguales en lugares distintos no se consideran la misma API.' },
-          { title: 'Los nombres anteriores siguen disponibles', body: 'Los alias, los nombres anteriores y las variantes por idioma se conservan por separado. Puedes encontrar la API con cualquiera de ellos.' },
-          { title: 'Las entradas duplicadas se fusionan', body: 'Si hay duplicados, el plan de fusión muestra las valoraciones, reseñas y seguimientos afectados. Una persona decide si se aplica y la fusión se puede revertir.' },
-          { title: 'Las direcciones anteriores llevan a la nueva entrada', body: 'Las entradas fusionadas redirigen a la que permanece e indican el motivo de la fusión.' },
+          { title: 'rezics_capabilities', body: 'Busca las herramientas de exploración de API de esta sesión. Una guía puede describir herramientas que el host ha desactivado.' },
+          { title: 'rezics_operations', body: 'Busca las palabras subject y get con el método GET. Si hay más resultados, usa el siguiente desplazamiento.' },
+          { title: 'rezics_operation', body: 'Indica el ID exacto de la operación. Revisa la acción, la visibilidad, los códigos de respuesta y las secciones disponibles.' },
+          { title: 'section', body: 'Para ver más detalles, pide la sección de respuestas. Usa las claves recibidas para acotar un resultado extenso.' },
         ],
       },
       views: {
-        eyebrow: 'Vistas',
-        headline: 'Guarda y sigue los filtros que usas con frecuencia.',
-        lead: 'Guarda un conjunto de filtros como una vista con nombre y compártela. Sigue una vista para ver nuevas entradas que coincidan en tu actividad o recibirlas en un resumen.',
+        eyebrow: 'Decisión',
+        headline: 'Guarda juntas las cuatro respuestas',
+        lead: 'Antes de leer la edición, anota lo que averiguaste en el contrato. Usa el cliente configurado solo cuando coincidan los cuatro datos.',
         tiles: [
-          { name: 'Sin autenticación y con documentación', line: 'Encuentra API sin autenticación y con documentación' },
-          { name: 'Mismo proveedor', line: 'Consulta todas las API de una organización' },
-          { name: 'Con servidor MCP', line: 'API relacionada con un servidor MCP' },
-          { name: 'Nombre en chino tradicional', line: 'API con un nombre en chino registrado' },
+          { name: 'Operación', line: 'subject.get' },
+          { name: 'Método', line: 'GET' },
+          { name: 'Ruta', line: '/v1/subjects/{id}' },
+          { name: 'Acción', line: 'subject:read' },
         ],
-        caption: 'El nombre y el contenido de las vistas son ejemplos.',
+        caption: 'Campos del contrato de desarrollo de REZICS. La instalación actual determina qué está disponible.',
       },
-      closing: 'Empieza por un dato con fuente para encontrar una API.',
+      closing: 'Elige un cliente tras comprobar el contrato.',
     },
     versions: {
       hero: {
-        headline: 'Las versiones anteriores permanecen y las nuevas te encuentran.',
-        lede: 'Cada versión conserva su estado al publicarse y sigue disponible aunque se retire. Sigue una API para recibir avisos, según tus preferencias, cuando anuncien, publiquen o retiren una versión.',
+        headline: 'Una actualización de horarios cambia quién puede consultar los datos.',
+        lede: 'Nuestra estación ficticia muestra salidas mediante la versión dos de una API de horarios. El equipo estudia una nueva versión con otro requisito de acceso.',
       },
       closed: {
-        lead: 'El registro de una versión publicada no se reescribe.',
-        rest: 'Los cambios posteriores forman parte de la siguiente versión.',
+        lead: 'El panel antiguo aún informa a los pasajeros.',
+        rest: 'La actualización exige un plan para cumplir el nuevo requisito.',
       },
       sequence: {
-        eyebrow: 'Orden de las versiones',
-        headline: 'Cada versión de una misma API tiene su propia fuente.',
-        lead: 'Ejemplo ficticio de una API meteorológica: la tercera versión requiere una clave de API y se conserva el registro de acceso sin autenticación de la segunda. Corrige los errores con pruebas y registra el contenido nuevo en otra versión.',
+        eyebrow: 'Historial de versiones',
+        headline: 'Cuatro versiones de un servicio de horarios',
+        lead: 'Lee los avisos del proveedor junto a las notas de versión. El panel envía solicitudes anónimas. Aquí solo una versión disponible sigue aceptándolas.',
         tiles: [
-          { name: 'v1', rel: 'Retirada', line: 'Sin autenticación. Anuncio del proveedor, confirmado el 18/06/2026.' },
-          { name: 'v2', rel: 'Disponible', line: 'Sin autenticación. Notas de versión del proveedor, confirmadas el 12/08/2026.' },
-          { name: 'v3', rel: 'Disponible', line: 'Clave de API. Documentación del proveedor, confirmada el 01/10/2026.' },
-          { name: 'v4', rel: 'Anunciada', line: 'Clave de API. Anuncio previo del proveedor, confirmado el 19/10/2026.' },
+          { name: 'v1', rel: 'Retirada', line: 'Las consultas anónimas terminaron el 18 de junio.' },
+          { name: 'v2', rel: 'Disponible', line: 'Las notas del 12 de agosto permiten consultas anónimas.' },
+          { name: 'v3', rel: 'Disponible', line: 'La especificación del 1 de octubre exige una clave.' },
+          { name: 'v4', rel: 'Anunciada', line: 'Un aviso del 19 de octubre propone la misma norma.' },
         ],
-        caption: 'La API meteorológica, las versiones, la autenticación, las fuentes y las fechas son ejemplos ficticios.',
+        caption: 'El servicio, las versiones, las fechas y las normas de acceso son ficticios.',
       },
       events: {
-        eyebrow: 'Cinco estados',
-        headline: 'Cada uno de estos cinco estados, desde el anuncio hasta la retirada, tiene su registro.',
-        lead: 'Una versión puede pasar por varias fechas. REZICS no las combina en una sola.',
+        eyebrow: 'Pruebas',
+        headline: 'Asocia cada fecha a su suceso',
+        lead: 'El equipo encuentra un anuncio de v4 y se pregunta si v2 ha dejado de funcionar. Busca pruebas de cada hecho por separado.',
         rows: [
-          { title: 'Anunciada', body: 'El proveedor anuncia una versión nueva. Es un anuncio, no una publicación.' },
-          { title: 'Programada', body: 'Se anuncia una fecha prevista. Si cambia, la fecha anterior permanece en el historial.' },
-          { title: 'Disponible', body: 'Se confirma que ya está disponible y se cita la fuente.' },
-          { title: 'Aplazada', body: 'La fecha prevista se pospone. Un aplazamiento no es una cancelación, que se indica por separado.' },
-          { title: 'Retirada', body: 'El proveedor retira la versión. Se conserva el registro y se actualiza el estado.' },
+          { title: 'Anuncio', body: 'Un aviso describe los cambios propuestos para v4.' },
+          { title: 'Calendario', body: 'Una fecha prevista indica al equipo cuándo volver a comprobarlo. Por sí sola no confirma el lanzamiento.' },
+          { title: 'Disponibilidad', body: 'Un aviso de lanzamiento de v3 indica que la operación está disponible para los clientes que cumplen el nuevo requisito.' },
+          { title: 'Retraso', body: 'Si el proveedor cambia la fecha de v4, guarda ambos avisos para que otra persona pueda seguir el cambio.' },
+          { title: 'Retirada', body: 'El aviso de v1 indica expresamente el fin del servicio. Busca un aviso equivalente antes de concluir lo mismo sobre v2.' },
         ],
       },
       follow: {
-        eyebrow: 'Seguimiento',
-        headline: 'Sigue una API y elige qué avisos recibir.',
-        lead: 'Seguir una API no requiere permiso ni tiene coste. Cada seguimiento tiene un nivel de avisos que determina qué novedades llegan a tu bandeja.',
+        eyebrow: 'Decisión',
+        headline: 'Planifica el siguiente paso de la estación',
+        lead: 'El panel puede seguir con v2 mientras el equipo estudia alternativas. En este ejemplo, el proveedor no ha dado fecha de retirada para esa versión.',
         rows: [
-          { title: 'Todo', body: 'Además de las versiones, los anuncios y las decisiones, recibirás las publicaciones habituales.' },
-          { title: 'Importantes', body: 'Solo recibirás avisos sobre versiones, anuncios y decisiones.' },
-          { title: 'Desactivado', body: 'Las novedades habituales permanecen en tu actividad. Seguirás recibiendo respuestas y menciones.' },
-          { title: 'Configurar una versión', body: 'Configura avisos por separado para seguir de cerca una versión concreta.' },
+          { title: 'Comprueba los campos necesarios', body: 'Verifica que el nuevo servicio siga ofreciendo el número de andén y la hora de salida prevista.' },
+          { title: 'Lee las condiciones del proveedor', body: 'Comprueba qué clientes acepta el proveedor y para qué se prevé usar los datos.' },
+          { title: 'Revisa la biblioteca cliente', body: 'Busca una versión compatible con la versión propuesta de la API. Anota ambos números de versión.' },
+          { title: 'Prueba el recorrido completo', body: 'Comprueba la respuesta y luego el panel. Incluso si la solicitud tiene éxito, una salida puede aparecer en el andén equivocado.' },
         ],
-        footnote: 'Puedes recibir avisos en tu bandeja, como notificaciones push o en un resumen por correo. Cancela el resumen por correo con un clic.',
+        footnote: 'Guarda la fecha de la prueba junto a tu decisión. Vuelve a consultar los avisos del proveedor antes del cambio.',
       },
-      closing: 'Recibe avisos sobre las versiones como prefieras.',
+      closing: 'Averigua qué versión usa tu cliente.',
     },
     specs: {
       hero: {
-        headline: 'Antes de llamar a una API, comprueba qué necesitas.',
-        lede: 'Cada versión indica cómo autenticarse, dónde consultar la documentación y qué mediciones hay, además de quién aportó cada dato y cuándo.',
+        headline: 'Consulta los requisitos de una llamada.',
+        lede: 'En una API de horarios, consultar las salidas de hoy y modificar el horario pueden exigir distintos permisos. Verifica la operación y la versión exactas antes de comparar informes.',
       },
       facts: {
-        eyebrow: 'Datos de la versión',
-        headline: 'Cada versión registra su autenticación y documentación.',
-        lead: 'Dos versiones de una misma API pueden usar métodos de autenticación distintos. Estos datos corresponden a cada versión y siempre indican su fuente.',
+        eyebrow: 'Especificación',
+        headline: 'Lee con atención el documento del proveedor',
+        lead: 'En este ejemplo ficticio, la operación de salidas permitía consultas anónimas en v2 y pasó a exigir una clave de API en v3.',
         rows: [
-          { title: 'Autenticación', body: 'Cada versión indica si no requiere autenticación, usa una clave de API o necesita autorización de usuario. Si cambia en una versión nueva, el registro anterior se conserva.' },
-          { title: 'Documentación', body: 'La entrada indica dónde está la documentación, quién la proporcionó y cuándo se verificó.' },
-          { title: 'Mediciones', body: 'Las mediciones incluyen la métrica, el método, las condiciones, la unidad y la fecha.' },
-          { title: 'Fuente', body: 'Cada dato indica si procede del proveedor, de datos públicos importados o de una medición de la comunidad. Los datos importados incluyen enlaces a la fuente y la licencia.' },
+          { title: 'Operación', body: 'Confirma el método y la ruta. Que funcione la consulta de paradas dice poco sobre si el panel puede consultar las salidas.' },
+          { title: 'Acceso', body: 'Comprueba los requisitos de esta operación y versión. Evita generalizar a partir del sitio público del servicio.' },
+          { title: 'Respuesta', body: 'Busca el campo del número de andén y la regla para cuando falte el valor. Decide qué debe mostrar el panel si se desconoce el andén.' },
+          { title: 'Fuente', body: 'Acompaña cada afirmación con la versión, fecha de publicación y sección del documento. Una prueba posterior solo describe la configuración probada.' },
         ],
       },
       measure: {
-        lead: 'Las mediciones y las valoraciones son distintas.',
-        rest: 'Una valoración refleja opiniones. Una medición indica qué se midió y en qué condiciones.',
+        lead: 'El proveedor describe qué esperar.',
+        rest: 'Una medición registra lo que pasó.',
       },
       fields: {
         eyebrow: 'Mediciones',
-        headline: 'Antes de consultar una medición, revisa estos cinco datos.',
-        lead: 'Comprueba la métrica, el método, las condiciones, la unidad y la fecha. Al comparar, revisa también el resultado, el objeto y la cobertura.',
+        headline: 'Da sentido a una medición de tiempo',
+        lead: 'Supón que una estación comunica una mediana de 180 milisegundos. Antes de compararla con la de otra estación, averigua cómo se midió.',
         rows: [
-          { title: 'Métrica', body: 'Qué se mide.' },
-          { title: 'Método', body: 'Cómo se mide.' },
-          { title: 'Condiciones', body: 'En qué condiciones se mide.' },
-          { title: 'Unidad', body: 'La unidad del valor.' },
-          { title: 'Fecha', body: 'Cuándo se midió. Los resultados antiguos conservan su fecha.' },
+          { title: 'Métrica', body: 'Tiempo desde que se envió la solicitud hasta que llegó la respuesta completa.' },
+          { title: 'Método', body: 'La estación tomó el valor central de 21 solicitudes correctas e informó de los fallos aparte.' },
+          { title: 'Condiciones', body: 'La prueba usó una estación, su conexión por cable y la misma solicitud a v2 con la caché ya cargada.' },
+          { title: 'Unidad', body: 'Registra todo en milisegundos. Convierte los resultados en segundos antes de comparar los valores.' },
+          { title: 'Fecha', body: 'Conserva la fecha y la franja horaria. El servicio de la mañana puede generar otra carga para el proveedor.' },
         ],
-        footnote: 'Los resultados de una misma métrica forman un historial y se pueden comparar con los de otras API.',
+        footnote: 'Estas cifras ilustran el método. No describen ningún servicio real ni el rendimiento de REZICS.',
       },
       absent: {
         eyebrow: 'Datos ausentes',
-        headline: 'Desconocido, cero y no aplicable son respuestas distintas.',
-        lead: 'Si no se ha medido, el valor es desconocido, no cero. Una métrica no aplicable no se trata como un dato ausente. La falta de datos no se convierte en una puntuación engañosa.',
+        headline: 'Deja visibles los valores desconocidos',
+        lead: 'Si falta el número de andén, el pasajero se queda sin respuesta. En otra estación, el cero podría ser un andén real. Comprueba cómo representa el proveedor cada caso antes de elegir un valor por defecto.',
       },
-      closing: 'Comprueba cómo autenticarte antes de integrar la API.',
+      closing: 'Lee el contrato exacto antes de programar un cliente.',
     },
     connections: {
       hero: {
-        headline: 'Una API conecta todo lo que se crea sobre ella.',
-        lede: 'En REZICS, las bibliotecas cliente, los servidores MCP que la integran, las habilidades que la usan y las organizaciones proveedoras tienen entradas e identidades propias, conectadas mediante relaciones.',
+        headline: 'Sigue una consulta por cuatro herramientas.',
+        lede: 'Un lector pregunta en qué edición trabajó un traductor. La guía, el host, el cliente y el servicio cumplen distintas funciones para responder.',
       },
       relations: {
-        eyebrow: 'Relaciones',
-        headline: 'Las relaciones tienen un nombre y una dirección.',
-        lead: 'Cada relación indica su tipo y el papel de cada parte. Aparece tanto en la página de la API como en la del otro elemento.',
+        eyebrow: 'Ejemplo de REZICS',
+        headline: 'Del asistente al catálogo',
+        lead: 'Examina una instalación de desarrollo conectada con lecturas de Subject habilitadas. Empieza por un enlace público a una edición.',
         rows: [
-          { title: 'Biblioteca cliente', body: 'La biblioteca que llama a esta API tiene una entrada de software, con sus propias versiones y dependencias.' },
+          { title: 'Habilidad', body: 'La guía de Subjects explica cómo distinguir una obra de una edición y contrastar un crédito con una fuente.' },
           {
-            title: 'Integrada en un servidor MCP',
-            body: 'El proyecto que la integra en un servidor MCP tiene su propia entrada en MCP Hub. El proyecto, el paquete y el punto de conexión se registran por separado.',
+            title: 'Host MCP',
+            body: 'El host local puede ofrecer subject_inspect en esta sesión. Acepta el ID exacto de Subject y puede limitar la lectura a una propiedad.',
           },
           {
-            title: 'Habilidades que la usan',
-            body: 'Las habilidades que usan esta API tienen su propia entrada en Skill Hub y una relación que las enlaza aquí.',
+            title: 'Cliente tipado',
+            body: 'El host usa el cliente del Kernel configurado para la solicitud. Una actualización del cliente puede cambiar los campos que recibe el asistente.',
           },
-          { title: 'Otras API del mismo proveedor', body: 'Encuentra otras API desde la página del proveedor.' },
+          { title: 'Kernel', body: 'El servicio comprueba el acceso antes de devolver la ficha. El asistente debe identificar la edición y citar el crédito que lo justifica.' },
         ],
       },
       both: {
-        lead: 'Desde una API puedes encontrar su servidor MCP,',
-        rest: 'y también llegar a la API desde el servidor.',
+        lead: 'Una herramienta puede devolver un título',
+        rest: 'aunque el crédito siga pendiente.',
       },
       provider: {
-        eyebrow: 'Proveedor',
-        headline: 'Cada proveedor tiene su propia página.',
-        lead: 'La organización o persona que ofrece una API tiene una identidad pública independiente de cualquier cuenta. Su página enumera las API que ofrece, el software que publica y los servidores MCP que mantiene, según el papel de cada uno.',
-        more: 'Una persona conserva la misma identidad en REZICS aunque escriba novelas, cree software y mantenga API.',
+        eyebrow: 'Atribución',
+        headline: 'Comunica la carencia donde corresponda',
+        lead: 'Si falta la operación, revisa los temas del host y el contrato de la instalación. Si falta un crédito en la ficha, busca una fuente de la editorial antes de proponerlo.',
+        more: 'Distingue la versión de la herramienta de la revisión de la edición. Una actualización de software y una corrección editorial pueden ocurrir en días distintos.',
       },
       neighbours: {
-        eyebrow: 'Relacionados',
-        headline: 'Tres tipos relacionados y el sitio para desarrolladores.',
+        eyebrow: 'Pasos siguientes',
+        headline: 'Examina cada parte de la solicitud',
         lines: {
-          mcp: 'Servidores MCP que convierten API en herramientas',
-          skills: 'Habilidades para agentes de IA que la usan para trabajar',
-          software: 'Bibliotecas y aplicaciones que llaman a una API',
+          mcp: 'Comprueba las herramientas de la sesión',
+          skills: 'Lee la guía de Subjects',
+          software: 'Compara versiones del cliente',
         },
-        developers: { name: 'Desarrolladores', line: 'Aquí están las API de REZICS' },
+        developers: { name: 'Desarrolladores', line: 'Consulta la operación del Kernel' },
       },
-      closing: 'Puedes llegar al otro lado desde cualquiera de los dos.',
+      closing: 'Empieza por una lectura que tu proyecto necesite.',
     },
     community: {
       hero: {
-        headline: 'Cada valoración indica qué versión se evaluó.',
-        lede: 'Al valorar una API, indica qué pregunta se hizo y qué versión se evaluó. La puntuación muestra el número de respuestas y su distribución. Los debates, las listas y la comunidad también se relacionan con la misma entrada.',
+        headline: 'Prepara un informe de integración útil.',
+        lede: 'A un equipo puede parecerle clara la guía de horarios de v3 y a otro costarle actualizar el panel de la estación. Lee la pregunta que motiva cada reseña.',
       },
       rating: {
-        eyebrow: 'Valoraciones',
-        headline: 'Cada valoración se compone de cinco datos.',
-        lead: 'Ejemplo: pregunta «¿Está clara la documentación?», escala de cinco puntos, versión 3 y valoraciones de todo el sitio.',
+        eyebrow: 'Ejemplo de reseña',
+        headline: 'Valora una guía según su propósito',
+        lead: 'Imagina que un equipo puntúa la claridad de una especificación ficticia de horarios. Conserva suficiente contexto para que el siguiente equipo decida si la experiencia le sirve.',
         rows: [
-          { title: 'Pregunta', body: 'Qué pregunta se valoró. Las respuestas a preguntas distintas nunca se mezclan.' },
-          { title: 'Escala', body: 'La escala y el significado de cada puntuación se explican de antemano.' },
-          { title: 'Objeto', body: 'La versión evaluada. Su valoración no se cuenta para otras versiones.' },
-          { title: 'Grupo', body: 'El grupo que ha valorado aparece junto a la puntuación.' },
-          { title: 'Número y distribución', body: 'Cada valoración indica el número de respuestas y su distribución. Si hay pocas, solo se muestran estos datos y no se calcula la media.' },
+          { title: 'Pregunta', body: '¿Podría alguien nuevo en mantenimiento encontrar los requisitos para consultar salidas?' },
+          { title: 'Escala', body: 'Define los extremos de la escala antes de preguntar. Uno podría indicar que falta el requisito y cinco que el ejemplo lo explica por completo.' },
+          { title: 'Versión', body: 'Indica la revisión de la guía de v3. Un ejemplo nuevo en una revisión posterior podría cambiar la respuesta.' },
+          { title: 'Grupo', body: 'Quienes mantienen el sistema de la estación tienen necesidades distintas de quienes publican la especificación.' },
+          { title: 'Cantidad', body: 'Tres colegas que siguieron el ejemplo juntos ofrecen una perspectiva más limitada que varios equipos independientes.' },
         ],
       },
       discussion: {
-        lead: 'Debate los problemas de integración en la versión correspondiente.',
-        rest: 'Los debates de una versión anterior permanecen vinculados a ella.',
+        lead: 'Describe el problema donde lo observaste.',
+        rest: 'Vincula la solución a la versión que lo resolvió.',
       },
       lists: {
-        eyebrow: 'Listas',
-        headline: 'Reúne en una lista los elementos que usa un proyecto.',
-        lead: 'Una lista puede reunir API, bibliotecas cliente, servidores MCP y habilidades. Añade una nota a cada elemento, elige quién puede verla, ordénala y expórtala.',
+        eyebrow: 'Lista del proyecto',
+        headline: 'Indica por dónde empezar a quien se ocupe del mantenimiento',
+        lead: 'Este proyecto de ejemplo enumera los componentes de un panel de estación y el asistente que revisa su documentación. Cada elemento explica su función.',
         tiles: [
-          { kind: 'apis', rel: 'API', name: 'API meteorológica', line: 'Fuente de los datos del pronóstico' },
-          { kind: 'apis', rel: 'API', name: 'API de mapas', line: 'Mapa de fondo' },
-          { kind: 'software', rel: 'Software', name: 'Biblioteca cliente', line: 'Llama a la API meteorológica desde el programa' },
-          { kind: 'mcp', rel: 'Servidor MCP', name: 'Servidor MCP meteorológico', line: 'Permite que el agente de IA consulte el tiempo' },
-          { kind: 'skills', rel: 'Habilidad', name: 'Habilidad para organizar itinerarios', line: 'Ajusta el itinerario diario según el tiempo' },
+          { kind: 'apis', rel: 'API', name: 'Salidas v2', line: 'Horas y números de andén' },
+          { kind: 'apis', rel: 'API', name: 'Consulta de paradas', line: 'Nombres e identificadores de estaciones' },
+          { kind: 'software', rel: 'Software', name: 'Cliente del panel', line: 'Convierte cada respuesta en una fila' },
+          { kind: 'mcp', rel: 'MCP', name: 'Lector de guías', line: 'Lee la especificación elegida' },
+          { kind: 'skills', rel: 'Habilidad', name: 'Revisión de versiones', line: 'Compara dos versiones' },
         ],
-        caption: 'Lista de un proyecto ficticio con nombres ilustrativos.',
+        caption: 'Proyecto de estación ficticio. No hay servicios reales conectados.',
       },
       zone: {
         eyebrow: 'Comunidad y Zone',
-        headline: 'Crea un Zone dedicado a un tipo de API.',
-        lead: 'Cada comunidad puede establecer sus propias reglas e interpretar los datos de las entradas a su manera. También puede crear un Zone como directorio de API, con datos procedentes del mismo grafo.',
-        link: 'Ver el módulo de sitios',
+        headline: 'Separa el debate de la guía',
+        lead: 'Un Realm puede acoger el debate sobre la actualización. Una Zone puede presentar una breve guía de lectura cuando haya acuerdo. La primera versión pública se centra en páginas de Zone de autor.',
+        link: 'Explora Zones',
       },
-      closing: 'Cada valoración y debate indican a qué se refieren.',
+      closing: 'Comparte suficientes detalles para que otra persona pueda comprobarlo.',
     },
     publishing: {
       hero: {
-        headline: 'Comprueba si existe antes de añadirla.',
-        lede: 'Cada alta o corrección es una propuesta que indica qué cambia y por qué. Una persona la revisa antes de aplicarla y deja un comprobante. Las personas, los proveedores y los agentes de IA siguen el mismo proceso.',
+        headline: 'Corrige una afirmación sobre una versión.',
+        lede: 'Una guía de integración de ejemplo dice que cualquier estación puede consultar las salidas de forma anónima. Describe correctamente v2. La misma frase induce a error a quienes leen sobre v3.',
       },
       path: {
-        eyebrow: 'Proceso',
-        headline: 'Así se añade una entrada.',
+        eyebrow: 'Corrección',
+        headline: 'Delimita la afirmación antes de reescribirla',
         rows: [
-          { title: 'Busca primero', body: 'Antes de abrir el formulario, busca por nombre, alias e identificador. Si ya existe, añade un alias o una versión sin crear otra entrada.' },
-          { title: 'Indica de qué se trata', body: 'Quien la envía indica si es una API nueva, una versión de una API existente o parte de una versión. Un modelo puede sugerir, pero no decidir.' },
-          { title: 'Aporta pruebas', body: 'Cada propuesta especifica qué cambia, su fuente y el método usado.' },
-          { title: 'Revisión humana', body: 'La persona encargada decide después de revisar las pruebas. Si la entrada cambia mientras se tramita la propuesta, vuelve a revisión.' },
-          { title: 'Marca como no verificada', body: 'Una entrada nueva puede ser pública, pero se marca como no verificada y muestra la fuente de cada campo. Hasta que se verifique, no aparece en exportaciones ni recomendaciones de confianza.' },
-          { title: 'Conserva un comprobante', body: 'Cada cambio aplicado deja un comprobante. Para revertir un cambio se registra una corrección, sin reescribir el historial.' },
+          { title: 'Busca el documento afectado', body: 'Anota la versión exacta de la guía y el párrafo sobre las salidas.' },
+          { title: 'Identifica el servicio', body: 'Compara el proveedor, la operación y la versión de la API con el ejemplo de la guía.' },
+          { title: 'Busca una fuente', body: 'Usa la especificación de v3 del proveedor y anota la sección que describe el acceso.' },
+          { title: 'Redacta el cambio mínimo', body: 'Explica que v2 permite una consulta anónima y v3 exige una clave. Conserva el ejemplo anterior bajo la versión correcta.' },
+          { title: 'Indica qué queda por confirmar', body: 'El equipo aún no tiene un aviso de lanzamiento de v4. Separa los requisitos propuestos de las instrucciones vigentes.' },
+          { title: 'Comprueba el resultado', body: 'Vuelve al párrafo corregido y sigue su fuente. Revísalo desde la perspectiva de alguien nuevo en mantenimiento.' },
         ],
       },
       proposal: {
-        eyebrow: 'Formato de propuesta',
-        headline: 'Los agentes de IA envían propuestas con el mismo formato que las personas.',
-        lead: 'Los agentes oficiales y de terceros envían el mismo tipo de propuesta. Un agente no puede validar sus propios resultados, tampoco al volver a importarlos.',
+        eyebrow: 'Revisión asistida',
+        headline: 'Plantea al asistente una pregunta concreta',
+        lead: 'Pide primero un borrador. En REZICS, proponer cambios en el catálogo requiere un Subject disponible, una propiedad adecuada y permiso para contribuir. Este ejemplo trata de una guía ficticia.',
         rows: [
-          { title: 'Objeto y versión', body: 'La entrada exacta que se modifica y la revisión que leyó el agente.' },
-          { title: 'Cambio', body: 'El contenido que se añade, modifica o elimina.' },
-          { title: 'Pruebas', body: 'La fuente y la ubicación que respaldan el cambio.' },
-          { title: 'Método', body: 'Cómo se obtuvo el resultado y qué datos se usaron.' },
-          { title: 'Confianza', body: 'El nivel de confianza que declara el agente. Es su estimación, no una garantía de REZICS.' },
-          { title: 'Identificación', body: 'Indica que es una acción automatizada y quién se hace responsable.' },
+          { title: 'Destino', body: 'Indica el documento y la revisión exactos.' },
+          { title: 'Cambio', body: 'Pide que corrija una frase sobre la operación de salidas.' },
+          { title: 'Pruebas', body: 'Pide una referencia a la sección exacta de la guía versionada del proveedor.' },
+          { title: 'Método', body: 'Pide al asistente que compare las dos versiones y describa cuál cubría el original.' },
+          { title: 'Incertidumbre', body: 'Si hay dudas sobre la versión, deja la pregunta abierta y pide otra fuente.' },
+          { title: 'Aprobación', body: 'Revisa el texto final y el destino antes de autorizar cualquier contribución pública.' },
         ],
       },
       paid: {
-        lead: 'Pagar no cambia el resultado.',
-        rest: 'Un patrocinio o una suscripción no influyen en las decisiones de revisión.',
+        lead: 'Una prueba satisfactoria puede respaldar una observación.',
+        rest: 'Las condiciones publicadas requieren su propia fuente.',
       },
       provider: {
-        eyebrow: 'Proveedor',
-        headline: 'Los proveedores siguen el mismo proceso.',
-        lead: 'Los proveedores pueden demostrar que controlan su espacio de nombres y presentar datos identificados como propios. Sus declaraciones siguen siendo declaraciones. Las mediciones y los debates de la comunidad permanecen en la entrada.',
-        more: 'Si un proveedor retira una declaración, solo se elimina su propio fundamento. Los datos importados incluyen su fuente y licencia. Las importaciones posteriores no sobrescriben en silencio los campos ya verificados y protegidos.',
+        eyebrow: 'Seguimiento',
+        headline: 'Cuando el proveedor revisa su guía',
+        lead: 'Anota la fecha de la revisión. Una aclaración posterior puede explicar un resultado anterior sin cambiar lo que decía el documento original.',
+        more: 'Conserva la referencia anterior junto al informe original y añade la nueva junto a la corrección. Comprueba que ambas se refieren a la misma operación.',
       },
-      closing: 'Las altas y correcciones pasan por una revisión humana.',
+      closing: 'Usa una fuente que se pueda volver a consultar.',
     },
   },
 } satisfies MiniSite<ApisStrings>;

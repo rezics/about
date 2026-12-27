@@ -1,5 +1,6 @@
 ---
 /** One illustrative record, kept together on the paper ground with its date and result. */
+import { locale } from '../../kit/locale';
 import FactList from '../../kit/components/FactList.astro';
 import Note from './Note.astro';
 import type { McpStrings } from '../../content/sites/mcp';
@@ -9,7 +10,7 @@ const { label, fields, caption } = Astro.props;
 const { server, client, task, language, result, date, submitter, review } = fields;
 const details = [server, client, task, language, submitter].map((f) => ({
   title: f.label,
-  body: `${f.value}。${f.note}`,
+  body: `${f.value}${/^(zh|ja)/.test(locale) ? '。' : '. '}${f.note}`,
 }));
 ---
 <section class="record" aria-label={label}>

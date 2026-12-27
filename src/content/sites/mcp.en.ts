@@ -1,103 +1,5 @@
-// MCP Hub (`mcp`): every visible string of /mcp/ and its five inner pages. Design record and
-// sources: src/sites/mcp/SITE.md and src/sites/mcp/facts.md. Illustrative data (the notes
-// server, versions, dates, client categories, tasks, tools, views, lists) is labelled 示意 on
-// the page.
-import type { Item, MiniSite } from '../schema';
-
-/** The site's paper still-life series (public/images/sites/mcp/). */
-export type McpPicture = 'hero' | 'records' | 'identity' | 'versions' | 'zone';
-/** A combination's state on the evidence page. */
-export type McpState = 'ok' | 'fail' | 'disputed' | 'none';
-/** A site page linked from the landing's tiles. */
-export type McpPage = 'directory' | 'evidence' | 'versions' | 'community' | 'maintainers';
-
-/** A section's eyebrow, heading and lead. */
-type Head = { label: string; headline: string; body: string };
-/** A statement: the first half in ink, the continuation muted. */
-type Statement = { text: string; sub: string; note?: string };
-type RecordField = { label: string; value: string; note: string };
-
-export type McpStrings = {
-  next: { page: string; site: string };
-  /** Alt text of each picture. */
-  pictures: Record<McpPicture, string>;
-  /** A line for each page: its tile on the landing and its lead-in on the previous page. */
-  pageLines: Record<McpPage, string>;
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    record: Head & { fields: Item[]; link: string };
-    statement: Statement;
-    pages: { label: string; headline: string };
-    neighbours: Head & {
-      tiles: { kind: 'software' | 'apis' | 'skills'; line: string }[];
-      developers: { name: string; line: string; href: string };
-    };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    hero: { headline: string; lede: string };
-    records: Head & { items: Item[] };
-    filters: Head & { rows: Item[]; caption: string; note: string };
-    traversal: { label: string; headline: string; facts: Item[] };
-    parts: Head & { notes: Record<string, string> };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  evidence: {
-    hero: { headline: string; lede: string };
-    specimen: {
-      label: string;
-      headline: string;
-      fields: Record<'server' | 'client' | 'task' | 'language' | 'result' | 'date' | 'submitter' | 'review', RecordField>;
-      caption: string;
-    };
-    compare: { label: string; headline: string; says: { heading: string; items: string[] }; not: { heading: string; items: string[] } };
-    states: Head & { names: Record<McpState, string>; items: Record<McpState, string> };
-    statement: Statement;
-    layers: { label: string; headline: string; chapters: Item[] };
-    client: { label: string; headline: string; body: string[] };
-    next: string;
-    closing: string;
-  };
-  versions: {
-    hero: { headline: string; lede: string };
-    start: Head & { note: string };
-    diff: Head & {
-      columns: [string, string, string];
-      rows: { tool: string; before: string; after: string }[];
-      consequence: string;
-      caption: string;
-    };
-    ledger: Head & { rows: Item[] };
-    follow: Head & { levels: Item[]; channels: string };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  community: {
-    hero: { headline: string; lede: string };
-    score: { label: string; headline: string; items: Item[]; note: string };
-    discussion: Head & { agents: string };
-    list: Head & {
-      title: string;
-      items: { kind: 'mcp' | 'skills' | 'apis' | 'software'; name: string; note: string }[];
-      caption: string;
-    };
-    zone: Head & { routes: string };
-    next: string;
-    closing: string;
-  };
-  maintainers: {
-    hero: { headline: string; lede: string };
-    steps: { label: string; headline: string; items: Item[] };
-    rules: { label: string; headline: string; can: { heading: string; items: string[] }; cannot: { heading: string; items: string[] } };
-    licence: Head & { rows: Item[] };
-    agent: Statement & { link: string; href: string };
-    next: { headline: string; lines: Record<'skills' | 'apis' | 'software', string> };
-    closing: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { McpStrings } from './mcp';
 
 const strings: McpStrings = {
   next: { page: 'Next page', site: 'Next site' },
@@ -111,367 +13,367 @@ const strings: McpStrings = {
   },
 
   pageLines: {
-    directory: 'One server, one identity',
-    evidence: 'What a record says, and what it does not',
-    versions: 'A separate record for every version',
-    community: 'Ratings, discussion, lists, and community directories',
-    maintainers: 'Register, claim, declare, and respond',
+    directory: 'Find the tools in this session',
+    evidence: 'Read a sample task report',
+    versions: 'Compare two host configurations',
+    community: 'Share a reproducible example',
+    maintainers: 'Document a change in access',
   },
 
   landing: {
     hero: {
-      label: 'MCP server index',
-      headline: 'Dated records show which servers work.',
-      lede: 'MCP Hub gives every MCP server an identity and a separate record for each version: the date, client and version, language, and task result.',
+      label: 'Model Context Protocol',
+      headline: 'Check your assistant’s tools.',
+      lede: 'A local assistant can read a chat export. Connect it to REZICS to check who made the model. See which tools each setup offers in development.',
     },
     record: {
-      label: 'One record',
-      headline: 'Before saying it works, name the setup.',
-      body: 'A result depends on the server version, client, task, and language. Each record states all four, along with the outcome and date. Change any part, and it needs a new test.',
+      label: 'Compare access',
+      headline: 'From a local chat to a model credit',
+      body: 'Imagine two answers to the same question. Your export gives a model version for one and only the app name for the other. Ask the assistant to check both without saving anything.',
       fields: [
-        { title: 'Server version', body: 'Record the exact version. A new version gets a new record.' },
-        { title: 'Client', body: 'Name the client and its version.' },
-        { title: 'Task', body: 'What the server was asked to do.' },
-        { title: 'Language', body: 'The same task can have a different result in another language.' },
-        { title: 'Result and date', body: 'Whether it worked and when it was tested.' },
+        { title: 'Read the export', body: 'Use conversation_import on one selected exchange. Preserve the speaker names and any recorded model labels. A local tool can still send its output to the model through the client.' },
+        { title: 'Inspect this session', body: 'Call rezics_capabilities to see the guides, tools and access levels offered by the host.' },
+        { title: 'Look up the release', body: 'On a connected host, use subject_search and subject_inspect to compare the recorded version and developer with the catalogue.' },
+        { title: 'Leave a gap', body: 'If the second reply only names the app, preserve that name and leave the model unknown.' },
+        { title: 'Stop before saving', body: 'Show the findings to the reader. Saving a note needs a private destination and draft access. Publication needs its own approval.' },
       ],
-      link: 'How a record is written',
+      link: 'Read an example task report',
     },
     statement: {
-      text: 'A record reports the result of one setup on one date.',
-      sub: 'It does not prove a server is safe, grant a license, or represent an endorsement by REZICS.',
+      text: 'The same app can use several models.',
+      sub: 'Only one reply here carries a version.',
     },
     pages: {
-      label: 'This site',
-      headline: 'One page for each step, from finding a server to maintaining one.',
+      label: 'MCP guide',
+      headline: 'Check the host, then the result',
     },
     neighbours: {
-      label: 'Connected indexes',
-      headline: 'A server is part of a larger record.',
-      body: 'The people behind it, the APIs it wraps, and the project it belongs to share one index, so you can find them from any direction.',
+      label: 'Behind the tools',
+      headline: 'Follow the request',
+      body: 'The host decides which tools to offer. A guide describes how to use them, and the connected service checks the request.',
       tiles: [
-        { kind: 'software', line: 'Projects, packages, and clients are software entries' },
-        { kind: 'apis', line: 'The APIs it wraps are linked to it' },
-        { kind: 'skills', line: 'Skills by the same maintainer' },
+        { kind: 'software', line: 'Compare client releases' },
+        { kind: 'apis', line: 'Inspect a Kernel operation' },
+        { kind: 'skills', line: 'Read the Conversations guide' },
       ],
-      developers: { name: 'Developers', line: 'REZICS MCP server', href: '/developers/mcp-server/' },
+      developers: { name: 'Developers', line: 'Set up the local host with Bun', href: '/developers/mcp-server/' },
     },
     closing: {
-      title: 'Read the records before you choose a server.',
-      body: 'Use one account for servers, skills, and APIs, as well as the books and games you follow on REZICS.',
+      title: 'Give an assistant only the access it needs.',
+      body: 'Start with a local task and review the result before connecting a notebook or authorizing publication.',
     },
   },
 
   directory: {
     hero: {
-      headline: 'One server, one identity.',
-      lede: 'The same MCP server may appear in several sources. After review and merging, it has one record on REZICS, with its name, maintainers, versions, records, ratings, and discussion connected to it.',
+      headline: 'Find the tools in this session.',
+      lede: 'Two people can run the same code and see different tools. Check the host’s settings and the current session before treating a missing tool as a software fault.',
     },
     records: {
-      label: 'Four parts',
-      headline: 'A server record covers four different things.',
-      body: 'Projects, packages, deployed endpoints, and tool lists change at different times, so REZICS records them separately.',
+      label: 'Setup',
+      headline: 'Identify what your client started',
+      body: 'The REZICS example uses a local process. It can serve guides from a checkout and connect to a separate installation when the operator configures one.',
       items: [
-        { title: 'Project', body: 'Its name, description, and maintainers. A new version or endpoint does not make it a new project. A project fork is a separate project linked to its source.' },
-        { title: 'Package', body: 'A package version, its ecosystem, its native name, and its version number. Versions are ordered by the ecosystem’s own rules.' },
-        { title: 'Deployed endpoint', body: 'The server’s network address. A working connection does not prove who owns it, whether it works with your client, or whether you have permission to call it.' },
-        { title: 'Tool list', body: 'The tools a server exposed at a given time and the parameters each required. A change to the list adds a new observation.' },
+        { title: 'Source', body: 'Start with a trusted REZICS checkout and its Bun workspace dependencies. Record the revision so a colleague can inspect the same code.' },
+        { title: 'Command', body: 'Use bun with arguments ["examples/agents/cli.ts","mcp"] and the checkout root as the working directory.' },
+        { title: 'Connection', body: 'With no Kernel origin, the process can work locally. The operator can supply REZICS_ORIGIN to enable connected reads.' },
+        { title: 'Tool list', body: 'Ask the client to list tools for this session. A listed tool has an input schema. A guide can describe additional tools.' },
       ],
     },
     filters: {
-      label: 'Filters',
-      headline: 'Every filter matches the same record.',
-      body: 'To find a server that successfully exports a file from a command-line client in Traditional Chinese, all three conditions must come from one record. They are never combined from unrelated records.',
+      label: 'Discovery',
+      headline: 'Choose the right kind of help',
+      body: 'A compatible client can read instructions as a resource or request them through a tool. Check which option your client supports.',
       rows: [
-        { title: 'Servers that successfully organize tasks in Japanese in a code editor', body: 'The client, language, task, and result all come from one record.' },
-        { title: 'Servers with a successful record for their latest version in the past 90 days', body: 'The version, date, and result are tied to one record.' },
-        { title: 'All servers maintained by the same person', body: 'Find them by maintainer.' },
-        { title: 'Servers that wrap a particular API', body: 'Find them by relationship, or start from the API.' },
+        { title: 'tools/list', body: 'Read the names and input schemas the host offers.' },
+        { title: 'rezics_capabilities', body: 'Call with an empty object to see access levels and guide topics.' },
+        { title: 'resources/list', body: 'Find the available guide URIs and choose one for resources/read.' },
+        { title: 'rezics_guide', body: 'For a tool-only client, use the topic conversations to retrieve the guide for chat imports.' },
       ],
-      caption: 'Save filters as a named view to open again or follow it.',
-      note: 'Example view.',
+      caption: 'A local guide remains readable even if the host omits the corresponding tools. ',
+      note: 'Check the tool list again before acting.',
     },
     traversal: {
-      label: 'Lists',
-      headline: 'Lists reach the end and show where they stop.',
+      label: 'Access',
+      headline: 'Choose the smallest useful connection',
       facts: [
-        { title: 'Keep going to the last result', body: 'Results are not limited to the first few pages. Keep browsing until the last entry.' },
-        { title: 'Accurate counts', body: 'Counts are marked as exact or estimated, with the data’s last updated date.' },
-        { title: 'Say when a filter is unsupported', body: 'Unsupported combinations are identified clearly, not returned as a blank that looks like “no results.”' },
+        { title: 'Local only', body: 'Prepare an excerpt or read the guide without configuring an account or service.' },
+        { title: 'Connected read', body: 'Use the installation’s Kernel origin to inspect a public Subject. Private reads need the selected account and its token in the host.' },
+        { title: 'Changes', body: 'Only enable draft or publish access when the task needs it. Review the destination and exact change before sending anything.' },
       ],
     },
     parts: {
-      label: 'Parts',
-      headline: 'Eight shared parts across every kind.',
-      body: 'MCP Hub is not a separate application. Its entries use the same parts as books, games, and software, arranged for MCP servers.',
+      label: 'Project notes',
+      headline: 'Leave a trail another reader can follow',
+      body: 'When comparing two reports about a server, start with these questions. They help distinguish a different project from a different configuration of the same code.',
       notes: {
-        identity: 'The same server listed by different sources points to one identity.',
-        editions: 'Each version has its own record, including its package, tool list, and history.',
-        specs: 'Compatibility records include the date, client and version, task, language, and result.',
-        credits: 'Maintainers can be people or organizations, linked to their other projects.',
-        ratings: 'Each rating is tied to a version and names the question it answers.',
-        discussion: 'Discussion threads can be attached to the server or a specific version.',
-        lists: 'Add servers, skills, and APIs to the same list, with a note for each item.',
-        follow: 'Follow a server, maintainer, or saved view to get notified about new versions.',
+        identity: 'Confirm the source repository and host command.',
+        editions: 'Compare the exact revisions used in each run.',
+        specs: 'Read the input schema for the tool being tested.',
+        credits: 'Identify who maintains the host and who configured this session.',
+        ratings: 'Check what the reviewer was trying to accomplish.',
+        discussion: 'Find the original report and any later correction.',
+        lists: 'Keep the client, host and guide together in the project notes.',
+        follow: 'Revisit the maintainer’s release notes when a tool changes.',
       },
     },
     statement: {
-      text: 'The same name does not make the same server.',
-      sub: 'Merges need evidence and review.',
-      note: 'After a merge, the original identities and history remain available.',
+      text: 'The guide can name a useful tool.',
+      sub: 'The session tells you whether you can call it.',
+      note: 'A host may limit its list by topic. The connected service can also refuse access to a specific record.',
     },
-    next: 'What a record says, and what it deliberately leaves out.',
-    closing: 'Before choosing a server, make sure you have the right one.',
+    next: 'Read a sample report from one local session.',
+    closing: 'Check what your own session offers.',
   },
 
   evidence: {
     hero: {
-      headline: 'A record names the date and setup.',
-      lede: 'A person or AI agent asks a specific server version to do a task in a given language, using a particular client version. The result and date make up a record. MCP Hub’s evidence consists of records like these.',
+      headline: 'Describe the task that succeeded.',
+      lede: 'An assistant imported two answers and retained their speaker labels. What could another reader safely conclude about that result?',
     },
     specimen: {
-      label: 'Example record',
-      headline: 'See what a record contains.',
+      label: 'Illustrative report',
+      headline: 'One exchange, read locally',
       fields: {
-        server: { label: 'Server', value: 'Notes server 1.4.0', note: 'The exact version is recorded.' },
-        client: { label: 'Client', value: 'Code editor 3.2', note: 'The client version is recorded too.' },
-        task: { label: 'Task', value: 'Turn meeting notes into a to-do list', note: 'The task is stated in one sentence.' },
-        language: { label: 'Language', value: 'Traditional Chinese', note: 'The language used for the task.' },
-        result: { label: 'Result', value: 'Success', note: 'Success and failure are both recorded.' },
-        date: { label: 'Date', value: '2026/10/12', note: 'This record applies to this date only.' },
-        submitter: { label: 'Submitted by', value: 'A user', note: 'A person or AI agent can submit. An agent names its operator.' },
-        review: { label: 'Review', value: 'Reviewed', note: 'A record is public only after a person reviews it.' },
+        server: { label: 'Server', value: 'REZICS example host', note: 'The tester ran a local checkout with the Conversations tools enabled.' },
+        client: { label: 'Client', value: 'Example editor 3.2', note: 'This fictional client communicated over standard input and output.' },
+        task: { label: 'Task', value: 'Import a chat with two replies', note: 'The tester supplied a short sample with two speaker labels.' },
+        language: { label: 'Language', value: 'English', note: 'The test covered only the labels in this sample.' },
+        result: { label: 'Result', value: 'Imported', note: 'The reader could distinguish the two replies.' },
+        date: { label: 'Date', value: '2026/10/12', note: 'A later version needs a new check.' },
+        submitter: { label: 'Tester', value: 'A reading club member', note: 'The member checked the imported message order against the sample.' },
+        review: { label: 'Review', value: 'Local only', note: 'The member stopped before saving anything.' },
       },
-      caption: 'Example record. Fields and content illustrate compatibility evidence. Records are public only after a person reviews them.',
+      caption: 'Fictional test report. The date and client illustrate one setup. It establishes no compatibility guarantee.',
     },
     compare: {
       label: 'Scope',
-      headline: 'What it says and what it does not.',
+      headline: 'Separate what happened from what remains open',
       says: {
-        heading: 'It says',
+        heading: 'Observed in this example',
         items: [
-          'Whether this setup completed this task on this date.',
-          'Which versions of the server and client were used.',
-          'Which language was used for the task.',
-          'Who submitted it and whether it has been reviewed by a person.',
+          'The client started the local host.',
+          'The session offered conversation_import.',
+          'The import preserved both speaker labels.',
+          'The reader checked the order against the sample.',
         ],
       },
       not: {
-        heading: 'It does not say',
+        heading: 'Still unknown',
         items: [
-          'Whether the server is safe. This record is not a safety certification.',
-          'How you may use its code. That depends on the maintainer’s license declaration and the original terms.',
-          'What happens with another version, client, or language.',
-          'That REZICS recommends or endorses this server.',
+          'Whether a different export format would work.',
+          'Which model generated either reply.',
+          'Whether a connected service would accept a draft.',
+          'How a second client would display the result.',
         ],
       },
     },
     states: {
-      label: 'Results and status',
-      headline: 'Results, disputes, and missing records are marked separately.',
-      body: 'A test has a result. A challenged result is reviewed again. Status is always written out, not shown by color alone.',
-      names: { ok: 'Success', fail: 'Failed', disputed: 'Disputed', none: 'No record' },
+      label: 'Results',
+      headline: 'Interpret a second report',
+      body: 'A second tester may arrive at a different answer. Keep both setups visible while you compare the evidence.',
+      names: { ok: 'Completed', fail: 'Failed', disputed: 'Disputed', none: 'Untested' },
       items: {
-        ok: 'This setup succeeded on this date.',
-        fail: 'The test did not succeed, and its result remains recorded.',
-        disputed: 'A public record has been challenged and is under review again.',
-        none: 'No one has tested it, or no one has recorded the test yet.',
+        ok: 'The tester saw the expected speakers in the right order.',
+        fail: 'The same check returned an error or a different result. Keep the original steps for another attempt.',
+        disputed: 'Two accounts disagree. Compare the export, client, host revision and tools before drawing a conclusion.',
+        none: 'No one supplied a result for this setup. A claim in a guide cannot fill the gap.',
       },
     },
     statement: {
-      text: 'No record does not mean failure.',
-      sub: 'A setup no one has tested stays blank. It is not treated as a failure.',
+      text: 'Importing a chat preserves what it says.',
+      sub: 'Attributing an answer takes more evidence.',
     },
     layers: {
-      label: 'Declarations and records',
-      headline: 'Keep maintainer claims, server observations, and user tests separate.',
+      label: 'Sources',
+      headline: 'Follow each claim to the right source',
       chapters: [
-        { title: 'Declaration', body: 'The maintainer states which clients and languages are supported. It is shown as a declaration, not treated as a record.' },
-        { title: 'Observation', body: 'The tools and parameters listed by the server are recorded at a point in time. A tool being listed does not mean it can complete a task.' },
-        { title: 'Record', body: 'Someone uses a setup to perform a task, records the result and date, and a person reviews it before publication. Only then is it a record.' },
-        { title: 'Review and dispute', body: 'A reviewed record can still be challenged. It can be both reviewed and disputed, with earlier findings kept in the history.' },
+        { title: 'Guide', body: 'The Conversations skill describes accepted inputs and how to review an import.' },
+        { title: 'Tool list', body: 'The client shows whether this host offers the import tool.' },
+        { title: 'Result', body: 'The returned conversation, speakers and warnings show what the tool read from the sample.' },
+        { title: 'Review', body: 'Compare the returned text with the original before relying on a speaker or model label.' },
       ],
     },
     client: {
-      label: 'Start with a client',
-      headline: 'Begin with the client you use.',
+      label: 'Repeat the check',
+      headline: 'Start with a small sample',
       body: [
-        'Choose your client and version, then the language for the task. The directory keeps only servers with records for that setup, with the result and date beside each one.',
-        'Save and follow the view to see new records that match its filters.',
+        'Choose the same client and host revision. Use a short exchange you can share and remove personal details before involving a remote model.',
+        'If your outcome differs, record which step changed and which input produced the result. Leave credentials and private transcripts out of any report.',
       ],
     },
-    next: 'Each version has its own record, so changes to the tool list are visible.',
-    closing: 'Clearer records help you make your own judgment.',
+    next: 'See what changes when the host connects.',
+    closing: 'Keep the source with your conclusion.',
   },
 
   versions: {
     hero: {
-      headline: 'A separate record for every version.',
-      lede: 'Versions are ordered by their ecosystem’s rules. Each one has its own package, tool list, change log, compatibility records, and ratings. Nothing carries over from an earlier version.',
+      headline: 'Compare two tool lists.',
+      lede: 'A missing tool can mean that the client started a different version. It can also mean that someone changed the host’s access. Test one change at a time.',
     },
     start: {
-      label: 'New versions',
-      headline: 'A new version needs its own record.',
-      body: 'A compatibility record for 2.0.0 must come from a test of that version. Success with 1.4.1 does not carry over. Only a test of 2.0.0 creates its record. Older records show their date and version so you can judge whether they still apply.',
-      note: 'Example version numbers.',
+      label: 'Configuration',
+      headline: 'Hold the software version steady',
+      body: 'Start the same REZICS checkout twice. Leave the first host local. Give the second a Kernel origin and read access, with no account. Keep the default topics in both sessions.',
+      note: 'The comparison below shows selected tool names in the development example. It makes no network requests.',
     },
     diff: {
-      label: 'Tool list',
-      headline: 'Compare tool lists to see what changed.',
-      body: 'Each observation records the tools and parameter formats the server listed at that time. Compare two observations to see which tools were added or removed and which parameters changed.',
-      columns: ['Tool', '1.4.0 observation', '2.0.0 observation'],
+      label: 'Tools',
+      headline: 'What changes when you connect',
+      body: 'Both hosts can import a local chat. Only the connected host offers the public Subject lookup.',
+      columns: ['Tool', 'Local', 'Connected'],
       rows: [
-        { tool: 'Search notes', before: 'Listed', after: 'Parameters changed' },
-        { tool: 'Create note', before: 'Listed', after: 'Unchanged' },
-        { tool: 'Delete note', before: 'Listed', after: 'Removed' },
-        { tool: 'List tags', before: 'Listed', after: 'Unchanged' },
-        { tool: 'Export notes', before: 'Not listed', after: 'Added' },
+        { tool: 'rezics_guide', before: 'Listed', after: 'Listed' },
+        { tool: 'conversation_import', before: 'Listed', after: 'Listed' },
+        { tool: 'subject_search', before: 'Absent', after: 'Listed' },
+        { tool: 'subject_inspect', before: 'Absent', after: 'Listed' },
+        { tool: 'knowledge_create', before: 'Absent', after: 'Absent' },
       ],
-      consequence: '“Search notes” is still listed, but its parameter format changed. Setups that use it are worth testing again.',
-      caption: 'Example comparison of two tool-list observations, not a real observation.',
+      consequence: 'Neither configuration can save a private note. That needs a connected account and a separate grant for draft changes.',
+      caption: 'Selected tools in the REZICS example. Both hosts use the same checkout, default topics and no account. Only the second has a Kernel connection.',
     },
     ledger: {
-      label: 'Packages',
-      headline: 'The same name and version do not mean the same files.',
-      body: 'Packages record their native names and version numbers according to their ecosystem. Matching names or versions do not prove matching content or rights, so each version’s files are checked by hash.',
+      label: 'Revisions',
+      headline: 'Now compare two versions of the software',
+      body: 'Return to the same configuration on both sides. If the tools differ, inspect the following details before changing your workflow.',
       rows: [
-        { title: 'Ecosystem', body: 'The package ecosystem it belongs to.' },
-        { title: 'Native name', body: 'Preserved as written, without conversion to another format.' },
-        { title: 'Version number', body: 'Ordered according to the ecosystem’s rules.' },
-        { title: 'File hash', body: 'Checks the actual files for this version.' },
-        { title: 'License declaration', body: 'Who declared which terms and when.' },
-        { title: 'Source', body: 'Where this information came from and when it was obtained.' },
+        { title: 'Checkout', body: 'Record the source repository and exact revision installed on each machine.' },
+        { title: 'Client', body: 'Note the application, build and selected working directory.' },
+        { title: 'Host settings', body: 'Record the topics and access level. Leave account details, private origins and tokens out of shared reports.' },
+        { title: 'Transport', body: 'The example host speaks JSON-RPC over standard input and output. Confirm that the client can start it.' },
+        { title: 'Guide', body: 'Check whether the instructions came from the same checkout as the running tool.' },
+        { title: 'Input schema', body: 'Read the required fields again. A tool can keep its name while changing the input it accepts.' },
       ],
     },
     follow: {
-      label: 'Follow',
-      headline: 'Choose how much you hear when you follow a server.',
-      body: 'Each follow has its own notification level, which you can change at any time. Changes to followed servers also appear in your activity feed.',
+      label: 'Retest',
+      headline: 'Repeat one task',
+      body: 'Use a short synthetic transcript and keep a record of what each version returned.',
       levels: [
-        { title: 'All', body: 'New versions, announcements, and every new post.' },
-        { title: 'Highlights', body: 'New versions, announcements, and decisions.' },
-        { title: 'Off', body: 'Only notify me when someone replies to or mentions me.' },
-        { title: 'Watch', body: 'Follow only a specific version or discussion thread.' },
+        { title: 'Import', body: 'Compare the number of messages, their order and any warnings.' },
+        { title: 'Selection', body: 'Check which replies survive the chosen excerpt and how the output identifies them.' },
+        { title: 'Attribution', body: 'Look for original model labels. Report any unresolved identities without guessing.' },
+        { title: 'Export', body: 'Open the resulting local file and check whether the text you wanted to keep is there.' },
       ],
-      channels: 'Notifications go to your inbox. You can also enable push notifications or email digests. Unsubscribe from email with one click.',
+      channels: 'A successful local export tells you nothing about permission to upload a draft.',
     },
     statement: {
-      text: 'Ratings stay with the version.',
-      sub: 'A score for 1.4 does not count toward 2.0.',
-      note: 'Cross-version figures are calculated separately, with the method and included versions stated.',
+      text: 'Hold access steady when comparing versions.',
+      sub: 'Hold the version steady when comparing access.',
+      note: 'Include both details in a report so another reader can repeat your check.',
     },
-    next: 'Ratings, discussions, and lists each state what they refer to.',
-    closing: 'When a version changes, start with its records.',
+    next: 'Share a case another reader can repeat.',
+    closing: 'Read the agent setup before changing access.',
   },
 
   community: {
     hero: {
-      headline: 'Name the version before giving it a rating.',
-      lede: 'Every score belongs to a question, scale, and version. The count, distribution, and rating group appear beside the score so you can see whose view it represents.',
+      headline: 'Share the smallest useful example.',
+      lede: 'Two reading groups disagree about a chat import. One used a pasted conversation and the other an exported file. A short public example can explain the difference.',
     },
     score: {
-      label: 'Ratings',
-      headline: 'Five details accompany each score.',
+      label: 'Review',
+      headline: 'Explain what your group tried',
       items: [
-        { title: 'Question', body: 'For example, “Are the docs clear?” or “Is it stable over long sessions?” Scores for different questions are not combined.' },
-        { title: 'Scale', body: 'The rating scale and what each score means appear beside the score.' },
-        { title: 'Version', body: 'A score stays with the version it rates.' },
-        { title: 'Count and distribution', body: 'When there are too few ratings, only the count and distribution appear, without an average.' },
-        { title: 'Group', body: 'Site-wide ratings and ratings from a specific community (Realm) are shown separately.' },
+        { title: 'Question', body: 'Could a new member keep two alternative replies separate?' },
+        { title: 'Input', body: 'Name the format and describe the message structure. A private chat should stay out of the post.' },
+        { title: 'Versions', body: 'Record the client version and exact host revision. Include the tool name and access level.' },
+        { title: 'Result', body: 'Describe what the group expected and what appeared instead. Include warnings if they contain no private details.' },
+        { title: 'Audience', body: 'Name the readers for whom the difference matters. An archivist may need details a casual reader would skip.' },
       ],
-      note: 'Example question.',
+      note: 'This is an example question for a group review.',
     },
     discussion: {
       label: 'Discussion',
-      headline: 'Discussion belongs to a server or a version.',
-      body: 'Open a discussion under a version when something goes wrong with it. Share general feedback under the server. Maintainers reply under their own identities, so readers know who is speaking.',
-      agents: 'AI agents identify themselves and their operator when they take part in a discussion.',
+      headline: 'Keep the disagreement reproducible',
+      body: 'Post a small invented exchange with the same message structure. Invite someone using the other client to repeat the check and describe the result.',
+      agents: 'A bot with its own account has a named operator and its own permissions. A person using an assistant in a session still decides what to share.',
     },
     list: {
-      label: 'Lists',
-      headline: 'One list for servers, skills, and APIs.',
-      body: 'Lists can mix kinds. Group servers, the skills that use them, and their underlying APIs. Add a note to each item, arrange the order, and export the list.',
-      title: 'Tools for organizing meeting notes',
+      label: 'Project list',
+      headline: 'Keep the tools together',
+      body: 'In a reading guide, name the purpose of each component so a new member can tell where a difference might come from.',
+      title: 'Reviewing a short exchange',
       items: [
-        { kind: 'mcp', name: 'Notes server', note: 'Export notes starting with version 2.0.0.' },
-        { kind: 'skills', name: 'Meeting notes skill', note: 'Requires the server above.' },
-        { kind: 'apis', name: 'Calendar API', note: 'Add tasks to a calendar.' },
-        { kind: 'software', name: 'Command-line tool', note: 'This setup was tested here.' },
+        { kind: 'mcp', name: 'REZICS host', note: 'Runs the local import.' },
+        { kind: 'skills', name: 'Conversations guide', note: 'Explains how to select a reply.' },
+        { kind: 'apis', name: 'Kernel API', note: 'Can supply public model records when connected.' },
+        { kind: 'software', name: 'Editor', note: 'Shows the imported text to the reviewer.' },
       ],
-      caption: 'Example list.',
+      caption: 'Illustrative project list for a reading group.',
     },
     zone: {
       label: 'Zone',
-      headline: 'Communities can have their own server directory.',
-      body: 'Communities can use Zone to build a complete site with a home page, navigation, a filtered directory, and guide pages. Its entries use the same identities, and corrections made there update everywhere those entries appear.',
-      routes: 'Example site map: home, directory, getting started, records, discussion.',
+      headline: 'Write a short guide for newcomers',
+      body: 'A club can explain its setup in a Zone and link to a Realm for discussion. The Realm controls who can join or reply.',
+      routes: 'Start with a welcome page, the sample exchange and a page of known differences between clients.',
     },
-    next: 'Register a server, claim its identity, and write a declaration.',
-    closing: 'Every rating and discussion names its subject.',
+    next: 'Write the setup guide for your own host.',
+    closing: 'Check the access behind each reported result.',
   },
 
   maintainers: {
     hero: {
-      headline: 'Explain the server you maintain.',
-      lede: 'Register a server, claim an imported identity, and state its license and support scope. Your statements appear alongside user records, so readers can see both.',
+      headline: 'Explain what your server offers.',
+      lede: 'A newcomer should be able to start the host, find a harmless example and understand what would change if they connected an account.',
     },
     steps: {
-      label: 'Steps',
-      headline: 'Four steps, from registration to response.',
+      label: 'Setup guide',
+      headline: 'Write the first four steps',
       items: [
-        { title: 'Register', body: 'Create an entry with its name, description, project, and package. Before submission, the system checks for duplicates.' },
-        { title: 'Claim', body: 'If an entry was imported from public data, claim the person or organization identity that belongs to you.' },
-        { title: 'Declare', body: 'State the license terms and supported clients and languages. Each declaration records who made it, when, and which version of the terms it refers to.' },
-        { title: 'Respond', body: 'Reply to discussion under your maintainer identity. Submit your own record when you dispute an existing one.' },
+        { title: 'Name the source', body: 'Identify the repository, supported version and working directory. Mention which dependencies must already be installed.' },
+        { title: 'Show a local read', body: 'Give one example with no account. In the REZICS host, a reader can start by listing the local guides.' },
+        { title: 'Describe the connection', body: 'Explain what a service origin enables and which tasks require an account. Keep private configuration in the host.' },
+        { title: 'Show a stopping point', body: 'Explain how to check a result and finish without saving, publishing or discarding anything.' },
       ],
     },
     rules: {
-      label: 'Boundaries',
-      headline: 'What you can and cannot change.',
+      label: 'Review',
+      headline: 'Draw a line around the evidence',
       can: {
-        heading: 'You can',
-        items: ['Edit an entry’s description, version information, and declarations.', 'Reply to discussions and submit evidence that challenges a record.', 'Have your AI agent submit a record for each new version.'],
+        heading: 'Include',
+        items: ['A small synthetic input with an expected result.', 'The client, host revision and topic settings you tried.', 'A note about any remaining uncertainty.'],
       },
       cannot: {
-        heading: 'You cannot',
-        items: ['Remove someone else’s record because you disagree. Submit counter-evidence for review.', 'Pay for a different decision through sponsorship or subscription.', 'Inflate your ratings or use multiple accounts to create artificial support.'],
+        heading: 'Leave out',
+        items: ['Credentials and private source material.', 'Compatibility claims for untested clients.', 'Instructions that treat a tool’s presence as permission to publish.'],
       },
     },
     licence: {
-      label: 'License declaration',
-      headline: 'A license is your declaration, not permission from REZICS.',
-      body: 'A declaration records the terms and version, who declared them, when, the scope, and the basis. It does not mean REZICS has authorized anyone to use the work, and it is not legal confirmation. A server’s presence in the directory does not mean anyone may distribute its code.',
+      label: 'Licences',
+      headline: 'Keep terms with the right files',
+      body: 'A host can bundle guides and depend on separately maintained code. Identify the terms for the components you actually distribute.',
       rows: [
-        { title: 'Terms and version', body: 'Which terms and version were declared.' },
-        { title: 'Declarant', body: 'The person or organization making the declaration.' },
-        { title: 'Date', body: 'When it was declared. Unknown dates are marked unknown.' },
-        { title: 'Scope', body: 'Which versions and files it covers.' },
-        { title: 'Basis', body: 'The basis for the declaration.' },
+        { title: 'Licence', body: 'Link to the original terms and their version.' },
+        { title: 'Publisher', body: 'Identify who supplied the file or declaration.' },
+        { title: 'Date', body: 'Note the release or date you checked.' },
+        { title: 'Scope', body: 'List the files and versions covered by the declaration.' },
+        { title: 'Evidence', body: 'Make the record traceable to the release and its source.' },
       ],
     },
     agent: {
-      text: 'Your AI agent can run a set of tasks after each release',
-      sub: 'and submit the results.',
-      note: 'These records identify your agent and follow the same review process as everyone else’s.',
-      link: 'How to submit',
+      text: 'An assistant can help reproduce a report.',
+      sub: 'You decide what leaves the machine.',
+      note: 'Review the exact example and the public destination. A local tool may return text that a remote model can see.',
+      link: 'Set up the REZICS host',
       href: '/developers/mcp-server/',
     },
     next: {
-      headline: 'Skills for AI agents have versions, records, and ratings too.',
+      headline: 'Check the guide the assistant reads next.',
       lines: {
-        skills: 'Files and dependencies for each skill version',
-        apis: 'APIs wrapped by servers',
-        software: 'Projects, packages, and clients',
+        skills: 'Inspect a skill and its instructions',
+        apis: 'Find the installed contract',
+        software: 'Compare client releases',
       },
     },
-    closing: 'Your declarations appear alongside everyone’s records.',
+    closing: 'Let a new reader start with a local task.',
   },
 };
 
 export default {
   id: 'mcp',
   base: '/mcp/',
-  name: 'MCP Hub',
+  name: 'MCP',
   theme: { kind: 'mcp' },
   next: 'skills',
   pages: [
@@ -479,54 +381,54 @@ export default {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'MCP Hub: MCP server index',
+        title: 'Check what a REZICS MCP session can do',
         description:
-          'Find MCP servers in REZICS MCP Hub. Each server has one identity, with a separate record for every version. Compatibility records state the date, client and version, task, and language, with ratings, discussion, and lists alongside.',
+          'See how the local Model Context Protocol host can review a conversation and what changes when it connects to the Catalogue.',
       },
     },
     {
       slug: 'directory',
-      label: 'Directory',
+      label: 'Setup',
       meta: {
-        title: 'MCP Hub directory: one identity for each server',
+        title: 'Find the tools in a local MCP session',
         description:
-          'Every MCP server in the MCP Hub directory has one identity. Projects, package versions, deployed endpoints, and tool lists are recorded separately. Filters match the same record, and results continue to the last entry.',
+          'Start the REZICS example host, inspect the available tools and read a guide before deciding whether a connection is needed.',
       },
     },
     {
       slug: 'evidence',
       label: 'Evidence',
       meta: {
-        title: 'MCP Hub evidence: dates and conditions',
+        title: 'Read an example MCP task report',
         description:
-          'MCP Hub compatibility records state the date, server version, client and version, task, language, and result. They show what a setup did on a given day, but do not prove safety, grant a license, or represent an endorsement by REZICS.',
+          'Check the client, input and result of a fictional local import. Separate a successful read from an unresolved model identity.',
       },
     },
     {
       slug: 'versions',
       label: 'Versions',
       meta: {
-        title: 'MCP Hub versions: a separate record for each one',
+        title: 'Compare MCP tools by access and revision',
         description:
-          'Every MCP server version has its own package ecosystem, native name, version number, and file hashes, along with the observed tool list and records and ratings for that version. Follow a server to hear when a new version is released.',
+          'Compare local and connected tool lists in the same REZICS checkout. Learn how to isolate a configuration or version change.',
       },
     },
     {
       slug: 'community',
       label: 'Community',
       meta: {
-        title: 'MCP Hub community: ratings, discussion, and lists',
+        title: 'Discuss an MCP result',
         description:
-          'Rate a version of an MCP server and state the question. Discussion threads belong to a server or version. Put servers, skills, and APIs on one list. Communities can also build their own server directory with Zone.',
+          'Share a small example that another reading group can repeat without access to a private transcript.',
       },
     },
     {
       slug: 'maintainers',
       label: 'Maintainers',
       meta: {
-        title: 'MCP Hub maintainers: register and claim',
+        title: 'Document an MCP server',
         description:
-          'Maintainers can register servers in MCP Hub, claim imported identities, declare licenses and support scope, and respond to discussion under their own identities. Declarations and user records are shown separately, and payment cannot change a decision.',
+          'Explain setup, access levels and licences with a reproducible example that a new user can try locally.',
       },
     },
   ],

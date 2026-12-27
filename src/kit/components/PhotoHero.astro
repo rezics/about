@@ -77,6 +77,15 @@ const { title, eyebrow, lede, image, side = 'left', align = 'end', phoneBand = 2
     .phero__copy { max-width: var(--hero-copy-max, none); }
   }
   /* The shared mid-width scale also sets PageHead, through the token. */
+  .phero__act :global(.btn) {
+    max-width: 100%;
+    padding-block: 10px;
+    white-space: normal;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .phero__act :global(.btn__label) { min-width: 0; overflow-wrap: anywhere; }
   @media (min-width: 768px) and (max-width: 1199px) {
     .phero, .phero--bar { display: block; height: auto; min-height: 0; padding: 0; background: none; }
     .phero .phero__copy { padding: 48px var(--gutter); }

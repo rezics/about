@@ -1,7 +1,4 @@
 ---
-// Skill Hub evidence (v3; SITE.md "v3"): the author's declaration as code, what a record holds,
-// how to read records, ratings and comments pinned to versions, the statement that a record is
-// no safety guarantee, then the use page.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -11,14 +8,14 @@ import Statement from '../../kit/components/Statement.astro';
 import Closing from '../../kit/components/Closing.astro';
 import NextPage from '../../sites/skills/NextPage.astro';
 import site from '../../content/sites/skills';
-import { pageLine, pageTile } from '../../sites/skills/site';
+import { headingSpace, pageLine, pageTile } from '../../sites/skills/site';
 import '../../sites/skills/skills.css';
 
 const s = site.strings.evidence;
 const half = Math.ceil(s.record.rows.length / 2);
 ---
 <MiniSiteLayout>
-  <PageHead label={site.name} title={s.head.headline.join('')} lede={s.head.lede} />
+  <PageHead label={site.name} title={s.head.headline.join(headingSpace)} lede={s.head.lede} />
 
   <Section eyebrow={s.declaration.eyebrow} title={s.declaration.headline} lead={s.declaration.lead}>
     <CodeTile code={s.declaration.code} caption={s.declaration.caption} label={s.declaration.codeLabel} class="sk-code" />

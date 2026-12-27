@@ -1,8 +1,4 @@
 ---
-// 漫畫 landing (v3, SITE.md "v3"): the photograph hero (a sheet cut into panel windows, the place
-// you stopped in rose), the six pages as ink tiles, the statement on the awaited volume, the
-// eight parts as facts, the neighbouring kinds as their own tiles and the closing (the page tiles above
-// already lead to 第 1 話).
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
@@ -10,12 +6,13 @@ import FactList from '../../kit/components/FactList.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace } from '../../kit/components/TileMasonry.astro';
 import Statement from '../../kit/components/Statement.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
+import ReadingRoutes from '../../sites/manga/ReadingRoutes.astro';
 import Closing from '../../kit/components/Closing.astro';
 import { hero } from '../../sites/manga/pictures';
 import { kindById, kindHref, partById } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
 import { accentRamp } from '../../kit/color';
-import { pageHref } from '../../kit/sites';
+import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/manga';
 import type { PartId } from '../../content/schema';
 import '../../sites/manga/hero.css';
@@ -49,7 +46,7 @@ const pageColumns: MasonryPlace[][] = [
 
 const neighbours: MasonryItem[] = s.neighbours.tiles.map((t) => ({
   id: t.kind,
-  name: kindById(t.kind).name,
+  name: siteById(t.kind)!.name,
   line: t.line,
   href: kindHref(t.kind),
   bg: kindFields[t.kind].field,
@@ -59,8 +56,10 @@ const neighbourColumns: MasonryPlace[][] = neighbours.map((n) => [{ id: n.id, h:
 ---
 <MiniSiteLayout>
   <PhotoHero class="manga-hero" bar title={s.hero.headline} lede={s.hero.lede} image={hero(s.hero.picture)}>
-    <ProductCall label={site.strings.action} />
+    <ProductCall href="#routes" label={site.strings.action} />
   </PhotoHero>
+
+  <ReadingRoutes />
 
   <Section eyebrow={s.pages.eyebrow} title={s.pages.heading}>
     <TileMasonry slot="wide" items={pages} columns={pageColumns} height={520} phoneRow={176} label={s.pages.eyebrow} />

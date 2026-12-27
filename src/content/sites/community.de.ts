@@ -1,185 +1,121 @@
-// 社群 /engine/community/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md). The section shapes are shared with create and trust.
-import type { Item, MiniSite } from '../schema';
-
-/** A v3 section: eyebrow, serif heading, lead text and an optional hairline facts list. */
-export interface ModuleSection {
-  label: string;
-  headline: string;
-  lead?: string | string[];
-  facts?: Item[];
-  note?: string;
-}
-
-/** The module family's strings: the ring of the five modules and the page's closing line. */
-export interface ModuleFamilyStrings {
-  closing: string;
-}
-
-/** A number written into the rules: a numeral, its unit and one sentence. */
-export interface Figure {
-  value: string;
-  unit: string;
-  body: string;
-}
-
-/** A large serif statement; `sub` is its muted second half. */
-export interface ModuleStatement {
-  statement: string;
-  sub: string;
-  body?: string;
-}
-
-export interface CommunityStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
-  contentsLabel: string;
-  person: ModuleSection;
-  lead: ModuleSection & {
-    /** The post's byline as two kinds of reader see it (示意). */
-    specimen: {
-      toggleLabel: string;
-      toggle: [string, string];
-      you: string;
-      realm: string;
-      follow: string;
-      post: string;
-      caption: string;
-    };
-  };
-  realm: ModuleSection;
-  leave: ModuleStatement;
-  ratings: ModuleSection & { figures: Figure[] };
-  follow: ModuleSection;
-  feed: ModuleSection;
-  recognition: ModuleSection;
-  /** The module family (SITE.md): the ring's three labels and the page's closing line. */
-  family: ModuleFamilyStrings;
-}
+import type { MiniSite } from '../schema';
+import type { CommunityStrings } from './community';
 
 const strings: CommunityStrings = {
   contentsLabel: 'Auf dieser Seite',
   hero: {
-    headline: 'Du sprichst. Die Community ist der Ort.',
-    lede: 'Du hast eine öffentliche Identität. Deine Rezensionen, Listen und Bibliothek gehören zu dir. Jede Community bietet Themen, Regeln und Moderation, ohne dich zu vereinnahmen.',
-    imageAlt: 'Viele kleine Papierstücke liegen um ein größeres dunkelgraues Stück, wie Menschen an einem Tisch.',
+    headline: 'Lest das Ende gemeinsam.',
+    lede: 'Dein Club hält den letzten Zug für leer. Ein Leser sieht einen Fahrgast. Bringt beide Ausgaben ins Gespräch.',
+    imageAlt: 'Kleine Papierstücke sammeln sich um ein dunkles Blatt wie Stühle um einen Tisch.',
   },
   person: {
-    label: 'Identität',
-    headline: 'Eine öffentliche Identität für jede Community.',
-    lead: 'Du kannst ein Pseudonym verwenden, aber dich nicht als jemand anderes ausgeben. Bibliothek, Listen, Rezensionen, Werke, Übersetzungen und Diskussionen gehören zu dieser Identität, nicht zu einer Community. Auch in einer anderen Community bleibst du dieselbe Person.',
+    label: 'Antworten',
+    headline: 'Antworte auf die Zeile, die dich umgestimmt hat.',
+    lead: 'Mitten in der Diskussion erwähnt jemand ein Detail, das dir entgangen ist. Halte fest, wo du den Austausch wiederfindest.',
     facts: [
-      { title: 'Ein neuer Name behält die Verknüpfungen', body: 'Nach einer Umbenennung leiten alte Adressen auf den neuen Namen weiter. Namen, die anderen zu ähnlich sind, werden abgelehnt.' },
-      { title: 'Deine Werke beanspruchen', body: 'Wenn deine Werke bereits im Katalog stehen, kannst du die zugehörige Identität beanspruchen.' },
-      { title: 'Folgen ist einseitig', body: 'Andere können dir folgen, ohne auf deine Zustimmung zu warten. Du kannst sie blockieren. Welche und wie viele Benachrichtigungen sie erhalten, legen sie selbst fest.' },
-      { title: 'Beiträge bleiben am Ort', body: 'Wenn du eine Community verlässt, bleiben deine Beiträge dort und tragen weiterhin deinen Namen.' },
-      {
-        title: 'Wenn eine Community selbst spricht',
-        body: 'Auch eine Community kann in eigenem Namen Empfehlungen und Entscheidungen veröffentlichen. Das dürfen nur beauftragte Personen. Jede Empfehlung verweist auf die zugrunde liegende Entscheidung. Deine Beiträge werden nicht zu Aussagen der Community, nur weil sie dort erscheinen.',
-      },
+      { title: 'Vorherigen Beitrag lesen', body: 'Öffne den Beitrag, auf den die Antwort sich bezieht. Vielleicht geht es darin um den Fortsetzungsroman, während du das Taschenbuch hast.' },
+      { title: 'Antwort auswählen', body: 'Wähle, wem du antworten möchtest, und prüfe, ob du antworten darfst.' },
+      { title: 'Textstelle zitieren', body: 'Markiere eine Zeile und wähle „In Antwort zitieren“. Das Zitat verweist auf die Fassung, die du gelesen hast.' },
+      { title: 'Seitenzahl angeben', body: 'Nenne neben der Seite deine Ausgabe, damit andere den Text prüfen können.' },
+      { title: 'Stelle merken', body: 'Markiere unter „Beitragsdetails“, wo du aufgehört hast. „Weiterlesen“ bringt dich zu diesem Beitrag zurück.' },
     ],
   },
   lead: {
-    label: 'Namenszeile',
-    headline: 'Wer im Beitrag zuerst genannt wird, folgt einer festen Regel.',
-    lead: 'Jeder Beitrag nennt dich und die Community. Wer dich noch nicht kennt, kann deinen Namen nicht einordnen. Deshalb steht zuerst die Community. Wenn jemand dir folgt, steht zuerst dein Name.',
+    label: 'Diskussion',
+    headline: 'Wähle, wo du fragst.',
+    lead: 'Ein Realm ist eine Community mit eigenen Mitgliedern und Regeln. Du kannst auch im allgemeinen Forum „Global“ eine Diskussion beginnen. Probiere unten beide Ziele aus.',
     specimen: {
-      toggleLabel: 'Ansicht wechseln',
-      toggle: ['So sehen es deine Follower', 'So sehen es Personen, die dir nicht folgen'],
-      you: 'Du',
-      realm: 'Fantasy-Lesegruppe',
-      follow: 'Folgen',
-      post: 'Das Ende des dritten Bandes war stiller, als ich gedacht hatte.',
-      caption: 'Beispiel: derselbe Beitrag mit zwei Namenszeilen.',
+      toggleLabel: 'Wähle einen Ort für diese Beispieldiskussion',
+      toggle: ['Global', 'Night Train Club'],
+      you: 'Frag Leser aus ganz REZICS. Öffne „Diskussionen“, um den Gesprächsfaden im allgemeinen Forum zu finden.',
+      realm: 'Frag den Club in seinem Realm. Dort gelten die Clubregeln und manche Leser müssen vielleicht zuerst beitreten.',
+      follow: 'Diskussion folgen',
+      post: '„Wer steigt auf Seite 217 aus dem Zug?“',
+      caption: 'Nur ein Beispiel. Wenn du hier ein Forum wählst, bleibt die Frage unveröffentlicht.',
     },
     facts: [
-      { title: 'Die Person folgt dir', body: 'Dein Name steht zuerst, dann die Community.' },
-      { title: 'Der Beitrag gehört zu keiner Community', body: 'Dein Name steht zuerst.' },
-      { title: 'In allen anderen Fällen', body: 'Die Community steht zuerst. Die Schaltfläche zum Folgen steht daneben.' },
-      { title: 'Empfehlungen und Entscheidungen der Community', body: 'Nur die Community wird genannt, nicht die auswählende Person.' },
+      { title: 'Beim Buch beginnen', body: 'Öffne „Diskussion“ und prüfe das Ziel. Eine Buchseite kann Diskussionen aus mehreren Communitys zeigen.' },
+      { title: 'Beide Ausgaben verlinken', body: 'Füge die passenden Einträge als Subjects zum ersten Beitrag hinzu. So gelangen Leser von verschiedenen Orten aus zum selben Gespräch.' },
+      { title: 'Ende schützen', body: 'Markiere Spoiler vor der Veröffentlichung. Verrate die Überraschung nicht im Titel.' },
+      { title: 'Entwurf behalten', body: 'Wenn du im Taschenbuch nachsehen musst, speichere deinen Entwurf und prüfe bei deiner Rückkehr die Clubregeln.' },
     ],
-    note: 'Wer zuerst genannt wird, steht vorne und ist durch Symbol und Fettschrift hervorgehoben. Die Regel bleibt gleich, damit derselbe Beitrag immer gleich aussieht.',
+    note: 'Ein Link in einer Antwort gibt Lesern Kontext. Um zu ändern, welche Einträge zur Diskussion führen, bearbeite, sofern möglich, die verknüpften Subjects im ersten Beitrag.',
   },
   realm: {
-    label: 'Community',
-    headline: 'Die Community ist der Ort und legt ihre Regeln fest.',
-    lead: 'Jede Community legt fest, wer beitreten kann, was neue Mitglieder sehen und wie Inhalte moderiert werden. Die Einstellungen sind öffentlich einsehbar.',
+    label: 'Realms',
+    headline: 'Finde Menschen, die so lesen wie du.',
+    lead: 'Ein Club liest jede Woche ein Kapitel. Ein anderer vergleicht nach der Lektüre Übersetzungen. Jeder kann eigene Spoilerregeln festlegen.',
     facts: [
-      { title: 'Drei Wege zum Beitritt', body: 'Der Beitritt ist offen, erfolgt auf Antrag oder per Einladung. Mit dem Beitritt folgst du der Community. Beim Austritt endet nur dieses Folgeabo.' },
-      { title: 'Regeln in jeder Sprache', body: 'Chinesischsprachige Mitglieder lesen die chinesische Fassung, japanischsprachige die japanische. Beiträge können in jeder Sprache verfasst werden.' },
-      {
-        title: 'Öffentlich lesbar, aber nicht unbedingt auffindbar',
-        body: 'Eine Community kann öffentlich lesbar sein und trotzdem nicht in Suche, Empfehlungen oder Sitemap erscheinen. Nimmt eine private Community Beitrittsanträge an, sehen Außenstehende nur Name, Beschreibung, Regeln und die Schaltfläche zum Beantragen.',
-      },
-      { title: 'Meldungen werden zu Fällen', body: 'Gemeldete Inhalte werden als Fall behandelt. Die Entscheidung wird begründet und kann angefochten werden.' },
-      { title: 'Abstimmungen und Beschlüsse', body: 'Eine Community kann abstimmen. Ein angenommener Beschluss darf nur Maßnahmen umsetzen, zu denen die Community bereits berechtigt ist.' },
-      { title: 'Die Plattformregeln haben Vorrang', body: 'Eine Community darf strengere Regeln als die Plattform festlegen, aber keine lockereren. Ihre Leitung kann sie nicht selbst schließen. Nur die Plattform kann sie wegen Moderations- oder Rechtefragen entfernen und später wiederherstellen.' },
+      { title: 'Erst umsehen', body: 'Öffne im Realms-Verzeichnis die Seite „Über uns“ der Gruppe und lies ihre jüngsten Diskussionen.' },
+      { title: 'Beitreten', body: 'Prüfe, ob die Gruppe offen ist. Steht eine Anfrage aus, prüfe vor einem neuen Versuch deine Mitgliedschaft.' },
+      { title: 'Roman suchen', body: 'Hat der Club ein Lexikon, öffne „Werke“ und wähle das Buch, um passende Diskussionen zu finden.' },
+      { title: 'Frage stellen', body: 'Beginne eine Diskussion im Realm. Wähle das Buch auch dann, wenn es im Clubregal fehlt.' },
+      { title: 'Lesereihenfolge teilen', body: 'Nimm dasselbe Buch zweimal in eine Sammlung auf und lege für jedes Treffen eine eigene Stelle fest, bis zu der ihr lest.' },
+      { title: 'Gruppe gründen', body: 'Erstelle einen Realm, wenn du Mitgliedschaft und Moderation brauchst. Eine einzelne Diskussion kannst du in „Global“ beginnen.' },
     ],
   },
   leave: {
-    statement: 'Du kannst eine Community jederzeit verlassen,',
-    sub: 'denn deine Identität, Bibliothek und Listen gehören ohnehin dir.',
+    statement: 'Beim Austritt aus einem Club kannst du den Zugriff auf seine Diskussionen verlieren.',
+    sub: 'Prüfe in der Bibliothek „Gefolgt“, wenn du auch keine Neuigkeiten mehr erhalten möchtest.',
   },
   ratings: {
-    label: 'Bewertungen',
-    headline: 'Neben jeder Bewertung stehen die Frage, das Werk und die bewertende Gruppe.',
+    label: 'Rezensionen',
+    headline: 'Eine Bewertung braucht eine Frage.',
     lead: [
-      'Jede Bewertung nennt drei Dinge: die Frage, den Gegenstand und die bewertende Gruppe. Antworten auf unterschiedliche Fragen werden nicht zusammengerechnet. Die Bewertung einer Folge zählt nicht für die ganze Serie, und die Bewertung einer Ausgabe bleibt bei dieser Ausgabe.',
-      'Eine Rezension braucht keine Bewertung. Sie nennt einfach, ob es um Geschichte, Übersetzung, Lesung oder Produktion geht und um welche Ausgabe. Standardmäßig siehst du die Plattform und daneben deine Community sowie einige Communities mit vielen Bewertungen. Ohne Bewertungen erscheinen weder eine Null noch ein leeres Verteilungsdiagramm.',
+      'Du hast den Roman geliebt, fandest die Dialoge aber schwer verständlich. Beantworte dazu zwei getrennte Fragen.',
+      'In einer Rezension kannst du beide Bewertungen erläutern. Wähle „Global“ oder einen Realm, dem du angehörst. Du kannst eine Rezension auch eigenständig veröffentlichen.',
     ],
     figures: [
-      { value: '5', unit: 'Bewertungen', body: 'Ein Durchschnitt erscheint erst ab fünf Bewertungen pro Werk. Darunter siehst du nur Anzahl und Verteilung sowie die Zahl der noch fehlenden Bewertungen.' },
-      { value: '10', unit: 'Bewertungen', body: 'Für genauere Gegenstände, etwa eine Figur in einer einzelnen Folge, erscheint der Durchschnitt erst ab zehn Bewertungen.' },
-      { value: '50', unit: 'Bewertungen', body: 'Ab 50 Bewertungen ist ein Werk für Ranglisten zugelassen. Die Rangliste zeigt den verwendeten Durchschnitt und die Gewichtung.' },
+      { value: '8', unit: 'insgesamt', body: 'Deine Bewertung des Romans. Wenn du später eine andere Antwort änderst, bleibt diese erhalten.' },
+      { value: '6', unit: 'für Dialoge', body: 'Deine Antwort auf eine eigene Frage des Clubs zur Sprache der Figuren.' },
+      { value: '5', unit: 'gültige Stimmen', body: 'Die Mindestzahl für einen Durchschnittswert zu einem Werk bei einer bestimmten Frage in einer Gruppe.' },
     ],
-    note: 'Das sind Standardgrenzen. Jede Bewertungsart kann sie an ihre Daten anpassen.',
+    note: 'Diese Bewertungen sind Beispiele. Eine private Antwort auf eine gemeinsame Frage kann anonym mitzählen. „In Rezension anzeigen“ macht die gewählte Bewertung für die Leser der Rezension sichtbar.',
   },
   follow: {
     label: 'Folgen',
-    headline: 'Folge, was dich interessiert.',
-    lead: 'Du kannst Personen, Organisationen, Communities, Werke, Themen und Listen folgen, sogar gespeicherten Filtern. Für jedes Abo gibt es drei Benachrichtigungsstufen: alle, ausgewählte oder keine.',
+    headline: 'Wähle, was dich zurückbringt.',
+    lead: 'Folge dem Autor für seine Beiträge, dem Roman für Diskussionen oder dem Club für seine Aktivitäten. Ändere deine Auswahl in der Bibliothek unter „Gefolgt“.',
     facts: [
-      { title: 'Personen und Organisationen', body: 'Standardmäßig erhältst du Hinweise zu neuen Werken und Ankündigungen.' },
-      { title: 'Werke', body: 'Du erhältst Hinweise auf neue Kapitel und Ausgaben in deinen Sprachen. Wenn du ein Werk als „Lese ich gerade“ markierst, folgst du ihm automatisch.' },
-      { title: 'Community', body: 'Standardmäßig gibt es nur Hinweise zu Ankündigungen und Entscheidungen. Normale Beiträge bleiben im Feed.' },
-      { title: 'Themen und Ansichten', body: 'Standardmäßig erhältst du keine Benachrichtigungen. Jedes Thema und jede Ansicht erhält einen eigenen Tab auf deiner Startseite.' },
-      { title: 'Listen', body: 'Listen können verschiedene Arten von Werken verbinden, etwa Romane, Anime und Spiele. Zu jedem Eintrag kannst du eine Notiz schreiben, die Reihenfolge legst du fest und die ganze Liste lässt sich jederzeit exportieren.' },
-      { title: 'Wichtige Hinweise bleiben aktiv', body: 'Auch wenn Benachrichtigungen ausgeschaltet sind, erhältst du Hinweise auf Antworten, Erwähnungen und andere Dinge, die dich direkt betreffen.' },
+      { title: 'Ein Autor', body: 'Prüfe den Benutzernamen, bevor du jemandem mit einem vertrauten Namen folgst.' },
+      { title: 'Das Buch', body: 'Lies, was andere sagen, auch wenn du ihnen nicht einzeln folgst.' },
+      { title: 'Der Club', body: 'Bleib über einen Realm auf dem Laufenden. Für interne Diskussionen brauchst du weiterhin Zugriff.' },
+      { title: 'Ein Leseführer', body: 'Folge einer Sammlung, ohne deinen eigenen Lesefortschritt zu ändern.' },
+      { title: 'Eine Website', body: 'Folge der Zone, um die Clubseiten in deiner Seitenleiste wiederzufinden.' },
+      { title: 'Eine Antwort', body: 'Finde eine direkte Antwort im Posteingang und öffne genau diesen Beitrag in der Diskussion.' },
     ],
   },
   feed: {
-    label: 'Feed',
-    headline: 'Das Neueste steht oben. Gelesene Beiträge werden markiert.',
-    lead: '„Neueste“ sortiert deinen Feed strikt nach Zeit. Bei anderen Sortierungen wird angezeigt, worauf sie beruhen.',
+    label: 'Feeds',
+    headline: 'Schaffe Platz für die Autoren, denen du folgst.',
+    lead: 'Behalte neben deinen üblichen Entdeckungen einen Feed mit Autorenneuigkeiten. Hefte einen Favoriten an die Seitenleiste oder setze ihn als ersten Tab auf die Startseite.',
     facts: [
-      { title: '„Beliebt“ wird getrennt berechnet', body: '„Beliebt“ wird für jede Community separat berechnet. So füllt keine einzelne Community eine ganze Seite, und auch kleinere Communities werden sichtbar.' },
-      { title: 'Empfehlungen werden begründet', body: 'Empfehlungen berücksichtigen nur deine Abos, Sprachen und Bibliothek. Jede Empfehlung nennt ihren Grund. Du kannst Empfehlungen auch ganz ausschalten.' },
-      { title: 'Stummschalten, ignorieren und blockieren', body: 'Drei verschiedene Einstellungen in einem Menü.' },
-      { title: 'Wo du Benachrichtigungen erhältst', body: 'Posteingang, Push-Mitteilungen und regelmäßige E-Mail-Zusammenfassungen lassen sich getrennt einstellen. E-Mails kannst du mit einem Klick abbestellen.' },
+      { title: 'Quellen prüfen', body: 'Wähle in den Feeds „Autoren“. „Quellen“ listet die Autoren auf. „Aktivität“ zeigt ihre Veröffentlichungen.' },
+      { title: 'Startseite neu ordnen', body: 'Setze unter „Startseiten-Tabs bearbeiten“ einen Feed für deinen nächsten Besuch an die erste Stelle.' },
+      { title: 'Der Reihe nach lesen', body: 'Wähle unter „Autorenneuigkeiten“ die Option „Älteste zuerst“ und markiere, wo du in einer Reihe aufgehört hast.' },
+      { title: 'Änderung ausprobieren', body: 'Mit „Feed anpassen“ kannst du ein Thema in einem eigenen Tab halten. Probiere die Änderung eine Sitzung lang aus, bevor du sie speicherst.' },
     ],
   },
   recognition: {
-    label: 'Stufen',
-    headline: 'Angenommene Beiträge zählen, tägliche Besuche nicht.',
-    lead: 'Jede Community vergibt eigene Erfahrungspunkte und Stufen für angenommene Rezensionen, Korrekturen, Übersetzungen, Moderation und kreative Beiträge, die wirklich helfen. Stufen lassen sich weder ausgeben noch übertragen und verleihen keine Moderationsrechte. Mehrere Konten zum künstlichen Steigern der Stufe zu verwenden, verstößt gegen die Nutzungsregeln.',
+    label: 'Posteingang',
+    headline: 'Der Club hat ein weiteres Exemplar gefunden.',
+    lead: 'Eine Antwort bringt dich zur Textstelle zurück. Markiere die Nachricht danach als gelesen. Für die erste Version sind Benachrichtigungen in der App zu Antworten, Erwähnungen und Moderationsentscheidungen geplant.',
   },
-  family: {
-    closing: 'Wenn du jede Seite selbst gestalten möchtest, richte eine Website für deine Community ein.',
-  },
+  family: { closing: 'Gib deiner Lesegruppe ein Zuhause.' },
 };
 
 export default {
   id: 'community',
   base: '/engine/community/',
-  name: 'Community',
+  name: 'Communitys',
   theme: { module: 'community' },
   pages: [
     {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'Community: eine Identität für jede Community',
-        description:
-          'Auf REZICS hast du eine öffentliche Identität. Bibliothek, Listen und Rezensionen gehören zu dir, auch wenn du eine Community wechselst. Jede Community bietet einen Ort, Regeln und Moderation. Bewertungen nennen Frage und Gegenstand. Abos und Benachrichtigungen stellst du selbst ein.',
+        title: 'Communitys in REZICS',
+        description: 'Wähle ein Forum, tritt einem Realm bei, vergleiche Bewertungen oder gründe eine Lesegruppe. Folge Autoren und Büchern und entscheide, welche Neuigkeiten auf der Startseite erscheinen.',
       },
     },
   ],

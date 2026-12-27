@@ -1,177 +1,64 @@
-// Skill Hub (/skills/): every visible string of the site, shaped by the v3 parts (hero, section,
-// facts list, photo row, tile masonry, statement, closing). Design record and sources:
-// src/sites/skills/SITE.md and facts.md. Terms: 「AI 代理」 on first mention in a section, then
-// 「代理」; 「技能」 throughout; 「MCP 伺服器」.
-import type { KindId, MiniSite } from '../schema';
-
-/** A hairline facts row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-
-/** A frontmatter line of the example skill and what REZICS does with it. */
-export interface KeyRow {
-  key: string;
-  value?: string;
-  body: string;
-}
-
-/** A file role of the Agent Skills format. */
-export interface FileRow extends Row {
-  /** The literal path from the format, set as code. */
-  path?: string;
-  /** A short mark beside the title (可執行, 缺少). */
-  mark?: string;
-}
-
-/** A section opening: eyebrow in columns 1 to 3, serif h2 in 4 to 11, lead in 4 to 9. */
-export interface Head {
-  eyebrow: string;
-  /** One or two short clauses; each item is one line on wide screens. */
-  headline: string[];
-  lead?: string;
-}
-
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface Said {
-  text: string;
-  muted: string;
-}
-
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
-/**
- * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
- * then the closing statement before the ink pill into REZICS.
- */
-export interface End {
-  next: string;
-  closing: string;
-}
-
-export interface SkillsStrings {
-  ui: {
-    nextPage: string;
-    nextSite: string;
-  };
-  landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
-    layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
-    statement: Said;
-    pages: Head & { tiles: { slug: string; line: string }[] };
-    neighbours: Head & { tiles: { to: KindId; line: string }[] };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    head: { headline: string[]; lede: string };
-    specimens: Head & { rows: Row[] };
-    filters: Head & { rows: Row[] };
-    statement: Said;
-    lists: Head & { body: string; pic: Pic };
-    views: Head & { rows: Row[] };
-    end: End;
-  };
-  versions: {
-    head: { headline: string[]; lede: string };
-    frontmatter: Head & { rows: KeyRow[] };
-    files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
-    historyExample: Head & { rows: Row[] };
-    packages: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  evidence: {
-    head: { headline: string[]; lede: string };
-    declaration: Head & { code: string; codeLabel: string; caption: string };
-    record: Head & { rows: Row[] };
-    rules: Head & { rows: Row[] };
-    opinions: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  use: {
-    head: { headline: string[]; lede: string };
-    steps: Head & { rows: Row[] };
-    agent: Head & { paragraphs: [string, string]; link: string };
-    later: Head & { rows: Row[] };
-    end: End;
-  };
-  publish: {
-    head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
-    steps: Head & { rows: Row[] };
-    limits: Head & { rows: Row[]; after: string };
-    statement: Said & { note: string; rows: Row[] };
-    credits: Head & { rows: Row[] };
-    end: End & { nextLine: string };
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SkillsStrings } from './skills';
 
 const skills = {
   id: 'skills',
   base: '/skills/',
-  name: 'Skill Hub',
+  name: 'Agent skills',
   theme: { kind: 'skills' },
   pages: [
     {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'Skill Hub: an index of AI agent skills',
+        title: 'Choose a skill for your REZICS agent',
         description:
-          'Skill Hub indexes skills for AI agents. Read the full text, files, versions, and dated compatibility records for each skill. Ratings and discussions are tied to a version, so you can review them before use.',
+          'Follow three REZICS skills from a chat export to a private note. Check the original evidence and decide when an assistant should stop.',
       },
     },
     {
       slug: 'directory',
-      label: 'Directory',
+      label: 'Guides',
       meta: {
-        title: 'Skill Hub directory: one skill per row',
+        title: 'Find a REZICS agent guide',
         description:
-          'Find a skill in Skill Hub with a short description. Filter by any indexed attribute and browse every result. Follow other people’s lists and saved views to hear when new skills match your criteria.',
+          'Choose among the seven workflow guides in the REZICS checkout and inspect the tools available to your host.',
       },
     },
     {
       slug: 'versions',
-      label: 'Versions and files',
+      label: 'Files',
       meta: {
-        title: 'Skill pages: full text, files, and versions',
+        title: 'Read a skill file and compare revisions',
         description:
-          'Skill pages show the full SKILL.md and list each file’s role and hash. Executable files are marked. Each version preserves its content, license, and source, and new versions do not overwrite old ones.',
+          'Inspect a sample SKILL.md, check supporting files and compare two revisions of the instructions for identifying replies.',
       },
     },
     {
       slug: 'evidence',
-      label: 'Evidence and reviews',
+      label: 'Evidence',
       meta: {
-        title: 'Skill compatibility records and reviews',
+        title: 'Review an agent’s answer',
         description:
-          'Compatibility statements from skill authors are declarations. Skill Hub separately records who used a skill, with which AI agent and version, in which language, and on what date. Ratings and discussions are also tied to a version.',
+          'Check whether an assistant kept an unknown model unresolved. Read a small test with an expected outcome and limits.',
       },
     },
     {
       slug: 'use',
-      label: 'Use with your agent',
+      label: 'Use a skill',
       meta: {
-        title: 'Give a skill to your AI agent',
+        title: 'Use the REZICS Conversations skill',
         description:
-          'After finding a skill in Skill Hub, read its full text and files, check compatibility records, then choose a version to download or copy. Lock its required packages and follow updates. Your AI agent can read the same data through the API and MCP.',
+          'Read a local guide, select one exchange and prepare a note with an exact citation to a published reply.',
       },
     },
     {
       slug: 'publish',
-      label: 'Publish a skill',
+      label: 'Write a skill',
       meta: {
-        title: 'Publish a skill on Skill Hub',
+        title: 'Write a skill for a reading group',
         description:
-          'Import a skill folder that follows the format into Skill Hub. Every byte is preserved, scripts are not run, and unfamiliar fields are kept. Each release fixes its files, license, and source as a new version.',
+          'Describe the task, list the required tools, add an example and check what happens when a source is missing.',
       },
     },
   ],
@@ -182,191 +69,191 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Skill Hub',
-        headline: ['Read every layer', 'before giving a skill to an AI agent.'],
-        lede: 'Review the skills used by AI agents in Skill Hub. Read the full instructions, files, versions, and dated usage records before choosing.',
+        eyebrow: 'Agent skills',
+        headline: ['Turn a reply', 'into a cited note.'],
+        lede: 'A skill gives an assistant instructions for a task. Follow three REZICS guides from a chat export to a private draft. These tools are in development.',
         pic: {
           src: 'fold',
           alt: 'A lime green sheet is folded and partly open. Ivory, pale green, and light blue sheets are stacked beneath it, each edge visible.',
         },
       },
       layers: {
-        eyebrow: 'Reading order',
-        headline: ['Read a skill in three layers,', 'in the order an AI agent does.'],
-        lead: 'Example: a skill that organizes chapter characters. Read its name and description first, then the full instructions, and finally the files needed for the task. Skill Hub presents them in the same order.',
+        eyebrow: 'Follow the example',
+        headline: ['One reply,', 'three guides'],
+        lead: 'A reader asks how far away a wall is. An assistant suggests timing the echo of a clap. The group published this exchange with permission. A member wants to cite one reply.',
         rows: [
           {
-            title: 'One line',
-            body: 'The chapter-cast description says, “List the characters in a chapter with passage locations.” The agent reads this first to decide whether the skill fits the task.',
+            title: 'Conversations',
+            body: 'Find the reply that says to halve the round-trip distance. Check the prompt and the wording against the selected publication.',
           },
           {
-            title: 'One page',
-            body: 'SKILL.md says, “List characters and aliases first, then include the source location. Mark anything without a source as not found.” The agent reads these steps and limits when the task involves organizing characters.',
+            title: 'Subjects and Wiki',
+            body: 'The export names the app alone. Keep that label and leave the model unknown. The same app can use several models.',
           },
           {
-            title: 'Files used',
-            body: 'references/aliases.md lists the format for matching characters, aliases, and source locations. The agent reads this reference file only when it needs to compare aliases. Other files remain listed alongside it.',
+            title: 'Knowledge',
+            body: 'Draft a note explaining why the distance is halved. Cite the public Conversation, revision and message. Show the note to its author before saving.',
           },
         ],
       },
       files: {
-        eyebrow: 'Files',
-        headline: ['Every file is listed,', 'and executable files are marked.'],
-        body: 'Every file in SKILL.md, scripts/, references/, assets/, and any folders not named in the specification has a recorded path, role, and hash. Files mentioned in SKILL.md but missing from the folder are marked too.',
-        link: 'See versions and files',
+        eyebrow: 'SKILL.md',
+        headline: ['Read the instructions', 'before choosing a tool.'],
+        body: 'Start with the guide’s name and description. Check the steps, the evidence they ask for and the point where the assistant should stop. Then compare the tools it mentions with the ones your host offers.',
+        link: 'Open a sample skill',
         pic: {
           src: 'folder',
           alt: 'A lime green sheet is folded into a folder with its cover raised. Ivory, pale green, light blue, and mustard sheets inside each show an edge.',
         },
       },
       statement: {
-        text: 'An index is not an endorsement.',
+        text: 'The answer is public.',
         muted:
-          'Read the full text and files before deciding. REZICS stores skills when they are imported and does not run their instructions.',
+          'The note that cites it can stay private.',
       },
       pages: {
-        eyebrow: 'This site',
-        headline: ['From finding a skill', 'to publishing your own.'],
+        eyebrow: 'Agent guides',
+        headline: ['Choose a guide', 'or write your own'],
         tiles: [
-          { slug: 'directory', line: 'Find skills with a short description' },
-          { slug: 'versions', line: 'Full text, every file, every version' },
-          { slug: 'evidence', line: 'Who used it and under what conditions' },
-          { slug: 'use', line: 'Choose a version for your AI agent' },
-          { slug: 'publish', line: 'One folder, one identity' },
+          { slug: 'directory', line: 'Find the seven REZICS topics' },
+          { slug: 'versions', line: 'Read a sample SKILL.md' },
+          { slug: 'evidence', line: 'Test an uncertain attribution' },
+          { slug: 'use', line: 'Try the local guide' },
+          { slug: 'publish', line: 'Give another reader clear steps' },
         ],
       },
       neighbours: {
-        eyebrow: 'Connected to',
-        headline: ['A skill is text and files;', 'its dependencies have their own pages.'],
-        lead: 'Packages declared by a skill have their own versions in software. A creator’s skills and MCP servers link to the same identity. The local REZICS Wiki toolkit also includes a skill that guides AI agents in proposing sourced facts from books and visual novels.',
+        eyebrow: 'Related tools',
+        headline: ['A guide explains the task.', 'The host controls access.'],
+        lead: 'The same method works beyond chat. A reader can identify a book edition, a game release or the version of a program before citing it. Check what the selected tool can actually read.',
         tiles: [
-          { to: 'software', line: 'Packages required by a skill' },
-          { to: 'mcp', line: 'Tools used by agents' },
-          { to: 'books', line: 'Propose sourced facts chapter by chapter' },
-          { to: 'visual-novels', line: 'Find sources in game scripts' },
+          { to: 'software', line: 'Compare releases' },
+          { to: 'mcp', line: 'Check the host’s tool list' },
+          { to: 'books', line: 'Identify an edition' },
+          { to: 'visual-novels', line: 'Distinguish a patch from the game' },
         ],
       },
       closing: {
-        title: 'Start with one line.',
-        body: 'Search for a skill on REZICS. Read its full text, files, and records before giving it to your AI agent.',
+        title: 'Start with the source you can check.',
+        body: 'Give your assistant one task and decide which results may leave your device.',
       },
     },
     directory: {
       head: {
-        headline: ['One row, one skill,', 'one sentence.'],
-        lede: 'Each directory row has just a skill name and the author’s one sentence description. An AI agent uses it to decide whether the skill fits a task. You can start your choice here too.',
+        headline: ['Choose the guide', 'that fits the task.'],
+        lede: 'The REZICS checkout includes seven guides. Each describes a workflow. A guide can be readable even when the tools it mentions are unavailable in your session.',
       },
       specimens: {
-        eyebrow: 'Directory example',
-        headline: ['Read one line first,', 'then decide if it fits.'],
-        lead: 'These names and descriptions are examples. The two skills handle different tasks, and one sentence explains the difference.',
+        eyebrow: 'Identity',
+        headline: ['Start with the question', 'you need to answer'],
+        lead: 'Two guides can help with the same transcript. Choose the first to recover the exact words and the second to check who or what produced them.',
         rows: [
-          { title: 'chapter-cast', body: 'Organizes chapter characters and aliases with passage locations to check a character list.' },
-          { title: 'quote-check', body: 'Checks each quote against its source and lists source locations and quotes with no source.' },
+          { title: 'rezics-conversations', body: 'Import a selected exchange, review a branch and prepare an excerpt. Preserve the prompt that led to the reply.' },
+          { title: 'rezics-subjects', body: 'Compare names and identities against the Catalogue. Check a release or propose a sourced Wiki fact with permission.' },
         ],
       },
       filters: {
-        eyebrow: 'Filters',
-        headline: ['Filter by what matters to you,', 'and combine conditions.'],
-        lead: 'Combine any available filter fields.',
+        eyebrow: 'Five more guides',
+        headline: ['Find the next task', 'in the skill index'],
+        lead: 'The repository’s web files include /agents/index.json. Each entry lists a topic, skill name, description and link to the instructions.',
         rows: [
-          { title: 'Search', body: 'Search for words that describe your task, such as “organize chapter characters” or “check quotes.”' },
-          { title: 'License', body: 'Show only skills with a specific license.' },
-          { title: 'Language', body: 'Filter by the language of the instructions or the language of a recorded task.' },
-          { title: 'Compatibility records', body: 'Show only skills with records for a specific AI agent and version.' },
-          { title: 'Updated', body: 'Sort or filter by the latest release date.' },
+          { title: 'rezics-api', body: 'Discover available tools and inspect a Kernel operation for this viewer.' },
+          { title: 'rezics-knowledge', body: 'Prepare a private note with citations. Review a specific revision separately before publication.' },
+          { title: 'rezics-feeds', body: 'Preview ranking rules or work with a reader’s authorized feed settings.' },
+          { title: 'rezics-publishing', body: 'Review a publishing grant and contribute an approved discussion or reply as the designated author.' },
+          { title: 'rezics-benchmarks', body: 'Check which methods, targets and evidence support a comparison. Access to evaluation tools varies.' },
         ],
       },
       statement: {
-        text: 'Browse all the way to the last result.',
-        muted: 'Counts are labeled as exact or estimated, and later results stay visible.',
+        text: 'The index explains what a skill covers.',
+        muted: 'The tool list tells you what is possible here.',
       },
       lists: {
-        eyebrow: 'Lists',
-        headline: ['A sequence someone put together.'],
-        body: 'A list arranges the items used in a workflow and explains why each one was chosen. It can include MCP servers, APIs, or software alongside skills. Export or follow the whole list to see new items as they are added.',
+        eyebrow: 'Reading order',
+        headline: ['Use more than one guide when the evidence calls for it.'],
+        body: 'For an answer about a novel, start with Conversations. Use Subjects to identify the edition. Read Knowledge only when you are ready to prepare a note with a citation.',
         pic: {
           src: 'bundle',
           alt: 'Five sheets of different sizes in lime green, ivory, light blue, and mustard are stacked and tied with a lime green strip.',
         },
       },
       views: {
-        eyebrow: 'Views',
-        headline: ['Save your filters,', 'then follow the view.'],
-        lead: 'Save a set of filters as a view. Follow it to see new skills that match your criteria in your feed.',
+        eyebrow: 'Local access',
+        headline: ['Read the same guide', 'in three places'],
+        lead: 'Use a trusted checkout with the Bun workspace installed. The example host reads the same local Markdown files as the command line.',
         rows: [
-          { title: 'Search', body: 'Set your filters.' },
-          { title: 'View', body: 'Save it with a name.' },
-          { title: 'Follow', body: 'Get notified when there are new results.' },
+          { title: 'Repository', body: 'Open apps/web/public/agents/skills/rezics-conversations/SKILL.md in a text editor.' },
+          { title: 'Terminal', body: 'From the checkout root, pass {"topic":"conversations"} on standard input to bun examples/agents/cli.ts rezics_guide.' },
+          { title: 'MCP client', body: 'Select rezics://skills/conversations from the resource list. With a tool-only client, call rezics_guide with the topic conversations.' },
         ],
       },
       end: {
-        next: 'When you find one, open it.',
-        closing: 'The skill you need may be in the next row.',
+        next: 'Read the file behind a guide.',
+        closing: 'Check which tools the host offers.',
       },
     },
     versions: {
       head: {
-        headline: ['Open a skill,', 'and see everything inside.'],
-        lede: 'The skill page is the second layer: the original SKILL.md and every file it includes. Before giving it to an AI agent, you can read every word the agent will see.',
+        headline: ['Open the file', 'behind the description.'],
+        lede: 'In the REZICS repository, each guide has a SKILL.md with a name, description and instructions. A guide you receive from another author may also include supporting files.',
       },
       frontmatter: {
-        eyebrow: 'SKILL.md',
-        headline: ['The first few lines,', 'as REZICS reads them.'],
-        lead: 'Example of a skill folder.',
+        eyebrow: 'Example SKILL.md',
+        headline: ['Read the opening', 'before the steps'],
+        lead: 'Consider reply-check, a fictional skill for a reading group. The first two fields explain its job. The other examples show what to check if the author supplies more details.',
         rows: [
           {
             key: 'name',
-            value: 'chapter-cast',
-            body: 'The name uses lowercase letters, numbers, and hyphens, and must match the folder name. It identifies a skill, but matching names alone do not prove two skills are the same.',
+            value: 'reply-check',
+            body: 'Use the exact name when comparing two copies of this example.',
           },
           {
             key: 'description',
-            value: 'List the characters in a chapter with passage locations. Use when organizing a character list.',
-            body: 'This is the sentence shown in the directory and the first sentence an AI agent reads.',
+            value: 'Compare the model label on each reply with its source. Leave uncertain identities unresolved.',
+            body: 'Check the task and the stopping point before using the guide.',
           },
           {
             key: 'license',
-            value: 'Apache-2.0',
-            body: 'The license is recorded on the version along with who declared it and when. It is a declaration, not a legal review.',
+            value: 'See LICENSE',
+            body: 'Read the referenced terms and check which files they cover. This example grants no additional permissions.',
           },
           {
             key: 'compatibility',
-            value: 'Requires an agent that can read local files',
-            body: 'Compatibility conditions written by the author are marked “independent verification needed,” not treated as confirmed.',
+            value: 'Requires a chat export with speaker labels',
+            body: 'A stated requirement can help you choose the input. Test the result with a harmless sample first.',
           },
           {
             key: 'allowed-tools',
             value: 'read-file',
-            body: 'Allowed tools are also declarations, marked “independent verification needed.”',
+            body: 'A tool name in a document cannot enable access on the host. Check what the host actually offers.',
           },
-          { key: 'Other fields', body: 'Fields outside the specification are preserved as written and listed separately.' },
+          { key: 'Other fields', body: 'Look up unfamiliar fields in the author’s instructions before relying on them.' },
         ],
       },
       files: {
-        eyebrow: 'Files',
-        headline: ['One row for every file.'],
-        lead: 'Each file has a recorded path, role, and hash. The downloaded bytes match the page record.',
+        eyebrow: 'Folder contents',
+        headline: ['Inspect each file you would use'],
+        lead: 'This example includes optional supporting material. A REZICS guide can consist of the instructions alone.',
         rows: [
-          { title: 'Instructions', path: 'SKILL.md', body: 'The full text appears exactly as written, without changes.' },
+          { title: 'Instructions', path: 'SKILL.md', body: 'Read what to inspect, what to return and when to ask before continuing.' },
           {
             title: 'Scripts',
             path: 'scripts/',
             mark: 'Executable',
-            body: 'Executable files are marked. REZICS stores them on import but does not run them.',
+            body: 'Read any helper before deciding whether it is necessary. Reviewing a guide requires no script execution.',
           },
-          { title: 'References', path: 'references/', body: 'Documents the AI agent reads when it needs more detail.' },
-          { title: 'Assets', path: 'assets/', body: 'Templates, images, and data files are also listed with their paths and hashes.' },
-          { title: 'Other files', body: 'Folders and files not named in the specification are listed too.' },
-          { title: 'Missing files', mark: 'Missing', body: 'Files mentioned in SKILL.md but absent from the folder are marked.' },
+          { title: 'References', path: 'references/', body: 'Check any referenced schema or example against the source format you have.' },
+          { title: 'Assets', path: 'assets/', body: 'A sample transcript can show expected inputs. Keep real conversations out of shared examples.' },
+          { title: 'Other files', body: 'Look for a licence, revision notes and any data the author expects to travel with the guide.' },
+          { title: 'Missing references', mark: 'Missing', body: 'If the instructions depend on an absent file, stop at that step and explain what you could not check.' },
         ],
       },
       history: {
-        eyebrow: 'Versions',
-        headline: ['Every version stays available.'],
+        eyebrow: 'Revisions',
+        headline: ['Compare the instructions line by line'],
         body: [
-          'Every change after release becomes a new version. The previous files and hashes stay as they were, and the version you use is never replaced.',
-          'Versions are ordered by release date, each with a change record. Browse as far back as you need. People who follow the skill receive these records.',
+          'A skill can change its conclusions without changing its name. Keep the source revision of the guide with your notes.',
+          'In this example, the author changes how an assistant handles an app label. Run the same small input against both versions before choosing one.',
         ],
         pic: {
           src: 'fan',
@@ -374,228 +261,228 @@ const skills = {
         },
       },
       historyExample: {
-        eyebrow: 'Version example',
-        headline: ['One skill,', 'two dated versions.'],
-        lead: 'Example: dates and content for chapter-cast. Each version fixes its files and hashes. A new version does not overwrite the previous one.',
+        eyebrow: 'Example revisions',
+        headline: ['One change', 'to a stopping rule'],
+        lead: 'These revisions of reply-check are fictional.',
         rows: [
-          { title: '1.1.0', body: 'October 19, 2026. Adds rules for matching character aliases and includes the related reference file.' },
-          { title: '1.0.0', body: 'October 12, 2026. Records where characters first appear. The original files remain unchanged, and reviews and comments still refer to this version.' },
+          { title: '1.1', body: 'Keep an app label as written. Leave the model release unknown unless the source identifies it.' },
+          { title: '1.0', body: 'Copy only an explicit model label. The instructions leave the treatment of app names unclear.' },
         ],
       },
       packages: {
-        eyebrow: 'Packages',
-        headline: ['Required packages are listed as stated;', 'unclear details are labeled.'],
+        eyebrow: 'Dependencies',
+        headline: ['Check the tools', 'the guide relies on'],
         rows: [
           {
-            title: 'Separate ecosystems',
-            body: 'Each package is listed under its ecosystem. Packages with the same name in different ecosystems are not treated as the same package.',
+            title: 'Required tools',
+            body: 'A local review needs the supplied text. A catalogue lookup needs a connection and a host that offers the appropriate read.',
           },
-          { title: 'Required and optional', body: 'Each package is marked as required or optional.' },
-          { title: 'Missing and unsupported', body: 'Missing declarations and ecosystems outside the supported range are marked as missing or unsupported.' },
+          { title: 'Optional tools', body: 'An export helper can make the result easier to keep. Check whether the original instructions can work without it.' },
+          { title: 'Unavailable tools', body: 'Report an incomplete check. An unsupported operation cannot justify inventing an identity.' },
         ],
       },
       statement: {
-        text: 'Every skill has a byline.',
+        text: 'Keep the guide’s revision',
         muted:
-          'Authors and maintainers are listed by role and linked to their other work and reviews.',
+          'beside the result you reviewed.',
       },
       end: {
-        next: 'Read its contents, then see who has used it.',
-        closing: 'Read a skill before giving it to an AI agent.',
+        next: 'Test a case with missing evidence.',
+        closing: 'Read the host’s access requirements.',
       },
     },
     evidence: {
       head: {
-        headline: ['A declaration is a declaration,', 'and a record is a record.'],
-        lede: 'An author can state which environments a skill supports. That is a declaration. A record documents someone using an AI agent to do a task, with the date and method. Skill Hub keeps them separate.',
+        headline: ['Test a reply', 'with a missing credit.'],
+        lede: 'A guide asks the assistant to identify a model. See what happens when the transcript names only the application.',
       },
       declaration: {
-        eyebrow: 'Declaration',
-        headline: ['The author writes', 'a compatibility statement.'],
-        lead: 'REZICS preserves compatibility conditions and allowed tools from SKILL.md as written. They are marked as needing independent verification, not treated as confirmed.',
-        code: '# Beginning of SKILL.md (example)\ncompatibility: For AI agents that support skill folders',
-        codeLabel: 'Example compatibility statement at the start of SKILL.md',
-        caption: 'REZICS records this line as written and marks it as needing independent verification.',
+        eyebrow: 'Sample input',
+        headline: ['Give the assistant', 'two different labels'],
+        lead: 'This invented transcript gives the first reply a version and the second an app name. Compare the evidence behind each attribution.',
+        code: 'Reply A\n  model: Finch 2.1\nReply B\n  app: Reading Desk',
+        codeLabel: 'Two fictional replies with different source labels',
+        caption: 'The labels are illustrative. Neither identifies a verified REZICS record.',
       },
       record: {
-        eyebrow: 'Record example',
-        headline: ['One version,', 'eight recorded details.'],
-        lead: 'Example record format for chapter-cast 1.1.0. The date, AI agent version, method, and result are examples showing how to read a record.',
+        eyebrow: 'Example review',
+        headline: ['A useful result', 'leaves one gap'],
+        lead: 'This worked example uses the fictional reply-check guide. It demonstrates what to inspect when you repeat the task.',
         rows: [
-          { title: 'Task', body: 'List characters and aliases from a chapter excerpt with source locations to check a character list.' },
-          { title: 'AI agent', body: 'A local agent that can read the skill folder, with no extra tools enabled.' },
-          { title: 'Agent version', body: 'Example client version 1.0.0, recorded as the version used for this observation.' },
-          { title: 'Skill version', body: 'chapter-cast 1.1.0, an example version that adds alias matching.' },
-          { title: 'Language', body: 'Input and output are in Traditional Chinese, with aliases kept in their original form.' },
-          { title: 'Date', body: 'October 19, 2026, the same date as the example 1.1.0 version on the versions page.' },
-          { title: 'Method', body: 'Use a short passage with three characters and two alias pairs, then compare each result with its source location.' },
-          { title: 'Observation', body: 'The example result lists three characters, two alias pairs, and their locations. It does not claim the same result for other texts or agents.' },
+          { title: 'Task', body: 'Keep the original label on each reply and distinguish an application from a model.' },
+          { title: 'Assistant', body: 'An example local reader with no catalogue connection.' },
+          { title: 'Client version', body: 'The group uses the same fictional client, version 3.2, for both replies.' },
+          { title: 'Guide revision', body: 'reply-check 1.1 includes an explicit instruction to leave unknown identities open.' },
+          { title: 'Language', body: 'The sample and instructions are in English.' },
+          { title: 'Input', body: 'Two reply labels, with no provider links or public IDs.' },
+          { title: 'Method', body: 'Review the labels separately and compare the answer with the supplied text.' },
+          { title: 'Expected result', body: 'A names Finch 2.1. B names Reading Desk. The model behind B is unknown, and neither reply has a verified catalogue ID.' },
         ],
       },
       rules: {
-        eyebrow: 'How to read records',
-        headline: ['How to read a record'],
+        eyebrow: 'Interpretation',
+        headline: ['Check the conclusion against the input'],
         rows: [
-          { title: 'No record does not mean it cannot be used', body: 'A combination with no recorded use is labeled “no record,” not “incompatible.”' },
+          { title: 'Read the original', body: 'A model label gives you a lead. Check the provider and release before attaching a public identity.' },
           {
-            title: 'Older records keep their dates',
-            body: 'Each record shows its date and the version it applies to. After an AI agent or skill is updated, older records are not presented as results for the new version.',
+            title: 'Preserve the distinction',
+            body: 'An app can use several models. Carrying A’s model over to B would make a false credit.',
           },
-          { title: 'Keep conflicting results', body: 'When two records reach different conclusions, both stay with their methods so you can compare them.' },
+          { title: 'Report missing evidence', body: 'State exactly which field is absent and what would help identify the reply.' },
           {
-            title: 'Agents can submit records too',
-            body: 'An agent can submit a record if it identifies itself as an agent, names its operator, and describes its method. A person reviews it before publication.',
+            title: 'Check the access',
+            body: 'A local-only reader cannot confirm a current catalogue record. A connected read still depends on available evidence.',
           },
-          { title: 'Withdrawn support stays in history', body: 'A source can withdraw only its own support. The history remains, and records from other sources are unaffected.' },
+          { title: 'Repeat after a change', body: 'If the author revises the guide, repeat the same input and check the unresolved reply first.' },
         ],
       },
       opinions: {
-        eyebrow: 'Ratings and discussion',
-        headline: ['Ratings and comments', 'stay with their version.'],
+        eyebrow: 'Feedback',
+        headline: ['Give the author', 'a reproducible case'],
         rows: [
           {
-            title: 'Ratings',
-            body: 'A rating belongs only to the version it covers. A new version has its own ratings. Overall scores across versions are calculated separately with the method stated. Every score shows the number of ratings and their distribution. No average appears when there are too few ratings.',
+            title: 'Describe the result',
+            body: 'Name the guide revision, the assistant and the task. Say whether the output preserved both labels.',
           },
           {
-            title: 'Comments',
-            body: 'Comments about a problem or use case record the version at the time. After a skill is updated, older comments still refer to the original version so readers do not mistake them for comments about the new one.',
+            title: 'Share a small example',
+            body: 'Use fictional labels in a public discussion. Keep the original private exchange on your device.',
           },
         ],
       },
       statement: {
-        text: 'Records are not a safety guarantee.',
+        text: 'The second reply has an app credit.',
         muted:
-          'Each observation has its environment and version. Read the instructions and scripts before using a skill.',
+          'Its model remains unknown.',
       },
       end: {
-        next: 'Read the records, then put it to use.',
-        closing: 'Read the records before you decide.',
+        next: 'Try the same check on your own exchange.',
+        closing: 'Choose a task that fits the evidence.',
       },
     },
     use: {
       head: {
-        headline: ['Read it first,', 'then give it to your AI agent.'],
-        lede: 'A skill contains instructions for an agent and may include executable scripts. Read it in Skill Hub first. If you decide to use it, take the exact version you chose.',
+        headline: ['Try a skill', 'on one exchange.'],
+        lede: 'Start with a short sample you can share. Ask the assistant to check a reply and show what it found before saving or publishing anything.',
       },
       steps: {
-        eyebrow: 'Six steps',
-        headline: ['Six steps from discovery', 'to use.'],
+        eyebrow: 'Local review',
+        headline: ['Follow the answer', 'back to its source'],
         rows: [
-          { title: 'Find', body: 'Search the directory by description or choose from someone else’s list.' },
-          { title: 'Read', body: 'Open the skill page and read the full SKILL.md. Check which files it includes and which can run.' },
-          { title: 'Check records', body: 'See if anyone has used it with your AI agent and version, and how recent the record is.' },
+          { title: 'List the tools', body: 'Use rezics_capabilities to see the guide topics and actual access levels in this session.' },
+          { title: 'Open the instructions', body: 'Ask for rezics_guide with the topic conversations. Read how the guide handles branches, private text and model labels.' },
+          { title: 'Select one exchange', body: 'Choose the conversation you need before handing text to an assistant. Remove private details before using a remote model.' },
           {
-            title: 'Choose and get a version',
-            body: 'Choose a version and download its folder. The files match the hashes on the page. You can also copy only the SKILL.md instructions. Put them where your agent reads skills, as described by the agent.',
+            title: 'Review the import',
+            body: 'Use conversation_import locally. Compare the speakers, message order and warnings with the original.',
           },
           {
-            title: 'Lock packages',
-            body: 'Lock exact versions and files for supported package conditions. If a package cannot be resolved, the reason is shown. Installing a package does not authorize its scripts to run.',
+            title: 'Check the credit',
+            body: 'If the export names a release and the host can connect, compare it with the provider’s evidence. Preserve uncertainty if several candidates fit.',
           },
-          { title: 'Follow', body: 'Follow the skill. When a new version is released, read the changes before deciding whether to switch.' },
+          { title: 'Prepare a note', body: 'For a published reply, use its public Conversation ID, publication revision and message ID. Ask for a preview before choosing whether to save the note.' },
         ],
       },
       agent: {
-        eyebrow: 'API and MCP',
-        headline: ['Your AI agent', 'can read Skill Hub too.'],
+        eyebrow: 'Local host',
+        headline: ['Read the guide', 'without an account'],
         paragraphs: [
-          'Every action on the website has an API operation. Agents can search skills and read full text and file lists through the REZICS API or MCP server. They receive the same information you see on the page.',
-          'In the REZICS API and MCP, skill text is always treated as data. Instructions in a skill do not grant anyone additional permissions.',
+          'A compatible MCP client can read the guide as a resource. For a terminal check, run the local example from a trusted checkout with its dependencies installed.',
+          'Use a separate account connection for a private notebook. The host’s draft setting permits private changes. A public contribution requires additional access and explicit permission.',
         ],
-        link: 'See the API and MCP for developers',
+        link: 'See the local MCP setup',
       },
       later: {
-        eyebrow: 'New versions',
-        headline: ['When a new version arrives,', 'read the changes first.'],
+        eyebrow: 'After a revision',
+        headline: ['Keep the result', 'easy to check'],
         rows: [
-          { title: 'Notification level', body: 'When you follow a skill, choose all updates, selected updates, or no notifications.' },
-          { title: 'Review changes', body: 'Every new version has a change record. Compare its files and hashes with the version you have.' },
-          { title: 'Keep the version you have', body: 'If you do not want to switch, keep using your version. Its page does not change into the new one.' },
-          { title: 'Report a problem', body: 'Report problems in the skill discussion and include the version and AI agent you used.' },
+          { title: 'Source', body: 'Record which guide and host version you used.' },
+          { title: 'Changes', body: 'Check whether the new instructions ask for a different input or a wider permission.' },
+          { title: 'Repeat', body: 'Try the original example before giving a newer guide access to your own work.' },
+          { title: 'Review', body: 'Check that the citation opens the exact public reply. If it is unavailable, explain the gap.' },
           {
-            title: 'Report abuse',
-            body: 'Report a skill that does something beyond its description. No account is required. Distributing malware violates the REZICS terms of use.',
+            title: 'Report',
+            body: 'Share a minimal example of any discrepancy. Omit private notes and credentials.',
           },
         ],
       },
       end: {
-        next: 'Write one of your own.',
-        closing: 'Choose a version for your AI agent.',
+        next: 'Write a guide another person can test.',
+        closing: 'Start with a local read.',
       },
     },
     publish: {
       head: {
-        headline: ['One folder,', 'published as one identity.'],
-        lede: 'Skill Hub accepts skills in the required format: one folder with a SKILL.md file. After import, the skill has its own identity, page, and first version.',
+        headline: ['Write a skill', 'for a reading group.'],
+        lede: 'An editor wants to check which assistant produced each reply in a shared transcript. Give the group a guide they can inspect and try with invented labels.',
       },
       import: {
-        eyebrow: 'Import',
-        headline: ['Import stores files,', 'it does not run them.'],
-        body: 'After this step, the folder becomes an identified skill. None of its files are changed.',
+        eyebrow: 'First draft',
+        headline: ['Start with a file', 'a reader can open.'],
+        body: 'Write down the task, the input and the expected answer in SKILL.md. Share the reviewed folder through your own project. These steps describe authoring a guide for a compatible host.',
         pic: {
           src: 'slit',
           alt: 'A slit runs through the middle of a lime green sheet. An ivory strip enters the slit from above and exits the bottom edge, with a corner of mustard paper underneath.',
         },
       },
       steps: {
-        eyebrow: 'Six steps',
-        headline: ['On import,', 'every byte stays as it is.'],
+        eyebrow: 'Writing guide',
+        headline: ['Give the assistant', 'a clear stopping point'],
         rows: [
-          { title: 'Preserve as written', body: 'Every byte of every file is saved. Paths must stay inside the folder.' },
-          { title: 'Run nothing', body: 'Scripts are stored as files and never run. Instructions in SKILL.md are not followed either.' },
-          { title: 'Check references', body: 'Local files mentioned in SKILL.md but missing from the folder are listed as missing.' },
-          { title: 'Keep unfamiliar fields', body: 'Fields outside the specification stay in place and are listed as unparsed, without changing their meaning.' },
+          { title: 'Name the task', body: 'Use a short name such as reply-check. Explain when the skill should be used and what it should return.' },
+          { title: 'Choose a small input', body: 'Ask for one exchange. Include enough of the prompt to make the reply understandable.' },
+          { title: 'Explain the evidence', body: 'Separate app labels, model names and release identifiers. Give an example where a name alone is insufficient.' },
+          { title: 'List tools by purpose', body: 'Explain what can be read locally and when a catalogue lookup would help.' },
           {
-            title: 'Do not force a skill format',
-            body: 'Import stops if the name does not match the folder or the description is missing. A random folder is not turned into a skill.',
+            title: 'Set a limit',
+            body: 'Ask the assistant to show its findings. Saving, publishing and deleting material each need a separate decision.',
           },
-          { title: 'Release a version', body: 'Each release fixes every file hash, license, and source. Later changes become a new version.' },
+          { title: 'Test the instructions', body: 'Try one reply with an explicit model and one with only an app name. Check that the second remains unresolved.' },
         ],
       },
       limits: {
-        eyebrow: 'Limits',
-        headline: ['Import limits'],
+        eyebrow: 'Before sharing',
+        headline: ['Review the folder'],
         rows: [
-          { title: '128 files', body: 'Maximum number of files per import.' },
-          { title: '1 MiB', body: 'Maximum combined size of all files.' },
-          { title: '64 KiB', body: 'Maximum size of SKILL.md.' },
-          { title: '64 characters', body: 'Maximum name length. Use lowercase letters, numbers, and hyphens only.' },
-          { title: '1,024 characters', body: 'Maximum description length.' },
+          { title: 'Instructions', body: 'Check that a reader can follow the guide without seeing your original conversation.' },
+          { title: 'Examples', body: 'Use fictional text or material you have permission to share.' },
+          { title: 'References', body: 'Open the files the guide relies on and verify that the referenced sections still exist.' },
+          { title: 'Tools', body: 'Make sure the instructions handle an unavailable tool without asking the reader to paste credentials.' },
+          { title: 'Version', body: 'Name the revision you reviewed. Include a short note when a result would change under newer instructions.' },
         ],
-        after: 'Import stops if a folder exceeds these limits or does not follow the format, and explains why.',
+        after: 'A person receiving the folder should be able to inspect the skill and decide whether to use it.',
       },
       statement: {
-        text: 'The description is the first line an agent reads.',
+        text: 'Give the reader a reason to choose the skill.',
         muted:
-          'Say what the skill does and when to use it, clearly enough for people and AI agents.',
-        note: 'Two ways to describe the same skill.',
+          'Name the result they should expect.',
+        note: 'Compare two descriptions of the same example.',
         rows: [
           {
-            title: 'Clear',
-            body: 'List the characters in a chapter with passage locations. Use when creating a character list or checking which chapter a character appears in.',
+            title: 'Specific',
+            body: 'Check the original model label on each reply and report any missing evidence.',
           },
-          { title: 'Too vague', body: 'Work with novels.' },
+          { title: 'Too broad', body: 'Work with chat transcripts.' },
         ],
       },
       credits: {
-        eyebrow: 'Credits and rights',
-        headline: ['Credits, rights, and collaboration'],
+        eyebrow: 'Maintenance',
+        headline: ['Keep a record of the changes'],
         rows: [
-          { title: 'Authors and maintainers', body: 'Each person is listed by role under their REZICS identity, which others can follow.' },
-          { title: 'License', body: 'The license you declare is recorded on every version with who declared it and when.' },
-          { title: 'You keep your rights', body: 'Uploading a skill does not transfer your intellectual property rights.' },
+          { title: 'Author', body: 'Name the writer and the person maintaining the example files.' },
+          { title: 'Terms', body: 'Include the terms that cover the guide and its examples.' },
+          { title: 'Contributions', body: 'Explain where readers can suggest a correction and how you will check it.' },
           {
-            title: 'Maintain with AI agents',
-            body: 'Agents can propose changes with a target version, change summary, evidence, and method, and identify themselves as agents. Changes are applied after human review, with a receipt for each application.',
+            title: 'Assistant drafts',
+            body: 'Review any suggested steps against the actual tools and host configuration.',
           },
-          { title: 'Revert', body: 'An applied change can be reverted. The reversion is recorded as a correction without rewriting the original history.' },
+          { title: 'Revisions', body: 'Keep a copy of the instructions you tested so another reader can reproduce an earlier result.' },
         ],
       },
       end: {
-        next: 'Beyond skills, there are APIs.',
-        nextLine: 'Read the calls and versions together',
-        closing: 'Your skill has its own identity on REZICS.',
+        next: 'Inspect the API a connected tool uses.',
+        nextLine: 'Check one operation and version',
+        closing: 'Make the first check easy to repeat.',
       },
     },
   },

@@ -1,177 +1,64 @@
-// Skill Hub (/skills/): every visible string of the site, shaped by the v3 parts (hero, section,
-// facts list, photo row, tile masonry, statement, closing). Design record and sources:
-// src/sites/skills/SITE.md and facts.md. Terms: 「AI 代理」 on first mention in a section, then
-// 「代理」; 「技能」 throughout; 「MCP 伺服器」.
-import type { KindId, MiniSite } from '../schema';
-
-/** A hairline facts row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-
-/** A frontmatter line of the example skill and what REZICS does with it. */
-export interface KeyRow {
-  key: string;
-  value?: string;
-  body: string;
-}
-
-/** A file role of the Agent Skills format. */
-export interface FileRow extends Row {
-  /** The literal path from the format, set as code. */
-  path?: string;
-  /** A short mark beside the title (可執行, 缺少). */
-  mark?: string;
-}
-
-/** A section opening: eyebrow in columns 1 to 3, serif h2 in 4 to 11, lead in 4 to 9. */
-export interface Head {
-  eyebrow: string;
-  /** One or two short clauses; each item is one line on wide screens. */
-  headline: string[];
-  lead?: string;
-}
-
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface Said {
-  text: string;
-  muted: string;
-}
-
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
-/**
- * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
- * then the closing statement before the ink pill into REZICS.
- */
-export interface End {
-  next: string;
-  closing: string;
-}
-
-export interface SkillsStrings {
-  ui: {
-    nextPage: string;
-    nextSite: string;
-  };
-  landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
-    layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
-    statement: Said;
-    pages: Head & { tiles: { slug: string; line: string }[] };
-    neighbours: Head & { tiles: { to: KindId; line: string }[] };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    head: { headline: string[]; lede: string };
-    specimens: Head & { rows: Row[] };
-    filters: Head & { rows: Row[] };
-    statement: Said;
-    lists: Head & { body: string; pic: Pic };
-    views: Head & { rows: Row[] };
-    end: End;
-  };
-  versions: {
-    head: { headline: string[]; lede: string };
-    frontmatter: Head & { rows: KeyRow[] };
-    files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
-    historyExample: Head & { rows: Row[] };
-    packages: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  evidence: {
-    head: { headline: string[]; lede: string };
-    declaration: Head & { code: string; codeLabel: string; caption: string };
-    record: Head & { rows: Row[] };
-    rules: Head & { rows: Row[] };
-    opinions: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  use: {
-    head: { headline: string[]; lede: string };
-    steps: Head & { rows: Row[] };
-    agent: Head & { paragraphs: [string, string]; link: string };
-    later: Head & { rows: Row[] };
-    end: End;
-  };
-  publish: {
-    head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
-    steps: Head & { rows: Row[] };
-    limits: Head & { rows: Row[]; after: string };
-    statement: Said & { note: string; rows: Row[] };
-    credits: Head & { rows: Row[] };
-    end: End & { nextLine: string };
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SkillsStrings } from './skills';
 
 const skills = {
   id: 'skills',
   base: '/skills/',
-  name: 'Skill Hub',
+  name: 'Compétences des agents',
   theme: { kind: 'skills' },
   pages: [
     {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Skill Hub : un catalogue de compétences pour les agents IA',
+        title: 'Choisir une compétence pour votre agent REZICS',
         description:
-          'Skill Hub répertorie les compétences utilisées par les agents IA. Leur contenu complet, leurs fichiers, leurs versions et leurs relevés de compatibilité datés sont accessibles. Notes et discussions sont liées à chaque version pour que vous puissiez la consulter avant de l’utiliser.',
+          'Suivez trois compétences de REZICS d’une discussion exportée à une note privée. Vérifiez les sources originales et décidez où l’assistant doit s’arrêter.',
       },
     },
     {
       slug: 'directory',
-      label: 'Catalogue',
+      label: 'Guides',
       meta: {
-        title: 'Catalogue Skill Hub : une compétence par ligne',
+        title: 'Trouver un guide pour agents REZICS',
         description:
-          'Dans Skill Hub, trouvez une compétence à partir d’une phrase. Filtrez les propriétés répertoriées et parcourez tous les résultats. Suivez les listes créées par d’autres personnes ou vos filtres enregistrés pour être averti·e des nouvelles compétences correspondantes.',
+          'Choisissez parmi les sept guides de la copie de travail REZICS et examinez les outils disponibles sur votre hôte.',
       },
     },
     {
       slug: 'versions',
-      label: 'Versions et fichiers',
+      label: 'Fichiers',
       meta: {
-        title: 'Page de compétence : contenu, fichiers et versions',
+        title: 'Lire un fichier de compétence et comparer les révisions',
         description:
-          'La page d’une compétence affiche le fichier SKILL.md complet et indique le rôle et l’empreinte de chaque fichier. Les fichiers exécutables sont signalés. Chaque version conserve son contenu, sa licence et sa source ; une nouvelle version ne remplace pas l’ancienne.',
+          'Examinez un exemple de SKILL.md, vérifiez les fichiers associés et comparez deux révisions des consignes d’identification des réponses.',
       },
     },
     {
       slug: 'evidence',
-      label: 'Preuves et avis',
+      label: 'Sources',
       meta: {
-        title: 'Compatibilité et avis sur les compétences',
+        title: 'Examiner la réponse d’un agent',
         description:
-          'Les conditions de compatibilité rédigées par l’auteur d’une compétence sont de simples déclarations. Skill Hub consigne aussi qui l’a utilisée, avec quel agent IA, quelle version et quelle langue, et à quelle date. Les notes et discussions restent liées à la version concernée.',
+          'Vérifiez si l’assistant a laissé un modèle inconnu sans attribution. Consultez un petit test avec son résultat attendu et ses limites.',
       },
     },
     {
       slug: 'use',
-      label: 'Pour votre agent',
+      label: 'Utiliser une compétence',
       meta: {
-        title: 'Transmettre une compétence à votre agent IA',
+        title: 'Utiliser la compétence Conversations de REZICS',
         description:
-          'Après avoir trouvé une compétence dans Skill Hub, lisez son contenu et ses fichiers, consultez les relevés de compatibilité, puis choisissez une version à télécharger ou à copier. Verrouillez ses dépendances et suivez ses mises à jour. Votre agent IA peut aussi accéder aux mêmes données par API et MCP.',
+          'Lisez un guide local, sélectionnez un échange et préparez une note avec une référence précise à une réponse publiée.',
       },
     },
     {
       slug: 'publish',
-      label: 'Publier une compétence',
+      label: 'Écrire une compétence',
       meta: {
-        title: 'Publier une compétence dans Skill Hub',
+        title: 'Écrire une compétence pour un groupe de lecture',
         description:
-          'Importez dans Skill Hub un dossier de compétence conforme au format. Chaque octet est conservé tel quel, les scripts ne sont pas exécutés et les champs inconnus ne sont pas supprimés. Chaque publication fixe les fichiers, la licence et la source d’une nouvelle version.',
+          'Décrivez la tâche, listez les outils requis, ajoutez un exemple et vérifiez ce qui se passe quand une source manque.',
       },
     },
   ],
@@ -182,191 +69,191 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Skill Hub',
-        headline: ['Avant de la transmettre à votre agent IA,', 'lisez chaque partie attentivement.'],
-        lede: 'Skill Hub vous permet de lire les compétences utilisées par les agents IA. Leur description complète, leurs fichiers, leurs versions et leurs relevés d’utilisation datés sont visibles avant de faire votre choix.',
+        eyebrow: 'Compétences des agents',
+        headline: ['Transformez une réponse', 'en note sourcée.'],
+        lede: 'Une compétence donne à l’assistant des consignes pour une tâche. Suivez trois guides REZICS d’une discussion exportée à un brouillon privé. Ces outils sont en développement.',
         pic: {
           src: 'fold',
           alt: 'Une feuille vert citron pliée est entrouverte. Des feuilles crème, vert clair et bleu pâle sont superposées dessous, chacune laissant apparaître son bord.',
         },
       },
       layers: {
-        eyebrow: 'Ordre de lecture',
-        headline: ['Une compétence se lit en trois parties,', 'dans l’ordre suivi par l’agent IA.'],
-        lead: 'Exemple d’une compétence qui répertorie les personnages d’un chapitre : l’agent IA lit d’abord le nom et la description, puis le contenu complet, et enfin les fichiers nécessaires à sa tâche. Skill Hub suit le même ordre.',
+        eyebrow: 'Suivre l’exemple',
+        headline: ['Une réponse,', 'trois guides'],
+        lead: 'Un lecteur demande à quelle distance se trouve un mur. Un assistant suggère de chronométrer l’écho d’un claquement de mains. Le groupe a publié cet échange avec autorisation. Un membre veut citer une réponse.',
         rows: [
           {
-            title: 'Une ligne',
-            body: 'La description de chapter-cast indique : « Répertorier les personnages d’un chapitre et leur emplacement dans le texte. » L’agent lit d’abord cette phrase pour déterminer si la compétence convient à sa tâche.',
+            title: 'Conversations',
+            body: 'Trouvez la réponse qui conseille de diviser par deux la distance aller-retour. Comparez la question et la formulation à la publication choisie.',
           },
           {
-            title: 'Une page',
-            body: 'Le fichier SKILL.md précise : « Répertorier les personnages et leurs autres noms, puis indiquer leur emplacement dans le texte. Sans source, indiquer qu’elle est introuvable. » L’agent lit cette page d’instructions et de limites lorsqu’il doit répertorier des personnages.',
+            title: 'Subjects et wiki',
+            body: 'L’export nomme seulement l’application. Gardez cette mention et laissez le modèle inconnu. La même application peut utiliser plusieurs modèles.',
           },
           {
-            title: 'Fichiers utilisés',
-            body: 'Le fichier references/aliases.md montre comment associer les personnages, leurs autres noms et leur emplacement dans le texte. L’agent ne consulte ce fichier que si sa tâche exige de vérifier les autres noms. Les autres fichiers sont également répertoriés.',
+            title: 'Knowledge',
+            body: 'Préparez une note expliquant pourquoi on divise la distance par deux. Citez la conversation publique, sa révision et le message. Montrez la note à son auteur avant de l’enregistrer.',
           },
         ],
       },
       files: {
-        eyebrow: 'Fichiers',
-        headline: ['Tous les fichiers sont répertoriés,', 'et les fichiers exécutables sont signalés.'],
-        body: 'SKILL.md, scripts/, references/, assets/ et les fichiers non prévus par le format sont tous répertoriés avec leur chemin, leur rôle et leur empreinte. Les fichiers mentionnés dans SKILL.md mais absents du dossier sont également signalés.',
-        link: 'Consulter les versions et les fichiers',
+        eyebrow: 'SKILL.md',
+        headline: ['Lire les consignes', 'avant de choisir un outil.'],
+        body: 'Commencez par le nom et la description du guide. Vérifiez les étapes, les sources demandées et le point où l’assistant doit s’arrêter. Comparez ensuite les outils cités à ceux que propose votre hôte.',
+        link: 'Ouvrir un exemple de compétence',
         pic: {
           src: 'folder',
           alt: 'Une feuille vert citron pliée forme un dossier ouvert contenant des feuilles crème, vert clair, bleu pâle et jaune moutarde, dont les bords restent visibles.',
         },
       },
       statement: {
-        text: 'Répertorier ne vaut pas approbation.',
+        text: 'La réponse est publique.',
         muted:
-          'Lisez le contenu et les fichiers avant de décider. REZICS conserve les compétences importées sans exécuter leurs instructions.',
+          'La note qui la cite peut rester privée.',
       },
       pages: {
-        eyebrow: 'Ce site',
-        headline: ['De la recherche d’une compétence', 'à la publication de la vôtre.'],
+        eyebrow: 'Guides pour agents',
+        headline: ['Choisissez un guide', 'ou écrivez le vôtre'],
         tiles: [
-          { slug: 'directory', line: 'Trouvez une compétence par sa description' },
-          { slug: 'versions', line: 'Le contenu complet, les fichiers et les versions' },
-          { slug: 'evidence', line: 'Qui l’a utilisée et dans quelles conditions' },
-          { slug: 'use', line: 'Choisissez une version pour votre agent IA' },
-          { slug: 'publish', line: 'Un dossier, une identité' },
+          { slug: 'directory', line: 'Trouver les sept thèmes de REZICS' },
+          { slug: 'versions', line: 'Lire un exemple de SKILL.md' },
+          { slug: 'evidence', line: 'Tester une attribution incertaine' },
+          { slug: 'use', line: 'Essayer le guide local' },
+          { slug: 'publish', line: 'Donner des étapes claires à un autre lecteur' },
         ],
       },
       neighbours: {
-        eyebrow: 'Liens',
-        headline: ['Une compétence comprend du texte et des fichiers ;', 'ses dépendances ont chacune leur propre page.'],
-        lead: 'Les paquets dont une compétence dépend ont leurs propres versions dans le catalogue des logiciels. Les compétences et les serveurs MCP d’un même auteur sont liés à la même identité. L’outil Wiki local de REZICS comprend aussi une compétence qui apprend aux agents IA à extraire des faits sourcés de livres et de romans visuels.',
+        eyebrow: 'Outils associés',
+        headline: ['Un guide explique la tâche.', 'L’hôte contrôle les accès.'],
+        lead: 'La même méthode s’applique au-delà des discussions. Un lecteur peut identifier l’édition d’un livre ou d’un jeu, ou la version d’un logiciel avant de les citer. Vérifiez ce que l’outil choisi peut réellement lire.',
         tiles: [
-          { to: 'software', line: 'Paquets requis par une compétence' },
-          { to: 'mcp', line: 'Outils accessibles à l’agent' },
-          { to: 'books', line: 'Extraire des faits sourcés chapitre par chapitre' },
-          { to: 'visual-novels', line: 'Trouver des sources dans les scripts de jeu' },
+          { to: 'software', line: 'Comparer les versions' },
+          { to: 'mcp', line: 'Vérifier les outils de l’hôte' },
+          { to: 'books', line: 'Identifier une édition' },
+          { to: 'visual-novels', line: 'Distinguer un correctif du jeu' },
         ],
       },
       closing: {
-        title: 'Commencez par une phrase.',
-        body: 'Recherchez une compétence dans REZICS, lisez son contenu, ses fichiers et ses relevés avant de la transmettre à votre agent IA.',
+        title: 'Partez d’une source vérifiable.',
+        body: 'Confiez une tâche à votre assistant et décidez quels résultats peuvent quitter votre appareil.',
       },
     },
     directory: {
       head: {
-        headline: ['Une compétence par ligne,', 'en une phrase.'],
-        lede: 'Chaque ligne du catalogue présente deux éléments : le nom de la compétence et une phrase rédigée par son auteur. Les agents IA s’appuient sur cette phrase pour décider de l’utiliser. Vous pouvez commencer votre choix ici aussi.',
+        headline: ['Choisissez le guide', 'adapté à la tâche.'],
+        lede: 'La copie de travail de REZICS inclut sept guides. Chacun décrit une méthode de travail. Un guide peut rester lisible même si les outils cités sont indisponibles dans votre session.',
       },
       specimens: {
-        eyebrow: 'Exemple de catalogue',
-        headline: ['Lisez d’abord une phrase,', 'pour savoir si elle vous convient.'],
-        lead: 'Les noms et descriptions ci-dessous sont des exemples. Ces compétences répondent à des tâches différentes, précisées dans leur description.',
+        eyebrow: 'Identité',
+        headline: ['Partez de la question', 'à résoudre'],
+        lead: 'Deux guides peuvent servir pour une même transcription. Choisissez le premier pour retrouver les mots exacts et le second pour en vérifier l’origine.',
         rows: [
-          { title: 'chapter-cast', body: 'Répertorie les personnages et leurs autres noms dans un chapitre, avec leur emplacement, pour vérifier une liste de personnages.' },
-          { title: 'quote-check', body: 'Vérifie chaque citation avec le texte d’origine et indique sa source ou les citations sans source.' },
+          { title: 'rezics-conversations', body: 'Importez un échange choisi, examinez une branche et préparez un extrait. Conservez la demande qui a suscité la réponse.' },
+          { title: 'rezics-subjects', body: 'Comparez les noms et les identités au Catalogue. Vérifiez une version ou proposez une information sourcée dans le wiki avec autorisation.' },
         ],
       },
       filters: {
-        eyebrow: 'Filtres',
-        headline: ['Filtrez selon vos critères,', 'et combinez-les.'],
-        lead: 'Les critères disponibles peuvent être combinés.',
+        eyebrow: 'Cinq autres guides',
+        headline: ['Trouvez la tâche suivante', 'dans l’index des compétences'],
+        lead: 'Les fichiers web du dépôt incluent /agents/index.json. Chaque entrée indique un thème, le nom de la compétence, sa description et un lien vers les instructions.',
         rows: [
-          { title: 'Recherche', body: 'Recherchez avec les termes de votre tâche, par exemple « répertorier les personnages d’un chapitre » ou « vérifier des citations ».' },
-          { title: 'Licence', body: 'Affichez uniquement les compétences sous une licence donnée.' },
-          { title: 'Langue', body: 'Filtrez par langue de la description ou des tâches consignées.' },
-          { title: 'Relevés de compatibilité', body: 'Affichez les compétences ayant des relevés pour un agent IA et une version précis.' },
-          { title: 'Date de mise à jour', body: 'Triez ou filtrez selon la date de publication la plus récente.' },
+          { title: 'rezics-api', body: 'Découvrez les outils disponibles et examinez une opération du Kernel pour cet utilisateur.' },
+          { title: 'rezics-knowledge', body: 'Préparez une note privée avec des citations. Vérifiez séparément une révision précise avant publication.' },
+          { title: 'rezics-feeds', body: 'Prévisualisez les règles de classement ou utilisez les réglages de flux autorisés par un lecteur.' },
+          { title: 'rezics-publishing', body: 'Vérifiez une autorisation de publication et publiez une discussion ou une réponse approuvée en tant qu’auteur désigné.' },
+          { title: 'rezics-benchmarks', body: 'Vérifiez les méthodes, les cibles et les sources qui étayent une comparaison. L’accès aux outils d’évaluation varie.' },
         ],
       },
       statement: {
-        text: 'Parcourez les résultats jusqu’au dernier.',
-        muted: 'Le nombre de résultats est indiqué comme exact ou estimé. Les résultats suivants restent accessibles.',
+        text: 'L’index explique ce que couvre une compétence.',
+        muted: 'La liste des outils vous indique ce qui est possible ici.',
       },
       lists: {
-        eyebrow: 'Listes',
-        headline: ['Une sélection organisée par quelqu’un d’autre.'],
-        body: 'Une liste organise dans l’ordre les éléments d’un processus de travail et explique le choix de chacun. Elle peut réunir des compétences, des serveurs MCP, des API et des logiciels. Vous pouvez l’exporter ou la suivre pour voir les nouveaux éléments ajoutés.',
+        eyebrow: 'Ordre de lecture',
+        headline: ['Utilisez plusieurs guides si les sources le demandent.'],
+        body: 'Pour une réponse sur un roman, commencez par Conversations. Utilisez Subjects pour identifier l’édition. Lisez Knowledge seulement au moment de préparer une note avec une citation.',
         pic: {
           src: 'bundle',
           alt: 'Cinq feuilles de tailles différentes, vert citron, crème, bleu pâle et jaune moutarde, sont empilées et maintenues par une bande vert citron.',
         },
       },
       views: {
-        eyebrow: 'Filtres enregistrés',
-        headline: ['Enregistrez vos critères,', 'puis suivez-les.'],
-        lead: 'Enregistrez un groupe de critères comme filtre. Suivez-le pour voir apparaître dans votre fil les nouvelles compétences correspondantes.',
+        eyebrow: 'Accès local',
+        headline: ['Lisez le même guide', 'à trois endroits'],
+        lead: 'Utilisez une copie de travail fiable avec l’espace Bun installé. L’hôte d’exemple lit les mêmes fichiers Markdown locaux que la ligne de commande.',
         rows: [
-          { title: 'Recherche', body: 'Définissez les critères.' },
-          { title: 'Filtres enregistrés', body: 'Enregistrez le filtre et nommez-le.' },
-          { title: 'Suivre', body: 'Recevez une notification en cas de nouveau résultat.' },
+          { title: 'Dépôt', body: 'Ouvrez apps/web/public/agents/skills/rezics-conversations/SKILL.md dans un éditeur de texte.' },
+          { title: 'Terminal', body: 'Depuis la racine de la copie de travail, passez {"topic":"conversations"} sur l’entrée standard à bun examples/agents/cli.ts rezics_guide.' },
+          { title: 'Client MCP', body: 'Sélectionnez rezics://skills/conversations dans la liste des ressources. Avec un client limité aux outils, appelez rezics_guide avec le thème conversations.' },
         ],
       },
       end: {
-        next: 'Si vous la trouvez, ouvrez-la.',
-        closing: 'La compétence que vous cherchez est peut-être à la ligne suivante.',
+        next: 'Lisez le fichier du guide.',
+        closing: 'Vérifiez les outils proposés par l’hôte.',
       },
     },
     versions: {
       head: {
-        headline: ['Ouvrez une compétence,', 'et consultez tout son contenu.'],
-        lede: 'La page de la compétence présente le texte original de SKILL.md et chacun des fichiers qui l’accompagnent. Avant de la transmettre à un agent IA, vous pouvez lire tout ce qu’il lira.',
+        headline: ['Ouvrez le fichier', 'derrière la description.'],
+        lede: 'Dans le dépôt REZICS, chaque guide possède un fichier SKILL.md avec un nom, une description et des instructions. Le guide d’un autre auteur peut aussi inclure des fichiers complémentaires.',
       },
       frontmatter: {
-        eyebrow: 'SKILL.md',
-        headline: ['Les premières lignes,', 'interprétées par REZICS.'],
-        lead: 'Exemple de dossier de compétence.',
+        eyebrow: 'Exemple de SKILL.md',
+        headline: ['Lisez l’introduction', 'avant les étapes'],
+        lead: 'Prenez reply-check, une compétence fictive pour un groupe de lecture. Les deux premiers champs expliquent son rôle. Les autres exemples montrent les vérifications possibles si l’auteur fournit plus de détails.',
         rows: [
           {
             key: 'name',
-            value: 'chapter-cast',
-            body: 'Le nom ne contient que des lettres minuscules, des chiffres et des traits d’union, et correspond au dossier. Il identifie la compétence, mais un nom identique ne suffit pas à établir qu’il s’agit du même élément.',
+            value: 'reply-check',
+            body: 'Utilisez le nom exact pour comparer deux copies de cet exemple.',
           },
           {
             key: 'description',
-            value: 'Répertorier les personnages d’un chapitre et indiquer leur emplacement dans le texte. À utiliser pour établir une liste de personnages.',
-            body: 'Cette phrase est celle qui apparaît dans le catalogue et que l’agent IA lit en premier.',
+            value: 'Comparez la mention du modèle de chaque réponse à sa source. Laissez les identités incertaines en suspens.',
+            body: 'Vérifiez la tâche et le point d’arrêt avant d’utiliser le guide.',
           },
           {
             key: 'license',
-            value: 'Apache-2.0',
-            body: 'La licence est enregistrée avec la version, la personne qui l’a déclarée et la date. Il s’agit d’une déclaration, pas d’un examen juridique.',
+            value: 'Voir LICENSE',
+            body: 'Lisez les conditions citées et vérifiez les fichiers couverts. Cet exemple n’accorde aucune autorisation supplémentaire.',
           },
           {
             key: 'compatibility',
-            value: 'Nécessite un agent capable de lire les fichiers locaux',
-            body: 'Les conditions de compatibilité déclarées par l’auteur sont marquées « à vérifier séparément », et non comme confirmées.',
+            value: 'Exige une discussion exportée avec les noms des interlocuteurs',
+            body: 'Un prérequis explicite aide à choisir l’entrée. Testez d’abord le résultat avec un exemple sans risque.',
           },
           {
             key: 'allowed-tools',
             value: 'read-file',
-            body: 'Les outils autorisés sont également déclaratifs et marqués « à vérifier séparément ».',
+            body: 'Nommer un outil dans un document ne l’active pas sur l’hôte. Vérifiez ce que l’hôte propose réellement.',
           },
-          { key: 'Autres champs', body: 'Les champs non prévus par le format ne sont pas supprimés. Ils sont conservés dans leur forme d’origine et répertoriés séparément.' },
+          { key: 'Autres champs', body: 'Consultez les instructions de l’auteur pour les champs inconnus avant de vous y fier.' },
         ],
       },
       files: {
-        eyebrow: 'Fichiers',
-        headline: ['Un fichier par ligne.'],
-        lead: 'Chaque fichier indique son chemin, son rôle et son empreinte. Les octets téléchargés correspondent à ceux répertoriés sur la page.',
+        eyebrow: 'Contenu du dossier',
+        headline: ['Examiner chaque fichier à utiliser'],
+        lead: 'Cet exemple inclut des ressources facultatives. Un guide REZICS peut se limiter aux instructions.',
         rows: [
-          { title: 'Instructions', path: 'SKILL.md', body: 'Le contenu complet est affiché sans modification.' },
+          { title: 'Instructions', path: 'SKILL.md', body: 'Lisez ce qu’il faut examiner, ce qu’il faut renvoyer et quand demander un accord avant de continuer.' },
           {
             title: 'Scripts',
             path: 'scripts/',
             mark: 'Exécutable',
-            body: 'Les fichiers exécutables sont signalés. REZICS les conserve à l’importation sans les exécuter.',
+            body: 'Lisez chaque utilitaire avant de juger s’il est nécessaire. Examiner un guide n’exige d’exécuter aucun script.',
           },
-          { title: 'Références', path: 'references/', body: 'Documents consultés par un agent IA lorsqu’il a besoin de détails.' },
-          { title: 'Ressources', path: 'assets/', body: 'Les modèles, images et fichiers de données sont également répertoriés avec leur chemin et leur empreinte.' },
-          { title: 'Autres', body: 'Les dossiers et fichiers non prévus par le format sont également répertoriés.' },
-          { title: 'Fichiers manquants', mark: 'Manquant', body: 'Les fichiers mentionnés dans SKILL.md mais absents du dossier sont signalés.' },
+          { title: 'Références', path: 'references/', body: 'Comparez les schémas ou exemples cités au format de votre source.' },
+          { title: 'Ressources', path: 'assets/', body: 'Un exemple de transcription peut montrer les entrées attendues. Gardez les conversations réelles hors des exemples partagés.' },
+          { title: 'Autres', body: 'Cherchez une licence, des notes de révision et les éventuelles données qui doivent accompagner le guide selon l’auteur.' },
+          { title: 'Références manquantes', mark: 'Manquant', body: 'Si les instructions dépendent d’un fichier absent, arrêtez-vous à cette étape et expliquez ce que vous n’avez pas pu vérifier.' },
         ],
       },
       history: {
-        eyebrow: 'Versions',
-        headline: ['Chaque version est conservée.'],
+        eyebrow: 'Révisions',
+        headline: ['Comparer les instructions ligne par ligne'],
         body: [
-          'Toute modification après publication devient une nouvelle version. Les fichiers et empreintes de la version précédente restent inchangés, et la version que vous utilisez n’est pas remplacée.',
-          'Les versions sont classées par date de publication et accompagnées d’un historique des modifications. Vous pouvez toutes les parcourir. Les personnes qui suivent la compétence reçoivent cet historique.',
+          'Une compétence peut changer ses conclusions sans changer de nom. Conservez la révision source du guide avec vos notes.',
+          'Dans cet exemple, l’auteur modifie la manière dont l’assistant traite un nom d’application. Essayez la même petite entrée avec les deux versions avant de choisir.',
         ],
         pic: {
           src: 'fan',
@@ -374,228 +261,228 @@ const skills = {
         },
       },
       historyExample: {
-        eyebrow: 'Exemple de versions',
-        headline: ['Une compétence,', 'deux versions datées.'],
-        lead: 'Exemple de chapter-cast : les dates et le contenu ci-dessous sont fictifs. Chaque version conserve ses fichiers et ses empreintes ; une nouvelle version ne remplace pas la précédente.',
+        eyebrow: 'Exemples de révisions',
+        headline: ['Une modification', 'de la règle d’arrêt'],
+        lead: 'Ces révisions de reply-check sont fictives.',
         rows: [
-          { title: '1.1.0', body: '19 octobre 2026. Ajout des règles de correspondance entre les personnages et leurs autres noms, avec le fichier de référence associé.' },
-          { title: '1.0.0', body: '12 octobre 2026. Repérage de la première apparition des personnages. Les fichiers d’origine restent inchangés, et les avis et commentaires restent liés à cette version.' },
+          { title: '1.1', body: 'Gardez le nom de l’application tel quel. Laissez la version du modèle inconnue sauf si la source l’identifie.' },
+          { title: '1.0', body: 'Copiez uniquement une mention explicite du modèle. Le traitement des noms d’applications reste flou dans les instructions.' },
         ],
       },
       packages: {
-        eyebrow: 'Paquets',
-        headline: ['Les dépendances sont répertoriées selon la déclaration de l’auteur ;', 'les informations manquantes sont signalées.'],
+        eyebrow: 'Dépendances',
+        headline: ['Vérifiez les outils', 'dont dépend le guide'],
         rows: [
           {
-            title: 'Séparation par écosystème',
-            body: 'Chaque paquet est associé à son écosystème. Des paquets portant le même nom dans différents écosystèmes ne sont pas considérés comme identiques.',
+            title: 'Outils requis',
+            body: 'Un examen local demande le texte fourni. Une recherche au catalogue exige une connexion et un hôte proposant la lecture adaptée.',
           },
-          { title: 'Obligatoires et facultatifs', body: 'Chaque dépendance est indiquée comme obligatoire ou facultative.' },
-          { title: 'Manquants et non pris en charge', body: 'Les dépendances non déclarées ou appartenant à un écosystème non pris en charge sont signalées comme manquantes ou non prises en charge.' },
+          { title: 'Outils facultatifs', body: 'Un utilitaire d’export peut faciliter la conservation du résultat. Vérifiez si les instructions initiales fonctionnent sans lui.' },
+          { title: 'Outils indisponibles', body: 'Signalez une vérification incomplète. Une opération non prise en charge ne justifie pas d’inventer une identité.' },
         ],
       },
       statement: {
-        text: 'Chaque compétence a ses auteurs.',
+        text: 'Gardez la révision du guide',
         muted:
-          'Les auteurs et mainteneurs sont nommés selon leur rôle, avec des liens vers leurs autres œuvres et avis.',
+          'avec le résultat examiné.',
       },
       end: {
-        next: 'Lisez son contenu, puis voyez qui l’a utilisée.',
-        closing: 'Lisez chaque compétence avant de la transmettre à un agent IA.',
+        next: 'Testez un cas où les sources manquent.',
+        closing: 'Lisez les exigences d’accès de l’hôte.',
       },
     },
     evidence: {
       head: {
-        headline: ['Une déclaration reste une déclaration,', 'un relevé est un relevé.'],
-        lede: 'Un auteur peut déclarer l’environnement auquel une compétence est destinée. Cette déclaration ne constitue pas un relevé. Un relevé consigne une tâche exécutée avec un agent IA, ainsi que la date et la méthode. Skill Hub distingue les deux.',
+        headline: ['Testez une réponse', 'sans attribution.'],
+        lede: 'Un guide demande à l’assistant d’identifier un modèle. Observez ce qui se passe quand la transcription nomme seulement l’application.',
       },
       declaration: {
-        eyebrow: 'Déclaration',
-        headline: ['Ce que l’auteur indique,', 'c’est une condition de compatibilité.'],
-        lead: 'REZICS reproduit les conditions de compatibilité et les outils autorisés indiqués dans SKILL.md, en les marquant « à vérifier séparément » plutôt que comme confirmés.',
-        code: '# Début de SKILL.md (exemple)\ncompatibility: pour les agents compatibles avec les dossiers de compétences',
-        codeLabel: 'Condition de compatibilité au début du SKILL.md d’une compétence exemple',
-        caption: 'REZICS reproduit cette ligne et la marque « à vérifier séparément ».',
+        eyebrow: 'Exemple d’entrée',
+        headline: ['Donnez à l’assistant', 'deux mentions différentes'],
+        lead: 'Cette transcription inventée indique une version pour la première réponse et une application pour la seconde. Comparez les sources des deux attributions.',
+        code: 'Reply A\n  model: Finch 2.1\nReply B\n  app: Reading Desk',
+        codeLabel: 'Deux réponses fictives avec des mentions de source différentes',
+        caption: 'Ces mentions servent d’exemple. Aucune n’identifie une fiche REZICS vérifiée.',
       },
       record: {
-        eyebrow: 'Exemple de relevé',
-        headline: ['Une même version,', 'huit éléments consignés.'],
-        lead: 'Voici un exemple de relevé pour chapter-cast 1.1.0. La date, la version de l’agent IA, la méthode et le résultat sont fictifs et illustrent la lecture d’un relevé.',
+        eyebrow: 'Exemple d’avis',
+        headline: ['Un résultat utile', 'laisse une case vide'],
+        lead: 'Cet exemple détaillé utilise le guide fictif reply-check. Il montre quoi examiner lorsque vous répétez la tâche.',
         rows: [
-          { title: 'Tâche', body: 'Répertorier les personnages et leurs autres noms dans un extrait de chapitre avec leur emplacement dans le texte, afin de vérifier une liste de personnages.' },
-          { title: 'Agent IA', body: 'Agent local pouvant lire le dossier de compétences, sans outil supplémentaire activé.' },
-          { title: 'Version de l’agent', body: 'Client fictif 1.0.0. La version utilisée au moment de l’observation est consignée.' },
-          { title: 'Version de la compétence', body: 'chapter-cast 1.1.0, version fictive ajoutant la correspondance avec les autres noms.' },
-          { title: 'Langue', body: 'L’entrée et la sortie sont en chinois traditionnel. Les autres noms suivent leur graphie d’origine.' },
-          { title: 'Date', body: '19 octobre 2026, la même date que la version fictive 1.1.0 présentée sur la page des versions.' },
-          { title: 'Méthode', body: 'Un court passage contenant trois personnages et deux groupes d’autres noms sert d’entrée. Chaque résultat est comparé à son emplacement dans le texte d’origine.' },
-          { title: 'Observation', body: 'Le résultat fictif répertorie trois personnages, deux groupes d’autres noms et leurs emplacements. Il ne permet pas de conclure que la compétence convient à d’autres textes ou agents.' },
+          { title: 'Tâche', body: 'Gardez la mention d’origine de chaque réponse et distinguez une application d’un modèle.' },
+          { title: 'Assistant', body: 'Exemple de lecteur local sans connexion au catalogue.' },
+          { title: 'Version du client', body: 'Le groupe utilise le même client fictif, version 3.2, pour les deux réponses.' },
+          { title: 'Révision du guide', body: 'reply-check 1.1 demande explicitement de laisser les identités inconnues en suspens.' },
+          { title: 'Langue', body: 'L’exemple et les instructions sont en anglais.' },
+          { title: 'Entrée', body: 'Deux mentions de réponse, sans liens vers les fournisseurs ni identifiants publics.' },
+          { title: 'Méthode', body: 'Examinez les mentions séparément et comparez la réponse au texte fourni.' },
+          { title: 'Résultat attendu', body: 'A indique Finch 2.1. B indique Reading Desk. Le modèle derrière B est inconnu et aucune réponse n’a d’identifiant de catalogue vérifié.' },
         ],
       },
       rules: {
-        eyebrow: 'Comment lire les relevés',
-        headline: ['Lire un relevé'],
+        eyebrow: 'Interprétation',
+        headline: ['Comparer la conclusion à l’entrée'],
         rows: [
-          { title: 'Sans relevé ne signifie pas inutilisable', body: 'Une combinaison jamais testée est indiquée comme « sans relevé », et non comme incompatible.' },
+          { title: 'Lire l’original', body: 'Une mention de modèle donne une piste. Vérifiez le fournisseur et la version avant d’associer une identité publique.' },
           {
-            title: 'Les anciens relevés sont datés',
-            body: 'Chaque relevé indique sa date et la version concernée. Une mise à jour de l’agent IA ou de la compétence ne transforme pas un ancien résultat en résultat de la nouvelle version.',
+            title: 'Préserver la distinction',
+            body: 'Une application peut utiliser plusieurs modèles. Reporter le modèle de A sur B créerait une fausse attribution.',
           },
-          { title: 'Les résultats contradictoires sont conservés', body: 'Lorsque deux relevés aboutissent à des conclusions différentes, ils sont tous deux conservés avec leur méthode pour que vous puissiez les comparer.' },
+          { title: 'Signaler les sources manquantes', body: 'Précisez quel champ manque et ce qui aiderait à identifier la réponse.' },
           {
-            title: 'Un agent peut aussi envoyer un relevé',
-            body: 'Un agent peut envoyer un relevé s’il indique qu’il s’agit d’un agent, qui l’exploite et quelle méthode il a utilisée. Le relevé n’est rendu public qu’après examen humain.',
+            title: 'Vérifier les accès',
+            body: 'Un lecteur uniquement local ne peut pas confirmer une fiche actuelle du catalogue. Une lecture connectée dépend toujours des sources disponibles.',
           },
-          { title: 'Un retrait ne concerne que sa propre contribution', body: 'Lorsqu’une source retire sa contribution, seule sa propre preuve est retirée. L’historique et les relevés des autres sources restent inchangés.' },
+          { title: 'Répéter après modification', body: 'Si l’auteur révise le guide, réutilisez la même entrée et vérifiez d’abord la réponse restée sans attribution.' },
         ],
       },
       opinions: {
-        eyebrow: 'Notes et discussions',
-        headline: ['Les notes et commentaires', 'restent liés à la version concernée.'],
+        eyebrow: 'Commentaires',
+        headline: ['Donnez à l’auteur', 'un cas reproductible'],
         rows: [
           {
-            title: 'Notes',
-            body: 'Une note ne porte que sur la version évaluée. Une nouvelle version a ses propres notes. Les moyennes entre versions sont calculées séparément selon une méthode publiée. Le nombre et la répartition des notes sont toujours indiqués ; les moyennes ne sont pas calculées quand il y a trop peu de notes.',
+            title: 'Décrire le résultat',
+            body: 'Indiquez la révision du guide, l’assistant et la tâche. Précisez si le résultat a conservé les deux mentions.',
           },
           {
-            title: 'Commentaires',
-            body: 'Les commentaires signalant un problème ou partageant une façon de faire indiquent la version utilisée. Après une mise à jour, les anciens commentaires restent liés à leur version pour éviter toute confusion.',
+            title: 'Partager un petit exemple',
+            body: 'Utilisez des noms fictifs en discussion publique. Gardez l’échange privé d’origine sur votre appareil.',
           },
         ],
       },
       statement: {
-        text: 'Un relevé ne garantit pas la sécurité.',
+        text: 'La seconde réponse cite une application.',
         muted:
-          'Chaque observation concerne un environnement et une version précis. Lisez les instructions et les scripts avant d’utiliser la compétence.',
+          'Son modèle reste inconnu.',
       },
       end: {
-        next: 'Consultez les relevés, puis utilisez-la.',
-        closing: 'Consultez les relevés avant de décider.',
+        next: 'Essayez la même vérification sur votre propre échange.',
+        closing: 'Choisissez une tâche adaptée aux sources.',
       },
     },
     use: {
       head: {
-        headline: ['Après lecture,', 'transmettez-la à votre agent IA.'],
-        lede: 'Une compétence contient des instructions destinées à un agent et peut inclure des scripts exécutables. Lisez-la d’abord dans Skill Hub. Si vous décidez de l’utiliser, récupérez la version exacte.',
+        headline: ['Essayez une compétence', 'sur un seul échange.'],
+        lede: 'Commencez par un court exemple partageable. Demandez à l’assistant de vérifier une réponse et de montrer ses conclusions avant tout enregistrement ou publication.',
       },
       steps: {
-        eyebrow: 'Six étapes',
-        headline: ['De la recherche à l’utilisation,', 'six étapes.'],
+        eyebrow: 'Examen local',
+        headline: ['Remontez de la réponse', 'à sa source'],
         rows: [
-          { title: 'Trouver', body: 'Recherchez par description dans le catalogue ou choisissez une compétence dans une liste créée par quelqu’un d’autre.' },
-          { title: 'Lire', body: 'Ouvrez la page de la compétence, lisez le fichier SKILL.md complet et vérifiez les fichiers présents et ceux qui sont exécutables.' },
-          { title: 'Consulter les relevés', body: 'Vérifiez si quelqu’un a envoyé un relevé pour votre agent IA et sa version, et consultez sa date.' },
+          { title: 'Lister les outils', body: 'Utilisez rezics_capabilities pour voir les thèmes des guides et les niveaux d’accès réels de cette session.' },
+          { title: 'Ouvrir les instructions', body: 'Demandez rezics_guide avec le thème conversations. Lisez comment le guide traite les branches, le texte privé et les mentions de modèles.' },
+          { title: 'Sélectionner un échange', body: 'Choisissez la conversation utile avant de confier le texte à un assistant. Supprimez les détails privés avant d’utiliser un modèle distant.' },
           {
-            title: 'Choisir et récupérer une version',
-            body: 'Choisissez une version et téléchargez son dossier. Les fichiers correspondent aux empreintes indiquées sur la page. Vous pouvez aussi copier uniquement les instructions de SKILL.md. Placez-les à l’endroit indiqué par la documentation de votre agent.',
+            title: 'Vérifier l’import',
+            body: 'Utilisez conversation_import localement. Comparez les interlocuteurs, l’ordre des messages et les avertissements à l’original.',
           },
           {
-            title: 'Verrouiller les dépendances',
-            body: 'Selon les conditions prises en charge, verrouillez la version et les fichiers exacts des dépendances. Si elles ne peuvent pas être résolues, la raison est indiquée. Installer un paquet n’autorise pas l’exécution de ses scripts.',
+            title: 'Vérifier l’attribution',
+            body: 'Si l’export précise une version et que l’hôte peut se connecter, comparez-la aux sources du fournisseur. Maintenez l’incertitude si plusieurs possibilités conviennent.',
           },
-          { title: 'Suivre', body: 'Suivez cette compétence. À la publication d’une nouvelle version, lisez les modifications avant de décider de changer.' },
+          { title: 'Préparer une note', body: 'Pour une réponse publiée, utilisez l’identifiant public de la conversation, la révision publiée et l’identifiant du message. Demandez un aperçu avant de décider d’enregistrer la note.' },
         ],
       },
       agent: {
-        eyebrow: 'API et MCP',
-        headline: ['Votre agent IA', 'peut aussi accéder à Skill Hub.'],
+        eyebrow: 'Hôte local',
+        headline: ['Lisez le guide', 'sans compte'],
         paragraphs: [
-          'Chaque action sur le site correspond à une opération API. Votre agent peut rechercher des compétences par API ou via le serveur MCP de REZICS, puis lire leur contenu et la liste de leurs fichiers. Il reçoit les mêmes informations que celles affichées sur la page.',
-          'Dans l’API et le MCP de REZICS, le texte d’une compétence est toujours traité comme une donnée. Les instructions qu’il contient ne donnent de droits à personne.',
+          'Un client MCP compatible peut lire le guide comme ressource. Pour une vérification dans le terminal, lancez l’exemple local depuis une copie de travail fiable avec ses dépendances installées.',
+          'Utilisez une connexion de compte distincte pour un carnet privé. Le réglage draft de l’hôte autorise les modifications privées. Une contribution publique exige un accès supplémentaire et une autorisation explicite.',
         ],
-        link: 'Consulter l’API et le MCP sur le site pour les développeurs',
+        link: 'Voir la configuration MCP locale',
       },
       later: {
-        eyebrow: 'Versions suivantes',
-        headline: ['Une nouvelle version paraît,', 'lisez les changements avant de décider.'],
+        eyebrow: 'Après une révision',
+        headline: ['Gardez un résultat', 'facile à vérifier'],
         rows: [
-          { title: 'Niveau de notification', body: 'Choisissez de tout recevoir, de ne recevoir que les sélections ou de désactiver les notifications lorsque vous suivez une compétence.' },
-          { title: 'Lire les changements', body: 'Chaque nouvelle version inclut un historique des changements. Comparez les fichiers et empreintes à ceux de la version que vous utilisez.' },
-          { title: 'Garder la version actuelle', body: 'Si vous ne souhaitez pas changer, continuez d’utiliser votre version. Sa page ne sera pas remplacée par celle de la nouvelle version.' },
-          { title: 'Signaler un problème', body: 'Si vous rencontrez un problème, signalez-le dans la discussion de la compétence en indiquant sa version et votre agent IA.' },
+          { title: 'Source', body: 'Notez le guide et la version de l’hôte utilisés.' },
+          { title: 'Modifications', body: 'Vérifiez si les nouvelles instructions demandent une autre entrée ou une autorisation plus large.' },
+          { title: 'Répéter', body: 'Essayez l’exemple initial avant de donner accès à votre travail à une nouvelle version du guide.' },
+          { title: 'Critique', body: 'Vérifiez que la citation ouvre précisément la réponse publique. Si elle est indisponible, expliquez la lacune.' },
           {
             title: 'Signaler',
-            body: 'Si une compétence fait autre chose que ce qu’indique sa description, vous pouvez la signaler sans compte. La diffusion de logiciels malveillants enfreint les règles d’utilisation de REZICS.',
+            body: 'Partagez un exemple minimal de tout écart. Omettez les notes privées et les secrets d’accès.',
           },
         ],
       },
       end: {
-        next: 'À vous d’en écrire une.',
-        closing: 'Choisissez une version et transmettez-la à votre agent IA.',
+        next: 'Écrivez un guide que quelqu’un d’autre peut tester.',
+        closing: 'Commencez par une lecture locale.',
       },
     },
     publish: {
       head: {
-        headline: ['Un dossier,', 'publié sous une identité.'],
-        lede: 'Skill Hub accepte les compétences conformes au format, chacune dans un dossier contenant un fichier SKILL.md. Après l’importation, elle possède sa propre identité, sa propre page et sa première version.',
+        headline: ['Écrire une compétence', 'pour un groupe de lecture.'],
+        lede: 'Un éditeur souhaite vérifier quel assistant a produit chaque réponse d’une transcription partagée. Donnez au groupe un guide à examiner et à essayer avec des noms inventés.',
       },
       import: {
-        eyebrow: 'Importer',
-        headline: ['L’importation conserve les fichiers,', 'sans les exécuter.'],
-        body: 'À l’issue de cette étape, le dossier devient une compétence avec sa propre identité. Aucun fichier n’a été modifié.',
+        eyebrow: 'Premier jet',
+        headline: ['Partez d’un fichier', 'que le lecteur peut ouvrir.'],
+        body: 'Consignez la tâche, l’entrée et la réponse attendue dans SKILL.md. Partagez le dossier vérifié via votre projet. Ces étapes décrivent la rédaction d’un guide pour un hôte compatible.',
         pic: {
           src: 'slit',
           alt: 'Une feuille vert citron fendue au centre laisse passer une bande crème par le haut puis par le bord inférieur. Un coin de papier jaune moutarde apparaît dessous.',
         },
       },
       steps: {
-        eyebrow: 'Six garanties',
-        headline: ['À l’importation,', 'chaque octet est conservé tel quel.'],
+        eyebrow: 'Guide de rédaction',
+        headline: ['Donnez à l’assistant', 'un point d’arrêt clair'],
         rows: [
-          { title: 'Conserver les fichiers tels quels', body: 'Chaque octet de chaque fichier est conservé, et les chemins restent à l’intérieur du dossier.' },
-          { title: 'Ne rien exécuter', body: 'Les scripts sont enregistrés comme fichiers, sans être exécutés. Les instructions de SKILL.md ne sont pas suivies.' },
-          { title: 'Vérifier les références', body: 'Les fichiers locaux mentionnés dans SKILL.md mais absents du dossier sont indiqués comme manquants.' },
-          { title: 'Conserver les champs inconnus', body: 'Les champs non prévus par le format sont conservés tels quels et signalés comme non interprétés, sans leur attribuer un autre sens.' },
+          { title: 'Nommer la tâche', body: 'Utilisez un nom court comme reply-check. Expliquez quand utiliser la compétence et ce qu’elle doit renvoyer.' },
+          { title: 'Choisir une petite entrée', body: 'Demandez un seul échange. Incluez assez de la question pour rendre la réponse compréhensible.' },
+          { title: 'Expliquer les sources', body: 'Distinguez les applications, les modèles et les identifiants de version. Donnez un exemple où le nom seul ne suffit pas.' },
+          { title: 'Lister les outils par usage', body: 'Expliquez ce qui est lisible localement et quand une recherche au catalogue serait utile.' },
           {
-            title: 'Ne pas forcer la conversion',
-            body: 'L’importation s’arrête si le nom ne correspond pas au dossier ou si la description manque. Un dossier quelconque n’est pas converti en compétence.',
+            title: 'Fixer une limite',
+            body: 'Demandez à l’assistant de montrer ses conclusions. Enregistrer, publier et supprimer du contenu exigent chacun une décision distincte.',
           },
-          { title: 'Créer une version', body: 'La publication fixe l’empreinte de chaque fichier, la licence et la source. Toute modification ultérieure crée une nouvelle version.' },
+          { title: 'Tester les instructions', body: 'Essayez une réponse qui précise le modèle et une autre qui nomme seulement l’application. Vérifiez que la seconde reste sans attribution.' },
         ],
       },
       limits: {
-        eyebrow: 'Limites',
-        headline: ['Limites d’importation'],
+        eyebrow: 'Avant de partager',
+        headline: ['Examiner le dossier'],
         rows: [
-          { title: '128 fichiers', body: 'Nombre maximal de fichiers par importation.' },
-          { title: '1 MiB', body: 'Taille totale maximale des fichiers.' },
-          { title: '64 KiB', body: 'Taille maximale de SKILL.md.' },
-          { title: '64 caractères', body: 'Longueur maximale du nom, composé uniquement de lettres minuscules, de chiffres et de traits d’union.' },
-          { title: '1024 caractères', body: 'Longueur maximale de la description.' },
+          { title: 'Instructions', body: 'Vérifiez qu’un lecteur peut suivre le guide sans voir votre conversation initiale.' },
+          { title: 'Exemples', body: 'Utilisez du texte fictif ou des contenus dont le partage vous est autorisé.' },
+          { title: 'Références', body: 'Ouvrez les fichiers dont dépend le guide et vérifiez que les sections citées existent toujours.' },
+          { title: 'Outils', body: 'Vérifiez que les instructions gèrent un outil indisponible sans demander au lecteur de coller ses secrets d’accès.' },
+          { title: 'Version', body: 'Nommez la révision examinée. Ajoutez une brève note si de nouvelles instructions changeraient le résultat.' },
         ],
-        after: 'L’importation s’arrête si un dossier dépasse ces limites ou ne respecte pas le format, et en indique la raison.',
+        after: 'La personne qui reçoit le dossier doit pouvoir examiner la compétence et décider de l’utiliser ou non.',
       },
       statement: {
-        text: 'La description est la première phrase lue.',
+        text: 'Donnez au lecteur une raison de choisir la compétence.',
         muted:
-          'Expliquez clairement ce que fait la compétence et quand l’utiliser, pour qu’elle soit comprise par les personnes et les agents IA.',
-        note: 'Deux exemples de description pour une même compétence.',
+          'Précisez le résultat attendu.',
+        note: 'Comparez deux descriptions du même exemple.',
         rows: [
           {
-            title: 'Description claire',
-            body: 'Répertoriez les personnages d’un chapitre dans un tableau avec leur emplacement. À utiliser pour créer une liste de personnages ou vérifier dans quel chapitre ils apparaissent.',
+            title: 'Précise',
+            body: 'Vérifier la mention initiale du modèle sur chaque réponse et signaler toute source manquante.',
           },
-          { title: 'Description trop vague', body: 'Traiter un roman.' },
+          { title: 'Trop générale', body: 'Travailler sur des transcriptions de discussions.' },
         ],
       },
       credits: {
-        eyebrow: 'Auteurs et droits',
-        headline: ['Auteurs, droits et collaboration'],
+        eyebrow: 'Maintenance',
+        headline: ['Garder une trace des modifications'],
         rows: [
-          { title: 'Auteurs et mainteneurs', body: 'Chaque personne est indiquée selon son rôle sous sa propre identité REZICS et peut être suivie.' },
-          { title: 'Licence', body: 'La licence que vous déclarez est enregistrée pour chaque version avec son auteur et sa date.' },
-          { title: 'Vous conservez vos droits', body: 'La publication d’une compétence ne transfère pas vos droits de propriété intellectuelle.' },
+          { title: 'Auteur', body: 'Nommez l’auteur et la personne qui maintient les fichiers d’exemple.' },
+          { title: 'Conditions', body: 'Incluez les conditions qui couvrent le guide et ses exemples.' },
+          { title: 'Contributions', body: 'Expliquez où proposer une correction et comment vous la vérifierez.' },
           {
-            title: 'Maintenance par des agents IA',
-            body: 'Un agent peut proposer une modification en indiquant la version concernée, les changements, les preuves et la méthode, et en précisant qu’il s’agit d’un agent. La modification n’est appliquée qu’après examen humain, avec un reçu pour chaque application.',
+            title: 'Brouillons de l’assistant',
+            body: 'Comparez les étapes proposées aux outils réels et à la configuration de l’hôte.',
           },
-          { title: 'Annuler', body: 'Une modification incorrecte peut être annulée. L’annulation est consignée comme une correction, sans réécrire l’historique d’origine.' },
+          { title: 'Révisions', body: 'Gardez une copie des consignes testées pour qu’un autre lecteur puisse reproduire un résultat antérieur.' },
         ],
       },
       end: {
-        next: 'Après les compétences, les API.',
-        nextLine: 'Consultez les appels et leurs versions',
-        closing: 'Vos compétences ont leur propre identité dans REZICS.',
+        next: 'Examinez l’API utilisée par un outil connecté.',
+        nextLine: 'Vérifier une opération et une version',
+        closing: 'Facilitez la répétition de la première vérification.',
       },
     },
   },

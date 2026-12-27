@@ -1,0 +1,96 @@
+---
+import './options.css';
+import Arrow from '../../kit/components/Arrow.astro';
+import { moduleHref } from '../../kit/content';
+import { handbook } from '../../kit/handbook';
+import { fieldStyle, kindFields } from '../../kit/theme';
+import site from '../../content/sites/engine';
+import { guide } from './guide';
+import { serial, paperback } from './editions';
+
+const { config } = site.strings;
+const checks = [
+  moduleHref('universal-index') + '#chapters',
+  moduleHref('trust') + '#trust-numbers',
+  moduleHref('community') + '#community-lead',
+];
+---
+<fieldset class="guide-options editions" style={fieldStyle(kindFields.books)}>
+  <legend class="eyebrow">{guide.comparison.label}</legend>
+  <div class="copies">
+    {[serial, paperback].map(({ title, chapters }, index) => (
+      <label>
+        <input type="radio" name="edition" value={chapters} checked={index === 0} aria-describedby={index === 0 ? 'platform' : 'platform passenger'} />
+        <span class="copy-title">{title}</span>
+        <span class="count"><span class="serif">{chapters}</span> {guide.comparison.count}</span>
+      </label>
+    ))}
+  </div>
+  <div class="passages">
+    <p id="platform" class="serif"><span aria-hidden="true">{serial.chapters}</span>{serial.body}</p>
+    <p id="passenger" class="serif"><span aria-hidden="true">{paperback.chapters}</span>{paperback.body}</p>
+  </div>
+</fieldset>
+
+<details class="compare">
+  <summary>{guide.comparison.reveal}<Arrow dir="down" /></summary>
+  <ol role="list">
+    {config.items.slice(2).map(({ title, body }, i) => (
+      <li>
+        <h3><a data-astro-reload href={checks[i]}>{title}<Arrow /></a></h3>
+        <p>{body}</p>
+      </li>
+    ))}
+  </ol>
+  <a class="link-draw" href={handbook('editions').href}>{guide.comparison.link}<Arrow /></a>
+</details>
+<p class="note">{config.note}</p>
+<style>
+  legend { padding: 0 0 16px; }
+  .copies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  label {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 16px clamp(14px, 2vw, 28px);
+    color: var(--c-fg);
+    background: var(--c-soft);
+    font-size: var(--t-body);
+    line-height: 1.4;
+  }
+  .copy-title { font-weight: 600; }
+  .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: var(--t-s); }
+  .count span { font-size: var(--t-tile); font-variant-numeric: lining-nums; }
+  .passages { padding: clamp(24px, 3.2vw, 48px) clamp(16px, 3vw, 48px); background: var(--c-surface); }
+  .passages p.serif {
+    hyphens: manual;
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 32em);
+    gap: clamp(16px, 3vw, 48px);
+    align-items: baseline;
+    font-size: var(--t-tile);
+    font-weight: var(--w-statement);
+    line-height: 1.55;
+  }
+  .passages span { font-size: var(--t-h3); color: var(--c-text); font-variant-numeric: lining-nums; }
+  #passenger { margin-top: 1em; padding-top: 1em; border-top: 1px solid var(--c-line); }
+  .editions:has(label:first-child :checked) #passenger { display: none; }
+  .compare { border-bottom: 1px solid var(--c-line-strong); }
+  summary { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding-block: 16px; list-style: none; cursor: pointer; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary:is(:hover, :focus-visible) { color: var(--c-link); }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 6px var(--gutter); padding-block: 18px; border-top: 1px solid var(--c-line); }
+  h3 { font-size: var(--t-h3); line-height: 1.5; }
+  h3 a:is(:hover, :focus-visible) { color: var(--c-link); text-decoration: underline; text-underline-offset: 4px; }
+  li p { max-width: 38em; color: var(--c-text); font-size: 16px; line-height: 1.7; }
+  .link-draw { margin-bottom: 22px; }
+  .note { margin-top: 16px; max-width: 52em; color: var(--c-text); font-size: var(--t-s); line-height: 1.65; }
+  @media (max-width: 1023px) {
+    label { grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; font-size: var(--t-s); gap: 4px 8px; }
+    .count { grid-column: 1 / -1; align-self: end; font-size: var(--t-xs); }
+    .passages p.serif { font-size: var(--t-h3); }
+    li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

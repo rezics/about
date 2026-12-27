@@ -1,35 +1,5 @@
-// 站點 (/engine/zones/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). The example
-// Zone is an illustrative (示意) 《魔法禁書目錄》 Wiki+ in zh-Hant; text only, per
-// .temp/sites/EXAMPLE-WORK.md. Its handle, routes and revision log are not REZICS data.
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'zones')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface ZonesStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  routes: {
-    label: string;
-    headline: string;
-    lead: string;
-    caption: string;
-    /** Route title and its path; `depth` indents a child route. */
-    entries: { title: string; path: string; depth?: 1; note?: string }[];
-    note: string;
-  };
-  templates: { label: string; headline: string; lead: string; steps: Item[]; note: string };
-  themes: { label: string; headline: string; lead: string; items: Item[] };
-  wiki: { label: string; headline: string; lead: string; items: Item[] };
-  shared: { label: string; headline: string; lead: string; more: string; alt: string };
-  log: { label: string; headline: string; lead: string; caption: string; entries: Item[]; items: Item[] };
-  closing: string;
-}
+import type { ZonesStrings } from './zones';
 
 export default {
   id: 'zones',
@@ -41,97 +11,90 @@ export default {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Zones : créer un site sur l’index partagé',
-        description:
-          'Une Zone est un site complet créé par une communauté à partir des données partagées de REZICS. Elle choisit ses routes, modèles, navigation et thème. Découvrez comment composer un Wiki+, éviter les révélations et réviser le site.',
+        title: 'Zones pour lecteurs et clubs',
+        description: 'Visitez le site d’un groupe de lecture, trouvez le chapitre de la semaine ou créez votre guide. Découvrez ce qu’une Zone peut partager et quelles discussions exigent une adhésion.',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: 'Modules',
-      headline: 'Votre site, des données partagées.',
-      lede: 'Une Zone a son propre accueil, sa navigation et sa mise en page. La communauté choisit l’apparence du site ; œuvres, personnages et faits viennent des données partagées.',
-      alt: 'Une feuille gris foncé pliée forme une petite maison sans toit, avec une porte et deux pièces où se trouvent de petits papiers rose et bleu.',
+      eyebrow: 'Fonctionnement',
+      headline: 'Offrez un point d’entrée aux nouveaux lecteurs.',
+      lede: 'Une Zone est un site dédié à un sujet ou à un groupe. Donnez à votre club une page d’accueil, un ordre de lecture et un espace pour expliquer comment adhérer.',
+      alt: 'Une porte mène dans une maison de papier plié avec une feuille colorée dans chaque pièce.',
     },
     routes: {
-      label: 'Routes',
-      headline: 'La communauté organise chaque niveau de son site.',
-      lead: 'Chaque route a une identité stable et peut utiliser des caractères chinois. Les pages détaillées n’ouvrent que les données répertoriées dans cette Zone. Créer une route ne crée pas une nouvelle donnée. La navigation a son propre arbre et son ordre.',
-      caption: 'Exemple : les routes d’un Wiki+ A Certain Magical Index',
+      label: 'The Night Train Club',
+      headline: 'Un nouveau lecteur commence vendredi.',
+      lead: 'La plupart des membres du club ont lu douze chapitres. Un nouveau lecteur veut les rattraper sans découvrir la fin. Envoyez-lui la page de la semaine.',
+      caption: 'Exemples de pages dans la Zone d’un club de lecture fictif',
       entries: [
-        { title: 'Accueil', path: '/z/index-wiki' },
-        { title: 'Œuvres', path: '/z/index-wiki/oeuvres' },
-        { title: 'New Testament', path: '/z/index-wiki/oeuvres/new-testament', depth: 1 },
-        { title: 'Personnages', path: '/z/index-wiki/personnages' },
-        { title: 'Ordre de lecture', path: '/z/index-wiki/ordre-de-lecture', note: 'Page personnalisée' },
-        { title: 'Chronologie', path: '/z/index-wiki/chronologie' },
-        { title: 'Recherche', path: '/z/index-wiki/recherche' },
+        { title: 'Bienvenue', path: '/' },
+        { title: 'Ordre de lecture', path: '/reading' },
+        { title: 'Ce vendredi', path: '/reading/friday', depth: 1 },
+        { title: 'Quelle édition apporter', path: '/editions' },
+        { title: 'Après le dernier chapitre', path: '/ending', note: 'Divulgâchage' },
+        { title: 'Comment adhérer', path: '/join' },
+        { title: 'Archives du club', path: '/archive' },
       ],
-      note: 'Les routes sont gérées par la table de la Zone, et la plateforme réserve peu de termes. Les discussions se trouvent dans la communauté à /r/index-wiki ; les deux sites renvoient l’un à l’autre.',
+      note: 'Ces chemins appartiennent au site du club. Copier le lien donne au visiteur l’adresse complète de la page enregistrée.',
     },
     templates: {
-      label: 'Modèles',
-      headline: 'Le modèle le plus spécifique est utilisé en premier.',
-      lead: 'Chaque bloc de page est lié à une source : la donnée affichée, l’un de ses attributs, un document, une liste ou une requête enregistrée. Chaque liste permet de consulter tous ses résultats.',
+      label: 'Créer une Zone',
+      headline: 'Commencez par deux pages.',
+      lead: 'Un mot de bienvenue et un guide de lecture suffisent pour la première rencontre. La première version publique privilégie les pages que vous rédigez vous-même.',
       steps: [
-        { title: 'Route définie', body: 'Si cette route précise un modèle, celui-ci est utilisé.' },
-        { title: 'Type', body: 'Sinon, le modèle de ce type s’applique, par exemple un seul modèle pour tous les personnages.' },
-        { title: 'Structure', body: 'Sans modèle propre au type, utilisez celui de sa structure.' },
-        { title: 'Page générique', body: 'À défaut, une page générique affiche les noms, identifiants, affirmations et sources, ainsi que les relations dans les deux sens.' },
+        { title: 'Nommer le site', body: 'Dans Mes Zones, choisissez Créer une Zone. Commencez par Page simple pour les titres et le texte.' },
+        { title: 'Accueillir les visiteurs', body: 'Expliquez ce que le groupe lit, à quelle fréquence vous vous réunissez et par où commencer.' },
+        { title: 'Ajouter un guide de lecture', body: 'Sur une seconde page, indiquez le titre du chapitre et le point d’arrêt. Ajoutez la page à la navigation.' },
+        { title: 'Relire le résultat', body: 'Enregistrez le site. Dans l’aperçu enregistré, suivez le parcours d’un nouveau membre.' },
       ],
-      note: 'Un type inhabituel n’hérite pas des boutons d’un livre. Sa page ne contient que les fonctions dont il a besoin.',
+      note: 'Terminez l’enregistrement d’une nouvelle page avant d’envoyer son lien.',
     },
     themes: {
-      label: 'Thèmes',
-      headline: 'Le thème change l’apparence, pas les protections.',
-      lead: 'La communauté choisit l’identité visuelle, les couleurs, les polices et la mise en page. La plateforme protège certains éléments, quel que soit le thème.',
+      label: 'Visibilité',
+      headline: 'Choisissez qui peut visiter le site.',
+      lead: 'Modifier le public de la Zone concerne toutes ses pages. Vérifiez votre choix avant de publier.',
       items: [
-        { title: 'Choisis par la communauté', body: 'Logo, couleurs, polices et mise en page.' },
-        { title: 'Protégés par la plateforme', body: 'Identité, recherche, choix de la langue, sources et accessibilité.' },
-        {
-          title: 'Votre propre code d’affichage',
-          body: 'Pour aller plus loin, une Zone peut ajouter son propre code d’affichage. Il est vérifié avant publication, et les lecteurs peuvent toujours revenir à la mise en page standard. Le système reste unique.',
-        },
+        { title: 'Privé', body: 'Gardez le site privé quand vous préparez une modification à relire avant diffusion.' },
+        { title: 'Non répertorié', body: 'Les personnes qui disposent d’un lien valide peuvent visiter le site. Gardez les détails privés des rencontres hors du texte.' },
+        { title: 'Public', body: 'Partagez largement le guide de lecture. Vérifiez le résultat publié sans vous connecter.' },
       ],
     },
     wiki: {
-      label: 'Wiki+',
-      headline: 'Wiki+ suit votre lecture.',
-      lead: 'Le Wiki+ est la Zone de l’œuvre : personnages, lieux, chronologie et ordre de lecture ont chacun leur page. Les encadrés lisent les faits du graphe, comme toute autre page qui s’y réfère.',
+      label: 'Ordre de lecture',
+      headline: 'Un livre, deux vendredis.',
+      lead: 'Pour proposer un calendrier aux lecteurs, créez une collection dans Listes. Un lien depuis la Zone peut mener à ce guide public.',
       items: [
-        { title: 'Sans connexion', body: 'La lecture commence au début de l’histoire. Les faits qui révèlent la suite sont masqués.' },
-        { title: 'Avec un compte', body: 'Par défaut, le Wiki+ s’arrête à votre progression. Vous pouvez aussi choisir d’afficher tous les faits.' },
-        {
-          title: 'Préparer une proposition',
-          body: 'Sur son propre ordinateur, le détenteur du texte choisit un agent IA pour relever personnages, lieux, relations et événements chapitre par chapitre. Chaque fait est accompagné de sa position et d’un court extrait. L’ensemble est soumis en une proposition et publié après validation. REZICS ne reçoit pas le texte intégral.',
-        },
-        { title: 'Au choix de chaque communauté', body: 'Chaque communauté décide si les agents peuvent rédiger des brouillons et si elle accepte les articles générés.' },
+        { title: 'Première rencontre', body: 'Ajoutez le roman et fixez le point d’arrêt au chapitre douze. Demandez qui pourrait encore attendre sur le quai.' },
+        { title: 'Deuxième rencontre', body: 'Ajoutez le même livre une seconde fois. Fixez l’arrêt à l’épilogue et donnez à cette rencontre sa propre question.' },
+        { title: 'Une semaine à la fois', body: 'Prévisualisez la liste en tant que visiteur. Partagez le lien de l’entrée de la semaine pour mener les lecteurs à la bonne question.' },
+        { title: 'Place à la surprise', body: 'Les lecteurs peuvent dévoiler la question prévue quand ils sont prêts. Toute personne ayant accès à cette entrée peut la lire.' },
       ],
     },
     shared: {
-      label: 'Partage',
-      headline: 'Des sites distincts, des données partagées.',
-      lead: 'Un Wiki+ en chinois traditionnel et le site d’un club de lecture anglophone peuvent partager les mêmes œuvres et personnages. Le premier parle de A Certain Magical Index en chinois, le second utilise le titre A Certain Magical Index. Les deux renvoient à la même identité, tout en choisissant leurs noms, présentations, ordre et sources.',
-      more: 'Une Zone peut réunir livres, anime et jeux sur un même univers.',
-      alt: 'Deux origamis gris foncé distincts sont posés l’un derrière l’autre sur une bande de papier bleu clair.',
+      label: 'Le club',
+      headline: 'Gardez la discussion dans un Realm.',
+      lead: 'La Zone explique comment participer. Le Realm est la communauté, avec ses membres, ses règles et ses discussions. Un lien depuis le guide peut mener à un fil.',
+      more: 'Un guide public peut renvoyer vers une discussion réservée aux membres. Les lecteurs doivent toujours avoir accès au Realm pour l’ouvrir.',
+      alt: 'Deux structures de papier plié se dressent à distance sur la même bande bleu pâle.',
     },
     log: {
-      label: 'Révisions',
-      headline: 'Chaque révision reste dans l’historique.',
-      lead: 'Une révision regroupe routes, navigation, modèles, thème et requêtes dans une même version. Prévisualisez-la et validez-la avant publication. Vous pouvez ensuite restaurer la version précédente ou exporter le site entier.',
-      caption: 'Exemple : historique des révisions d’un Wiki+',
+      label: 'Modifications ultérieures',
+      headline: 'La rencontre passe au samedi.',
+      lead: 'Une fois la Zone publique ou non répertoriée, toute modification enregistrée devient immédiatement visible. Repassez le site en privé avant une réécriture importante.',
+      caption: 'Ce que vérifie le responsable du club après le changement',
       entries: [
-        { title: 'Troisième version', body: 'Ajout de la page « Ordre de lecture » et d’un lien de navigation. Prévisualisée, validée, puis publiée.' },
-        { title: 'Deuxième version', body: 'Le nouveau modèle est appliqué aux pages de personnages. Restauration de la première version après publication.' },
-        { title: 'Première version', body: 'Accueil, œuvres, personnages et chronologie. Publication.' },
+        { title: 'Le site', body: 'Mettez à jour la page d’accueil et les consignes de la semaine.' },
+        { title: 'Le calendrier', body: 'Modifiez la date sur l’entrée de la collection. Les liens vers cette entrée suivent la mise à jour.' },
+        { title: 'La conversation', body: 'Prévenez le groupe dans le Realm. Les lecteurs qui suivent uniquement la Zone peuvent manquer une réponse à accès restreint.' },
       ],
       items: [
-        { title: 'Quatre permissions', body: 'Modification du site, publication, gestion de la communauté et contribution au graphe sont des droits distincts. La personne qui modifie la mise en page ne peut pas forcément modifier les données.' },
-        { title: 'Deux réglages', body: 'La visibilité publique et l’apparition dans la recherche et les recommandations sont deux réglages distincts.' },
-        { title: 'Un seul chemin', body: 'Les personnes modifient le site depuis le web, les agents depuis l’API. Les deux suivent le même processus.' },
+        { title: 'Pour partager une page', body: 'Ouvrez la page enregistrée et utilisez Copier le lien.' },
+        { title: 'Pour suivre le site', body: 'Suivez la Zone. Une fois connecté, retrouvez les Zones suivies dans la barre latérale.' },
+        { title: 'Pour afficher une liste dynamique', body: 'Les collections intégrées, recherches enregistrées et résultats dynamiques du catalogue exigent un accès distinct au-delà de la première version publique.' },
       ],
     },
-    closing: 'Créez une Zone sur REZICS pour bâtir le site de votre communauté.',
+    closing: 'Créez un guide pour la prochaine personne qui rejoindra le club.',
   },
 } satisfies MiniSite<ZonesStrings>;

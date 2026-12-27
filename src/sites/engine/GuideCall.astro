@@ -1,0 +1,33 @@
+---
+import ProductCall from '../../kit/components/ProductCall.astro';
+import { guide } from './guide';
+
+interface Props {
+  page: keyof (typeof guide)['jump'];
+  target: string;
+}
+const { page, target } = Astro.props;
+---
+<ProductCall class="guide-call" label={guide.jump[page]} href={`#${target}`} />
+<style>
+  :global(main:has(.guide-call)) { --space-section: var(--space-normal); }
+  :global(main:has(.guide-call) h2[id]) { scroll-margin-top: 24px; }
+  :global(main:has(.guide-call) .phero__copy p.phero__lede) { hyphens: manual; }
+  :global(.guide-call .btn__icon) { rotate: 90deg; }
+  /* The photograph always has a light paper ground, even under a dark site theme. */
+  @media (min-width: 1200px) {
+    :global(.phero__copy:has(.guide-call)) {
+      color: var(--c-ink);
+      --c-pill: var(--c-ink);
+      --c-on-pill: var(--c-paper);
+      --c-text: var(--c-ink);
+      --c-muted: var(--c-ink);
+    }
+  }
+  @media (max-width: 767px) {
+    :global(main:has(.guide-call) h2[id]) { scroll-margin-top: 52px; }
+    :global(main:has(.guide-call) .section__body) { margin-top: 28px; }
+    :global(main:has(.guide-call) .facts__row) { padding: 16px 0 18px; gap: 5px; }
+    :global(main:has(.guide-call) .facts__body) { line-height: 1.7; }
+  }
+</style>

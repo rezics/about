@@ -1,11 +1,23 @@
-// Skill Hub's shared page data: the pictures (paper still lifes, SITE.md "Pictures") and the
+// Agent skills page data includes the paper still lifes and the
 // tiles of its own pages, coloured from the kind's paper by the kit's ramp so a page keeps one
 // colour wherever its tile appears (the landing masonry and the next-page tile).
+import { locale } from '../../kit/locale';
 import site, { type Pic } from '../../content/sites/skills';
 import { accentRamp } from '../../kit/color';
 import { pageHref } from '../../kit/sites';
 import { kindFields } from '../../kit/theme';
 import type { MasonryItem } from '../../kit/components/TileMasonry.astro';
+
+export const headingSpace = /^(zh|ja)/.test(locale) ? '' : ' ';
+
+// Keep the example links and the directory anchored to the same guide identifiers.
+const { specimens, filters } = site.strings.directory;
+export const exampleGuides = {
+  conversations: specimens.rows[0]!.title,
+  subjects: specimens.rows[1]!.title,
+  knowledge: filters.rows[1]!.title,
+};
+export const guideHref = (name: string) => `${site.base}directory/#${name}`;
 
 const base = '/images/sites/skills/';
 

@@ -1,22 +1,5 @@
-// 路線圖 (/roadmap/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). A sequence
-// without dates or status labels: one engine across every kind, one community at a time.
 import type { MiniSite } from '../schema';
-import { site as shared } from '../site';
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface RoadmapStrings {
-  hero: { headline: string; lede: string; alt: string };
-  order: { label: string; headline: string; lead: string; steps: Item[] };
-  further: { label: string; headline: string; lead: string; items: Item[] };
-  statement: [string, string];
-  promises: { label: string; headline: string; lead: string; items: Item[] };
-  constant: { label: string; headline: string; items: Item[] };
-  closing: string;
-}
+import type { RoadmapStrings } from './roadmap';
 
 export default {
   id: 'roadmap',
@@ -27,76 +10,66 @@ export default {
       slug: '',
       label: '总览',
       meta: {
-        title: 'REZICS 路线图：横向构建，逐步开放',
-        description:
-          'REZICS 只有一套引擎，社区逐个开放。九种内容已经在 REZICS 上，之后新增的种类也共用同一套组成部分，每项新能力只需实现一次。',
+        title: 'REZICS 路线图',
+        description: '首个公开版本以图书和站内托管小说为主。看看读者、作者和读书小组可以期待哪些功能，哪些设想仍在考虑中。',
       },
     },
   ],
   strings: {
     hero: {
-      headline: '引擎横向构建，社区逐个开放。',
-      lede: 'REZICS 不会为每个领域另做一套系统。一套引擎支持所有种类，社区则逐个开放，持续完善。',
-      alt: '一条深灰色长纸从纸卷上展开，上面依次摆着六张小彩纸',
+      headline: '从图书开始。',
+      lede: 'REZICS 仍在开发中。首个公开版本将重点支持找书、阅读可用章节和发布自己的章节。',
+      alt: '一条炭灰色长纸带徐徐展开，上面依次排列着彩色纸签。',
     },
     order: {
-      label: '顺序',
-      headline: '没有日期，只有顺序。',
-      lead: '每一步都建立在前一步之上，之前积累的身份和关系可以直接沿用。',
+      label: '首个公开版本',
+      headline: '从翻开第一页到再次回来。',
+      lead: '无论书在你的书架上，还是作者在这里发布，我们都希望你有理由再次翻开它。',
       steps: [
-        { title: '先构建组成部分', body: '十五个组成部分由所有种类共用，每个只需实现一次，再按需接入。' },
-        {
-          title: '九种内容',
-          body: '书库、动画、漫画、游戏、软件、视觉小说、MCP Hub、Skill Hub 和 API Hub 都已在 REZICS 上，食谱也包含在内。每部作品的 Wiki+ 和书库追踪是其中的核心。',
-        },
-        { title: '逐个开放社区', body: '接下来每次开放一个社区。条件有两个：已经有人投入心力，而且它能为图谱带来新的关系。' },
-        {
-          title: '更多种类',
-          body: '互动小说、科幻与奇幻书目、模型与评测会逐步加入。新增一种内容只需配置，后端无须为它另写专用程序。',
-        },
-        {
-          title: '新增能力',
-          body: '需要新功能时，只需实现一次，有需要的种类都可以使用。地点、统计、排行、自动化、挑战、记录导入、邀请、名称认证和付费会员都以这种方式加入。',
-        },
+        { title: '找到手中的版本', body: '从书名或 ISBN 开始。对照手中的书核对语言、译者和章节顺序。' },
+        { title: '阅读或游玩', body: '在阅读器打开可用正文。游戏书中可以沿选项继续，也可以浏览其他章节，保留已保存的路线。' },
+        { title: '保留阅读进度', body: '在书库记下借来的平装本。用“继续阅读”重新打开阅读会话。' },
+        { title: '交流心得', body: '记下私人想法，提议修正 Wiki，或和读书小组讨论结局。' },
+        { title: '发布章节', body: '在 Studio 写作，选定要发布的已保存版本，再到阅读器检查结果。' },
       ],
     },
     further: {
-      label: '更多种类',
-      headline: '九种之外，还有更多。',
-      lead: '下面这些内容都共用同一套组成部分；作品活动、巡礼地点和专门书店还会用到地点功能。',
+      label: '首发之后',
+      headline: '有些工具另有时间表。',
+      lead: '指南可能介绍仍在开发的功能。以下内容不在首个公开版本范围内。',
       items: [
-        { title: '科幻与奇幻', body: '选集中的每篇作品都独立记录，可以查到哪本书收录了你要找的译文，避免重复购买。' },
-        { title: '互动小说', body: '查找你能读懂的短篇作品，注明所需的模拟器和平台，并链接到可游玩的地方。' },
-        { title: '模型与评测', body: '每个分数都注明模型版本、评测条件、数据集和日期，用户评论单独展示。' },
-        { title: '作品活动', body: '展会、签售会和发售活动关联到作品、创作者、场地和日期，购票链接指向主办方网站。' },
-        { title: '巡礼地点', body: '公开作品场景地点会按你的进度避开剧透，不收录私人住处，也不记录你的行踪。' },
-        { title: '专门书店', body: '由店家确认的书店。某个版本是否有货，只依据合作店家的数据，没有数据就标为未知。' },
+        { title: '书库迁移', body: '从其他目录导入阅读历史和导出个人书库的功能计划在后续版本推出。' },
+        { title: '更多搜索方式', body: '高级筛选和按特定社区评分为图书排序的功能将稍后推出。' },
+        { title: 'Zone 中的实时列表', body: '读书会可以先自行编写页面。嵌入动态更新的目录或合集需要单独授权。' },
+        { title: '私信', body: '首个版本以主题讨论和收件箱通知为主。私信暂不开放。' },
+        { title: '购买', body: '书库可以记录你已经拥有的藏本。结账、订单和创作者收款暂不开放。' },
+        { title: 'Vault', body: '托管版 Vault 测试有独立的准入名单。仅有 REZICS 账号无法访问。' },
       ],
     },
-    statement: ['组成部分很少增加，种类持续增加；', '每多一种，仍然共用同一套引擎。'],
+    statement: ['明天，你还能从一本', '十年前读完的书里发现什么？'],
     promises: {
-      label: '一张图谱',
-      headline: '只有一张图谱，才能实现这些事。',
-      lead: '种类越多，关系越多。下面这些事情，只有让所有内容都在同一张图谱上才能实现。',
+      label: '长远计划',
+      headline: '值得探索的关联。',
+      lead: '这些问题引导着开发工作。每项设想都需有依据，才能纳入公开产品。',
       items: [
-        { title: '跟随故事读完', body: '从小说、漫画、动画到游戏，阅读和观看顺序以及可观看的渠道都在同一条线上。' },
-        { title: '书库知道下一步', body: '阅读、观看和游玩记录都放在同一个书库中，每种内容保留自己的进度单位、版本和语言。' },
-        { title: '把书单变成计划', body: '不分种类的书单可以排序、添加备注，再转换成日历或地图。' },
-        { title: '关注一个人', body: '关注一位创作者，就能看到这个人的书籍、游戏、制作记录和贡献，全部关联到同一个身份。' },
-        { title: '连接现实活动', body: '你关注的作品有展会、签售会或巡礼地点时，就会收到通知。' },
+        { title: '片尾之后', body: '剧集调换了两章的顺序。看完剧的人该从小说哪里接着读？' },
+        { title: '熟悉的旋律', body: '同一段旋律出现在游戏开头和电影结尾。听到的是同一版录音，还是两次演奏？' },
+        { title: '另一个名字', body: '译者用笔名为剧本署名。哪条署名能把电影与你书架上的书联系起来？' },
+        { title: '另一种评价', body: '两家实验室给同一模型打了不同的分数。它们是否在相同条件下测试了同一发行版？' },
+        { title: '故事中的地方', body: '三座小镇同名。原版书里夹着的地图上画的是哪一座？' },
       ],
     },
     constant: {
-      label: '始终不变',
-      headline: '始终不变的原则。',
+      label: '保留哪些内容',
+      headline: '留住那些属于你的细节。',
       items: [
-        { title: '一套引擎', body: '不会为每个领域单独搭建网站，也不会为每种语言另建数据库。' },
-        { title: '不堆砌页面', body: '不靠广告堆砌页面，也不会为了搜索排名或 AI 引用而大量生成页面。' },
-        { title: '创作者的款项', body: '不会挪用创作者应得的款项。' },
-        { title: '贡献者的授权', body: '不会承诺超出贡献者授权范围的数据用途。' },
-        { title: '地点和活动', body: '只收录与作品、创作者相关的地点和活动。' },
+        { title: '确切版本', body: '后续印次中，段落的位置可能会变。引用仍需注明你所读版本的页码。' },
+        { title: '查证依据', body: '新来源或许能解决旧争论。读者应能看到修正的依据。' },
+        { title: '个人书架', body: '把书送人，也可以保留阅读时的笔记。' },
+        { title: '社团观点', body: '两个小组可以对同一个故事持不同意见，各自保留讨论。' },
+        { title: '作品获取', body: '我们希望直接提供更多作品。能否提供取决于各版本、语言和地区的授权。' },
       ],
     },
-    closing: '新增下一种内容时，你的账号和记录都仍在原处。',
+    closing: '查看首个版本的范围。',
   },
 } satisfies MiniSite<RoadmapStrings>;

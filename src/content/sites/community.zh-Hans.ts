@@ -1,170 +1,107 @@
-// 社群 /engine/community/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md). The section shapes are shared with create and trust.
-import type { Item, MiniSite } from '../schema';
-
-/** A v3 section: eyebrow, serif heading, lead text and an optional hairline facts list. */
-export interface ModuleSection {
-  label: string;
-  headline: string;
-  lead?: string | string[];
-  facts?: Item[];
-  note?: string;
-}
-
-/** The module family's strings: the ring of the five modules and the page's closing line. */
-export interface ModuleFamilyStrings {
-  closing: string;
-}
-
-/** A number written into the rules: a numeral, its unit and one sentence. */
-export interface Figure {
-  value: string;
-  unit: string;
-  body: string;
-}
-
-/** A large serif statement; `sub` is its muted second half. */
-export interface ModuleStatement {
-  statement: string;
-  sub: string;
-  body?: string;
-}
-
-export interface CommunityStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
-  contentsLabel: string;
-  person: ModuleSection;
-  lead: ModuleSection & {
-    /** The post's byline as two kinds of reader see it (示意). */
-    specimen: {
-      toggleLabel: string;
-      toggle: [string, string];
-      you: string;
-      realm: string;
-      follow: string;
-      post: string;
-      caption: string;
-    };
-  };
-  realm: ModuleSection;
-  leave: ModuleStatement;
-  ratings: ModuleSection & { figures: Figure[] };
-  follow: ModuleSection;
-  feed: ModuleSection;
-  recognition: ModuleSection;
-  /** The module family (SITE.md): the ring's three labels and the page's closing line. */
-  family: ModuleFamilyStrings;
-}
+import type { MiniSite } from '../schema';
+import type { CommunityStrings } from './community';
 
 const strings: CommunityStrings = {
   contentsLabel: '本页内容',
   hero: {
-    headline: '你负责发言，社区提供场地。',
-    lede: '你只有一个公开身份，评论、列表和书架都跟随你。每个社区都有话题、规则和管理方式，但不会把你的身份归到社区名下。',
-    imageAlt: '许多小纸片围绕着一张较大的深灰色纸片，像一群人聚在同一张桌子旁。',
+    headline: '一起读结局。',
+    lede: '读书会的大家都觉得末班车上空无一人，有位读者却看到了一名乘客。把两个版本放在一起讨论。',
+    imageAlt: '小纸片围着一张深色纸，如同椅子围着桌子。',
   },
   person: {
-    label: '身份',
-    headline: '一个公开身份，走过每个社区。',
-    lead: '你可以使用笔名，但不能冒充他人。书架、列表、评论、作品、译本和讨论都归属于这个身份，不属于任何一个社区；换个社区，你仍然是同一个人。',
+    label: '回复',
+    headline: '回应那句让你改变想法的话。',
+    lead: '读到帖子中途，一位读者指出了你遗漏的细节。记下这段交流，方便回看。',
     facts: [
-      { title: '改名后链接仍然有效', body: '改名后，旧网址会转到新名字；与他人名字过于相似的名称会被拦截。' },
-      { title: '认领你的作品', body: '如果数据库中已收录你的作品，你可以认领对应身份。' },
-      { title: '关注是单向的', body: '别人关注你不需要等你同意，你也可以拒绝。关注者自行设置接收哪些通知以及接收频率。' },
-      { title: '帖子保留在原处', body: '离开一个社区后，你在那里发布的帖子仍会署上你的名字，也仍然留在那里。' },
-      {
-        title: '社区发布内容时',
-        body: '社区也可以用自己的名义发布精选内容和决定，但只能由获授权的代表发布，每项精选都会关联到背后的决定。你的帖子发布在社区中，不会因此变成社区发言。',
-      },
+      { title: '查看上级帖子', body: '打开对方回复的帖子。它可能说的是连载版，而你手里是平装版。' },
+      { title: '选择回复对象', body: '选定你想回复的人，确认自己有回复权限。' },
+      { title: '引用段落', body: '选中一行，点“在回复中引用”。引文会链接到你读的版本。' },
+      { title: '提供页码', body: '注明版本和页码，方便其他人核对原文。' },
+      { title: '保存进度', body: '在“帖子详情”标记读到的位置。点“继续阅读”可回到这条帖子。' },
     ],
   },
   lead: {
-    label: '署名',
-    headline: '帖子中谁排在前面，有固定规则。',
-    lead: '每条帖子都会显示你和社区的名字。对不认识你的人来说，名字说明不了什么，因此会先显示社区；关注你之后，帖子会先显示你的名字。',
+    label: '讨论',
+    headline: '选择提问地点。',
+    lead: 'Realm 是拥有自己成员和规则的社区。你也可以在综合论坛 Global 发起讨论。下面两个去处都可以试试。',
     specimen: {
-      toggleLabel: '切换查看身份',
-      toggle: ['关注你的人看到', '尚未关注你的人看到'],
-      you: '你',
-      realm: '奇幻小说读书会',
-      follow: '追蹤',
-      post: '第三卷的结尾，比我想象的还要安静。',
-      caption: '示意：同一条帖子，不同读者看到的署名。',
+      toggleLabel: '选择这场示例讨论的发布位置',
+      toggle: ['Global', '夜车读书会'],
+      you: '向 REZICS 全站读者提问。打开“讨论”，在综合论坛找到这条讨论。',
+      realm: '在读书会的 Realm 里提问。这里适用读书会的规则，有些读者可能需要先加入。',
+      follow: '关注讨论',
+      post: '“第 217 页，是谁下了车？”',
+      caption: '仅供演示。在这里选择论坛不会发布问题。',
     },
     facts: [
-      { title: '读者关注了你', body: '先显示你的名字，再显示社区。' },
-      { title: '帖子不属于任何社区', body: '署名从你的名字开始。' },
-      { title: '其他情况', body: '先显示社区，关注按钮就在同一行。' },
-      { title: '社区的精选和决定', body: '只显示社区，不显示挑选者。' },
+      { title: '从图书开始', body: '打开“讨论”，核对发布位置。一本书的页面可以显示多个社区的讨论。' },
+      { title: '关联两个版本', body: '在首帖中将相关条目添加为 Subject。读者可以从多处进入同一场讨论。' },
+      { title: '避免剧透结局', body: '发布前标记剧透。别在标题里揭晓悬念。' },
+      { title: '保留草稿', body: '需要核对平装版时，先保存草稿，回来后再查看读书会规则。' },
     ],
-    note: '排在前面的一方会使用图标和粗体显示。规则固定，同一条帖子不会每次都换一种样式。',
+    note: '回复里的链接能帮助读者了解背景。要调整哪些条目可以通往这场讨论，请在功能可用时编辑首帖关联的 Subject。',
   },
   realm: {
-    label: '社区',
-    headline: '社区提供场地，也由社区制定规则。',
-    lead: '谁能加入、新成员能看到什么、如何管理内容，都由各个社区自行决定，并公开相关设置。',
+    label: 'Realm',
+    headline: '找到阅读习惯相近的人。',
+    lead: '有的读书会每周读一章，有的读完后比较译本。各自都能制定剧透规则。',
     facts: [
-      { title: '三种加入方式', body: '开放加入、申请加入或受邀加入。加入时会同时关注这个社区；离开时只会取消因加入而产生的关注。' },
-      { title: '规则支持多种语言', body: '使用中文的成员可以阅读中文版，使用日文的成员可以阅读日文版；发帖也不限制语言。' },
-      {
-        title: '可阅读，不一定可搜索',
-        body: '社区可以公开供人阅读，同时不出现在搜索、推荐和网站地图中。私密社区如果接受申请，外部访客只能看到名称、介绍、规则和申请按钮。',
-      },
-      { title: '举报会形成案件', body: '成员举报的内容会形成案件，处理结果会附上理由，当事人可以申诉。' },
-      { title: '投票决定', body: '社区可以发起投票；通过的决定只能执行社区原本获准开展的事项。' },
-      { title: '平台规则优先', body: '社区可以制定比平台更严格的规则，不能更宽松。所有者无法自行关闭社区，只有平台可以因管理或权利问题将其下架，也可以恢复。' },
+      { title: '先逛逛', body: '在 Realm 目录打开小组的“关于”页，看看近期讨论。' },
+      { title: '加入', body: '查看小组是否开放加入。如果申请还在等待处理，重试前先检查成员状态。' },
+      { title: '找小说', body: '如果读书会有百科，打开“作品”，选择图书查找相关讨论。' },
+      { title: '提问', body: '在 Realm 发起讨论。即使读书会的书架上没有这本书，也可以选它。' },
+      { title: '分享阅读顺序', body: '把同一本书放进合集两次，为每次聚会分别标明读到哪里。' },
+      { title: '创建小组', body: '需要管理成员和内容时，可以创建 Realm。只想发起一场讨论，可以在 Global 开帖。' },
     ],
   },
   leave: {
-    statement: '你随时可以离开一个社区，',
-    sub: '因为你的身份、书架和列表本来就不属于它。',
+    statement: '退出读书会后，可能无法再查看其中的讨论。',
+    sub: '如果还想停止接收更新，请到书库查看“关注”。',
   },
   ratings: {
-    label: '评分',
-    headline: '评分旁会注明问题、对象和评分者。',
+    label: '评论',
+    headline: '评分要有明确的问题。',
     lead: [
-      '每项评分都会标出三件事：评什么、评哪个对象、由哪类人评分。评价的问题不同，分数就不会合并计算；单集评分不计入整部作品，某个版本的评分也会保留在该版本下。',
-      '评论可以不打分，只需注明评价的是故事、翻译、朗读还是制作，以及对应的版本。默认先看全站评分，旁边列出你所在的社区和评分人数最多的几个社区；没有任何评分时，页面不会显示零分，也不会绘制空白分布图。',
+      '你很喜欢这部小说，却觉得对话难懂。分别回答两个问题，就能表达这两种看法。',
+      '可以写评论解释任一分数。选择 Global 或已加入的 Realm，也可以单独发布评论。',
     ],
     figures: [
-      { value: '5', unit: '个评分', body: '一部作品有 5 个评分后才会显示平均分；数量不足时只显示评分数和分布，并注明还差多少个。' },
-      { value: '10', unit: '个评分', body: '更细分的对象，例如单集中的一个角色，需要有 10 个评分才会显示平均分。' },
-      { value: '50', unit: '个评分', body: '至少有 50 个评分才能进入排行榜，排行榜会公开采用的平均分和权重。' },
+      { value: '8', unit: '综合评分', body: '你给小说的评分。以后修改其他回答不会影响这一项。' },
+      { value: '6', unit: '对话评分', body: '读书会单独询问角色说话方式时，你给出的答案。' },
+      { value: '5', unit: '有效票数', body: '在特定小组内计算作品某一项平均分所需的最低票数。' },
     ],
-    note: '这是默认门槛，每种评分都可以根据自身数据调整。',
+    note: '以上为示例分数。共享问题的私人回答可以匿名计入统计。选择“在评论中显示”后，评论读者就能看到选定的分数。',
   },
   follow: {
     label: '关注',
-    headline: '你可以关注任何内容。',
-    lead: '你可以关注个人、组织、社区、作品、主题、列表，甚至一组已保存的筛选条件。每个关注对象都有三种通知设置：全部、精选或关闭。',
+    headline: '选择想继续关注的内容。',
+    lead: '关注作者看新帖，关注小说看相关讨论，关注读书会看社群动态。在书库的“关注”中调整。',
     facts: [
-      { title: '个人和组织', body: '默认通知新作品和公告。' },
-      { title: '作品', body: '你看得懂的语言有新章节或新版本时会通知你；加入“在读”后会自动关注。' },
-      { title: '社区', body: '默认只通知公告和决定，一般帖子会留在动态中。' },
-      { title: '主题和视图', body: '默认不发送通知，各自成为首页中的一个标签页。' },
-      { title: '列表', body: '列表不限制作品类型，小说后面可以接着放动画和游戏。每项都能添加备注，你可以调整顺序，也能随时导出整个列表。' },
-      { title: '关闭通知也不会漏掉与你相关的内容', body: '关闭通知后，回复和提及等与你直接相关的内容仍会通知。' },
+      { title: '作者', body: '遇到熟悉的名字，关注前先核对用户名。' },
+      { title: '图书', body: '看看其他读者怎么说，包括你没有单独关注的人。' },
+      { title: '读书会', body: '跟进 Realm 动态。仅成员可见的讨论仍需访问权限。' },
+      { title: '指南', body: '关注合集不会改变自己的阅读进度。' },
+      { title: '站点', body: '关注 Zone，以后可在侧边栏找回读书会页面。' },
+      { title: '回复', body: '在收件箱找到直接回复，打开讨论中对应的帖子。' },
     ],
   },
   feed: {
     label: '动态',
-    headline: '最新内容排在最前，看过的会标出来。',
-    lead: '关注动态中的“最新”完全按时间排序，不会悄悄重新排列；切换排序方式时，也能看到排序依据。',
+    headline: '给关注的作者留个位置。',
+    lead: '除了日常发现，还可以保留一个作者动态流。把喜欢的动态流固定到侧边栏，或设为首页首个标签页。',
     facts: [
-      { title: '“最佳”分别计分', body: '“最佳”排序会在每个社区中单独计分，单页不会被同一个社区占满，小型社区也能展示。' },
-      { title: '推荐注明理由', body: '推荐只参考你的关注内容、语言和书架，每条都会注明理由，也可以全部关闭。' },
-      { title: '静音、忽略和屏蔽', body: '这是三种不同的操作，统一放在一个菜单中。' },
-      { title: '通知接收方式', body: '可以分别选择收件箱、推送通知和定期邮件摘要；不想再收邮件时，点击一次即可退订。' },
+      { title: '检查来源', body: '在“动态”中选择“作者”。“来源”列出作者，“活动”显示他们发布的内容。' },
+      { title: '调整首页', body: '使用“编辑首页标签页”，让某个动态流在下次访问时排在最前。' },
+      { title: '按顺序阅读', body: '在“作者更新”中选择“最早优先”，标记系列读到的位置。' },
+      { title: '试着调整', body: '用“调整动态流”将一个主题单独放进标签页。可以先在当前会话试用，再决定是否保存。' },
     ],
   },
   recognition: {
-    label: '等级',
-    headline: '只有被采纳的贡献才计入等级，签到不算。',
-    lead: '每个社区都有自己的经验值和等级，经验来自被采纳且确实有帮助的评论、修正、翻译、管理和创作。等级不能消费或转让，也不代表管理权限；使用多个账户刷等级违反使用规范。',
+    label: '收件箱',
+    headline: '读书会又找到了一本。',
+    lead: '点回复回到原文段落。看完后，将通知标为已读。首个版本计划为回复、提及和管理决定提供站内通知。',
   },
-  family: {
-    closing: '想自己决定每个页面，就为社区建立一个站点。',
-  },
+  family: { closing: '给读书小组安个家。' },
 };
 
 export default {
@@ -177,9 +114,8 @@ export default {
       slug: '',
       label: '总览',
       meta: {
-        title: '社区：一个身份，走过每个社区',
-        description:
-          '你在 REZICS 只有一个公开身份，书架、列表和评论都跟随你进出每个社区。社区提供讨论场地、规则和管理，评分注明问题和对象，关注和通知由你设置。',
+        title: 'REZICS 社区',
+        description: '选择论坛，加入 Realm，比较评分，或发起读书会。关注作者和图书，再决定首页显示哪些更新。',
       },
     },
   ],

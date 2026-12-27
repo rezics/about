@@ -30,10 +30,8 @@ interface Props {
   siteId?: string;
   kind?: string;
   noindex?: boolean;
-  /** End on the footer's closing panel (default); a page with its own closing panel turns it off. */
-  action?: boolean;
 }
-const { title, description, field, siteId, kind, noindex = false, action = true } = Astro.props;
+const { title, description, field, siteId, kind, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const origin = Astro.site ?? new URL(site.url);
 const fullTitle = title ? `${title}${titleSeparator}${site.name}` : site.meta.title;
@@ -110,7 +108,7 @@ const jsonLd = isHome
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {isHome ? <slot name="footer" /> : <Footer action={action} />}
+    {isHome ? <slot name="footer" /> : <Footer />}
     <HeaderPanels path={path} />
     <script>
       import { start } from '../../engine/astro';

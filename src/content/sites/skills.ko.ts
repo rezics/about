@@ -1,177 +1,64 @@
-// Skill Hub (/skills/): every visible string of the site, shaped by the v3 parts (hero, section,
-// facts list, photo row, tile masonry, statement, closing). Design record and sources:
-// src/sites/skills/SITE.md and facts.md. Terms: 「AI 代理」 on first mention in a section, then
-// 「代理」; 「技能」 throughout; 「MCP 伺服器」.
-import type { KindId, MiniSite } from '../schema';
-
-/** A hairline facts row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-
-/** A frontmatter line of the example skill and what REZICS does with it. */
-export interface KeyRow {
-  key: string;
-  value?: string;
-  body: string;
-}
-
-/** A file role of the Agent Skills format. */
-export interface FileRow extends Row {
-  /** The literal path from the format, set as code. */
-  path?: string;
-  /** A short mark beside the title (可執行, 缺少). */
-  mark?: string;
-}
-
-/** A section opening: eyebrow in columns 1 to 3, serif h2 in 4 to 11, lead in 4 to 9. */
-export interface Head {
-  eyebrow: string;
-  /** One or two short clauses; each item is one line on wide screens. */
-  headline: string[];
-  lead?: string;
-}
-
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface Said {
-  text: string;
-  muted: string;
-}
-
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
-/**
- * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
- * then the closing statement before the ink pill into REZICS.
- */
-export interface End {
-  next: string;
-  closing: string;
-}
-
-export interface SkillsStrings {
-  ui: {
-    nextPage: string;
-    nextSite: string;
-  };
-  landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
-    layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
-    statement: Said;
-    pages: Head & { tiles: { slug: string; line: string }[] };
-    neighbours: Head & { tiles: { to: KindId; line: string }[] };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    head: { headline: string[]; lede: string };
-    specimens: Head & { rows: Row[] };
-    filters: Head & { rows: Row[] };
-    statement: Said;
-    lists: Head & { body: string; pic: Pic };
-    views: Head & { rows: Row[] };
-    end: End;
-  };
-  versions: {
-    head: { headline: string[]; lede: string };
-    frontmatter: Head & { rows: KeyRow[] };
-    files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
-    historyExample: Head & { rows: Row[] };
-    packages: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  evidence: {
-    head: { headline: string[]; lede: string };
-    declaration: Head & { code: string; codeLabel: string; caption: string };
-    record: Head & { rows: Row[] };
-    rules: Head & { rows: Row[] };
-    opinions: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  use: {
-    head: { headline: string[]; lede: string };
-    steps: Head & { rows: Row[] };
-    agent: Head & { paragraphs: [string, string]; link: string };
-    later: Head & { rows: Row[] };
-    end: End;
-  };
-  publish: {
-    head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
-    steps: Head & { rows: Row[] };
-    limits: Head & { rows: Row[]; after: string };
-    statement: Said & { note: string; rows: Row[] };
-    credits: Head & { rows: Row[] };
-    end: End & { nextLine: string };
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SkillsStrings } from './skills';
 
 const skills = {
   id: 'skills',
   base: '/skills/',
-  name: 'Skill Hub',
+  name: '에이전트 스킬',
   theme: { kind: 'skills' },
   pages: [
     {
       slug: '',
       label: '개요',
       meta: {
-        title: 'Skill Hub: AI 에이전트 스킬 색인',
+        title: 'REZICS 에이전트의 스킬 선택',
         description:
-          'Skill Hub는 AI 에이전트가 사용하는 스킬을 모읍니다. 각 스킬의 전체 내용, 파일, 버전, 날짜가 표시된 호환 기록을 공개하고 평점과 토론을 버전에 연결해 사용 전에 확인할 수 있습니다.',
+          '세 가지 REZICS 스킬로 내보낸 채팅에서 비공개 메모까지 따라가세요. 원래 근거를 확인하고 어시스턴트가 멈출 시점을 정하세요.',
       },
     },
     {
       slug: 'directory',
-      label: '목록',
+      label: '안내서',
       meta: {
-        title: 'Skill Hub 목록: 한 줄에 스킬 하나',
+        title: 'REZICS 에이전트 안내서 찾기',
         description:
-          'Skill Hub에서 설명 한 줄로 스킬을 찾습니다. 등록된 속성으로 필터링하고 마지막 결과까지 볼 수 있습니다. 다른 사람이 만든 목록과 저장한 검색 조건을 팔로우하면 조건에 맞는 새 스킬이 등록될 때 알 수 있습니다.',
+          'REZICS 체크아웃의 작업 안내서 일곱 개 중 하나를 고르고 호스트에서 쓸 수 있는 도구를 살펴보세요.',
       },
     },
     {
       slug: 'versions',
-      label: '버전과 파일',
+      label: '파일',
       meta: {
-        title: '스킬 페이지: 전체 내용, 파일, 버전',
+        title: '스킬 파일 읽기와 리비전 비교',
         description:
-          '스킬 페이지에 SKILL.md 전체 내용을 공개하고 각 파일의 역할과 해시를 표시합니다. 실행 가능한 파일은 따로 표시합니다. 각 버전의 내용, 라이선스, 출처를 고정하며 새 버전이 이전 버전을 덮어쓰지 않습니다.',
+          '예시 SKILL.md를 살펴보고 보조 파일을 확인한 뒤 답변을 식별하는 지침의 두 리비전을 비교하세요.',
       },
     },
     {
       slug: 'evidence',
-      label: '근거와 평점',
+      label: '근거',
       meta: {
-        title: '스킬 호환 기록과 평점',
+        title: '에이전트 답변 검토',
         description:
-          '스킬 작성자가 적은 호환 조건은 선언입니다. Skill Hub는 누가 어떤 AI 에이전트와 버전, 언어로 언제 사용했는지 별도로 기록하며 평점과 토론도 각각 버전에 연결합니다.',
+          '어시스턴트가 알 수 없는 모델을 미상으로 뒀는지 확인하세요. 예상 결과와 한계를 담은 작은 테스트를 읽으세요.',
       },
     },
     {
       slug: 'use',
-      label: '에이전트에서 사용',
+      label: '스킬 사용',
       meta: {
-        title: 'AI 에이전트에 스킬 전달',
+        title: 'REZICS Conversations 스킬 사용',
         description:
-          'Skill Hub에서 스킬을 찾은 뒤 전체 내용과 파일을 읽고 호환 기록을 확인합니다. 버전을 선택해 다운로드하거나 복사하고 필요한 패키지를 고정한 다음 업데이트를 팔로우합니다. AI 에이전트도 API와 MCP를 통해 같은 데이터를 읽을 수 있습니다.',
+          '로컬 안내서를 읽고 대화 하나를 선택한 뒤 공개 답변을 정확히 인용한 메모를 준비하세요.',
       },
     },
     {
       slug: 'publish',
-      label: '스킬 게시',
+      label: '스킬 작성',
       meta: {
-        title: 'Skill Hub에 스킬 게시',
+        title: '독서 모임용 스킬 작성',
         description:
-          '형식에 맞는 스킬 폴더를 Skill Hub로 가져옵니다. 모든 바이트를 그대로 보존하고 스크립트를 실행하지 않으며 해석할 수 없는 필드도 버리지 않습니다. 게시할 때마다 파일, 라이선스, 출처를 고정해 새 버전으로 만듭니다.',
+          '작업을 설명하고 필요한 도구를 나열하세요. 예시를 추가하고 출처가 없을 때의 결과를 확인하세요.',
       },
     },
   ],
@@ -182,191 +69,191 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Skill Hub',
-        headline: ['AI 에이전트에 맡기기 전에', '차근차근 읽어 보세요.'],
-        lede: 'Skill Hub에서 AI 에이전트가 사용하는 스킬을 자세히 살펴보세요. 전체 설명, 파일, 버전, 날짜가 포함된 사용 기록을 선택 전에 확인할 수 있습니다.',
+        eyebrow: '에이전트 스킬',
+        headline: ['답변을 인용해', '메모를 작성하세요.'],
+        lede: '스킬은 어시스턴트에게 작업 지침을 줍니다. 세 가지 REZICS 안내서로 내보낸 채팅부터 비공개 초안까지 따라가세요. 이 도구들은 개발 중입니다.',
         pic: {
           src: 'fold',
           alt: '라임색 종이를 반으로 접어 조금 펼쳤고, 아래에는 미색, 연한 초록, 연한 파란 종이가 층마다 가장자리를 드러내며 포개져 있습니다.',
         },
       },
       layers: {
-        eyebrow: '읽는 순서',
-        headline: ['스킬을 세 단계로 읽습니다.', 'AI 에이전트가 읽는 순서대로.'],
-        lead: '챕터별 인물을 정리하는 스킬을 예로 들어(예시), 먼저 이름과 설명을 읽고 전체 안내를 읽은 다음 작업에 필요한 파일을 확인합니다. Skill Hub도 같은 순서로 보여 줍니다.',
+        eyebrow: '예시 따라가기',
+        headline: ['답변 하나,', '안내서 세 개'],
+        lead: '독자가 벽까지의 거리를 묻습니다. 어시스턴트는 손뼉 소리의 메아리가 돌아오는 시간을 재라고 제안합니다. 모임에서 허락을 받아 이 대화를 공개했습니다. 회원 한 명이 답변 하나를 인용하려 합니다.',
         rows: [
           {
-            title: '한 줄',
-            body: 'chapter-cast 설명에는 “챕터에 나오는 인물을 문단 위치와 함께 나열”이라고 적혀 있습니다. 에이전트는 먼저 이 한 줄을 읽고 작업에 맞는지 판단합니다.',
+            title: 'Conversations',
+            body: '왕복 거리를 반으로 나누라는 답변을 찾으세요. 프롬프트와 문구를 선택한 공개본과 대조하세요.',
           },
           {
-            title: '한 페이지',
-            body: 'SKILL.md에는 “먼저 인물과 별칭을 나열하고 원문 위치를 표시합니다. 출처가 없으면 찾지 못했다고 표시합니다.”라고 적혀 있습니다. 인물 정리가 필요할 때 에이전트가 이 페이지에서 단계와 제한 사항을 읽습니다.',
+            title: 'Subject와 위키',
+            body: '내보낸 파일에 앱 이름만 있습니다. 표기를 유지하고 모델은 미상으로 두세요. 같은 앱이 여러 모델을 쓸 수 있습니다.',
           },
           {
-            title: '사용하는 파일',
-            body: 'references/aliases.md에는 “인물, 별칭, 원문 위치”의 대조 형식이 있습니다. 별칭 비교가 필요한 작업에서만 에이전트가 이 참고 파일을 읽습니다. 나머지 파일도 각각 목록에 표시됩니다.',
+            title: 'Knowledge',
+            body: '거리를 반으로 나누는 이유를 설명하는 메모 초안을 쓰세요. 공개 Conversation과 수정본, 메시지를 인용하세요. 저장 전에 작성자에게 메모를 보여 주세요.',
           },
         ],
       },
       files: {
-        eyebrow: '파일',
-        headline: ['모든 파일을 목록에 담고', '실행 파일은 따로 표시합니다.'],
-        body: 'SKILL.md, scripts/, references/, assets/, 규격에 이름이 없는 파일까지 각각 경로, 역할, 해시를 기록합니다. SKILL.md에 언급됐지만 폴더에 없는 파일도 표시합니다.',
-        link: '버전과 파일 보기',
+        eyebrow: 'SKILL.md',
+        headline: ['지침 읽기', '도구 선택 전 확인 사항'],
+        body: '안내서 이름과 설명부터 읽으세요. 단계와 요구하는 근거, 어시스턴트가 멈출 지점을 확인하세요. 그다음 언급된 도구와 호스트가 제공하는 도구를 비교하세요.',
+        link: '스킬 예시 열기',
         pic: {
           src: 'folder',
           alt: '라임색 종이를 접어 폴더를 만들고 표지를 열었습니다. 안에는 미색, 연한 초록, 연한 파랑, 겨자색 종이가 겹쳐져 가장자리를 드러냅니다.',
         },
       },
       statement: {
-        text: '등록이 보증을 뜻하지 않습니다.',
+        text: '답변은 공개돼 있습니다.',
         muted:
-          '전체 내용과 파일을 읽고 판단하세요. REZICS는 스킬을 가져올 때 저장만 하고 명령을 실행하지 않습니다.',
+          '인용한 메모는 비공개로 둘 수 있습니다.',
       },
       pages: {
-        eyebrow: '사이트 안내',
-        headline: ['스킬을 찾는 것부터', '직접 게시하는 것까지.'],
+        eyebrow: '에이전트 안내서',
+        headline: ['안내서를 고르거나', '직접 쓰세요'],
         tiles: [
-          { slug: 'directory', line: '설명 한 줄로 스킬 찾기' },
-          { slug: 'versions', line: '전체 내용, 모든 파일과 버전' },
-          { slug: 'evidence', line: '사용자와 사용 조건 확인' },
-          { slug: 'use', line: '버전을 선택해 AI 에이전트에 전달' },
-          { slug: 'publish', line: '폴더 하나, ID 하나' },
+          { slug: 'directory', line: 'REZICS 주제 일곱 개 찾기' },
+          { slug: 'versions', line: 'SKILL.md 예시 읽기' },
+          { slug: 'evidence', line: '불분명한 출처 시험' },
+          { slug: 'use', line: '로컬 안내서 체험' },
+          { slug: 'publish', line: '다른 독자에게 명확한 단계 안내' },
         ],
       },
       neighbours: {
-        eyebrow: '연결된 항목',
-        headline: ['스킬은 텍스트와 파일입니다.', '사용하는 항목은 각자 페이지가 있습니다.'],
-        lead: '스킬이 사용하는 패키지는 소프트웨어에서 자체 버전을 갖습니다. 같은 작성자의 스킬과 MCP 서버는 하나의 ID로 연결됩니다. REZICS의 로컬 Wiki 도구 모음에도 책과 비주얼 노벨에서 출처가 있는 정보를 제안하도록 AI 에이전트를 안내하는 스킬이 포함됩니다.',
+        eyebrow: '관련 도구',
+        headline: ['안내서는 작업을 설명합니다.', '호스트는 접근을 관리합니다.'],
+        lead: '같은 방법을 채팅 밖에서도 쓸 수 있습니다. 독자는 인용 전에 책의 판본이나 게임 발매본, 프로그램 버전을 확인할 수 있습니다. 선택한 도구가 실제로 읽을 수 있는 내용을 확인하세요.',
         tiles: [
-          { to: 'software', line: '스킬에 필요한 패키지' },
-          { to: 'mcp', line: '에이전트가 연결하는 도구' },
-          { to: 'books', line: '장마다 출처가 있는 정보 제안' },
-          { to: 'visual-novels', line: '게임 스크립트에서 출처 찾기' },
+          { to: 'software', line: '릴리스 비교' },
+          { to: 'mcp', line: '호스트 도구 목록 확인' },
+          { to: 'books', line: '판본 확인' },
+          { to: 'visual-novels', line: '패치와 게임 구분' },
         ],
       },
       closing: {
-        title: '한 줄로 검색을 시작하세요.',
-        body: 'REZICS에서 스킬을 검색하고 전체 내용, 파일, 기록을 읽은 뒤 AI 에이전트에 전달하세요.',
+        title: '확인 가능한 출처부터 시작하세요.',
+        body: '어시스턴트에게 한 가지 작업을 주고 어떤 결과를 기기 밖으로 보낼지 정하세요.',
       },
     },
     directory: {
       head: {
-        headline: ['한 줄에 스킬 하나,', '설명 한 문장.'],
-        lede: '목록의 각 줄에는 스킬 이름과 작성자가 쓴 설명 한 문장만 있습니다. AI 에이전트는 이 문장을 보고 스킬을 사용할지 판단하며, 여기서도 이 문장부터 읽고 선택합니다.',
+        headline: ['작업에 맞는', '안내서를 고르세요.'],
+        lede: 'REZICS 체크아웃에는 일곱 가지 안내서가 있습니다. 각각 작업 흐름을 설명합니다. 세션에서 언급된 도구를 쓸 수 없어도 안내서는 읽을 수 있습니다.',
       },
       specimens: {
-        eyebrow: '목록 예시',
-        headline: ['한 문장부터 읽고', '적합한지 확인하세요.'],
-        lead: '아래 이름과 설명은 예시입니다. 두 스킬은 서로 다른 작업을 수행하며 설명 한 문장으로 차이를 알 수 있습니다.',
+        eyebrow: '식별 정보',
+        headline: ['답해야 할 질문부터', '시작하세요'],
+        lead: '같은 대화 기록에 두 안내서가 도움이 됩니다. 첫 번째로 정확한 문구를 복원하고 두 번째로 누가 또는 무엇이 문구를 만들었는지 확인하세요.',
         rows: [
-          { title: 'chapter-cast', body: '챕터의 인물과 별칭을 문단 위치와 함께 정리합니다. 인물 목록을 확인할 때 사용합니다.' },
-          { title: 'quote-check', body: '인용문과 원문을 하나씩 대조하고 출처 위치와 근거를 찾지 못한 문장을 나열합니다.' },
+          { title: 'rezics-conversations', body: '선택한 대화를 가져오고 갈래를 검토한 뒤 발췌문을 준비하세요. 답변을 이끌어 낸 프롬프트를 보존하세요.' },
+          { title: 'rezics-subjects', body: '카탈로그와 이름, 신원을 대조하세요. 릴리스를 확인하거나 허락을 받아 출처가 있는 위키 정보를 제안하세요.' },
         ],
       },
       filters: {
-        eyebrow: '필터',
-        headline: ['원하는 조건으로 필터링하고', '조건을 조합할 수 있습니다.'],
-        lead: '제공되는 필터 항목을 조합해 사용할 수 있습니다.',
+        eyebrow: '안내서 다섯 개 더 보기',
+        headline: ['스킬 색인에서', '다음 작업 찾기'],
+        lead: '저장소 웹 파일에 /agents/index.json이 있습니다. 각 항목에는 주제, 스킬 이름, 설명, 지침 링크가 있습니다.',
         rows: [
-          { title: '검색', body: '“챕터 인물 정리”나 “인용문 확인”처럼 작업을 설명하는 말로 검색합니다.' },
-          { title: '라이선스', body: '특정 라이선스를 사용하는 스킬만 표시합니다.' },
-          { title: '언어', body: '설명에 사용한 언어나 기록된 작업 언어로 필터링합니다.' },
-          { title: '호환 기록', body: '특정 AI 에이전트와 버전의 사용 기록이 있는 스킬만 표시합니다.' },
-          { title: '업데이트 날짜', body: '최근 게시 날짜를 기준으로 정렬하거나 필터링합니다.' },
+          { title: 'rezics-api', body: '사용 가능한 도구를 찾고 이 사용자의 Kernel 작업을 살펴보세요.' },
+          { title: 'rezics-knowledge', body: '인용이 있는 비공개 메모를 준비하세요. 공개 전에 특정 수정본을 별도로 검토하세요.' },
+          { title: 'rezics-feeds', body: '순위 규칙을 미리 보거나 독자가 승인한 피드 설정을 다루세요.' },
+          { title: 'rezics-publishing', body: '게시 권한을 검토하고 지정된 작성자로 승인된 토론이나 답글을 올리세요.' },
+          { title: 'rezics-benchmarks', body: '비교를 뒷받침하는 방법과 대상, 근거를 확인하세요. 평가 도구 접근 권한은 다를 수 있습니다.' },
         ],
       },
       statement: {
-        text: '마지막 결과까지 확인할 수 있습니다.',
-        muted: '개수는 정확한 값인지 추정값인지 표시하며 이후 결과도 숨기지 않습니다.',
+        text: '색인은 스킬이 다루는 내용을 설명합니다.',
+        muted: '도구 목록은 여기서 가능한 일을 알려 줍니다.',
       },
       lists: {
-        eyebrow: '목록',
-        headline: ['다른 사람이 정리한 순서.'],
-        body: '목록에는 하나의 작업 과정에 필요한 항목을 순서대로 담고 각각 선택한 이유를 적습니다. 스킬과 함께 MCP 서버, API, 소프트웨어도 추가할 수 있습니다. 목록 전체를 내보내거나 팔로우할 수 있으며 작성자가 새 항목을 추가하면 확인할 수 있습니다.',
+        eyebrow: '읽는 순서',
+        headline: ['근거에 따라 안내서를 여러 개 쓰세요.'],
+        body: '소설에 관한 답변이라면 Conversations부터 시작하세요. Subjects로 판본을 확인하세요. 인용이 있는 메모를 준비할 때 Knowledge를 읽으세요.',
         pic: {
           src: 'bundle',
           alt: '라임색, 미색, 연한 파랑, 겨자색 종이 다섯 장이 서로 다른 크기로 쌓여 있고 가운데를 라임색 종이 띠로 한 바퀴 둘렀습니다.',
         },
       },
       views: {
-        eyebrow: '검색 조건 저장',
-        headline: ['조건을 저장하고', '새 결과를 팔로우하세요.'],
-        lead: '필터 조건을 저장된 검색으로 만들 수 있습니다. 저장한 검색을 팔로우하면 조건에 맞는 새 스킬이 등록될 때 피드에 표시됩니다.',
+        eyebrow: '로컬 접근',
+        headline: ['세 곳에서', '같은 안내서 읽기'],
+        lead: 'Bun 작업 공간이 설치된 신뢰할 수 있는 체크아웃을 쓰세요. 예시 호스트는 명령줄과 같은 로컬 Markdown 파일을 읽습니다.',
         rows: [
-          { title: '검색', body: '조건을 설정합니다.' },
-          { title: '저장', body: '조건을 저장하고 이름을 정합니다.' },
-          { title: '팔로우', body: '새 결과가 나오면 알림을 받습니다.' },
+          { title: '저장소', body: '텍스트 편집기에서 apps/web/public/agents/skills/rezics-conversations/SKILL.md를 여세요.' },
+          { title: '터미널', body: '체크아웃 루트에서 bun examples/agents/cli.ts rezics_guide에 표준 입력으로 {"topic":"conversations"}을 전달하세요.' },
+          { title: 'MCP 클라이언트', body: '리소스 목록에서 rezics://skills/conversations를 선택하세요. 도구 전용 클라이언트라면 conversations 주제로 rezics_guide를 호출하세요.' },
         ],
       },
       end: {
-        next: '찾았으면 열어 보세요.',
-        closing: '원하는 스킬이 다음 줄에 있을 수 있습니다.',
+        next: '안내서의 원본 파일을 읽으세요.',
+        closing: '호스트가 제공하는 도구를 확인하세요.',
       },
     },
     versions: {
       head: {
-        headline: ['스킬을 열면', '모든 내용을 볼 수 있습니다.'],
-        lede: '스킬 페이지는 두 번째 단계입니다. SKILL.md 원문과 포함된 모든 파일을 보여 줍니다. AI 에이전트에 전달하기 전에 에이전트가 읽을 모든 내용을 확인할 수 있습니다.',
+        headline: ['설명에 연결된', '파일을 여세요.'],
+        lede: 'REZICS 저장소의 각 안내서에는 이름, 설명, 지침이 담긴 SKILL.md가 있습니다. 다른 작성자에게 받은 안내서는 보조 파일도 포함할 수 있습니다.',
       },
       frontmatter: {
-        eyebrow: 'SKILL.md',
-        headline: ['앞부분 몇 줄을', 'REZICS는 이렇게 읽습니다.'],
-        lead: '스킬 폴더 예시입니다.',
+        eyebrow: 'SKILL.md 예시',
+        headline: ['단계에 앞서', '도입부 읽기'],
+        lead: '독서 모임용 가상 스킬 reply-check를 살펴보세요. 첫 두 필드가 할 일을 설명합니다. 다른 예시는 작성자가 정보를 더 제공하면 무엇을 확인할지 보여 줍니다.',
         rows: [
           {
             key: 'name',
-            value: 'chapter-cast',
-            body: '이름에는 소문자, 숫자, 하이픈만 사용할 수 있으며 폴더 이름과 같아야 합니다. 이름은 스킬을 식별하는 데 사용하지만 이름이 같다고 같은 스킬로 간주하지 않습니다.',
+            value: 'reply-check',
+            body: '예시 사본 두 개를 비교할 때 정확한 이름을 쓰세요.',
           },
           {
             key: 'description',
-            value: '챕터에 등장하는 인물을 문단 위치와 함께 나열합니다. 인물 목록을 정리할 때 사용합니다.',
-            body: '이 문장이 목록에 표시되며 AI 에이전트가 가장 먼저 읽습니다.',
+            value: '각 답변의 모델 표기를 출처와 대조하세요. 불확실한 신원은 미확인으로 두세요.',
+            body: '안내서를 쓰기 전에 작업과 멈출 지점을 확인하세요.',
           },
           {
             key: 'license',
-            value: 'Apache-2.0',
-            body: '라이선스는 선언한 사람과 시간 정보와 함께 버전에 기록합니다. 이는 선언 기록이며 법률 검토가 아닙니다.',
+            value: 'LICENSE 참조',
+            body: '참조한 조건을 읽고 어느 파일에 적용되는지 확인하세요. 이 예시는 추가 권한을 부여하지 않습니다.',
           },
           {
             key: 'compatibility',
-            value: '로컬 파일을 읽을 수 있는 에이전트 필요',
-            body: '작성자가 직접 적은 호환 조건은 “별도 검증 필요”로 표시하며 검증된 사실로 취급하지 않습니다.',
+            value: '화자 표기가 있는 채팅 내보내기 파일 필요',
+            body: '명시된 요건은 입력을 고르는 데 도움이 됩니다. 먼저 안전한 샘플로 결과를 시험하세요.',
           },
           {
             key: 'allowed-tools',
             value: 'read-file',
-            body: '허용된 도구도 선언일 뿐이며 “별도 검증 필요”로 표시합니다.',
+            body: '문서에 도구 이름이 있다고 호스트의 권한이 생기지는 않습니다. 호스트가 실제로 제공하는 항목을 확인하세요.',
           },
-          { key: '기타 필드', body: '규격에 없는 필드도 버리지 않습니다. 원문을 보존해 별도로 표시합니다.' },
+          { key: '기타 필드', body: '낯선 필드는 의존하기 전에 작성자의 지침에서 찾으세요.' },
         ],
       },
       files: {
-        eyebrow: '파일',
-        headline: ['파일마다 한 줄씩 표시합니다.'],
-        lead: '파일마다 경로, 역할, 해시를 기록합니다. 다운로드한 바이트는 페이지의 기록과 같습니다.',
+        eyebrow: '폴더 내용',
+        headline: ['사용할 파일별로 살펴보기'],
+        lead: '이 예시에는 선택적 보조 자료가 있습니다. REZICS 안내서는 지침만으로 구성될 수도 있습니다.',
         rows: [
-          { title: '안내 파일', path: 'SKILL.md', body: '전체 내용을 원문 그대로 표시합니다.' },
+          { title: '안내 파일', path: 'SKILL.md', body: '무엇을 살피고 반환할지, 언제 계속하기 전에 물어볼지 읽으세요.' },
           {
             title: '스크립트',
             path: 'scripts/',
             mark: '실행 가능',
-            body: '실행 가능한 파일은 표시를 붙입니다. REZICS는 가져올 때 저장만 하고 실행하지 않습니다.',
+            body: '도우미가 필요한지 정하기 전에 내용을 읽으세요. 안내서 검토에 스크립트 실행은 필요 없습니다.',
           },
-          { title: '참고 자료', path: 'references/', body: 'AI 에이전트가 세부 정보가 필요할 때 읽는 문서입니다.' },
-          { title: '에셋', path: 'assets/', body: '템플릿, 이미지, 데이터 파일도 경로와 해시를 표시합니다.' },
-          { title: '기타', body: '규격에 이름이 없는 폴더와 파일도 하나씩 표시합니다.' },
-          { title: '누락 파일', mark: '누락', body: 'SKILL.md에서 언급했지만 폴더에 없는 파일을 표시합니다.' },
+          { title: '참고 자료', path: 'references/', body: '참조한 스키마나 예시를 가진 원본 형식과 대조하세요.' },
+          { title: '에셋', path: 'assets/', body: '예시 대화 기록으로 예상 입력을 볼 수 있습니다. 공유 예시에서 실제 대화는 빼세요.' },
+          { title: '기타', body: '라이선스와 수정 기록, 작성자가 안내서에 동봉하려는 데이터를 찾으세요.' },
+          { title: '참조 누락', mark: '누락', body: '지침에 필요한 파일이 없다면 해당 단계에서 멈추고 무엇을 확인하지 못했는지 설명하세요.' },
         ],
       },
       history: {
-        eyebrow: '버전',
-        headline: ['모든 버전을 보관합니다.'],
+        eyebrow: '리비전',
+        headline: ['지침을 한 줄씩 비교하기'],
         body: [
-          '게시 후 변경 사항은 다음 버전이 됩니다. 이전 버전의 파일과 해시는 그대로 유지되며 사용 중인 버전을 대체하지 않습니다.',
-          '버전은 게시 순서대로 정렬하고 날짜와 변경 기록을 함께 표시합니다. 버전이 많아도 모두 확인할 수 있습니다. 스킬을 팔로우하는 사람은 이 기록을 받습니다.',
+          '스킬 이름이 같아도 결론은 바뀔 수 있습니다. 메모와 함께 안내서 원본 리비전을 보관하세요.',
+          '이 예시에서는 작성자가 앱 표기 처리 방식을 바꿉니다. 버전을 고르기 전에 같은 작은 입력을 두 버전에 시험하세요.',
         ],
         pic: {
           src: 'fan',
@@ -374,228 +261,228 @@ const skills = {
         },
       },
       historyExample: {
-        eyebrow: '버전 예시',
-        headline: ['하나의 스킬에', '날짜가 기록된 버전 두 개.'],
-        lead: 'chapter-cast 예시입니다. 날짜와 내용은 모두 예시입니다. 각 버전의 파일과 해시를 고정해 새 버전이 이전 버전을 덮어쓰지 않습니다.',
+        eyebrow: '리비전 예시',
+        headline: ['멈춤 규칙의', '한 가지 변경'],
+        lead: 'reply-check의 가상 리비전입니다.',
         rows: [
-          { title: '1.1.0', body: '2026년 10월 19일. 인물 별칭 대조 규칙을 추가하고 관련 참고 파일을 첨부했습니다.' },
-          { title: '1.0.0', body: '2026년 10월 12일. 인물이 처음 등장하는 위치를 정리했습니다. 원본 파일은 그대로 유지되며 평점과 댓글도 이 버전에 연결됩니다.' },
+          { title: '1.1', body: '앱 표기를 그대로 유지하세요. 출처에서 명시하지 않으면 모델 릴리스는 미상으로 두세요.' },
+          { title: '1.0', body: '명시된 모델 표기만 복사하세요. 앱 이름을 어떻게 다룰지는 지침에 명확히 나오지 않습니다.' },
         ],
       },
       packages: {
-        eyebrow: '패키지',
-        headline: ['필요한 패키지는 작성 내용대로 표시하고', '불분명한 부분은 그대로 알립니다.'],
+        eyebrow: '의존성',
+        headline: ['안내서에 필요한', '도구 확인'],
         rows: [
           {
-            title: '생태계별로 구분',
-            body: '패키지는 해당 생태계 아래에 기록합니다. 서로 다른 생태계에서 이름이 같아도 같은 패키지로 보지 않습니다.',
+            title: '필수 도구',
+            body: '로컬 검토에는 제공된 텍스트가 필요합니다. 카탈로그 조회에는 연결과 해당 읽기 작업을 제공하는 호스트가 필요합니다.',
           },
-          { title: '필수와 선택', body: '각 항목이 필수인지 선택인지 표시합니다.' },
-          { title: '누락과 미지원', body: '선언이 누락되었거나 지원하지 않는 생태계를 사용하면 누락 또는 미지원으로 표시합니다.' },
+          { title: '선택 도구', body: '내보내기 도우미가 결과 보관에 도움이 될 수 있습니다. 없어도 원래 지침을 따를 수 있는지 확인하세요.' },
+          { title: '사용 불가 도구', body: '확인이 미완료임을 알리세요. 지원되지 않는 작업 때문에 신원을 지어내면 안 됩니다.' },
         ],
       },
       statement: {
-        text: '모든 스킬에는 작성자가 표시됩니다.',
+        text: '안내서 리비전을',
         muted:
-          '작성자와 유지 관리자를 역할별로 표시하고 다른 작품과 리뷰에도 연결합니다.',
+          '검토한 결과 곁에 두세요.',
       },
       end: {
-        next: '내용을 읽고 사용 기록을 확인하세요.',
-        closing: '모든 스킬을 읽은 뒤 AI 에이전트에 전달하세요.',
+        next: '근거가 빠진 사례를 시험하세요.',
+        closing: '호스트의 접근 요건을 읽으세요.',
       },
     },
     evidence: {
       head: {
-        headline: ['선언은 선언이고', '기록은 기록입니다.'],
-        lede: '작성자는 스킬이 적합한 환경을 한 줄로 쓸 수 있습니다. 누군가 특정 AI 에이전트로 작업을 수행하고 날짜와 방법을 남기면 그때 기록이 됩니다. Skill Hub는 두 항목을 구분합니다.',
+        headline: ['크레딧이 없는', '답변을 시험하세요.'],
+        lede: '안내서가 어시스턴트에게 모델 확인을 요청합니다. 대화 기록에 앱만 나오면 어떻게 되는지 살펴보세요.',
       },
       declaration: {
-        eyebrow: '선언',
-        headline: ['작성자가 적은 내용은', '호환 조건 한 줄입니다.'],
-        lead: '작성자가 SKILL.md에 적은 호환 조건과 허용 도구를 REZICS는 원문 그대로 기록하고 별도 검증이 필요하다고 표시합니다. 검증된 사실로 취급하지 않습니다.',
-        code: '# SKILL.md 시작 부분(예시)\ncompatibility: 스킬 폴더를 지원하는 AI 에이전트에 적용',
-        codeLabel: '예시 스킬이 SKILL.md 시작 부분에 작성한 호환 조건',
-        caption: 'REZICS는 이 줄을 원문 그대로 기록하고 별도 검증이 필요하다고 표시합니다.',
+        eyebrow: '예시 입력',
+        headline: ['어시스턴트에게', '두 가지 표기 제공'],
+        lead: '이 가상 대화 기록에서 첫 답변에는 버전이, 둘째에는 앱 이름이 있습니다. 각각의 출처 근거를 비교하세요.',
+        code: 'Reply A\n  model: Finch 2.1\nReply B\n  app: Reading Desk',
+        codeLabel: '출처 표기가 다른 가상 답변 두 개',
+        caption: '예시 표기입니다. 어느 쪽도 검증된 REZICS 레코드를 가리키지 않습니다.',
       },
       record: {
-        eyebrow: '기록 예시',
-        headline: ['하나의 버전에', '여덟 가지를 기록합니다.'],
-        lead: 'chapter-cast 1.1.0 기록 형식의 예시입니다. 날짜, AI 에이전트 버전, 방법, 결과는 모두 하나의 기록을 읽는 방법을 보여 주기 위한 예시 데이터입니다.',
+        eyebrow: '리뷰 예시',
+        headline: ['유용한 결과에는', '빈칸 하나가 남습니다'],
+        lead: '가상의 reply-check 안내서를 적용한 예시입니다. 작업을 반복할 때 확인할 항목을 보여 줍니다.',
         rows: [
-          { title: '작업', body: '챕터 발췌문에서 인물, 별칭, 원문 위치를 나열해 인물 목록을 확인합니다.' },
-          { title: 'AI 에이전트', body: '스킬 폴더를 읽을 수 있는 로컬 에이전트이며 추가 도구는 활성화하지 않았습니다.' },
-          { title: '에이전트 버전', body: '관찰할 때 사용한 예시 클라이언트 버전 1.0.0을 기록합니다.' },
-          { title: '스킬 버전', body: '별칭 대조를 추가한 예시 버전 chapter-cast 1.1.0입니다.' },
-          { title: '언어', body: '입력과 출력은 모두 중국어 번체이며 별칭은 원문 표기를 따릅니다.' },
-          { title: '날짜', body: '2026년 10월 19일. 버전 페이지의 1.1.0 예시 버전과 같은 날입니다.' },
-          { title: '방법', body: '인물 세 명과 별칭 두 쌍이 있는 짧은 문단을 입력하고 출력과 원문 위치를 하나씩 비교합니다.' },
-          { title: '관찰', body: '예시 결과에는 인물 세 명, 별칭 두 쌍, 해당 위치가 있습니다. 다른 텍스트나 에이전트에도 적용된다고 추론하지 않습니다.' },
+          { title: '작업', body: '각 답변의 원래 표기를 유지하고 앱과 모델을 구분하세요.' },
+          { title: '어시스턴트', body: '카탈로그에 연결되지 않은 예시 로컬 리더입니다.' },
+          { title: '클라이언트 버전', body: '모임은 두 답변에 같은 가상 클라이언트 버전 3.2를 씁니다.' },
+          { title: '안내서 리비전', body: 'reply-check 1.1은 모르는 신원을 미확인으로 두라는 지침을 명시합니다.' },
+          { title: '언어', body: '샘플과 지침은 영어입니다.' },
+          { title: '입력', body: '답변 표기 두 개가 있고 제공자 링크나 공개 ID는 없습니다.' },
+          { title: '방법', body: '표기를 따로 검토하고 답을 제공된 텍스트와 비교하세요.' },
+          { title: '예상 결과', body: 'A에는 Finch 2.1이, B에는 Reading Desk가 표시됩니다. B의 모델은 미상이며 두 답변 모두 검증된 카탈로그 ID가 없습니다.' },
         ],
       },
       rules: {
-        eyebrow: '기록 읽기',
-        headline: ['기록 읽는 방법'],
+        eyebrow: '해석',
+        headline: ['결론과 입력 대조'],
         rows: [
-          { title: '기록이 없다고 사용할 수 없는 것은 아닙니다', body: '아무도 기록하지 않은 조합은 “기록 없음”으로 표시하고 호환되지 않는다고 쓰지 않습니다.' },
+          { title: '원문 읽기', body: '모델 표기는 단서입니다. 공개 신원과 연결하기 전에 제공자와 릴리스를 확인하세요.' },
           {
-            title: '이전 기록에 날짜 표시',
-            body: '각 기록에 날짜와 해당 버전을 표시합니다. AI 에이전트나 스킬이 업데이트되어도 이전 기록을 새 버전의 결과처럼 표시하지 않습니다.',
+            title: '구분 유지',
+            body: '한 앱이 여러 모델을 쓸 수 있습니다. A의 모델을 B에 옮기면 잘못된 크레딧이 됩니다.',
           },
-          { title: '결과가 달라도 모두 보관', body: '두 기록의 결론이 다르면 각각 방법을 첨부해 모두 보관하고 사용자가 비교할 수 있게 합니다.' },
+          { title: '누락 근거 보고', body: '빠진 필드와 답변 식별에 도움이 될 내용을 정확히 밝히세요.' },
           {
-            title: '에이전트도 기록 가능',
-            body: '에이전트가 기록을 제출할 수 있지만 에이전트라는 점, 운영자, 사용 방법을 표시해야 합니다. 사람이 검토한 뒤 공개합니다.',
+            title: '접근 권한 확인',
+            body: '로컬 전용 리더는 현재 카탈로그 레코드를 확인할 수 없습니다. 연결 조회도 이용 가능한 근거에 달렸습니다.',
           },
-          { title: '철회는 해당 출처의 지원에만 적용', body: '출처가 철회하면 해당 출처가 제공한 지원만 철회합니다. 기록은 남고 다른 출처의 내용은 영향을 받지 않습니다.' },
+          { title: '변경 후 반복', body: '작성자가 안내서를 개정하면 같은 입력을 반복하고 미확인 답변부터 확인하세요.' },
         ],
       },
       opinions: {
-        eyebrow: '평점과 토론',
-        headline: ['평점과 댓글은', '해당 버전에 연결됩니다.'],
+        eyebrow: '피드백',
+        headline: ['작성자에게 재현 가능한', '사례 제공'],
         rows: [
           {
-            title: '평점',
-            body: '평점은 평가한 버전에만 해당합니다. 새 버전은 자체 평점을 가지며 여러 버전의 합산 점수는 별도로 계산하고 방식을 표시합니다. 모든 점수 옆에 평가자 수와 분포를 표시하고 평가가 부족하면 평균을 계산하지 않습니다.',
+            title: '결과 설명',
+            body: '안내서 리비전, 어시스턴트, 작업을 밝히세요. 출력에 두 표기가 모두 유지됐는지 적으세요.',
           },
           {
-            title: '댓글',
-            body: '문제를 알리거나 사용 방법을 공유할 때 댓글에 당시 버전을 기록합니다. 스킬이 업데이트되어도 이전 댓글은 원래 버전을 가리켜 새 버전에 대한 내용으로 오해하지 않습니다.',
+            title: '작은 예시 공유',
+            body: '공개 토론에는 가상 표기를 쓰세요. 원래 비공개 대화는 기기에 두세요.',
           },
         ],
       },
       statement: {
-        text: '기록이 안전을 보장하지는 않습니다.',
+        text: '두 번째 답변에는 앱 크레딧이 있습니다.',
         muted:
-          '모든 관찰에는 환경과 버전이 표시됩니다. 사용하기 전에 안내와 스크립트를 읽어 보세요.',
+          '모델은 여전히 미상입니다.',
       },
       end: {
-        next: '기록을 확인한 뒤 사용해 보세요.',
-        closing: '기록을 읽고 결정하세요.',
+        next: '내 대화에도 같은 확인을 시도하세요.',
+        closing: '근거에 맞는 작업을 고르세요.',
       },
     },
     use: {
       head: {
-        headline: ['읽어 본 뒤', 'AI 에이전트에 전달하세요.'],
-        lede: '스킬은 에이전트가 따르도록 작성한 지침이며 실행 가능한 스크립트가 포함될 수도 있습니다. Skill Hub에서 먼저 읽고 사용하기로 결정했다면 원하는 버전을 가져가세요.',
+        headline: ['대화 하나에', '스킬을 써 보세요.'],
+        lede: '공유 가능한 짧은 샘플부터 시작하세요. 어시스턴트에게 답변을 확인한 뒤 저장이나 공개 전에 확인한 내용을 보여 달라고 하세요.',
       },
       steps: {
-        eyebrow: '여섯 단계',
-        headline: ['찾기부터 사용까지', '여섯 단계.'],
+        eyebrow: '로컬 검토',
+        headline: ['답변을 따라', '출처로 돌아가기'],
         rows: [
-          { title: '찾기', body: '목록에서 설명으로 검색하거나 다른 사람이 정리한 목록에서 선택합니다.' },
-          { title: '읽기', body: '스킬 페이지를 열어 SKILL.md 전체 내용과 포함된 파일, 실행 가능한 파일을 확인합니다.' },
-          { title: '기록 확인', body: '사용 중인 AI 에이전트와 버전에 대한 기록이 있는지, 기록 날짜가 얼마나 최근인지 확인합니다.' },
+          { title: '도구 나열', body: 'rezics_capabilities로 이 세션의 안내서 주제와 실제 접근 수준을 확인하세요.' },
+          { title: '지침 열기', body: 'conversations 주제로 rezics_guide를 요청하세요. 안내서가 대화 갈래, 비공개 텍스트, 모델 표기를 다루는 방법을 읽으세요.' },
+          { title: '대화 하나 선택', body: '어시스턴트에 텍스트를 건네기 전에 필요한 대화를 고르세요. 원격 모델을 쓰기 전에 비공개 정보를 제거하세요.' },
           {
-            title: '버전 선택 후 가져오기',
-            body: '버전을 선택하고 폴더를 다운로드합니다. 파일은 페이지에 기록된 해시와 같습니다. SKILL.md 안내만 복사할 수도 있습니다. 에이전트가 스킬을 읽는 위치에 넣고 위치는 에이전트 안내를 따릅니다.',
+            title: '가져오기 검토',
+            body: '로컬에서 conversation_import를 쓰세요. 화자, 메시지 순서, 경고를 원문과 비교하세요.',
           },
           {
-            title: '패키지 고정',
-            body: '지원되는 패키지 조건에 맞춰 정확한 버전과 파일을 고정합니다. 해석할 수 없는 경우 이유를 알려 줍니다. 패키지를 설치해도 스크립트 실행이 허용되는 것은 아닙니다.',
+            title: '크레딧 확인',
+            body: '내보낸 파일에 릴리스가 명시되고 호스트가 연결 가능하면 제공자의 근거와 대조하세요. 후보가 여럿이면 불확실한 상태로 두세요.',
           },
-          { title: '팔로우', body: '스킬을 팔로우합니다. 새 버전이 게시되면 변경 내용을 읽고 바꿀지 결정합니다.' },
+          { title: '메모 준비', body: '공개된 답변에는 공개 Conversation ID, 공개 리비전, 메시지 ID를 쓰세요. 메모 저장 여부를 정하기 전에 미리 보기를 요청하세요.' },
         ],
       },
       agent: {
-        eyebrow: 'API와 MCP',
-        headline: ['AI 에이전트도', 'Skill Hub를 읽을 수 있습니다.'],
+        eyebrow: '로컬 호스트',
+        headline: ['계정 없이', '안내서 읽기'],
         paragraphs: [
-          '웹페이지의 모든 동작에는 API 작업이 있습니다. 에이전트는 REZICS API나 MCP 서버를 통해 스킬을 검색하고 전체 내용과 파일 목록을 읽습니다. 페이지에서 보는 것과 같은 데이터를 받습니다.',
-          'REZICS API와 MCP에서는 스킬 텍스트를 모두 데이터로 취급합니다. 어떤 지침이 적혀 있어도 누구에게 권한을 부여하지 않습니다.',
+          '호환 MCP 클라이언트는 안내서를 리소스로 읽을 수 있습니다. 터미널에서 확인하려면 의존성을 설치한 신뢰할 수 있는 체크아웃에서 로컬 예시를 실행하세요.',
+          '비공개 노트에는 별도 계정 연결을 쓰세요. 호스트의 draft 설정은 비공개 변경을 허용합니다. 공개 기여에는 추가 접근 권한과 명시적 허락이 필요합니다.',
         ],
-        link: '개발자 사이트에서 API와 MCP 보기',
+        link: '로컬 MCP 설정 보기',
       },
       later: {
-        eyebrow: '버전 업데이트',
-        headline: ['새 버전이 나오면', '변경 내용을 확인하고 결정하세요.'],
+        eyebrow: '개정 후',
+        headline: ['결과를 확인하기', '쉽게 남기기'],
         rows: [
-          { title: '알림 설정', body: '팔로우할 때 전체, 주요 알림, 끄기 중에서 선택해 새 버전 알림을 설정합니다.' },
-          { title: '변경 내용 확인', body: '새 버전마다 변경 기록을 첨부하며 사용 중인 버전과 파일 및 해시를 하나씩 비교할 수 있습니다.' },
-          { title: '현재 버전 유지', body: '바꾸고 싶지 않으면 기존 버전을 계속 사용할 수 있습니다. 기존 버전 페이지는 새 버전으로 바뀌지 않습니다.' },
-          { title: '문제 알리기', body: '사용 중 문제가 생기면 스킬 토론에서 사용한 버전과 AI 에이전트를 적어 알려 주세요.' },
+          { title: '출처', body: '사용한 안내서와 호스트 버전을 기록하세요.' },
+          { title: '변경', body: '새 지침이 다른 입력이나 더 넓은 권한을 요청하는지 확인하세요.' },
+          { title: '반복', body: '새 안내서에 내 작업물 접근 권한을 주기 전에 원래 예시를 시험하세요.' },
+          { title: '리뷰', body: '인용이 정확한 공개 답변을 여는지 확인하세요. 볼 수 없다면 누락된 점을 설명하세요.' },
           {
-            title: '신고',
-            body: '스킬이 설명에 적힌 것과 다르게 작동하면 계정 없이 신고할 수 있습니다. 악성 코드를 배포하는 행위는 REZICS 이용 규칙에 위배됩니다.',
+            title: '보고',
+            body: '차이를 보여 주는 최소 예시를 공유하세요. 비공개 메모와 인증 정보는 빼세요.',
           },
         ],
       },
       end: {
-        next: '직접 작성해 보세요.',
-        closing: '버전을 선택해 AI 에이전트에 전달하세요.',
+        next: '다른 사람이 시험할 수 있는 안내서를 쓰세요.',
+        closing: '로컬 조회부터 시작하세요.',
       },
     },
     publish: {
       head: {
-        headline: ['폴더 하나를', '하나의 ID로 게시합니다.'],
-        lede: 'Skill Hub는 정해진 형식을 갖춘 스킬을 받습니다. 폴더에는 SKILL.md가 있어야 합니다. 가져온 스킬은 자체 ID와 페이지, 첫 버전을 갖습니다.',
+        headline: ['스킬 작성', '독서 모임을 위한 안내'],
+        lede: '편집자가 공유 대화 기록의 각 답변을 만든 어시스턴트를 확인하려 합니다. 모임에서 가상 표기로 살펴보고 시험할 안내서를 제공하세요.',
       },
       import: {
-        eyebrow: '가져오기',
-        headline: ['가져온 파일은 저장만 하고', '실행하지 않습니다.'],
-        body: '이 단계를 거친 폴더는 고유 ID를 가진 스킬이 됩니다. 폴더 안의 파일은 하나도 바뀌지 않습니다.',
+        eyebrow: '초고',
+        headline: ['독자가 열 수 있는', '파일로 시작하세요.'],
+        body: 'SKILL.md에 작업과 입력, 예상 답을 적으세요. 검토한 폴더를 내 프로젝트에서 공유하세요. 다음 단계는 호환 호스트용 안내서를 작성하는 방법입니다.',
         pic: {
           src: 'slit',
           alt: '라임색 종이 가운데에 틈을 내고 미색 종이 띠를 위에서 넣어 아래쪽으로 뺐습니다. 밑에는 겨자색 종이 모서리가 보입니다.',
         },
       },
       steps: {
-        eyebrow: '여섯 가지',
-        headline: ['가져올 때', '모든 바이트를 그대로 보존합니다.'],
+        eyebrow: '작성 안내',
+        headline: ['어시스턴트에게', '멈출 지점을 명확히 알려 주기'],
         rows: [
-          { title: '원문 그대로 저장', body: '파일의 모든 바이트를 저장하며 경로는 폴더 안에 있어야 합니다.' },
-          { title: '실행하지 않음', body: '스크립트는 파일로 저장만 하고 실행하지 않습니다. SKILL.md의 지침도 따르지 않습니다.' },
-          { title: '연결 확인', body: 'SKILL.md에 언급된 로컬 파일이 폴더에 없으면 누락 파일로 표시합니다.' },
-          { title: '해석할 수 없는 필드 보존', body: '규격 외 필드는 원래 위치에 보관하고 해석되지 않은 항목으로 표시합니다. 다른 뜻으로 바꾸지 않습니다.' },
+          { title: '작업 이름 짓기', body: 'reply-check처럼 짧은 이름을 쓰세요. 스킬을 언제 쓰고 무엇을 반환해야 하는지 설명하세요.' },
+          { title: '작은 입력 선택', body: '대화 하나를 요청하세요. 답변을 이해할 수 있도록 프롬프트를 충분히 담으세요.' },
+          { title: '근거 설명', body: '앱 표기와 모델 이름, 릴리스 식별자를 구분하세요. 이름만으로 부족한 예를 드세요.' },
+          { title: '용도별 도구 나열', body: '로컬에서 읽을 수 있는 항목과 카탈로그 조회가 유용한 때를 설명하세요.' },
           {
-            title: '스킬 형식 강제 변환 금지',
-            body: '이름과 폴더가 일치하지 않거나 설명이 없으면 가져오기를 중단합니다. 임의의 폴더를 스킬로 바꾸지 않습니다.',
+            title: '한계 설정',
+            body: '어시스턴트에게 확인한 내용을 보여 달라고 하세요. 자료 저장과 공개, 삭제는 각각 따로 결정해야 합니다.',
           },
-          { title: '버전 게시', body: '게시할 때 각 파일의 해시, 라이선스, 출처를 고정합니다. 이후 변경은 다음 버전이 됩니다.' },
+          { title: '지침 시험', body: '모델이 명시된 답변 하나와 앱 이름만 있는 답변 하나를 시험하세요. 두 번째가 미확인으로 남는지 확인하세요.' },
         ],
       },
       limits: {
-        eyebrow: '한도',
-        headline: ['수용 한도'],
+        eyebrow: '공유 전',
+        headline: ['폴더 검토'],
         rows: [
-          { title: '파일 128개', body: '한 번에 가져올 수 있는 파일 수입니다.' },
-          { title: '1 MiB', body: '모든 파일을 합친 최대 크기입니다.' },
-          { title: '64 KiB', body: 'SKILL.md의 최대 크기입니다.' },
-          { title: '64자', body: '이름의 최대 길이이며 소문자, 숫자, 하이픈만 사용할 수 있습니다.' },
-          { title: '1024자', body: '설명의 최대 길이입니다.' },
+          { title: '지침', body: '독자가 원래 대화를 보지 않고도 안내서를 따를 수 있는지 확인하세요.' },
+          { title: '예시', body: '가상 텍스트나 공유 허락을 받은 자료를 쓰세요.' },
+          { title: '참조', body: '안내서에 필요한 파일을 열고 참조한 섹션이 여전히 있는지 확인하세요.' },
+          { title: '도구', body: '도구를 쓸 수 없을 때 독자에게 인증 정보를 붙여 넣으라고 하지 않고 처리하는 지침인지 확인하세요.' },
+          { title: '버전', body: '검토한 리비전을 밝히세요. 새 지침에서 결과가 바뀐다면 짧은 메모를 넣으세요.' },
         ],
-        after: '한도를 넘거나 형식에 맞지 않는 폴더는 가져오기를 중단하고 이유를 알려 줍니다.',
+        after: '폴더를 받은 사람이 스킬을 살펴보고 사용 여부를 결정할 수 있어야 합니다.',
       },
       statement: {
-        text: '설명은 가장 먼저 읽는 문장입니다.',
+        text: '독자가 스킬을 고를 이유를 알려 주세요.',
         muted:
-          '무엇을 하고 언제 사용하는지 분명하게 적어 사람과 AI 에이전트가 모두 이해할 수 있게 합니다.',
-        note: '같은 스킬을 설명하는 두 가지 방식(예시).',
+          '어떤 결과를 기대할지 밝히세요.',
+        note: '같은 예시의 두 설명을 비교하세요.',
         rows: [
           {
-            title: '명확한 설명',
-            body: '챕터에 등장하는 인물을 문단 위치와 함께 표로 정리합니다. 인물 목록을 만들거나 인물이 어느 챕터에 등장하는지 확인할 때 사용합니다.',
+            title: '구체적',
+            body: '각 답변의 원래 모델 표기를 확인하고 누락된 근거를 보고하세요.',
           },
-          { title: '정보가 부족한 설명', body: '소설을 처리합니다.' },
+          { title: '지나치게 넓음', body: '채팅 기록을 다루세요.' },
         ],
       },
       credits: {
-        eyebrow: '작성자와 권리',
-        headline: ['작성자, 권리, 협업'],
+        eyebrow: '유지 관리',
+        headline: ['변경 기록 남기기'],
         rows: [
-          { title: '작성자와 유지 관리자', body: '역할별로 표시하며 각자는 자신의 REZICS ID를 사용해 다른 사람이 팔로우할 수 있습니다.' },
-          { title: '라이선스', body: '선언한 라이선스는 선언한 사람과 시간 정보와 함께 각 버전에 기록합니다.' },
-          { title: '권리는 계속 창작자에게', body: '스킬을 업로드해도 기존 지식 재산권은 이전되지 않습니다.' },
+          { title: '작성자', body: '작성자와 예시 파일 관리자를 밝히세요.' },
+          { title: '이용 조건', body: '안내서와 예시에 적용되는 조건을 포함하세요.' },
+          { title: '기여', body: '독자가 수정을 제안할 곳과 확인 방법을 설명하세요.' },
           {
-            title: 'AI 에이전트와 함께 관리',
-            body: '에이전트도 대상 버전, 변경 사항, 근거, 방법을 명시하고 에이전트임을 밝혀 수정 내용을 제안할 수 있습니다. 사람이 검토한 뒤 적용하며 적용할 때마다 처리 기록을 남깁니다.',
+            title: '어시스턴트 초안',
+            body: '제안된 단계를 실제 도구와 호스트 구성에 비춰 검토하세요.',
           },
-          { title: '철회', body: '잘못 적용한 변경은 철회할 수 있습니다. 철회는 보완 기록으로 남기며 기존 이력을 바꾸지 않습니다.' },
+          { title: '리비전', body: '다른 독자가 이전 결과를 재현할 수 있도록 시험한 지침의 사본을 보관하세요.' },
         ],
       },
       end: {
-        next: '스킬 외에도 API가 있습니다.',
-        nextLine: '호출 방법과 버전을 함께 확인하세요',
-        closing: 'REZICS에서 스킬은 고유 ID를 가집니다.',
+        next: '연결된 도구가 사용하는 API를 살펴보세요.',
+        nextLine: '작업 하나와 버전 확인',
+        closing: '첫 확인을 쉽게 반복할 수 있게 하세요.',
       },
     },
   },

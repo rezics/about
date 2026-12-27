@@ -1,185 +1,121 @@
-// 社群 /engine/community/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md). The section shapes are shared with create and trust.
-import type { Item, MiniSite } from '../schema';
-
-/** A v3 section: eyebrow, serif heading, lead text and an optional hairline facts list. */
-export interface ModuleSection {
-  label: string;
-  headline: string;
-  lead?: string | string[];
-  facts?: Item[];
-  note?: string;
-}
-
-/** The module family's strings: the ring of the five modules and the page's closing line. */
-export interface ModuleFamilyStrings {
-  closing: string;
-}
-
-/** A number written into the rules: a numeral, its unit and one sentence. */
-export interface Figure {
-  value: string;
-  unit: string;
-  body: string;
-}
-
-/** A large serif statement; `sub` is its muted second half. */
-export interface ModuleStatement {
-  statement: string;
-  sub: string;
-  body?: string;
-}
-
-export interface CommunityStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
-  contentsLabel: string;
-  person: ModuleSection;
-  lead: ModuleSection & {
-    /** The post's byline as two kinds of reader see it (示意). */
-    specimen: {
-      toggleLabel: string;
-      toggle: [string, string];
-      you: string;
-      realm: string;
-      follow: string;
-      post: string;
-      caption: string;
-    };
-  };
-  realm: ModuleSection;
-  leave: ModuleStatement;
-  ratings: ModuleSection & { figures: Figure[] };
-  follow: ModuleSection;
-  feed: ModuleSection;
-  recognition: ModuleSection;
-  /** The module family (SITE.md): the ring's three labels and the page's closing line. */
-  family: ModuleFamilyStrings;
-}
+import type { MiniSite } from '../schema';
+import type { CommunityStrings } from './community';
 
 const strings: CommunityStrings = {
   contentsLabel: 'Contenu de cette page',
   hero: {
-    headline: 'Vous prenez la parole. La communauté vous accueille.',
-    lede: 'Vous avez une seule identité publique, liée à vos avis, vos listes et votre bibliothèque. Chaque communauté propose ses sujets, ses règles et sa modération sans vous absorber.',
-    imageAlt: 'De nombreux petits papiers entourent une grande feuille gris foncé, comme des personnes réunies autour d’une même table.',
+    headline: 'Lisez la fin ensemble.',
+    lede: 'Votre club croit le dernier train vide. Un lecteur aperçoit un passager. Réunissez les deux éditions dans la même discussion.',
+    imageAlt: 'De petits papiers entourent une feuille sombre comme des chaises autour d’une table.',
   },
   person: {
-    label: 'Identité',
-    headline: 'Une identité publique, partout dans les communautés.',
-    lead: 'Vous pouvez utiliser un pseudonyme, mais pas usurper l’identité d’une autre personne. Votre bibliothèque, vos listes, vos avis, vos œuvres, vos traductions et vos discussions sont liés à cette identité, et non à une communauté. Vous restez la même personne d’une communauté à l’autre.',
+    label: 'Réponses',
+    headline: 'Répondez à la phrase qui vous a fait changer d’avis.',
+    lead: 'Au milieu du fil, un lecteur signale un détail qui vous a échappé. Gardez cet échange à portée de main.',
     facts: [
-      { title: 'Changer de nom sans perdre vos liens', body: 'Après un changement de nom, l’ancienne adresse redirige vers la nouvelle. Les noms trop proches de ceux d’autres personnes sont refusés.' },
-      { title: 'Revendiquer vos œuvres', body: 'Si vos œuvres figurent déjà dans le catalogue, vous pouvez revendiquer leur identité.' },
-      { title: 'Les abonnements sont à sens unique', body: 'Les autres peuvent vous suivre sans attendre votre accord, et vous pouvez refuser. Chaque personne choisit les notifications qu’elle reçoit et leur fréquence.' },
-      { title: 'Vos publications restent en place', body: 'Quand vous quittez une communauté, vos publications y restent sous votre nom.' },
-      {
-        title: 'Quand une communauté prend la parole',
-        body: 'Une communauté peut publier ses sélections et ses décisions en son nom, par l’intermédiaire de ses représentants autorisés. Chaque sélection renvoie à la décision correspondante. Vos publications y restent les vôtres.',
-      },
+      { title: 'Lire le message initial', body: 'Ouvrez la publication à laquelle il répond. Elle parle peut-être du feuilleton alors que vous avez le livre de poche.' },
+      { title: 'Choisir une réponse', body: 'Choisissez à qui répondre et vérifiez que vous en avez le droit.' },
+      { title: 'Citer le passage', body: 'Sélectionnez une ligne et choisissez Citer dans la réponse. La citation renvoie à la version que vous avez lue.' },
+      { title: 'Donner la page', body: 'Indiquez aussi votre édition pour que quelqu’un d’autre puisse vérifier le texte.' },
+      { title: 'Garder votre place', body: 'Dans Détails de la publication, marquez votre arrêt. Reprendre la lecture vous ramène à cette publication.' },
     ],
   },
   lead: {
-    label: 'Signature',
-    headline: 'L’ordre des noms suit une règle claire.',
-    lead: 'Chaque publication porte votre nom et celui de la communauté. Pour les personnes qui ne vous connaissent pas encore, votre nom ne signifie pas grand-chose : la communauté apparaît donc d’abord. Après vous avoir suivi, elles voient votre nom en premier.',
+    label: 'Discussion',
+    headline: 'Choisissez où poser votre question.',
+    lead: 'Un Realm est une communauté avec ses propres membres et règles. Vous pouvez aussi lancer une discussion dans Global, le forum général. Essayez les deux destinations ci-dessous.',
     specimen: {
-      toggleLabel: 'Changer de point de vue',
-      toggle: ['Vue des personnes qui vous suivent', 'Vue des personnes qui ne vous suivent pas'],
-      you: 'Vous',
-      realm: 'Club de lecture fantastique',
-      follow: 'Suivre',
-      post: 'La fin du troisième tome est plus calme que je ne le pensais.',
-      caption: 'Exemple : la signature d’une même publication vue par deux types de lecteurs.',
+      toggleLabel: 'Choisissez un forum pour cet exemple de discussion',
+      toggle: ['Global', 'Night Train Club'],
+      you: 'Interrogez les lecteurs de tout REZICS. Ouvrez Discussions pour retrouver le fil dans le forum général.',
+      realm: 'Interrogez le club dans son Realm. Ses règles s’appliquent et certains lecteurs devront peut-être d’abord le rejoindre.',
+      follow: 'Suivre la discussion',
+      post: '« Page 217, qui descend du train ? »',
+      caption: 'Simple exemple. Choisir un forum ici ne publie pas la question.',
     },
     facts: [
-      { title: 'La personne vous suit', body: 'Votre nom apparaît avant celui de la communauté.' },
-      { title: 'La publication n’est dans aucune communauté', body: 'Votre nom apparaît en premier.' },
-      { title: 'Dans les autres cas', body: 'Le nom de la communauté apparaît d’abord, avec le bouton « Suivre ».' },
-      { title: 'Sélections et décisions de la communauté', body: 'Seul le nom de la communauté apparaît, sans celui de la personne qui a choisi.' },
+      { title: 'Partir du livre', body: 'Ouvrez Discussion et vérifiez la destination. La page d’un livre peut afficher des fils de plusieurs communautés.' },
+      { title: 'Relier les deux éditions', body: 'Ajoutez les fiches concernées aux Subjects du premier message. Les lecteurs pourront rejoindre la même discussion depuis plusieurs endroits.' },
+      { title: 'Préserver la fin', body: 'Signalez les révélations avant de publier. Gardez la surprise hors du titre.' },
+      { title: 'Garder un brouillon', body: 'Si vous devez vérifier le livre de poche, enregistrez votre brouillon et relisez les règles du club à votre retour.' },
     ],
-    note: 'Le nom mis en avant apparaît en premier, accompagné d’une icône et en gras. Cette règle est toujours la même pour une publication.',
+    note: 'Un lien dans une réponse donne du contexte. Pour modifier les fiches qui mènent au fil, changez les Subjects liés au premier message si cette option est disponible.',
   },
   realm: {
-    label: 'Communauté',
-    headline: 'Chaque communauté définit ses propres règles.',
-    lead: 'Chaque communauté décide qui peut la rejoindre, ce que les nouveaux membres peuvent voir et comment le contenu est modéré. Ses paramètres sont publiés.',
+    label: 'Realms',
+    headline: 'Trouvez des gens qui lisent comme vous.',
+    lead: 'Un club lit un chapitre par semaine. Un autre compare les traductions après avoir terminé le livre. Chacun peut fixer ses propres règles sur les révélations.',
     facts: [
-      { title: 'Trois façons de rejoindre', body: 'Vous pouvez rejoindre une communauté librement, sur demande ou sur invitation. L’adhésion entraîne aussi un abonnement. En partant, seul cet abonnement est annulé.' },
-      { title: 'Des règles dans chaque langue', body: 'Les membres lisent les règles dans leur langue, par exemple en chinois ou en japonais. Les publications peuvent être rédigées dans n’importe quelle langue.' },
-      {
-        title: 'Visible ne veut pas dire facile à trouver',
-        body: 'Une communauté peut être publique sans apparaître dans la recherche, les recommandations ni le plan du site. Si une communauté privée accepte les demandes, les personnes extérieures ne voient que son nom, sa présentation, ses règles et le bouton de demande.',
-      },
-      { title: 'Les signalements deviennent des dossiers', body: 'Un contenu signalé par un membre devient un dossier. La décision est motivée et les personnes concernées peuvent faire appel.' },
-      { title: 'Décisions par vote', body: 'Une communauté peut organiser un vote. Une décision adoptée ne peut porter que sur les actions que la communauté est autorisée à entreprendre.' },
-      { title: 'Les règles de la plateforme prévalent', body: 'Une communauté peut adopter des règles plus strictes que celles de la plateforme, jamais plus souples. Son propriétaire ne peut pas la fermer. La plateforme peut la suspendre pour des raisons de modération ou de droits, puis la rétablir.' },
+      { title: 'Visiter d’abord', body: 'Dans l’annuaire des Realms, ouvrez la page À propos du groupe et lisez ses discussions récentes.' },
+      { title: 'Rejoindre', body: 'Vérifiez si le groupe est ouvert. Si une demande est en attente, vérifiez votre adhésion avant de réessayer.' },
+      { title: 'Chercher le roman', body: 'Si le club dispose d’une encyclopédie, ouvrez Œuvres et choisissez le livre pour trouver les discussions associées.' },
+      { title: 'Poser une question', body: 'Lancez un fil dans le Realm. Sélectionnez le livre même s’il manque sur les étagères du club.' },
+      { title: 'Partager un ordre de lecture', body: 'Placez deux fois le même livre dans une collection, avec un point d’arrêt distinct pour chaque rencontre.' },
+      { title: 'Créer un groupe', body: 'Créez un Realm pour gérer les adhésions et la modération. Une simple discussion peut commencer dans Global.' },
     ],
   },
   leave: {
-    statement: 'Vous pouvez quitter une communauté à tout moment,',
-    sub: 'car votre identité, votre bibliothèque et vos listes ne lui appartiennent pas.',
+    statement: 'Quitter un club peut fermer l’accès à ses fils.',
+    sub: 'Consultez Abonnements dans Bibliothèque si vous voulez aussi arrêter les mises à jour.',
   },
   ratings: {
-    label: 'Notes',
-    headline: 'Chaque note précise la question, l’objet évalué et les personnes qui l’ont donnée.',
+    label: 'Critiques',
+    headline: 'Une note répond à une question.',
     lead: [
-      'Chaque note précise trois éléments : la question posée, l’objet évalué et le groupe qui a donné la note. Les notes portant sur des questions différentes ne sont pas moyennées ensemble. Une note sur un épisode ne compte pas pour toute l’œuvre, et celle d’une édition reste liée à cette édition.',
-      'Un avis peut être publié sans note. Il suffit de préciser s’il porte sur l’histoire, la traduction, la lecture à voix haute ou la réalisation, et sur quelle version. Les notes de l’ensemble de REZICS s’affichent d’abord, puis celles de vos communautés et des communautés ayant le plus de notes. Sans aucune note, aucun zéro ni graphique vide ne s’affiche.',
+      'Vous avez adoré le roman et trouvé les dialogues difficiles à suivre. Répondez à deux questions pour distinguer ces avis.',
+      'Une critique vous permet d’expliquer chaque note. Choisissez Global ou un Realm dont vous êtes membre. Vous pouvez aussi publier une critique seule.',
     ],
     figures: [
-      { value: '5', unit: 'notes', body: 'La moyenne d’une œuvre s’affiche à partir de 5 notes. En dessous, le nombre et la répartition sont indiqués, ainsi que le nombre de notes manquantes.' },
-      { value: '10', unit: 'notes', body: 'Pour un objet plus précis, comme un personnage dans un épisode, la moyenne apparaît à partir de 10 notes.' },
-      { value: '50', unit: 'notes', body: 'Une œuvre entre au classement à partir de 50 notes. Le classement publie la moyenne et la pondération utilisées.' },
+      { value: '8', unit: 'au total', body: 'Votre note pour le roman. Modifier une autre réponse plus tard laisse cette note intacte.' },
+      { value: '6', unit: 'pour les dialogues', body: 'Votre réponse à une autre question du club sur la façon de parler des personnages.' },
+      { value: '5', unit: 'votes valides', body: 'Le minimum requis pour calculer la moyenne d’une œuvre sur une question donnée dans un groupe précis.' },
     ],
-    note: 'Ces seuils sont les valeurs par défaut. Chaque type d’évaluation peut les adapter à ses données.',
+    note: 'Ces notes sont des exemples. Une réponse privée à une question commune peut compter anonymement. Afficher dans la critique rend la note choisie visible aux lecteurs de la critique.',
   },
   follow: {
-    label: 'Suivre',
-    headline: 'Suivez ce qui vous intéresse.',
-    lead: 'Vous pouvez suivre des personnes, des organisations, des communautés, des œuvres, des sujets, des listes et même des filtres enregistrés. Pour chaque abonnement, choisissez toutes les notifications, les sélections ou aucune.',
+    label: 'Abonnements',
+    headline: 'Choisissez ce qui vous donne envie de revenir.',
+    lead: 'Suivez l’auteur pour ses publications, le roman pour ses discussions ou le club pour son activité. Modifiez vos choix dans Bibliothèque, sous Abonnements.',
     facts: [
-      { title: 'Personnes et organisations', body: 'Par défaut, vous recevez les nouvelles œuvres et les annonces.' },
-      { title: 'Œuvres', body: 'Vous êtes averti·e lorsqu’un nouveau chapitre ou une nouvelle édition paraît dans une langue que vous comprenez. Une œuvre ajoutée à « En cours de lecture » est suivie automatiquement.' },
-      { title: 'Communauté', body: 'Par défaut, seules les annonces et les décisions sont signalées. Les publications ordinaires restent dans votre fil.' },
-      { title: 'Sujets et filtres', body: 'Aucune notification par défaut. Chacun apparaît dans un onglet de la page d’accueil.' },
-      { title: 'Listes', body: 'Une liste peut réunir des types d’œuvres différents, comme des romans, des séries animées et des jeux. Ajoutez une note à chaque élément, choisissez l’ordre et exportez la liste à tout moment.' },
-      { title: 'Les notifications essentielles restent actives', body: 'Même si vous désactivez les notifications, vous recevez celles qui vous concernent directement, comme les réponses et les mentions.' },
+      { title: 'Un auteur', body: 'Vérifiez l’identifiant avant de suivre quelqu’un dont le nom vous est familier.' },
+      { title: 'Le livre', body: 'Découvrez les avis d’autres lecteurs, même ceux que vous ne suivez pas individuellement.' },
+      { title: 'Le club', body: 'Suivez l’activité d’un Realm. Ses fils réservés aux membres exigent toujours un droit d’accès.' },
+      { title: 'Un guide', body: 'Suivez une collection sans modifier votre progression de lecture.' },
+      { title: 'Un site', body: 'Suivez la Zone pour retrouver les pages du club dans la barre latérale.' },
+      { title: 'Une réponse', body: 'Retrouvez une réponse directe dans votre boîte de réception et ouvrez ce message précis dans le fil.' },
     ],
   },
   feed: {
-    label: 'Fil',
-    headline: 'Les nouveautés apparaissent en premier. Vous savez quand vous avez tout lu.',
-    lead: 'L’onglet « Récent » de votre fil suit strictement l’ordre chronologique. Les autres modes de tri indiquent leurs critères.',
+    label: 'Flux',
+    headline: 'Faites une place aux auteurs que vous suivez.',
+    lead: 'Gardez un flux d’actualités des auteurs à côté de vos découvertes habituelles. Épinglez un favori dans la barre latérale ou faites-en le premier onglet de l’accueil.',
     facts: [
-      { title: '« Populaire » est calculé séparément', body: 'Le classement « Populaire » est calculé séparément pour chaque communauté. Une seule communauté ne peut pas remplir une page, et les petites communautés restent visibles.' },
-      { title: 'Les recommandations sont motivées', body: 'Les recommandations tiennent compte de vos abonnements, de vos langues et de votre bibliothèque. Chacune indique sa raison, et vous pouvez toutes les désactiver.' },
-      { title: 'Masquer, ignorer ou bloquer', body: 'Trois actions différentes, réunies dans le même menu.' },
-      { title: 'Choisir où recevoir les notifications', body: 'Choisissez séparément les notifications dans la boîte de réception, les notifications push et les récapitulatifs périodiques par courriel. Désabonnez-vous d’un courriel en un clic.' },
+      { title: 'Vérifier les sources', body: 'Dans Flux, choisissez Auteurs. Sources répertorie les auteurs. Activité affiche leurs parutions.' },
+      { title: 'Réorganiser l’accueil', body: 'Utilisez Modifier les onglets d’accueil pour placer un flux en tête à votre prochaine visite.' },
+      { title: 'Lire dans l’ordre', body: 'Dans Actualités des auteurs, choisissez Les plus anciens et marquez votre arrêt dans une série.' },
+      { title: 'Essayer un changement', body: 'Régler le flux permet de réserver un onglet à un thème. Essayez la modification pendant une session avant de l’enregistrer.' },
     ],
   },
   recognition: {
-    label: 'Niveaux',
-    headline: 'Seules les contributions retenues comptent, pas les visites quotidiennes.',
-    lead: 'Chaque communauté possède ses propres points d’expérience et ses niveaux. Ils récompensent les avis, corrections, traductions, actions de modération et créations retenus pour leur utilité. Les niveaux ne peuvent être dépensés ou transférés et ne donnent aucun droit de gestion. Utiliser plusieurs comptes pour les gonfler enfreint les règles d’utilisation.',
+    label: 'Boîte de réception',
+    headline: 'Le club a trouvé un autre exemplaire.',
+    lead: 'Une réponse vous ramène au passage. Marquez la notification comme lue une fois la lecture terminée. La première version prévoit des notifications dans l’application pour les réponses, les mentions et les décisions de modération.',
   },
-  family: {
-    closing: 'Créez un site pour votre communauté et choisissez-en chaque page.',
-  },
+  family: { closing: 'Donnez un lieu de rencontre à votre groupe de lecture.' },
 };
 
 export default {
   id: 'community',
   base: '/engine/community/',
-  name: 'Communauté',
+  name: 'Communautés',
   theme: { module: 'community' },
   pages: [
     {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Communauté : une identité, partout',
-        description:
-          'Sur REZICS, votre bibliothèque, vos listes et vos avis sont liés à une seule identité publique, partout où vous allez. Chaque communauté fixe ses règles et sa modération. Les notes précisent leur question et leur objet, et vous choisissez vos abonnements et notifications.',
+        title: 'Les communautés de REZICS',
+        description: 'Choisissez un forum, rejoignez un Realm, comparez les notes ou créez un groupe de lecture. Suivez des auteurs et des livres, puis choisissez les actualités à afficher sur l’accueil.',
       },
     },
   ],

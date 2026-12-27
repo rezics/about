@@ -9,3 +9,7 @@
   [data-site='books'] .bk-note { margin-top: 20px; font-size: 14px; }
   [data-site='books'] .bk-gap { margin-top: 36px; }
 }
+[data-site='books'] .bk-steps { margin-top: 48px; }
+[data-site='books'] #comparison { scroll-margin-top: 3rem; }
+[data-site='books'] .bk-orders:has(+ .bk-note) { margin-bottom: 0; }
+[data-site='books'] .bk-note + .link-draw { margin-top: 20px; }

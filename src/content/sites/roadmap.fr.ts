@@ -1,22 +1,5 @@
-// 路線圖 (/roadmap/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). A sequence
-// without dates or status labels: one engine across every kind, one community at a time.
 import type { MiniSite } from '../schema';
-import { site as shared } from '../site';
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface RoadmapStrings {
-  hero: { headline: string; lede: string; alt: string };
-  order: { label: string; headline: string; lead: string; steps: Item[] };
-  further: { label: string; headline: string; lead: string; items: Item[] };
-  statement: [string, string];
-  promises: { label: string; headline: string; lead: string; items: Item[] };
-  constant: { label: string; headline: string; items: Item[] };
-  closing: string;
-}
+import type { RoadmapStrings } from './roadmap';
 
 export default {
   id: 'roadmap',
@@ -27,76 +10,66 @@ export default {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Feuille de route REZICS : un moteur commun, des communautés ouvertes une à une',
-        description:
-          'REZICS repose sur un seul moteur et ouvre ses communautés l’une après l’autre. Les neuf domaines sont déjà sur REZICS. Chaque nouveau domaine réutilise les mêmes fonctions, et chaque nouvelle capacité n’est créée qu’une fois.',
+        title: 'La feuille de route de REZICS',
+        description: 'Les livres et les romans hébergés sont prioritaires pour la première version publique. Découvrez ce que peuvent attendre les lecteurs, les auteurs et les groupes de lecture, et les pistes encore à l’étude.',
       },
     },
   ],
   strings: {
     hero: {
-      headline: 'Un moteur commun, des communautés ouvertes une à une.',
-      lede: 'REZICS ne crée pas un système distinct pour chaque domaine. Un seul moteur les relie ; les communautés ouvrent une à une et développent chacune leur espace.',
-      alt: 'Une longue bande de papier gris foncé se déroule, avec six petites feuilles colorées posées dessus.',
+      headline: 'Les livres d’abord.',
+      lede: 'REZICS est en développement. La première version publique permettra en priorité de trouver un livre, de lire les chapitres disponibles et de publier les vôtres.',
+      alt: 'Une longue bande de papier anthracite se déroule, jalonnée de repères en papier coloré.',
     },
     order: {
-      label: 'Ordre',
-      headline: 'Pas de dates, seulement un ordre.',
-      lead: 'Chaque étape s’appuie sur la précédente et reprend les identités et les relations déjà établies.',
+      label: 'Première version publique',
+      headline: 'De la première page au retour à la lecture.',
+      lead: 'Nous voulons donner envie de revenir à un livre, qu’il soit sur votre étagère ou publié ici par son auteur.',
       steps: [
-        { title: 'Les fonctions d’abord', body: 'Les quinze fonctions sont partagées et créées une seule fois. Chaque domaine utilise celles dont il a besoin.' },
-        {
-          title: 'Neuf domaines',
-          body: 'La Bibliothèque, l’anime, le manga, les jeux, les logiciels, les romans visuels, MCP Hub, Skill Hub, API Hub et les recettes sont sur REZICS. Le Wiki+ de chaque œuvre et le suivi dans votre Bibliothèque en sont les éléments centraux.',
-        },
-        { title: 'Une communauté à la fois', body: 'Chaque nouvelle ouverture concerne une communauté. Deux conditions : des membres s’y investissent déjà et elle ajoute de nouveaux liens au graphe.' },
-        {
-          title: 'D’autres domaines',
-          body: 'Fictions interactives, catalogues de science-fiction et de fantasy, modèles et évaluations s’ajoutent un à un. Chaque ajout demande une configuration, sans code dédié dans le système.',
-        },
-        {
-          title: 'De nouvelles capacités',
-          body: 'Lorsqu’un nouveau comportement est nécessaire, il est créé une fois et peut servir aux domaines concernés. C’est ainsi que s’ajoutent les lieux, statistiques, classements, automatisations, défis, imports de données, invitations, vérifications de nom et adhésions payantes.',
-        },
+        { title: 'Trouver votre édition', body: 'Partez du titre ou de l’ISBN. Comparez la langue, le traducteur et l’ordre des chapitres à votre exemplaire.' },
+        { title: 'Lire ou jouer', body: 'Ouvrez le texte disponible dans le lecteur. Dans un livre-jeu, suivez un choix ou parcourez un autre chapitre sans modifier votre parcours enregistré.' },
+        { title: 'Garder votre place', body: 'Notez un livre de poche emprunté dans la bibliothèque. Utilisez Reprendre pour rouvrir une session de lecture.' },
+        { title: 'Comparer les notes', body: 'Gardez une idée en privé, proposez une correction du wiki ou discutez d’une fin avec un groupe de lecture.' },
+        { title: 'Publier un chapitre', body: 'Écrivez dans Studio, choisissez la version enregistrée à publier et vérifiez le résultat dans le lecteur.' },
       ],
     },
     further: {
-      label: 'D’autres domaines',
-      headline: 'D’autres domaines au-delà des neuf.',
-      lead: 'Les domaines ci-dessous utilisent les mêmes fonctions. Les événements, lieux de visite et librairies spécialisées ajoutent aussi la gestion des lieux.',
+      label: 'Après le lancement',
+      headline: 'Certains outils suivent un autre calendrier.',
+      lead: 'Un guide peut décrire des travaux encore en développement. Voici ce qui reste hors du périmètre de la première version publique.',
       items: [
-        { title: 'Science-fiction et fantasy', body: 'Chaque nouvelle d’une anthologie est une œuvre distincte. Vous pouvez trouver le recueil qui contient la traduction recherchée sans acheter deux fois la même histoire.' },
-        { title: 'Fictions interactives', body: 'Trouvez des œuvres courtes dans une langue que vous lisez, avec les interpréteurs et plateformes requis, et un lien pour y jouer.' },
-        { title: 'Modèles et évaluations', body: 'Chaque note indique la version du modèle, les conditions d’évaluation, le jeu de données et la date. Les avis des utilisateurs sont affichés séparément.' },
-        { title: 'Événements autour des œuvres', body: 'Festivals, séances de dédicaces et lancements sont liés aux œuvres, aux créateurs, au lieu et à la date. La billetterie reste sur le site de l’organisateur.' },
-        { title: 'Lieux de visite', body: 'Les lieux publics associés aux œuvres s’affichent selon votre progression pour éviter les révélations. Les domiciles privés ne sont pas répertoriés et vos déplacements ne sont pas suivis.' },
-        { title: 'Librairies spécialisées', body: 'Les librairies sont vérifiées par leurs responsables. La disponibilité d’une édition repose uniquement sur les données des librairies partenaires ; sans données, elle est indiquée comme inconnue.' },
+        { title: 'Transferts de bibliothèque', body: 'L’import des historiques de lecture d’autres catalogues et l’export d’une bibliothèque personnelle sont prévus pour une version ultérieure.' },
+        { title: 'Autres modes de recherche', body: 'Les filtres avancés et le tri des livres selon les notes d’une communauté précise viendront plus tard.' },
+        { title: 'Listes dynamiques dans les Zones', body: 'Un club peut commencer par rédiger ses pages. Intégrer un catalogue ou une collection à jour exige un accès distinct.' },
+        { title: 'Messages privés', body: 'La première version privilégie les fils de discussion et les notifications de la boîte de réception. La messagerie directe reste fermée.' },
+        { title: 'Achats', body: 'La bibliothèque peut enregistrer un exemplaire que vous possédez déjà. Les paiements, commandes et versements aux créateurs restent fermés.' },
+        { title: 'Vault', body: 'La bêta hébergée de Vault a sa propre liste d’accès. Un compte REZICS seul ne suffit pas.' },
       ],
     },
-    statement: ['Les fonctions changent peu, les domaines se multiplient ;', 'chacun s’appuie sur le même moteur.'],
+    statement: ['Que pourriez-vous apprendre demain', 'sur un livre terminé il y a dix ans ?'],
     promises: {
-      label: 'Un graphe',
-      headline: 'Ce qu’un graphe partagé permet.',
-      lead: 'Plus les domaines sont nombreux, plus les liens le sont aussi. Voici ce que permet un graphe commun à tous.',
+      label: 'À plus long terme',
+      headline: 'Des liens à explorer.',
+      lead: 'Ces questions guident le travail. Chacune demande des éléments concrets avant de pouvoir intégrer un produit public.',
       items: [
-        { title: 'Suivre une histoire jusqu’au bout', body: 'Romans, manga, anime et jeux : l’ordre de lecture ou de visionnage et les endroits où les trouver sont réunis.' },
-        { title: 'Votre prochaine lecture dans la Bibliothèque', body: 'Lectures, anime et jeux se retrouvent dans la même Bibliothèque. Chaque domaine garde ses unités de progression, éditions et langues.' },
-        { title: 'Des listes qui deviennent des projets', body: 'Ordonnez les listes de plusieurs domaines, ajoutez des notes et transformez-les en calendrier ou en carte.' },
-        { title: 'Suivre une personne', body: 'En suivant un créateur, vous retrouvez sous une même identité ses livres, jeux, crédits et contributions.' },
-        { title: 'Dans le monde réel', body: 'Vous êtes informé des festivals, séances de dédicaces et lieux de visite associés aux œuvres que vous suivez.' },
+        { title: 'Après le générique', body: 'Une série inverse deux chapitres. Où reprendre le roman après avoir terminé la série ?' },
+        { title: 'Un air familier', body: 'La même mélodie ouvre un jeu et clôt un film. Entendez-vous le même enregistrement ou deux interprétations ?' },
+        { title: 'Un autre nom', body: 'Un traducteur signe un scénario sous pseudonyme. Quelle mention relie le film au livre sur votre étagère ?' },
+        { title: 'Un second avis', body: 'Deux laboratoires attribuent des notes différentes au même modèle. Ont-ils testé la même version dans les mêmes conditions ?' },
+        { title: 'Un lieu du récit', body: 'Trois villes portent le même nom. Laquelle apparaît sur la carte glissée dans l’édition originale ?' },
       ],
     },
     constant: {
-      label: 'Ce qui ne change pas',
-      headline: 'Les principes qui restent.',
+      label: 'Ce qui reste',
+      headline: 'Gardez les détails qui vous appartiennent.',
       items: [
-        { title: 'Un seul moteur', body: 'Aucun site séparé par domaine ni base de données distincte par langue.' },
-        { title: 'Pas de pages en masse', body: 'Pas de pages créées en masse pour afficher des publicités, améliorer le classement dans les moteurs de recherche ou alimenter les réponses de l’IA.' },
-        { title: 'Les revenus des créateurs', body: 'Les sommes dues aux créateurs ne servent pas de fonds de roulement.' },
-        { title: 'Les licences des contributeurs', body: 'Les données ne sont pas utilisées au-delà des licences accordées par les contributeurs.' },
-        { title: 'Lieux et événements', body: 'Seuls ceux qui sont liés aux œuvres et aux créateurs sont répertoriés.' },
+        { title: 'L’édition exacte', body: 'Un tirage ultérieur peut déplacer un passage. Votre citation doit toujours indiquer la page de l’exemplaire lu.' },
+        { title: 'Les sources', body: 'Une nouvelle source pourrait trancher un vieux débat. Le lecteur doit pouvoir voir ce qui justifie une correction.' },
+        { title: 'Votre étagère', body: 'Donner un livre ne devrait pas effacer vos notes de lecture.' },
+        { title: 'Le point de vue du club', body: 'Deux groupes peuvent diverger sur une même histoire et garder leurs propres discussions.' },
+        { title: 'Accès à l’œuvre', body: 'Nous souhaitons proposer davantage d’œuvres directement. Leur disponibilité dépend des droits pour chaque version, langue et territoire.' },
       ],
     },
-    closing: 'Quand un nouveau domaine s’ajoute, votre compte et vos données restent au même endroit.',
+    closing: 'Découvrez le périmètre de la première version.',
   },
 } satisfies MiniSite<RoadmapStrings>;

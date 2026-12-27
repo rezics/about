@@ -15,9 +15,7 @@ interface Props {
   page: MiniSitePage;
 }
 const { site, page } = Astro.props;
-import { site as shared } from '../content';
-// The header already carries 前往 REZICS: the bar shows only an action of the site's own.
-const action = site.action && site.action.href !== shared.productUrl && site.action.href !== '#notify' ? site.action : undefined;
+const { action } = site;
 ---
 <nav class="sitebar" aria-label={site.name} data-sitebar>
   <div class="sitebar__inner">
@@ -55,17 +53,19 @@ const action = site.action && site.action.href !== shared.productUrl && site.act
     transition: translate var(--d-m) var(--ease-snap);
   }
   :global(html.frame-away) .sitebar { translate: 0 calc(-1 * var(--header-h)); }
-  .sitebar__inner { height: var(--bar-h); display: flex; align-items: center; gap: 28px; padding-inline: var(--gutter); }
-  .sitebar__home { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; flex: none; }
+  .sitebar__inner { min-height: var(--bar-h); display: flex; align-items: center; gap: 28px; padding-inline: var(--gutter); }
+  .sitebar__home { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; max-width: 100%; flex: none; }
   /* The site's accent as a small flat square: the sub-navigation's marker. */
   .sitebar__dot { width: 10px; height: 10px; background: var(--field); flex: none; }
-  .sitebar__name { font-size: 16px; white-space: nowrap; }
+  .sitebar__name { font-size: 16px; line-height: 1.35; }
+  .sitebar__home:has(+ .sitebar__strip) { max-width: 42%; }
   .sitebar__name, .sitebar__label { display: inline-block; transition: translate var(--d-s) var(--ease-snap); }
-  .sitebar__strip { position: relative; flex: 1 1 auto; min-width: 0; }
-  .sitebar__tabs { position: relative; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding-inline: 16px; overscroll-behavior-inline: contain; }
-  .sitebar__tabs > li { flex: none; }
+  .sitebar__strip { container-type: inline-size; position: relative; flex: 1 1 auto; min-width: 0; }
+  .sitebar__tabs { position: relative; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; min-width: 0; padding-inline: 16px; overscroll-behavior-inline: contain; overflow-anchor: none; scroll-snap-type: x mandatory; }
+  /* A tab must fit inside the two 16px edge cues to remain focusable in view. */
+  .sitebar__tabs > li { flex: none; max-width: calc(100cqi - 32px); scroll-snap-align: center; }
   .sitebar__tabs > li[data-clipped] { opacity: 0; pointer-events: none; }
-  .sitebar__tab { position: relative; display: inline-flex; align-items: center; min-height: var(--bar-h); font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--c-muted); transition: color var(--d-s) var(--ease-soft); }
+  .sitebar__tab { position: relative; display: flex; align-items: center; justify-content: center; min-height: var(--bar-h); height: 100%; padding: 8px 4px; font-size: 14px; font-weight: 500; line-height: 1.3; text-align: center; overflow-wrap: anywhere; color: var(--c-muted); transition: color var(--d-s) var(--ease-soft); }
   .sitebar__strip::before, .sitebar__strip::after {
     content: '';
     position: absolute;
@@ -84,17 +84,33 @@ const action = site.action && site.action.href !== shared.productUrl && site.act
   /* The current page: ink, with a bar in the site's accent along the bar's foot. */
   .sitebar__tab[aria-current='page'] { color: var(--c-fg); }
   .sitebar__tab[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--field); }
-  .sitebar__tab::before, .sitebar__home::after { content: ''; position: absolute; inset: auto 0 10px; height: 1px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale var(--d-m) var(--ease-snap); pointer-events: none; }
+  .sitebar__tab::before, .sitebar__home::after { content: ''; position: absolute; inset: auto 4px 6px; height: 1px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale var(--d-m) var(--ease-snap); pointer-events: none; }
   .sitebar__home::after { left: 20px; bottom: 5px; }
   @media (hover: hover) {
     .sitebar__tab:hover, .sitebar__home:hover { color: var(--c-link); }
     .sitebar__tab:hover::before, .sitebar__home:hover::after { scale: 1 1; }
     .sitebar__tab:hover .sitebar__label, .sitebar__home:hover .sitebar__name { translate: 0 -2px; }
   }
+  .sitebar__tab:focus-visible { outline-offset: -2px; color: var(--c-link); }
   .sitebar__tab:focus-visible::before, .sitebar__home:focus-visible::after { scale: 1 1; }
   .sitebar__tab:focus-visible .sitebar__label, .sitebar__home:focus-visible .sitebar__name { translate: 0 -2px; }
   .sitebar__tab:active .sitebar__label, .sitebar__home:active .sitebar__name { translate: 0 1px; }
   .sitebar__action { margin-left: auto; flex: none; }
-  @media (max-width: 599px) { .sitebar__action { display: none; } .sitebar__inner { gap: 20px; } }
+  @media (max-width: 599px) {
+    .sitebar__action { display: none; }
+    .sitebar__inner { gap: 12px; }
+    .sitebar__home { gap: 7px; }
+    .sitebar__home:has(+ .sitebar__strip) { max-width: 46%; }
+    .sitebar__name { font-size: clamp(14px, 4vw, 16px); }
+  }
+  /* Without the tab controller, let every link occupy its own space. */
+  :global(html:not(.js)) .sitebar { position: relative; top: 0; }
+  :global(html:not(.js)) .sitebar__inner { flex-wrap: wrap; gap: 0 20px; }
+  :global(html:not(.js)) .sitebar__tabs { flex-wrap: wrap; padding-inline: 0; gap: 0 12px; }
+  :global(html:not(.js)) .sitebar__tabs > li { max-width: 100%; }
+  @media (max-width: 767px) {
+    :global(html:not(.js)) .sitebar__home:has(+ .sitebar__strip) { max-width: 100%; }
+    :global(html:not(.js)) .sitebar__strip { flex-basis: 100%; }
+  }
   @media (prefers-reduced-motion: reduce) { .sitebar__name, .sitebar__label { translate: none !important; } }
 </style>

@@ -1,23 +1,18 @@
 ---
-// 站點 (v3; src/sites/engine/SITE.md): the family opening, then one idea per section (routes,
-// templates, themes, Wiki+, shared identities, revisions) around an illustrative Wiki+, then the
-// family closing (statement, the ring of the five modules, the closing).
 import MiniSiteLayout from '../../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../../kit/components/PhotoHero.astro';
 import PhotoRow from '../../../kit/components/PhotoRow.astro';
 import Section from '../../../kit/components/Section.astro';
-import Statement from '../../../kit/components/Statement.astro';
+import FactGrid from '../../../sites/community/FactGrid.astro';
 import FactList from '../../../kit/components/FactList.astro';
 import Closing from '../../../kit/components/Closing.astro';
-import ProductCall from '../../../kit/components/ProductCall.astro';
+import GuideCall from '../../../sites/engine/GuideCall.astro';
+import { link } from '../../../sites/engine/guide';
 import ModuleRing from '../../../kit/components/ModuleRing.astro';
 import Routes from '../../../sites/zones/Routes.astro';
-import { moduleById } from '../../../kit/content';
-import { splitStatement } from '../../../sites/engine/family';
 import site from '../../../content/sites/zones';
 
 const s = site.strings;
-const statement = splitStatement(moduleById('zones').statement);
 ---
 <MiniSiteLayout>
   <PhotoHero
@@ -36,28 +31,29 @@ const statement = splitStatement(moduleById('zones').statement);
       phone: { src: '/images/sites/zones/hero-phone', widths: [640, 780, 960], width: 960, height: 640 },
     }}
   >
-    <ProductCall />
+    <GuideCall page="zones" target="club-guide" />
   </PhotoHero>
 
-  <Section eyebrow={s.routes.label} title={s.routes.headline} lead={s.routes.lead}>
-    <Routes entries={s.routes.entries} caption={s.routes.caption} />
+  <Section id="club-guide" eyebrow={s.routes.label} title={s.routes.headline} lead={s.routes.lead}>
+    <Routes />
     <p class="z-after">{s.routes.note}</p>
   </Section>
 
-  <Section eyebrow={s.templates.label} title={s.templates.headline} lead={s.templates.lead}>
+  <Section link={link('visibility')} eyebrow={s.templates.label} title={s.templates.headline} lead={s.templates.lead}>
     <FactList items={s.templates.steps} numbered />
     <p class="z-after">{s.templates.note}</p>
   </Section>
 
   <Section eyebrow={s.themes.label} title={s.themes.headline} lead={s.themes.lead}>
-    <FactList items={s.themes.items} />
+    <FactGrid items={s.themes.items} label={s.themes.headline} />
   </Section>
 
-  <Section eyebrow={s.wiki.label} title={s.wiki.headline} lead={s.wiki.lead}>
-    <FactList items={s.wiki.items} />
+  <Section link={link('lists')} eyebrow={s.wiki.label} title={s.wiki.headline} lead={s.wiki.lead}>
+    <FactList items={s.wiki.items.slice(2)} />
   </Section>
 
   <PhotoRow
+    link={link('membership')}
     eyebrow={s.shared.label}
     title={s.shared.headline}
     body={[s.shared.lead, s.shared.more]}
@@ -66,11 +62,10 @@ const statement = splitStatement(moduleById('zones').statement);
 
   <Section eyebrow={s.log.label} title={s.log.headline} lead={s.log.lead}>
     <p class="z-caption">{s.log.caption}</p>
-    <FactList items={s.log.entries} />
+    <FactGrid items={s.log.entries} label={s.log.caption} />
     <FactList class="z-more" items={s.log.items} />
   </Section>
 
-  <Statement text={statement[0]} sub={statement[1]} />
   <ModuleRing current="zones" />
   <Closing title={s.closing} />
 </MiniSiteLayout>

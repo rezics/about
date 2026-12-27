@@ -1,9 +1,4 @@
 ---
-/**
- * Figures (信任 時限, 社群 評分): numbers written into REZICS's rules, each a large serif numeral
- * with its unit and one sentence, under a hairline. Three per row on wide screens, two on
- * tablets, one per row on phones.
- */
 import type { Figure } from '../../content/sites/community';
 
 interface Props {
@@ -27,10 +22,9 @@ const { figures, label } = Astro.props;
   .figures__num { font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); line-height: 1.2; letter-spacing: 0.01em; font-variant-numeric: lining-nums; }
   .figures__unit { font-size: var(--t-s); color: var(--c-text); }
   .figures__body { margin-top: 16px; font-size: var(--t-s); line-height: 1.85; color: var(--c-text); }
-  @media (max-width: 1023px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) {
     .figures { grid-template-columns: minmax(0, 1fr); }
-    .figures__item { padding: 22px 0 30px; }
+    .figures__item { padding: 16px 0 18px; }
     .figures__body { margin-top: 10px; }
   }
 </style>

@@ -1,6 +1,7 @@
 // The usable-release rule: a release matches a selection only when every chosen condition holds
 // on that same release. Pure functions, shared by the build (the landing's three queries and the
 // complete table without script) and the release filter in the browser.
+import { locale } from '../../kit/locale';
 import type { Dim, VnRelease } from '../../content/sites/visual-novels';
 
 export type Selection = Partial<Record<Dim, string>>;
@@ -43,8 +44,9 @@ export function verdictText(release: VnRelease, selection: Selection, labels: Ve
   if (v.state === 'neutral') return '';
   // A translated title is named as such instead of a bare language failure.
   const rest = v.titleOnly ? v.fails.filter((d) => d !== 'language') : v.fails;
-  const failing = rest.length ? labels.fails + rest.map((d) => labels.dims[d]).join('、') : '';
-  return v.titleOnly ? [labels.titleOnly, failing].filter(Boolean).join('；') : failing;
+  const compact = /^(zh|ja)/.test(locale);
+  const failing = rest.length ? labels.fails + rest.map((d) => labels.dims[d]).join(compact ? '、' : ', ') : '';
+  return v.titleOnly ? [labels.titleOnly, failing].filter(Boolean).join(compact ? '；' : ' · ') : failing;
 }
 
 export const matches = (releases: VnRelease[], selection: Selection) =>

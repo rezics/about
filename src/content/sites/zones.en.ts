@@ -1,35 +1,5 @@
-// 站點 (/engine/zones/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). The example
-// Zone is an illustrative (示意) 《魔法禁書目錄》 Wiki+ in zh-Hant; text only, per
-// .temp/sites/EXAMPLE-WORK.md. Its handle, routes and revision log are not REZICS data.
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'zones')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface ZonesStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  routes: {
-    label: string;
-    headline: string;
-    lead: string;
-    caption: string;
-    /** Route title and its path; `depth` indents a child route. */
-    entries: { title: string; path: string; depth?: 1; note?: string }[];
-    note: string;
-  };
-  templates: { label: string; headline: string; lead: string; steps: Item[]; note: string };
-  themes: { label: string; headline: string; lead: string; items: Item[] };
-  wiki: { label: string; headline: string; lead: string; items: Item[] };
-  shared: { label: string; headline: string; lead: string; more: string; alt: string };
-  log: { label: string; headline: string; lead: string; caption: string; entries: Item[]; items: Item[] };
-  closing: string;
-}
+import type { ZonesStrings } from './zones';
 
 export default {
   id: 'zones',
@@ -41,97 +11,90 @@ export default {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'Zones: Build a site on the shared graph',
-        description:
-          'A Zone is a complete site that a community builds on shared REZICS data, with its own routes, templates, navigation, and theme. See how a Wiki+ is assembled, avoids spoilers, and changes over time.',
+        title: 'Zones for readers and clubs',
+        description: 'Visit a reading group’s site, find this week’s chapter or make your own guide. Learn what a Zone can share and which discussions require membership.',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: 'Modules',
-      headline: 'Your site, shared data.',
-      lede: 'A Zone has its own home page, navigation, and layout. The community shapes the site, while works, people, and facts come from shared data.',
-      alt: 'A sheet of dark gray paper is folded into a small house with no roof and a doorway in front. A small rose sheet and blue sheet sit in its two rooms.',
+      eyebrow: 'How it works',
+      headline: 'Give new readers a way in.',
+      lede: 'A Zone is a site for a topic or group. Give your club a front page, a reading order and a place to explain how to join.',
+      alt: 'A doorway leads into a folded paper house with a colored sheet in each room.',
     },
     routes: {
-      label: 'Routes',
-      headline: 'The community arranges every level of its site.',
-      lead: 'Each route has a fixed identity, and paths can use Chinese. Detail pages show only data included in the Zone. Creating a route does not create another record. Navigation is a separate tree, ordered by the community.',
-      caption: 'Example: routes for an A Certain Magical Index Wiki+',
+      label: 'The Night Train Club',
+      headline: 'A newcomer starts on Friday.',
+      lead: 'Most of the club has read twelve chapters. A new reader wants to catch up without seeing the ending. Send the page for this week.',
+      caption: 'Example pages in a fictional reading club’s Zone',
       entries: [
-        { title: 'Home', path: '/z/index-wiki' },
-        { title: 'Works', path: '/z/index-wiki/works' },
-        { title: 'New Testament', path: '/z/index-wiki/works/new-testament', depth: 1 },
-        { title: 'People', path: '/z/index-wiki/people' },
-        { title: 'Reading order', path: '/z/index-wiki/reading-order', note: 'Custom page' },
-        { title: 'Timeline', path: '/z/index-wiki/timeline' },
-        { title: 'Search', path: '/z/index-wiki/search' },
+        { title: 'Welcome', path: '/' },
+        { title: 'Reading order', path: '/reading' },
+        { title: 'This Friday', path: '/reading/friday', depth: 1 },
+        { title: 'Which edition to bring', path: '/editions' },
+        { title: 'After the last chapter', path: '/ending', note: 'Spoilers' },
+        { title: 'How to join', path: '/join' },
+        { title: 'Club archive', path: '/archive' },
       ],
-      note: 'The Zone route table manages paths, and the platform reserves few words, so it will not take over your URLs. Discussions live at /r/index-wiki on the community side, and the two are linked.',
+      note: 'These paths belong to the club site. Copy link gives a visitor the full address of the saved page.',
     },
     templates: {
-      label: 'Templates',
-      headline: 'Templates are chosen from the most specific match.',
-      lead: 'Each page section has a source: the current record, one of its properties, a document, a list, or a saved query. Lists in a section can be browsed to the last item.',
+      label: 'Make a Zone',
+      headline: 'Start with two pages.',
+      lead: 'A welcome and a reading guide are enough for the first meeting. The first public release focuses on pages you write yourself.',
       steps: [
-        { title: 'Route setting', body: 'Use the template assigned to this route.' },
-        { title: 'Kind', body: 'If none is assigned, use the template for this kind, such as one shared by all people.' },
-        { title: 'Structure', body: 'If the kind has none, use the template for its structure.' },
-        { title: 'General page', body: 'If none is available, use a general page with names, identifiers, claims and sources, and relations in both directions.' },
+        { title: 'Name the site', body: 'In My Zones, choose Create Zone. Start with Simple page for headings and text.' },
+        { title: 'Welcome visitors', body: 'Explain what the group reads, how often you meet and where to start.' },
+        { title: 'Add a reading guide', body: 'On a second page, give the chapter title and stopping point. Add the page to navigation.' },
+        { title: 'Read it back', body: 'Save the site. In the saved preview, follow the same path a new member would take.' },
       ],
-      note: 'An unfamiliar kind does not borrow a book’s buttons. Its page includes only the parts it can use.',
+      note: 'Finish saving a new page before sending its link.',
     },
     themes: {
-      label: 'Themes',
-      headline: 'Themes can change the appearance, not protected features.',
-      lead: 'Communities choose branding, colors, type, and layout. The platform protects a few features, which stay in place with every theme.',
+      label: 'Visibility',
+      headline: 'Choose who can visit.',
+      lead: 'A change to the Zone’s audience applies to all of its pages. Check your choice before you publish.',
       items: [
-        { title: 'Chosen by the community', body: 'Logo, colors, type, and layout.' },
-        { title: 'Protected by the platform', body: 'Identity, search, language selection, sources, and accessibility.' },
-        {
-          title: 'Custom rendering code',
-          body: 'A Zone can include custom rendering code when more is needed. The code is reviewed first, and readers can switch back to the standard layout at any time. The backend remains the same.',
-        },
+        { title: 'Private', body: 'Keep the site private while drafting a change you want to review first.' },
+        { title: 'Unlisted', body: 'People with a working link can visit. Keep private meeting details out of the text.' },
+        { title: 'Public', body: 'Share the reading guide widely. Check the published result as a guest.' },
       ],
     },
     wiki: {
-      label: 'Wiki+',
-      headline: 'Wiki+ stops where you left off.',
-      lead: 'Wiki+ is a Zone for a work, with pages for people, places, timelines, and reading order. Infoboxes read facts from the graph, as do other pages that use the same facts.',
+      label: 'Reading order',
+      headline: 'One book, two Fridays.',
+      lead: 'For a schedule that readers can follow, make a Collection in Lists. A link from the Zone can lead to that public guide.',
       items: [
-        { title: 'Signed out', body: 'Start at the beginning of the story, with unrevealed facts hidden.' },
-        { title: 'Signed in', body: 'By default, it stops where you have read. You can choose to show everything.' },
-        {
-          title: 'Built in one action',
-          body: 'On their own computer, a person with a text chooses an AI agent to organize people, places, relations, and events chapter by chapter. Each item includes a location and a short quotation, then the set is submitted as a proposal. It is published after a reviewer approves it. REZICS never receives the full text.',
-        },
-        { title: 'Decided by each Realm', body: 'Each Realm decides whether agents can draft and whether generated articles are accepted.' },
+        { title: 'First meeting', body: 'Add the novel and set a stopping point at chapter twelve. Ask who might still be waiting on the platform.' },
+        { title: 'Second meeting', body: 'Add the same book again. Set the coda as the stopping point and give this meeting its own prompt.' },
+        { title: 'One week at a time', body: 'Preview the list as a visitor. Share a link to this week’s entry so readers land on the right prompt.' },
+        { title: 'Room for a surprise', body: 'Readers can reveal a scheduled prompt when ready. Anyone with access to that entry can read it.' },
       ],
     },
     shared: {
-      label: 'Shared',
-      headline: 'Sites stand alone and share data.',
-      lead: 'The Traditional Chinese Wiki+ and an English reading group’s site can share the same works and people. One displays the title in Traditional Chinese, the other displays A Certain Magical Index in English, and both point to the same identity. Each chooses its names, descriptions, order, and sources.',
-      more: 'A Zone can include books, anime, and games together to build a site for an entire fictional universe.',
-      alt: 'Two separate pieces of dark gray folded paper sit one behind the other on a pale blue strip',
+      label: 'The club',
+      headline: 'Keep the discussion in a Realm.',
+      lead: 'The Zone explains how to take part. The Realm is the community, with members, rules and discussions. A link from the guide can lead to a thread.',
+      more: 'A public guide can point to a members-only discussion. Readers still need access to the Realm to open it.',
+      alt: 'Two folded paper structures stand apart on the same pale blue strip.',
     },
     log: {
-      label: 'Revisions',
-      headline: 'Every revision stays in the record.',
-      lead: 'A revision is one package: routes, navigation, templates, themes, and queries move together into one version. Preview and validate before publishing. Afterward, restore the previous version or export the whole site.',
-      caption: 'Example: revision history for one Wiki+',
+      label: 'Later edits',
+      headline: 'The meeting moves to Saturday.',
+      lead: 'Once the Zone is public or unlisted, saving an edit makes it visible immediately. Change the site back to private before a larger rewrite.',
+      caption: 'What the club organizer checks after the change',
       entries: [
-        { title: 'Version three', body: 'Added a reading order page and a navigation item. Previewed, validated, and published.' },
-        { title: 'Version two', body: 'People pages switched to a new template. Restored version one after publishing.' },
-        { title: 'Version one', body: 'Home, works, people, and timeline. Published.' },
+        { title: 'The site', body: 'Update the welcome page and the directions for this week.' },
+        { title: 'The schedule', body: 'Change the date on the Collection entry. Links to that entry follow the update.' },
+        { title: 'The conversation', body: 'Tell the group in the Realm. Readers following the Zone alone may miss a restricted reply.' },
       ],
       items: [
-        { title: 'Four permissions', body: 'Site editing, publishing, community moderation, and graph contributions are separate permissions. Someone who changes the layout cannot necessarily change graph data.' },
-        { title: 'Two settings', body: 'Whether a site is public and whether it appears in search and recommendations are separate settings.' },
-        { title: 'One path', body: 'People edit in the browser and agents edit through the API, using the same path.' },
+        { title: 'To share one page', body: 'Open the saved page and use Copy link.' },
+        { title: 'To keep up with the site', body: 'Follow the Zone. Find your followed Zones in the sidebar after signing in.' },
+        { title: 'To display a live list', body: 'Embedded Collections, saved searches and live catalogue results require separate access beyond the first public release.' },
       ],
     },
-    closing: 'Create a Zone on REZICS to build a site for your community.',
+    closing: 'Make a guide for the next person to join.',
   },
 } satisfies MiniSite<ZonesStrings>;

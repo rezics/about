@@ -49,7 +49,7 @@ body[data-site='visual-novels'] {
   .vn-route__rules { margin-top: 44px; }
 }
 
-/* The Wiki+ locator: four hairline rows, the hash and the label in code. */
+/* A scene reference includes the release, translation, place and choice. */
 .vn-locator { margin: 0; border-top: 1px solid var(--c-line); }
 .vn-locator__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 4px var(--gutter); padding: 18px 0; border-bottom: 1px solid var(--c-line); }
 .vn-locator__label { font-size: 15px; color: var(--c-muted); }
@@ -66,3 +66,4 @@ body[data-site='visual-novels'] {
   .vn-notes { grid-template-columns: minmax(0, 1fr); }
   .vn-notes > .text { grid-column: 1 / -1; }
 }
+.vn-more { margin-top: 1.75rem; }

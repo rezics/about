@@ -1,6 +1,4 @@
 ---
-// 關聯 (v3): named, directed relations; the neighbouring kinds; one identity for the people
-// who make software; relations need a source. Ends on the next site. Plan: SITE.md "v3".
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -13,12 +11,12 @@ import Body from '../../sites/software/Body.astro';
 import Next from '../../sites/software/Next.astro';
 import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/software';
-import { kindById } from '../../kit/content';
+import { siteById } from '../../kit/sites';
 import { kindTile, sectionPicture } from '../../sites/software/site';
 
 const s = site.strings.connections;
 const { common, pictures } = site.strings;
-const kindRows = s.kinds.rows.map((r) => ({ title: kindById(r.kind).name, body: r.body }));
+const kindRows = s.kinds.rows.map((r) => ({ title: siteById(r.kind)!.name, body: r.body }));
 const kindTiles = s.kinds.rows.map((r) => kindTile(r.kind, r.line));
 const kindColumns = kindTiles.map((t) => [{ id: t.id, h: 1 }]);
 const kindPhone = [kindTiles.slice(0, 2).map((t) => ({ id: t.id })), kindTiles.slice(2).map((t) => ({ id: t.id }))];

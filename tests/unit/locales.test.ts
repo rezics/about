@@ -11,6 +11,7 @@ const sources = Object.keys(files).filter((f) => !sidecar.test(f) && !f.endsWith
 
 /** Keys whose values are not copy: a translation keeps them exactly. */
 const SAME = new Set(['id', 'url', 'sourceUrl', 'href', 'base', 'slug', 'language', 'to', 'kind', 'group', 'theme', 'field', 'on', 'parts', 'usedBy', 'next', 'lang']);
+const tokens = (text: string) => (text.match(/\{[a-zA-Z]+\}/g) ?? []).sort().join(' ');
 const HAN = /[\u3400-\u9fff\uf900-\ufaff]/;
 const FOREIGN_ORIGINAL = /[぀-ヿ가-힯]/;
 const FULLWIDTH = /[，。；：「」『』！？、]/;
@@ -22,6 +23,7 @@ function compare(src: unknown, tr: unknown, at: string, locale: string, out: str
   if (typeof src === 'string') {
     if (typeof tr !== 'string') return void out.push(`${at}: not a string`);
     if (src.trim() && !tr.trim()) return void out.push(`${at}: empty`);
+    if (tokens(src) !== tokens(tr)) out.push(`${at}: substitutions must match ${tokens(src)}`);
     const latinScript = ['en', 'de', 'fr', 'es', 'ko'].includes(locale);
     if (latinScript && HAN.test(tr) && !FOREIGN_ORIGINAL.test(src)) out.push(`${at}: untranslated Chinese: ${tr}`);
     if (latinScript && FULLWIDTH.test(tr) && !FOREIGN_ORIGINAL.test(src)) out.push(`${at}: full-width punctuation: ${tr}`);
@@ -45,7 +47,9 @@ function compare(src: unknown, tr: unknown, at: string, locale: string, out: str
       // A non-copy key holds an id, a link or a list of them; the same key holding an object is copy.
       // Ids and links are ASCII; a CJK string under such a key is a label.
       const fixed = (typeof v === 'string' ? !/[\u3000-\u9fff\uf900-\ufaff]/.test(v) : typeof v !== 'object' || v === null) || (Array.isArray(v) && v.every((x) => typeof x !== 'object'));
-      if (SAME.has(k) && fixed) { if (JSON.stringify(v) !== JSON.stringify(t)) out.push(`${at}.${k}: must stay ${JSON.stringify(v)}`); }
+      const releaseFilter = at.startsWith('default.strings.shared.releases[') && (k === 'values' || k === 'titleLanguage');
+      const sample = k === 'code' && at.startsWith('default.strings.');
+      if (releaseFilter || sample || (SAME.has(k) && fixed)) { if (JSON.stringify(v) !== JSON.stringify(t)) out.push(`${at}.${k}: must stay ${JSON.stringify(v)}`); }
       else compare(v, t, `${at}.${k}`, locale, out);
     }
     return;

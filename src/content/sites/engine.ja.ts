@@ -1,111 +1,86 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
-import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site';
-
-export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
-  picker: {
-    label: string;
-    headline: string;
-    lead: string;
-    legend: string;
-    /** `{kind}` */
-    listTitle: string;
-    /** `{kind}` */
-    link: string;
-    note: string;
-  };
-  statement: [string, string];
-  parts: { label: string; headline: string; lead: string; toggle: string; example: string; examples: Record<PartId, string> };
-  modules: { label: string; headline: string; lead: string; roles: Record<ModuleId, string> };
-  config: { label: string; headline: string; lead: string; items: { title: string; body: string }[]; note: string };
-  closing: string;
-}
+import type { MiniSite } from '../schema';
+import type { EngineStrings } from './engine';
 
 export default {
   id: 'engine',
   base: '/engine/',
-  name: shared.nav.engine,
+  name: '仕組み',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: '概要',
       meta: {
-        title: 'REZICSのモジュール：15のパーツ、5つのモジュール',
-        description:
-          '本、アニメ、ゲームからMCP Hubまで、9種類すべてが同じ15のパーツでできています。種類を選び、使われている8つのパーツと、それらが属する5つのモジュールを確認できます。',
+        title: 'REZICSの仕組み',
+        description: 'ペーパーバック版から読書会まで、見当たらない章を追います。カタログを巡り、出典を比べ、自分の執筆に合うワークスペースを選びましょう。',
       },
     },
   ],
   strings: {
     hero: {
-      headline: '9種類を、同じパーツで。',
-      lede: '本、アニメ、ゲーム、ソフトウェア、MCPサーバーも同じです。どの種類も共通の15のパーツから8つを選んで構成します。',
-      alt: '濃淡の異なる灰色の紙を階段状に重ね、一番上に5枚の小さな色紙を並べています',
-    },
-    picker: {
-      label: '9種類',
-      headline: '種類を選び、使われている8つのパーツを確認します。',
-      lead: 'パーツの名前は共通ですが、役割は種類によって異なります。本の版は翻訳や合本、ゲームの版はプラットフォームや地域です。',
-      legend: '種類を選ぶ',
-      listTitle: '{kind}で使う8つのパーツ',
-      link: '{kind}へ',
-      note: '種類ごとに必要な共通パーツを組み合わせています。ここでは、その種類をよく表す8つを紹介します。',
-    },
-    statement: ['パーツは一度だけ作り、', '種類に合わせて組み替えます。'],
-    parts: {
-      label: '15のパーツ',
-      headline: '15のパーツが、それぞれの役割を担います。',
-      lead: '同じパーツでも、種類によって役割が異なります。目録では用途と例を紹介します。',
-      toggle: 'パーツの一覧と例を見る',
-      example: '例',
-      examples: {
-        identity: '同じ作者が小説とゲームを手がけると、両方のクレジットが同じ人につながります。',
-        names: 'ビジュアルノベルの日本語の原題、中国語訳、ローマ字表記を並べ、どの名称からも検索できます。',
-        editions: '3冊の合本は1件のリリースとして記録し、収録された3冊はそれぞれ作品として残します。',
-        credits: '声優、役、作品を同じ記録にまとめ、その場で確認できます。',
-        relations: 'アニメには「原作」、原作には「翻案作品」と表示します。両方とも同じ関係記録を参照します。',
-        facets: '「女性が主人公で、小説を原作とするアニメ」をビューとして保存し、名前を付けてフォローできます。',
-        ratings: '同じオーディオブックでも、物語、翻訳、朗読を別々に評価できます。',
-        discussion: '読書の進捗に合わせてディスカッションを表示し、未読の結末を先に見せません。',
-        wiki: '人物ページの情報ボックスはグラフ上の事実を読み取ります。一度修正すれば、使っているすべてのページに反映されます。',
-        lists: '入門用リストに小説、マンガ、アニメを順に並べ、それぞれに理由を添えます。',
-        progress: '日本語版を1巻から10巻まで読み終えた後、中国語版では11巻から続けられます。',
-        follow: '保存したビューをフォローすると、条件に合う新しい項目が追加されたときに通知が届きます。',
-        offers: '入手状況が分からない場合は不明と表示し、在庫ありとは表示しません。',
-        specs: '互換性の記録には、クライアント、バージョン、確認日を記載します。',
-        schedule: '告知、予定、確定、延期を個別の状態として記録します。',
-      },
-    },
-    modules: {
-      label: '5つのモジュール',
-      headline: 'パーツは用途に応じて5つのモジュールに属します。',
-      lead: '各モジュールはいくつかのパーツを使い、一つの問いに答えます。信頼は例外で、すべてのパーツに関わり、出典、権利、プライバシーを扱います。',
-      roles: {
-        'universal-index': 'これは何か',
-        community: '人はどう関わるか',
-        zones: 'サイトをどう構成するか',
-        create: 'どう作り、届けるか',
-        trust: '何を根拠に信頼するか',
-      },
+      headline: '友人とあなた、2つの結末。',
+      lede: 'あなたが読み終えた小説の最後は無人のホーム。友人は誰かが列車を降りたと覚えています。読んだのは同じ本です。',
+      alt: '重なり合う紙の束に5枚の色紙の見本が載っています。',
     },
     config: {
-      label: '新しい種類',
-      headline: '新しい種類は設定で加えられます。',
-      lead: '新しい種類を加えるために、専用のバックエンドを作る必要はありません。パーツはそろっており、5つの設定を用意します。',
+      label: 'The Last Train',
+      headline: '両方の本を開きましょう。',
+      lead: 'REZICSで本を探します。「版」でオンライン連載版と友人のペーパーバック版の章を比べます。',
       items: [
-        { title: '語彙', body: 'この種類の分類と属性を決め、既存の語彙をできるだけ使います。' },
-        { title: '対応付け', body: '外部データの各項目を、グラフのどの属性に対応させるか決めます。' },
-        { title: '初期データ', body: '最初の項目と、それらを結ぶ関連情報を用意します。' },
-        { title: '保存したビュー', body: 'よく使う絞り込み条件を、インデックスやタブにします。' },
-        { title: 'Zone', body: 'これらのページを、この種類の拠点となる一つのサイトにまとめます。' },
+        { title: 'オンライン連載版', body: '午前0時、駅長が改札に鍵を掛ける。時刻表は白紙だ。' },
+        { title: 'ペーパーバック版', body: '午前0時を少し過ぎて列車が到着する。乗客がひとり降りる。' },
+        { title: '順序を確認する', body: 'ペーパーバック版には同じ12章の後に「The Passenger」という終章があります。' },
+        { title: '出典を確認する', body: '友人が217ページに終章を見つけます。目次で章題と位置を確認できます。' },
+        { title: '結果を伝える', body: '返信にペーパーバック版とページを示します。これでほかの読者も自分の本で結末を確認できます。' },
       ],
-      note: '新しい動作が必要になれば一度だけ実装し、新しいパーツとして必要な種類に追加できます。',
+      note: 'カタログにない章は、まだ誰も追加していないだけかもしれません。結論を出す前に本を確認しましょう。',
     },
-    closing: '気になる種類から始めましょう。ほかの8種類も同じアカウントで使えます。',
+    statement: ['REZICSには章ごとのページを作れます。', '紙の本でしか読めない章でも。'],
+    modules: {
+      label: '仕組み',
+      headline: '乗客を追いましょう。',
+      lead: '終章は読書会に新しい結末をめぐる話題をもたらします。ある作家には別の物語の着想を与えます。',
+      roles: {
+        'universal-index': '終章のある版を探す',
+        community: '誰が乗客を見たか尋ねる',
+        zones: '読書会のガイドを作る',
+        create: '別の結末を書く',
+        trust: '根拠を確認する',
+      },
+    },
+    picker: {
+      label: 'ワークスペース',
+      headline: 'あなたの疑問から始めましょう。',
+      lead: '作業を選ぶとガイドが開きます。REZICSは開発中です。初回公開版では書籍とサイト上で公開する小説を中心に扱います。',
+      legend: 'ワークスペースのガイド',
+      listTitle: '{kind}を見る',
+      link: '{kind}について読む',
+      note: 'ワークスペースをブックマークすると次回はそこから始められます。作ったものを共有するには完成した作品のリンクを使います。',
+    },
+    parts: {
+      label: '本の先へ',
+      headline: '手がかりは別の分野にもつながります。',
+      lead: '映画であの駅を見つけたり、ゲームで駅の発車メロディーを聴いたりする場面を想像してください。索引が広がれば、こんな疑問も調べられるかもしれません。',
+      toggle: 'さらに関係を探る',
+      example: '例えば',
+      examples: {
+        identity: '小説家がゲームも書いています。その作家のクレジットはどれでしょうか？',
+        names: '翻訳者は駅の名前をどう訳しましたか？',
+        editions: '見返しに地図があるのはどの刷ですか？',
+        credits: '旋律を作曲したのは誰で、演奏したのは誰ですか？',
+        relations: 'ペーパーバック版の最後の場面を取り入れた翻案作品はどれですか？',
+        facets: '夜行列車が舞台の翻訳ミステリーには何がありますか？',
+        ratings: '読書会が評価したのは物語ですか、翻訳ですか？',
+        discussion: '2人目の乗客に気付いた読者は誰ですか？',
+        wiki: '駅の名前がわかる一節はどこですか？',
+        lists: '終章を読むなら映画を見る前ですか、後ですか？',
+        progress: '紙の本に切り替える前に連載のどこまで読みましたか？',
+        follow: '著者の近況と本についての議論のどちらを受け取りたいですか？',
+        offers: 'その書店が扱っているのはどの版ですか？',
+        specs: '選択式の翻案作品はお使いの端末で動きますか？',
+        schedule: '最終章を語る読書会はいつ開かれますか？',
+      },
+    },
+    closing: '始める場所を探しましょう。',
   },
 } satisfies MiniSite<EngineStrings>;

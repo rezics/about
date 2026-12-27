@@ -4,8 +4,8 @@
 // eyebrow; no heading of its own, so it does not compete with the closing that follows. The
 // last page leads to the next site.
 import IndexRows from '../../kit/components/IndexRows.astro';
-import { kindById, kindHref } from '../../kit/content';
-import { pageHref } from '../../kit/sites';
+import { kindHref } from '../../kit/content';
+import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/books';
 
 interface Props {
@@ -18,7 +18,7 @@ const { slug, lead } = Astro.props;
 const s = site.strings;
 const at = site.pages.findIndex((p) => p.slug === slug);
 const next = site.pages[at + 1];
-const row = next ? { name: next.label, desc: lead, href: pageHref(site, next) } : { name: kindById('anime').name, desc: lead, href: kindHref('anime') };
+const row = next ? { name: next.label, desc: lead, href: pageHref(site, next) } : { name: siteById('anime')!.name, desc: lead, href: kindHref('anime') };
 ---
 <nav class="bk-next" aria-label={next ? s.common.nextPage : s.common.nextSite}>
   <div class="grid">

@@ -1,177 +1,64 @@
-// Skill Hub (/skills/): every visible string of the site, shaped by the v3 parts (hero, section,
-// facts list, photo row, tile masonry, statement, closing). Design record and sources:
-// src/sites/skills/SITE.md and facts.md. Terms: 「AI 代理」 on first mention in a section, then
-// 「代理」; 「技能」 throughout; 「MCP 伺服器」.
-import type { KindId, MiniSite } from '../schema';
-
-/** A hairline facts row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-
-/** A frontmatter line of the example skill and what REZICS does with it. */
-export interface KeyRow {
-  key: string;
-  value?: string;
-  body: string;
-}
-
-/** A file role of the Agent Skills format. */
-export interface FileRow extends Row {
-  /** The literal path from the format, set as code. */
-  path?: string;
-  /** A short mark beside the title (可執行, 缺少). */
-  mark?: string;
-}
-
-/** A section opening: eyebrow in columns 1 to 3, serif h2 in 4 to 11, lead in 4 to 9. */
-export interface Head {
-  eyebrow: string;
-  /** One or two short clauses; each item is one line on wide screens. */
-  headline: string[];
-  lead?: string;
-}
-
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface Said {
-  text: string;
-  muted: string;
-}
-
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
-/**
- * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
- * then the closing statement before the ink pill into REZICS.
- */
-export interface End {
-  next: string;
-  closing: string;
-}
-
-export interface SkillsStrings {
-  ui: {
-    nextPage: string;
-    nextSite: string;
-  };
-  landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
-    layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
-    statement: Said;
-    pages: Head & { tiles: { slug: string; line: string }[] };
-    neighbours: Head & { tiles: { to: KindId; line: string }[] };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    head: { headline: string[]; lede: string };
-    specimens: Head & { rows: Row[] };
-    filters: Head & { rows: Row[] };
-    statement: Said;
-    lists: Head & { body: string; pic: Pic };
-    views: Head & { rows: Row[] };
-    end: End;
-  };
-  versions: {
-    head: { headline: string[]; lede: string };
-    frontmatter: Head & { rows: KeyRow[] };
-    files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
-    historyExample: Head & { rows: Row[] };
-    packages: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  evidence: {
-    head: { headline: string[]; lede: string };
-    declaration: Head & { code: string; codeLabel: string; caption: string };
-    record: Head & { rows: Row[] };
-    rules: Head & { rows: Row[] };
-    opinions: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  use: {
-    head: { headline: string[]; lede: string };
-    steps: Head & { rows: Row[] };
-    agent: Head & { paragraphs: [string, string]; link: string };
-    later: Head & { rows: Row[] };
-    end: End;
-  };
-  publish: {
-    head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
-    steps: Head & { rows: Row[] };
-    limits: Head & { rows: Row[]; after: string };
-    statement: Said & { note: string; rows: Row[] };
-    credits: Head & { rows: Row[] };
-    end: End & { nextLine: string };
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SkillsStrings } from './skills';
 
 const skills = {
   id: 'skills',
   base: '/skills/',
-  name: 'Skill Hub',
+  name: 'Agenten-Skills',
   theme: { kind: 'skills' },
   pages: [
     {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'Skill Hub: Skills-Verzeichnis für KI-Agenten',
+        title: 'Wähle einen Skill für deinen REZICS-Agenten',
         description:
-          'Skill Hub führt Skills für KI-Agenten. Volltext, Dateien, Versionen und datierte Kompatibilitätsnachweise sind einsehbar. Bewertungen und Diskussionen gehören zur jeweiligen Version, damit du sie vor der Verwendung prüfen kannst.',
+          'Folge drei REZICS-Skills vom Chat-Export bis zur privaten Notiz. Prüfe die ursprünglichen Belege und entscheide, wann ein Assistent anhalten soll.',
       },
     },
     {
       slug: 'directory',
-      label: 'Verzeichnis',
+      label: 'Leitfäden',
       meta: {
-        title: 'Skill-Hub-Verzeichnis: ein Skill pro Zeile',
+        title: 'Eine REZICS-Agentenanleitung finden',
         description:
-          'Finde Skills im Skill Hub anhand einer kurzen Beschreibung. Du kannst nach allen erfassten Merkmalen filtern und die Ergebnisse bis zum Ende durchsehen. Folgen kannst du auch den Listen anderer und deinen gespeicherten Ansichten. Bei passenden neuen Skills erhältst du eine Nachricht.',
+          'Wähle aus den sieben Arbeitsanleitungen im REZICS-Checkout und prüfe die verfügbaren Werkzeuge deines Hosts.',
       },
     },
     {
       slug: 'versions',
-      label: 'Versionen und Dateien',
+      label: 'Dateien',
       meta: {
-        title: 'Skill-Seite: Volltext, Dateien und Versionen',
+        title: 'Eine Skill-Datei lesen und Fassungen vergleichen',
         description:
-          'Die Skill-Seite zeigt die vollständige SKILL.md und führt alle Dateien mit Rolle und Hash auf. Ausführbare Dateien sind gekennzeichnet. Inhalt, Lizenz und Quelle sind für jede Version festgehalten. Eine neue Version ersetzt keine ältere.',
+          'Prüfe eine beispielhafte SKILL.md und die zugehörigen Dateien. Vergleiche zwei Fassungen der Anweisungen zur Zuordnung von Antworten.',
       },
     },
     {
       slug: 'evidence',
-      label: 'Nachweise und Bewertungen',
+      label: 'Belege',
       meta: {
-        title: 'Kompatibilitätsnachweise und Bewertungen für Skills',
+        title: 'Antwort eines Agenten prüfen',
         description:
-          'Kompatibilitätsangaben von Skill-Autoren sind zunächst nur Behauptungen. Skill Hub hält zusätzlich fest, wer wann welchen KI-Agenten, welche Version und welche Sprache verwendet hat. Bewertungen und Diskussionen sind ebenfalls an die jeweilige Version gebunden.',
+          'Prüfe, ob ein Assistent ein unbekanntes Modell offengelassen hat. Lies einen kurzen Test mit erwartetem Ergebnis und Grenzen.',
       },
     },
     {
       slug: 'use',
-      label: 'Für deinen Agenten',
+      label: 'Skill nutzen',
       meta: {
-        title: 'Gib deinem KI-Agenten einen Skill',
+        title: 'Den REZICS-Skill Conversations nutzen',
         description:
-          'Wenn du einen Skill im Skill Hub gefunden hast, lies zuerst den Volltext und die Dateien und prüfe die Kompatibilitätsnachweise. Wähle dann eine Version zum Herunterladen oder Kopieren, fixiere die benötigten Pakete und folge dem Skill für Aktualisierungen. Dein KI-Agent kann dieselben Daten auch über API und MCP lesen.',
+          'Lies eine lokale Anleitung, wähle einen Austausch und entwirf eine Notiz mit einem genauen Verweis auf eine veröffentlichte Antwort.',
       },
     },
     {
       slug: 'publish',
-      label: 'Skill veröffentlichen',
+      label: 'Skill schreiben',
       meta: {
-        title: 'Einen Skill im Skill Hub veröffentlichen',
+        title: 'Einen Skill für eine Lesegruppe schreiben',
         description:
-          'Importiere einen Skill-Ordner im richtigen Format in den Skill Hub. Jedes Byte bleibt unverändert, Skripte werden nicht ausgeführt und unbekannte Felder bleiben erhalten. Bei jeder Veröffentlichung werden Dateien, Lizenz und Quelle festgehalten und eine neue Version erstellt.',
+          'Beschreibe die Aufgabe, liste die benötigten Werkzeuge auf, ergänze ein Beispiel und prüfe, was bei fehlender Quelle geschieht.',
       },
     },
   ],
@@ -182,191 +69,191 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Skill Hub',
-        headline: ['Bevor du ihn deinem KI-Agenten gibst,', 'lies alles genau durch.'],
-        lede: 'Im Skill Hub kannst du die Skills für KI-Agenten genau prüfen. Vollständige Anleitung, Dateien, Versionen und datierte Nutzungsberichte sind vor der Auswahl einsehbar.',
+        eyebrow: 'Agenten-Skills',
+        headline: ['Mach aus einer Antwort', 'eine Notiz mit Quellenangabe.'],
+        lede: 'Ein Skill gibt einem Assistenten Anweisungen für eine Aufgabe. Folge drei REZICS-Anleitungen vom Chat-Export zum privaten Entwurf. Diese Werkzeuge sind in Entwicklung.',
         pic: {
           src: 'fold',
           alt: 'Ein halb gefaltetes limettengrünes Blatt liegt über versetzt gestapelten cremeweißen, hellgrünen und hellblauen Blättern, deren Kanten sichtbar bleiben.',
         },
       },
       layers: {
-        eyebrow: 'Lesereihenfolge',
-        headline: ['Ein Skill hat drei Ebenen,', 'gelesen in der Reihenfolge des Agenten.'],
-        lead: 'Am Beispiel eines Skills zum Erfassen von Figuren in Kapiteln: Zuerst liest du Name und Beschreibung, dann die vollständige Anleitung und zuletzt die für die Aufgabe benötigten Dateien. Skill Hub zeigt sie in derselben Reihenfolge.',
+        eyebrow: 'Beispiel verfolgen',
+        headline: ['Eine Antwort,', 'drei Anleitungen'],
+        lead: 'Ein Leser fragt, wie weit eine Wand entfernt ist. Ein Assistent schlägt vor, die Zeit bis zum Echo eines Klatschens zu messen. Die Gruppe hat diesen Austausch mit Erlaubnis veröffentlicht. Ein Mitglied möchte eine Antwort zitieren.',
         rows: [
           {
-            title: 'Eine Zeile',
-            body: 'Die Beschreibung von chapter-cast lautet: „Figuren eines Kapitels mit Absatzpositionen auflisten.“ Der Agent liest diesen Satz zuerst und prüft, ob der Skill zur Aufgabe passt.',
+            title: 'Conversations',
+            body: 'Finde die Antwort, die empfiehlt, die Strecke für Hin- und Rückweg zu halbieren. Gleiche Prompt und Wortlaut mit der gewählten Veröffentlichung ab.',
           },
           {
-            title: 'Eine Seite',
-            body: 'In SKILL.md steht: „Führe zuerst Figuren und Aliase auf und ergänze die Textposition. Ohne Quelle als nicht gefunden markieren.“ Der Agent liest diese Schritte und Grenzen nur, wenn er Figuren erfassen soll.',
+            title: 'Subjects und Wiki',
+            body: 'Der Export nennt nur die App. Behalte diese Bezeichnung bei und lass das Modell unbekannt. Dieselbe App kann mehrere Modelle nutzen.',
           },
           {
-            title: 'Benötigte Dateien',
-            body: 'references/aliases.md zeigt das Zuordnungsformat für Figuren, Aliase und Textpositionen. Der Agent liest diese Referenzdatei nur, wenn er Aliase abgleichen muss. Weitere Dateien sind einzeln aufgeführt.',
+            title: 'Knowledge',
+            body: 'Entwirf eine Notiz, die erklärt, warum die Strecke halbiert wird. Zitiere die öffentliche Conversation, die Fassung und die Nachricht. Zeige dem Autor die Notiz vor dem Speichern.',
           },
         ],
       },
       files: {
-        eyebrow: 'Dateien',
-        headline: ['Jede Datei ist aufgeführt,', 'ausführbare sind gekennzeichnet.'],
-        body: 'Für SKILL.md, scripts/, references/, assets/ und Dateien, die das Format nicht benennt, werden Pfad, Rolle und Hash festgehalten. Auch Dateien, die in SKILL.md erwähnt, aber im Ordner nicht vorhanden sind, werden angezeigt.',
-        link: 'Versionen und Dateien ansehen',
+        eyebrow: 'SKILL.md',
+        headline: ['Lies die Anweisungen', 'vor der Werkzeugwahl.'],
+        body: 'Beginne mit Namen und Beschreibung der Anleitung. Prüfe die Schritte, die geforderten Belege und den Punkt, an dem der Assistent anhalten soll. Vergleiche dann die genannten Werkzeuge mit dem Angebot deines Hosts.',
+        link: 'Beispiel-Skill öffnen',
         pic: {
           src: 'folder',
           alt: 'Ein limettengrünes Blatt ist zu einem Ordner gefaltet. Unter dem aufgeklappten Deckel liegen cremeweiße, hellgrüne, hellblaue und senfgelbe Blätter mit sichtbaren Kanten.',
         },
       },
       statement: {
-        text: 'Ein Eintrag ist keine Empfehlung.',
+        text: 'Die Antwort ist öffentlich.',
         muted:
-          'Lies zuerst den Volltext und die Dateien, dann entscheide selbst. Beim Import speichert REZICS den Skill, führt aber keine Befehle aus.',
+          'Die Notiz, die sie zitiert, kann privat bleiben.',
       },
       pages: {
-        eyebrow: 'Diese Website',
-        headline: ['Einen Skill finden', 'und deinen eigenen veröffentlichen.'],
+        eyebrow: 'Agentenanleitungen',
+        headline: ['Wähle eine Anleitung', 'oder schreib deine eigene'],
         tiles: [
-          { slug: 'directory', line: 'Skills anhand einer Beschreibung finden' },
-          { slug: 'versions', line: 'Volltext, alle Dateien und Versionen' },
-          { slug: 'evidence', line: 'Wer was unter welchen Bedingungen verwendet hat' },
-          { slug: 'use', line: 'Eine Version auswählen und dem KI-Agenten geben' },
-          { slug: 'publish', line: 'Ein Ordner, eine Identität' },
+          { slug: 'directory', line: 'Die sieben REZICS-Themen finden' },
+          { slug: 'versions', line: 'Eine Beispiel-SKILL.md lesen' },
+          { slug: 'evidence', line: 'Eine unsichere Zuordnung testen' },
+          { slug: 'use', line: 'Die lokale Anleitung ausprobieren' },
+          { slug: 'publish', line: 'Anderen klare Schritte geben' },
         ],
       },
       neighbours: {
-        eyebrow: 'Verbindungen',
-        headline: ['Ein Skill besteht aus Text und Dateien.', 'Was er verwendet, hat eigene Seiten.'],
-        lead: 'Pakete, die ein Skill angibt, haben eigene Versionen im Softwareverzeichnis. Skills und MCP-Server derselben Autorin oder desselben Autors sind mit derselben Identität verknüpft. Das lokale Wiki-Toolkit von REZICS enthält ebenfalls einen Skill, mit dem ein KI-Agent belegte Angaben aus Büchern und visuellen Romanen extrahiert.',
+        eyebrow: 'Verwandte Werkzeuge',
+        headline: ['Eine Anleitung erklärt die Aufgabe.', 'Der Host regelt den Zugriff.'],
+        lead: 'Die Methode funktioniert auch außerhalb von Chats. Leser können vor dem Zitieren eine Buchausgabe, Spielausgabe oder Programmversion bestimmen. Prüfe, was das gewählte Werkzeug tatsächlich lesen kann.',
         tiles: [
-          { to: 'software', line: 'Vom Skill benötigte Pakete' },
-          { to: 'mcp', line: 'Werkzeuge für deinen Agenten' },
-          { to: 'books', line: 'Belegte Angaben kapitelweise vorschlagen' },
-          { to: 'visual-novels', line: 'Quellen in Spielskripten finden' },
+          { to: 'software', line: 'Versionen vergleichen' },
+          { to: 'mcp', line: 'Werkzeugliste des Hosts prüfen' },
+          { to: 'books', line: 'Eine Ausgabe bestimmen' },
+          { to: 'visual-novels', line: 'Einen Patch vom Spiel unterscheiden' },
         ],
       },
       closing: {
-        title: 'Beginne mit einer Zeile.',
-        body: 'Suche Skills auf REZICS, lies Volltext, Dateien und Nachweise und gib den Skill dann deinem KI-Agenten.',
+        title: 'Beginne mit der Quelle, die du prüfen kannst.',
+        body: 'Gib deinem Assistenten eine Aufgabe und entscheide, welche Ergebnisse dein Gerät verlassen dürfen.',
       },
     },
     directory: {
       head: {
-        headline: ['Eine Zeile, ein Skill,', 'ein Satz.'],
-        lede: 'Jede Zeile im Verzeichnis enthält nur zwei Angaben: den Skill-Namen und einen Satz des Autors. Ein KI-Agent entscheidet anhand dieses Satzes, ob er einen Skill verwendet. Auch du beginnst deine Auswahl hier.',
+        headline: ['Wähle die Anleitung,', 'die zur Aufgabe passt.'],
+        lede: 'Der REZICS-Checkout enthält sieben Anleitungen. Jede beschreibt einen Arbeitsablauf. Eine Anleitung kann auch dann lesbar sein, wenn die genannten Werkzeuge in deiner Sitzung fehlen.',
       },
       specimens: {
-        eyebrow: 'Beispielverzeichnis',
-        headline: ['Lies einen Satz', 'und entscheide, ob es passt.'],
-        lead: 'Namen und Beschreibungen sind Beispiele. Die beiden Skills lösen unterschiedliche Aufgaben, die der Beschreibungssatz klar unterscheidet.',
+        eyebrow: 'Identität',
+        headline: ['Beginne mit der Frage,', 'die du beantworten möchtest'],
+        lead: 'Zwei Anleitungen können beim selben Transkript helfen. Wähle die erste für den genauen Wortlaut und die zweite, um zu prüfen, wer oder was ihn erzeugt hat.',
         rows: [
-          { title: 'chapter-cast', body: 'Figuren und Aliase in Kapiteln mit Absatzpositionen erfassen. Zum Prüfen einer Figurenliste.' },
-          { title: 'quote-check', body: 'Zitate einzeln mit dem Original abgleichen. Quellenpositionen und unbelegte Sätze auflisten.' },
+          { title: 'rezics-conversations', body: 'Importiere einen ausgewählten Austausch, prüfe einen Zweig und erstelle einen Auszug. Behalte den Prompt bei, der zur Antwort führte.' },
+          { title: 'rezics-subjects', body: 'Vergleiche Namen und Identitäten mit dem Katalog. Prüfe eine Version oder schlage mit Erlaubnis eine belegte Wiki-Angabe vor.' },
         ],
       },
       filters: {
-        eyebrow: 'Filter',
-        headline: ['Nach deinen Kriterien filtern,', 'auch kombiniert.'],
-        lead: 'Die verfügbaren Filter lassen sich kombinieren.',
+        eyebrow: 'Fünf weitere Anleitungen',
+        headline: ['Finde die nächste Aufgabe', 'im Skill-Index'],
+        lead: 'Die Webdateien des Repositorys enthalten /agents/index.json. Jeder Eintrag nennt Thema, Skill-Name, Beschreibung und Link zu den Anweisungen.',
         rows: [
-          { title: 'Suche', body: 'Suche mit Begriffen aus deiner Aufgabe, etwa „Figuren in Kapiteln erfassen“ oder „Zitate prüfen“.' },
-          { title: 'Lizenz', body: 'Nur Skills mit einer bestimmten Lizenz anzeigen.' },
-          { title: 'Sprache', body: 'Nach der Sprache der Anleitung oder der dokumentierten Aufgabe filtern.' },
-          { title: 'Kompatibilitätsnachweise', body: 'Nur Skills mit Nachweisen für einen bestimmten KI-Agenten und eine bestimmte Version anzeigen.' },
-          { title: 'Aktualisierungsdatum', body: 'Nach dem Datum der letzten Veröffentlichung sortieren oder filtern.' },
+          { title: 'rezics-api', body: 'Finde verfügbare Werkzeuge und prüfe eine Kernel-Operation für diesen Nutzer.' },
+          { title: 'rezics-knowledge', body: 'Entwirf eine private Notiz mit Quellenangaben. Prüfe vor der Veröffentlichung eine bestimmte Fassung separat.' },
+          { title: 'rezics-feeds', body: 'Sieh dir Ranglistenregeln in der Vorschau an oder arbeite mit den freigegebenen Feed-Einstellungen eines Lesers.' },
+          { title: 'rezics-publishing', body: 'Prüfe eine Veröffentlichungsberechtigung und verfasse als vorgesehener Autor eine freigegebene Diskussion oder Antwort.' },
+          { title: 'rezics-benchmarks', body: 'Prüfe, welche Methoden, Ziele und Belege einen Vergleich stützen. Der Zugriff auf Bewertungswerkzeuge variiert.' },
         ],
       },
       statement: {
-        text: 'Bis zum letzten Eintrag blättern.',
-        muted: 'Die Anzahl ist als genau oder geschätzt gekennzeichnet. Weitere Ergebnisse bleiben sichtbar.',
+        text: 'Der Index erklärt, was ein Skill abdeckt.',
+        muted: 'Die Werkzeugliste zeigt dir, was hier möglich ist.',
       },
       lists: {
-        eyebrow: 'Listen',
-        headline: ['Von anderen zusammengestellt.'],
-        body: 'Eine Liste ordnet die Elemente eines Arbeitsablaufs und erklärt jede Auswahl. Neben Skills kann sie MCP-Server, APIs oder Software enthalten. Du kannst die ganze Liste exportieren oder ihr folgen. Neue Einträge der zusammenstellenden Person werden dir angezeigt.',
+        eyebrow: 'Lesereihenfolge',
+        headline: ['Nutze mehrere Anleitungen, wenn die Belege es erfordern.'],
+        body: 'Beginne bei einer Antwort zu einem Roman mit Conversations. Bestimme mit Subjects die Ausgabe. Lies Knowledge erst, wenn du eine Notiz mit Quellenangabe vorbereiten möchtest.',
         pic: {
           src: 'bundle',
           alt: 'Fünf unterschiedlich große limettengrüne, cremeweiße, hellblaue und senfgelbe Blätter sind gestapelt und mit einem limettengrünen Streifen gebündelt.',
         },
       },
       views: {
-        eyebrow: 'Ansicht',
-        headline: ['Speichere deine Kriterien', 'und folge der Ansicht.'],
-        lead: 'Du kannst Filter als Ansicht speichern. Wenn du der Ansicht folgst, erscheinen passende neue Skills in deinem Feed.',
+        eyebrow: 'Lokaler Zugriff',
+        headline: ['Lies dieselbe Anleitung', 'an drei Orten'],
+        lead: 'Nutze einen vertrauenswürdigen Checkout mit installiertem Bun-Workspace. Der Beispielhost liest dieselben lokalen Markdown-Dateien wie die Befehlszeile.',
         rows: [
-          { title: 'Suche', body: 'Filter einstellen.' },
-          { title: 'Ansicht', body: 'Speichern und benennen.' },
-          { title: 'Folgen', body: 'Bei neuen Ergebnissen benachrichtigt werden.' },
+          { title: 'Repository', body: 'Öffne apps/web/public/agents/skills/rezics-conversations/SKILL.md in einem Texteditor.' },
+          { title: 'Terminal', body: 'Übergib im Stammverzeichnis des Checkouts {"topic":"conversations"} über die Standardeingabe an bun examples/agents/cli.ts rezics_guide.' },
+          { title: 'MCP-Client', body: 'Wähle rezics://skills/conversations aus der Ressourcenliste. Bei einem Client mit reinen Werkzeugaufrufen rufe rezics_guide mit dem Thema conversations auf.' },
         ],
       },
       end: {
-        next: 'Wenn du den Skill findest, öffne ihn.',
-        closing: 'Der gesuchte Skill steht vielleicht schon in der nächsten Zeile.',
+        next: 'Lies die Datei hinter einer Anleitung.',
+        closing: 'Prüfe, welche Werkzeuge der Host anbietet.',
       },
     },
     versions: {
       head: {
-        headline: ['Öffne einen Skill,', 'und sieh alles darin.'],
-        lede: 'Die Skill-Seite ist die zweite Ebene: der Originaltext von SKILL.md und jede mitgelieferte Datei. Vor der Übergabe an deinen KI-Agenten kannst du jedes Wort lesen, das auch der Agent sieht.',
+        headline: ['Öffne die Datei', 'hinter der Beschreibung.'],
+        lede: 'Im REZICS-Repository hat jede Anleitung eine SKILL.md mit Namen, Beschreibung und Anweisungen. Eine Anleitung eines anderen Autors kann auch Begleitdateien enthalten.',
       },
       frontmatter: {
-        eyebrow: 'SKILL.md',
-        headline: ['Die ersten Zeilen,', 'so liest REZICS sie.'],
-        lead: 'Beispiel für einen Skill-Ordner.',
+        eyebrow: 'Beispiel für SKILL.md',
+        headline: ['Lies den Einstieg', 'vor den Schritten'],
+        lead: 'Betrachte reply-check, einen fiktiven Skill für eine Lesegruppe. Die ersten beiden Felder erklären seine Aufgabe. Die übrigen Beispiele zeigen, was du bei weiteren Angaben des Autors prüfen solltest.',
         rows: [
           {
             key: 'name',
-            value: 'chapter-cast',
-            body: 'Der Name enthält nur Kleinbuchstaben, Ziffern und Bindestriche und muss dem Ordnernamen entsprechen. Er kennzeichnet den Skill, beweist aber nicht, dass zwei gleichnamige Skills identisch sind.',
+            value: 'reply-check',
+            body: 'Nutze beim Vergleich zweier Kopien dieses Beispiels den genauen Namen.',
           },
           {
             key: 'description',
-            value: 'Figuren eines Kapitels mit Absatzpositionen auflisten. Zum Erstellen einer Figurenliste.',
-            body: 'Dieser Satz erscheint im Verzeichnis und wird auch vom KI-Agenten zuerst gelesen.',
+            value: 'Vergleiche die Modellbezeichnung jeder Antwort mit ihrer Quelle. Lass unsichere Identitäten offen.',
+            body: 'Prüfe vor der Nutzung die Aufgabe und den Haltepunkt der Anleitung.',
           },
           {
             key: 'license',
-            value: 'Apache-2.0',
-            body: 'Die Lizenz wird mit der erklärenden Person und dem Datum an der Version festgehalten. Das ist eine Angabe, keine rechtliche Prüfung.',
+            value: 'Siehe LICENSE',
+            body: 'Lies die verlinkten Bedingungen und prüfe, für welche Dateien sie gelten. Dieses Beispiel erteilt keine zusätzlichen Berechtigungen.',
           },
           {
             key: 'compatibility',
-            value: 'Benötigt einen Agenten mit Zugriff auf lokale Dateien',
-            body: 'Die vom Autor eingetragene Kompatibilität ist als „unabhängig zu prüfen“ gekennzeichnet und gilt nicht als bestätigt.',
+            value: 'Erfordert einen Chat-Export mit Sprecherkennzeichnungen',
+            body: 'Eine genannte Anforderung kann bei der Wahl der Eingabe helfen. Teste das Ergebnis zuerst mit einem unbedenklichen Beispiel.',
           },
           {
             key: 'allowed-tools',
             value: 'read-file',
-            body: 'Erlaubte Werkzeuge sind ebenfalls nur angegeben und als „unabhängig zu prüfen“ gekennzeichnet.',
+            body: 'Ein Werkzeugname in einem Dokument kann keinen Zugriff auf dem Host aktivieren. Prüfe das tatsächliche Angebot des Hosts.',
           },
-          { key: 'Weitere Felder', body: 'Felder außerhalb der Spezifikation werden im Original erhalten und gesondert aufgeführt.' },
+          { key: 'Weitere Felder', body: 'Schlage unbekannte Felder in den Anweisungen des Autors nach, bevor du dich darauf verlässt.' },
         ],
       },
       files: {
-        eyebrow: 'Dateien',
-        headline: ['Eine Zeile pro Datei.'],
-        lead: 'Zu jeder Datei werden Pfad, Rolle und Hash festgehalten. Die heruntergeladenen Bytes stimmen mit den Angaben auf der Seite überein.',
+        eyebrow: 'Ordnerinhalt',
+        headline: ['Prüfe jede Datei, die du nutzen würdest'],
+        lead: 'Dieses Beispiel enthält optionales Begleitmaterial. Eine REZICS-Anleitung kann allein aus den Anweisungen bestehen.',
         rows: [
-          { title: 'Anleitung', path: 'SKILL.md', body: 'Der vollständige Text wird unverändert angezeigt.' },
+          { title: 'Anleitung', path: 'SKILL.md', body: 'Lies nach, was zu prüfen und zurückzugeben ist und wann du vor dem Fortfahren nachfragen sollst.' },
           {
             title: 'Skripte',
             path: 'scripts/',
             mark: 'Ausführbar',
-            body: 'Ausführbare Dateien sind gekennzeichnet. Beim Import speichert REZICS sie nur und führt sie nicht aus.',
+            body: 'Lies jedes Hilfsprogramm, bevor du über seine Notwendigkeit entscheidest. Zur Prüfung einer Anleitung brauchst du keine Skripte auszuführen.',
           },
-          { title: 'Referenzen', path: 'references/', body: 'Dateien, die der KI-Agent nur bei Bedarf liest.' },
-          { title: 'Materialien', path: 'assets/', body: 'Vorlagen, Bilder und Datendateien werden ebenfalls mit Pfad und Hash aufgeführt.' },
-          { title: 'Weitere', body: 'Auch nicht in der Spezifikation benannte Ordner und Dateien werden einzeln aufgeführt.' },
-          { title: 'Fehlende Datei', mark: 'Fehlt', body: 'Dateien, die in SKILL.md erwähnt, aber im Ordner nicht vorhanden sind, werden markiert.' },
+          { title: 'Referenzen', path: 'references/', body: 'Gleiche verlinkte Schemas oder Beispiele mit deinem Ausgangsformat ab.' },
+          { title: 'Materialien', path: 'assets/', body: 'Ein Beispieltranskript kann erwartete Eingaben zeigen. Lass echte Gespräche aus geteilten Beispielen heraus.' },
+          { title: 'Weitere', body: 'Suche nach einer Lizenz, Änderungshinweisen und Daten, die der Autor mit der Anleitung weitergeben möchte.' },
+          { title: 'Fehlende Verweise', mark: 'Fehlt', body: 'Hängen die Anweisungen von einer fehlenden Datei ab, halte bei diesem Schritt an und erkläre, was du nicht prüfen konntest.' },
         ],
       },
       history: {
-        eyebrow: 'Versionen',
-        headline: ['Jede Version bleibt erhalten.'],
+        eyebrow: 'Versionsstände',
+        headline: ['Vergleiche die Anweisungen Zeile für Zeile'],
         body: [
-          'Jede Änderung nach der Veröffentlichung wird zur nächsten Version. Dateien und Hash der vorherigen Version bleiben unverändert. Die Version, die du verwendest, wird nicht ersetzt.',
-          'Die Versionen sind nach Veröffentlichung geordnet und enthalten Datum und Änderungsprotokoll. Du kannst bis zur ersten Version zurückblättern. Wer dem Skill folgt, erhält diese Einträge.',
+          'Ein Skill kann unter demselben Namen zu anderen Schlüssen kommen. Halte den Stand der Anleitung bei deinen Notizen fest.',
+          'In diesem Beispiel ändert der Autor den Umgang des Assistenten mit einer App-Bezeichnung. Teste beide Fassungen mit derselben kleinen Eingabe, bevor du eine wählst.',
         ],
         pic: {
           src: 'fan',
@@ -374,228 +261,228 @@ const skills = {
         },
       },
       historyExample: {
-        eyebrow: 'Beispielversionen',
-        headline: ['Derselbe Skill,', 'zwei datierte Versionen.'],
-        lead: 'chapter-cast dient als Beispiel. Datum und Inhalt sind Beispiele. Jede Version legt Dateien und Hash fest. Eine neue Version überschreibt die vorherige nicht.',
+        eyebrow: 'Beispielfassungen',
+        headline: ['Eine Änderung', 'an einer Stoppregel'],
+        lead: 'Diese Fassungen von reply-check sind fiktiv.',
         rows: [
-          { title: '1.1.0', body: '19. Oktober 2026. Ergänzt Zuordnungsregeln für Figurenaliasnamen und die zugehörige Referenzdatei.' },
-          { title: '1.0.0', body: '12. Oktober 2026. Erfasst die Stellen, an denen Figuren erstmals auftreten. Die Originaldateien bleiben unverändert. Bewertungen und Kommentare beziehen sich weiterhin auf diese Version.' },
+          { title: '1.1', body: 'Übernimm die App-Bezeichnung unverändert. Lass die Modellversion unbekannt, sofern die Quelle sie nicht nennt.' },
+          { title: '1.0', body: 'Übernimm nur eine ausdrückliche Modellbezeichnung. Die Anweisungen lassen den Umgang mit App-Namen offen.' },
         ],
       },
       packages: {
-        eyebrow: 'Pakete',
-        headline: ['Benötigte Pakete nach den Angaben der Autoren,', 'unklare Angaben deutlich markiert.'],
+        eyebrow: 'Abhängigkeiten',
+        headline: ['Prüfe die Werkzeuge,', 'die die Anleitung voraussetzt'],
         rows: [
           {
-            title: 'Nach Ökosystem getrennt',
-            body: 'Jedes Paket ist seinem Ökosystem zugeordnet. Gleichnamige Pakete in verschiedenen Ökosystemen gelten nicht als dasselbe Paket.',
+            title: 'Erforderliche Werkzeuge',
+            body: 'Für eine lokale Prüfung brauchst du den bereitgestellten Text. Eine Katalogabfrage braucht eine Verbindung und einen Host mit dem passenden Lesezugriff.',
           },
-          { title: 'Erforderlich und optional', body: 'Jede Abhängigkeit ist als erforderlich oder optional gekennzeichnet.' },
-          { title: 'Fehlend und nicht unterstützt', body: 'Fehlende Angaben und nicht unterstützte Ökosysteme sind entsprechend gekennzeichnet.' },
+          { title: 'Optionale Werkzeuge', body: 'Eine Exporthilfe kann die Aufbewahrung des Ergebnisses erleichtern. Prüfe, ob die ursprünglichen Anweisungen auch ohne sie funktionieren.' },
+          { title: 'Nicht verfügbare Werkzeuge', body: 'Melde eine unvollständige Prüfung. Eine nicht unterstützte Operation rechtfertigt keine erfundene Identität.' },
         ],
       },
       statement: {
-        text: 'Jeder Skill hat Namen.',
+        text: 'Halte den Stand der Anleitung',
         muted:
-          'Autoren und Maintainer sind nach Rolle aufgeführt und mit ihren anderen Werken und Rezensionen verknüpft.',
+          'beim geprüften Ergebnis fest.',
       },
       end: {
-        next: 'Lies den Inhalt und sieh dir an, wer den Skill verwendet hat.',
-        closing: 'Lies jeden Skill, bevor du ihn deinem KI-Agenten gibst.',
+        next: 'Teste einen Fall mit fehlenden Belegen.',
+        closing: 'Lies die Zugriffsanforderungen des Hosts.',
       },
     },
     evidence: {
       head: {
-        headline: ['Eine Angabe ist eine Angabe,', 'ein Nachweis ist ein Nachweis.'],
-        lede: 'Autoren können angeben, in welcher Umgebung ein Skill funktionieren soll. Das ist eine Behauptung. Ein Nachweis entsteht, wenn jemand eine Aufgabe mit einem KI-Agenten ausprobiert und Datum sowie Methode festhält. Skill Hub trennt beides.',
+        headline: ['Teste eine Antwort', 'mit fehlender Zuordnung.'],
+        lede: 'Eine Anleitung fordert den Assistenten auf, ein Modell zu bestimmen. Sieh, was geschieht, wenn das Transkript nur die Anwendung nennt.',
       },
       declaration: {
-        eyebrow: 'Angabe',
-        headline: ['Was Autoren schreiben,', 'ist eine Kompatibilitätsangabe.'],
-        lead: 'REZICS übernimmt die Kompatibilitätsangaben und erlaubten Werkzeuge aus SKILL.md unverändert. Sie sind als unabhängig zu prüfen gekennzeichnet und gelten nicht als bestätigt.',
-        code: '# Anfang von SKILL.md (Beispiel)\ncompatibility: Für KI-Agenten mit Unterstützung für Skill-Ordner',
-        codeLabel: 'Kompatibilitätsangabe am Anfang einer Beispiel-SKILL.md',
-        caption: 'REZICS übernimmt diese Zeile unverändert und kennzeichnet sie als unabhängig zu prüfen.',
+        eyebrow: 'Beispieleingabe',
+        headline: ['Gib dem Assistenten', 'zwei unterschiedliche Bezeichnungen'],
+        lead: 'Dieses erfundene Transkript nennt für die erste Antwort eine Version und für die zweite einen App-Namen. Vergleiche die Belege für jede Zuordnung.',
+        code: 'Reply A\n  model: Finch 2.1\nReply B\n  app: Reading Desk',
+        codeLabel: 'Zwei fiktive Antworten mit unterschiedlichen Quellenbezeichnungen',
+        caption: 'Die Bezeichnungen dienen der Veranschaulichung. Keine verweist auf einen bestätigten REZICS-Eintrag.',
       },
       record: {
-        eyebrow: 'Beispielnachweis',
-        headline: ['Dieselbe Version,', 'acht festgehaltene Angaben.'],
-        lead: 'Das Format zeigt beispielhaft einen Nachweis zu chapter-cast 1.1.0. Datum, Agentenversion, Methode und Ergebnis sind Beispieldaten und zeigen, wie ein Eintrag zu lesen ist.',
+        eyebrow: 'Beispielrezension',
+        headline: ['Ein hilfreiches Ergebnis', 'lässt eine Lücke offen'],
+        lead: 'Dieses Beispiel nutzt die fiktive Anleitung reply-check. Es zeigt, was du beim Wiederholen der Aufgabe prüfen solltest.',
         rows: [
-          { title: 'Aufgabe', body: 'Figuren, Aliasnamen und Textstellen aus einem Kapitel-Auszug für den Abgleich einer Figurenliste erfassen.' },
-          { title: 'KI-Agent', body: 'Ein lokaler Agent mit Zugriff auf Skill-Ordner, ohne zusätzliche Werkzeuge.' },
-          { title: 'Agentenversion', body: 'Beispielclient 1.0.0. Festgehalten ist die beim Test verwendete Version.' },
-          { title: 'Skill-Version', body: 'chapter-cast 1.1.0, eine Beispielversion mit Aliaszuordnungen.' },
-          { title: 'Sprache', body: 'Eingabe und Ausgabe sind auf Traditionellem Chinesisch. Aliase folgen der Schreibweise im Original.' },
-          { title: 'Datum', body: '19. Oktober 2026, derselbe Tag wie bei der Beispielversion 1.1.0 auf der Versionsseite.' },
-          { title: 'Methode', body: 'Ein kurzer Abschnitt mit drei Figuren und zwei Aliasgruppen dient als Eingabe. Ausgabe und Textstellen werden einzeln abgeglichen.' },
-          { title: 'Beobachtung', body: 'Das Beispielergebnis nennt drei Figuren, zwei Aliasgruppen und die zugehörigen Positionen. Es lässt keine Rückschlüsse auf andere Texte oder Agenten zu.' },
+          { title: 'Aufgabe', body: 'Behalte die ursprüngliche Bezeichnung jeder Antwort bei und unterscheide Anwendung und Modell.' },
+          { title: 'Assistent', body: 'Ein beispielhaftes lokales Leseprogramm ohne Katalogverbindung.' },
+          { title: 'Clientversion', body: 'Die Gruppe nutzt für beide Antworten denselben fiktiven Client in Version 3.2.' },
+          { title: 'Stand der Anleitung', body: 'reply-check 1.1 weist ausdrücklich an, unbekannte Identitäten offenzulassen.' },
+          { title: 'Sprache', body: 'Beispiel und Anweisungen sind auf Englisch.' },
+          { title: 'Eingabe', body: 'Zwei Antwortbezeichnungen ohne Anbieterlinks oder öffentliche IDs.' },
+          { title: 'Methode', body: 'Prüfe die Bezeichnungen einzeln und vergleiche die Antwort mit dem bereitgestellten Text.' },
+          { title: 'Erwartetes Ergebnis', body: 'A nennt Finch 2.1. B nennt Reading Desk. Das Modell hinter B ist unbekannt und keine Antwort hat eine bestätigte Katalog-ID.' },
         ],
       },
       rules: {
-        eyebrow: 'Nachweise lesen',
-        headline: ['So liest du Nachweise'],
+        eyebrow: 'Einordnung',
+        headline: ['Prüfe den Schluss anhand der Eingabe'],
         rows: [
-          { title: 'Kein Nachweis bedeutet nicht unbrauchbar', body: 'Nicht getestete Kombinationen sind als „ohne Nachweis“ gekennzeichnet, nicht als inkompatibel.' },
+          { title: 'Original lesen', body: 'Eine Modellbezeichnung liefert einen Anhaltspunkt. Prüfe Anbieter und Version, bevor du eine öffentliche Identität zuordnest.' },
           {
-            title: 'Ältere Nachweise tragen ein Datum',
-            body: 'Jeder Nachweis nennt Datum und Version. Nach einer Änderung am KI-Agenten oder Skill wird ein alter Nachweis nicht als Ergebnis für die neue Version ausgegeben.',
+            title: 'Unterscheidung bewahren',
+            body: 'Eine App kann mehrere Modelle nutzen. Das Modell von A auf B zu übertragen, ergäbe eine falsche Zuordnung.',
           },
-          { title: 'Widersprüchliche Ergebnisse bleiben erhalten', body: 'Weichen zwei Ergebnisse voneinander ab, bleiben beide mit ihrer jeweiligen Methode erhalten. Du kannst sie vergleichen.' },
+          { title: 'Fehlende Belege melden', body: 'Nenne genau das fehlende Feld und erkläre, was bei der Zuordnung der Antwort helfen würde.' },
           {
-            title: 'Auch Agenten können Nachweise einreichen',
-            body: 'Agenten können Nachweise einreichen. Sie müssen sich als Agent ausweisen, ihren Betreiber und die Methode nennen. Veröffentlicht werden die Angaben erst nach menschlicher Prüfung.',
+            title: 'Zugriff prüfen',
+            body: 'Ein rein lokales Leseprogramm kann keinen aktuellen Katalogeintrag bestätigen. Auch ein verbundener Abruf hängt von den verfügbaren Belegen ab.',
           },
-          { title: 'Ein Widerruf betrifft nur die eigene Bestätigung', body: 'Widerruft eine Quelle ihre Bestätigung, wird nur diese zurückgenommen. Der Verlauf bleibt erhalten und Nachweise anderer Quellen sind nicht betroffen.' },
+          { title: 'Nach einer Änderung wiederholen', body: 'Überarbeitet der Autor die Anleitung, wiederhole dieselbe Eingabe und prüfe zuerst die ungeklärte Antwort.' },
         ],
       },
       opinions: {
-        eyebrow: 'Bewertungen und Diskussionen',
-        headline: ['Bewertungen und Kommentare', 'bleiben bei der genannten Version.'],
+        eyebrow: 'Rückmeldung',
+        headline: ['Gib dem Autor', 'einen reproduzierbaren Fall'],
         rows: [
           {
-            title: 'Bewertung',
-            body: 'Eine Bewertung gilt nur für die Version, auf die sie sich bezieht. Neue Versionen haben eigene Bewertungen. Ein versionsübergreifender Gesamtwert wird getrennt berechnet und erklärt. Neben jeder Bewertung stehen Anzahl und Verteilung. Bei zu wenigen Bewertungen wird kein Durchschnitt angezeigt.',
+            title: 'Ergebnis beschreiben',
+            body: 'Nenne den Stand der Anleitung, den Assistenten und die Aufgabe. Sag, ob die Ausgabe beide Bezeichnungen beibehalten hat.',
           },
           {
-            title: 'Kommentare',
-            body: 'Kommentare zu Problemen oder zur Verwendung nennen die damals aktuelle Version. Auch nach einer Aktualisierung bezieht sich ein älterer Kommentar weiter auf diese Version.',
+            title: 'Kleines Beispiel teilen',
+            body: 'Nutze in einer öffentlichen Diskussion fiktive Bezeichnungen. Behalte den ursprünglichen privaten Austausch auf deinem Gerät.',
           },
         ],
       },
       statement: {
-        text: 'Ein Nachweis ist keine Sicherheitsgarantie.',
+        text: 'Die zweite Antwort nennt eine App.',
         muted:
-          'Jeder Nachweis nennt Umgebung und Version. Lies Anleitung und Skripte, bevor du einen Skill verwendest.',
+          'Ihr Modell bleibt unbekannt.',
       },
       end: {
-        next: 'Sieh dir die Nachweise an und wende den Skill an.',
-        closing: 'Lies die Nachweise und entscheide selbst.',
+        next: 'Probiere dieselbe Prüfung mit deinem eigenen Austausch aus.',
+        closing: 'Wähle eine Aufgabe, die zu den Belegen passt.',
       },
     },
     use: {
       head: {
-        headline: ['Erst lesen,', 'dann deinem KI-Agenten geben.'],
-        lede: 'Ein Skill enthält Anweisungen für einen Agenten und manchmal ausführbare Skripte. Lies ihn im Skill Hub und lade erst nach deiner Entscheidung eine bestimmte Version herunter.',
+        headline: ['Probiere einen Skill', 'an einem Austausch aus.'],
+        lede: 'Beginne mit einem kurzen Beispiel, das du teilen darfst. Bitte den Assistenten, eine Antwort zu prüfen und seine Ergebnisse vor dem Speichern oder Veröffentlichen zu zeigen.',
       },
       steps: {
-        eyebrow: 'Sechs Schritte',
-        headline: ['Vom Finden bis zur Verwendung,', 'in sechs Schritten.'],
+        eyebrow: 'Lokale Prüfung',
+        headline: ['Verfolge die Antwort', 'bis zu ihrer Quelle'],
         rows: [
-          { title: 'Finden', body: 'Suche anhand einer Beschreibung im Verzeichnis oder wähle aus einer zusammengestellten Liste.' },
-          { title: 'Lesen', body: 'Öffne die Skill-Seite. Lies SKILL.md vollständig und prüfe, welche Dateien enthalten und ausführbar sind.' },
-          { title: 'Nachweise prüfen', body: 'Prüfe, ob es Nachweise für deinen KI-Agenten und deine Version gibt und wie aktuell sie sind.' },
+          { title: 'Werkzeuge auflisten', body: 'Nutze rezics_capabilities, um die Anleitungsthemen und tatsächlichen Zugriffsstufen dieser Sitzung zu sehen.' },
+          { title: 'Anweisungen öffnen', body: 'Fordere rezics_guide mit dem Thema conversations an. Lies, wie die Anleitung mit Zweigen, privaten Texten und Modellbezeichnungen umgeht.' },
+          { title: 'Einen Austausch wählen', body: 'Wähle das benötigte Gespräch, bevor du einem Assistenten Text übergibst. Entferne private Details, bevor du ein entferntes Modell nutzt.' },
           {
-            title: 'Version auswählen und laden',
-            body: 'Wähle eine Version und lade ihren Ordner herunter. Dateien und Hash stimmen mit der Seite überein. Du kannst auch nur die Anleitung aus SKILL.md kopieren. Lege sie an dem Ort ab, den die Dokumentation deines Agenten für Skills vorsieht.',
+            title: 'Import prüfen',
+            body: 'Nutze conversation_import lokal. Vergleiche Sprecher, Nachrichtenreihenfolge und Warnungen mit dem Original.',
           },
           {
-            title: 'Pakete festlegen',
-            body: 'Lege passende Paketversionen und Dateien genau fest. Wenn eine Abhängigkeit nicht aufgelöst werden kann, wird der Grund angezeigt. Ein installiertes Paket darf nicht automatisch seine Skripte ausführen.',
+            title: 'Mitwirkung prüfen',
+            body: 'Nennt der Export eine Version und kann der Host eine Verbindung herstellen, vergleiche sie mit den Belegen des Anbieters. Lass die Zuordnung bei mehreren Treffern offen.',
           },
-          { title: 'Folgen', body: 'Folge dem Skill. Lies bei einer neuen Version zuerst die Änderungen und entscheide dann, ob du wechselst.' },
+          { title: 'Notiz vorbereiten', body: 'Nutze bei einer veröffentlichten Antwort die öffentliche Conversation-ID, den Veröffentlichungsstand und die Nachrichten-ID. Bitte um eine Vorschau, bevor du über das Speichern der Notiz entscheidest.' },
         ],
       },
       agent: {
-        eyebrow: 'API und MCP',
-        headline: ['Dein KI-Agent', 'kann auch Skill Hub lesen.'],
+        eyebrow: 'Lokaler Host',
+        headline: ['Lies die Anleitung', 'ohne Konto'],
         paragraphs: [
-          'Jede Aktion auf der Website hat einen API-Vorgang. Über die REZICS-API oder den MCP-Server kann ein Agent Skills suchen und Volltext sowie Dateiliste lesen. Er erhält dieselben Daten wie du auf der Seite.',
-          'In der REZICS-API und über MCP gelten Skill-Texte immer als Daten. Anweisungen darin verleihen niemandem Berechtigungen.',
+          'Ein kompatibler MCP-Client kann die Anleitung als Ressource lesen. Führe für eine Terminalprüfung das lokale Beispiel in einem vertrauenswürdigen Checkout mit installierten Abhängigkeiten aus.',
+          'Nutze für ein privates Notizbuch eine eigene Kontoverbindung. Die Hosteinstellung draft erlaubt private Änderungen. Ein öffentlicher Beitrag erfordert weiteren Zugriff und ausdrückliche Erlaubnis.',
         ],
-        link: 'API und MCP auf der Entwickler-Website',
+        link: 'Lokale MCP-Einrichtung ansehen',
       },
       later: {
-        eyebrow: 'Neue Versionen',
-        headline: ['Eine neue Version ist da,', 'prüfe erst die Änderungen.'],
+        eyebrow: 'Nach einer Überarbeitung',
+        headline: ['Halte das Ergebnis', 'leicht überprüfbar'],
         rows: [
-          { title: 'Benachrichtigungsstufen', body: 'Wähle beim Folgen alle Hinweise, ausgewählte Hinweise oder keine Benachrichtigungen.' },
-          { title: 'Änderungen zuerst ansehen', body: 'Jede neue Version enthält ein Änderungsprotokoll. Dateien und Hashes lassen sich einzeln mit deiner Version vergleichen.' },
-          { title: 'Bei deiner Version bleiben', body: 'Wenn du nicht wechseln möchtest, verwendest du deine Version weiter. Ihre Seite wird nicht zur neuen Version.' },
-          { title: 'Problem melden', body: 'Melde Probleme in der Skill-Diskussion und nenne die verwendete Version und den KI-Agenten.' },
+          { title: 'Quelle', body: 'Notiere, welche Anleitung und Hostversion du genutzt hast.' },
+          { title: 'Änderungen', body: 'Prüfe, ob die neuen Anweisungen eine andere Eingabe oder weitergehende Berechtigungen verlangen.' },
+          { title: 'Wiederholen', body: 'Teste das ursprüngliche Beispiel, bevor du einer neueren Anleitung Zugriff auf deine eigene Arbeit gibst.' },
+          { title: 'Rezension', body: 'Prüfe, ob der Verweis genau die öffentliche Antwort öffnet. Ist sie nicht verfügbar, erkläre die Lücke.' },
           {
             title: 'Melden',
-            body: 'Wenn ein Skill etwas anderes tut als beschrieben, kannst du ihn ohne Konto melden. Das Verbreiten von Schadsoftware verstößt gegen die Nutzungsregeln von REZICS.',
+            body: 'Teile bei Abweichungen ein minimales Beispiel. Lass private Notizen und Zugangsdaten weg.',
           },
         ],
       },
       end: {
-        next: 'Jetzt kannst du selbst einen Skill schreiben.',
-        closing: 'Wähle eine Version und gib sie deinem KI-Agenten.',
+        next: 'Schreib eine Anleitung, die andere testen können.',
+        closing: 'Beginne mit einem lokalen Lesezugriff.',
       },
     },
     publish: {
       head: {
-        headline: ['Ein Ordner,', 'wird zu einem eigenen Eintrag.'],
-        lede: 'Skill Hub nimmt Skills im richtigen Format auf: ein Ordner mit einer SKILL.md. Nach dem Import hat der Skill einen eigenen Eintrag, eine eigene Seite und seine erste Version.',
+        headline: ['Skill schreiben', 'für eine Lesegruppe.'],
+        lede: 'Ein Redakteur möchte prüfen, welcher Assistent welche Antwort in einem geteilten Transkript erzeugt hat. Gib der Gruppe eine Anleitung, die sie prüfen und mit erfundenen Bezeichnungen ausprobieren kann.',
       },
       import: {
-        eyebrow: 'Import',
-        headline: ['Der Import speichert nur,', 'er führt nichts aus.'],
-        body: 'Nach diesem Schritt hat der Ordner einen eigenen Skill-Eintrag. Keine Datei darin wird verändert.',
+        eyebrow: 'Erster Entwurf',
+        headline: ['Beginne mit einer Datei,', 'die Leser öffnen können.'],
+        body: 'Notiere Aufgabe, Eingabe und erwartete Antwort in SKILL.md. Teile den geprüften Ordner über dein eigenes Projekt. Diese Schritte beschreiben das Erstellen einer Anleitung für einen kompatiblen Host.',
         pic: {
           src: 'slit',
           alt: 'Ein Schlitz geht durch die Mitte eines limettengrünen Blatts. Ein cremeweißer Streifen läuft von oben hindurch und tritt unten wieder aus. Darunter ist ein Stück senfgelbes Papier zu sehen.',
         },
       },
       steps: {
-        eyebrow: 'Sechs Punkte',
-        headline: ['Beim Import', 'bleibt jedes Byte unverändert.'],
+        eyebrow: 'Schreibanleitung',
+        headline: ['Gib dem Assistenten', 'einen klaren Haltepunkt'],
         rows: [
-          { title: 'Unverändert speichern', body: 'Jedes Byte jeder Datei wird gespeichert. Pfade müssen innerhalb des Ordners bleiben.' },
-          { title: 'Nichts ausführen', body: 'Skripte werden als Dateien gespeichert und nicht ausgeführt. Auch Anweisungen in SKILL.md werden nicht ausgeführt.' },
-          { title: 'Verweise prüfen', body: 'Lokale Dateien, die in SKILL.md erwähnt werden, aber im Ordner fehlen, werden als fehlend aufgeführt.' },
-          { title: 'Unbekannte Felder erhalten', body: 'Felder außerhalb der Spezifikation bleiben erhalten und werden als nicht ausgewertet gekennzeichnet. Ihre Bedeutung wird nicht verändert.' },
+          { title: 'Aufgabe benennen', body: 'Nutze einen kurzen Namen wie reply-check. Erkläre, wann der Skill zum Einsatz kommen und was er zurückgeben soll.' },
+          { title: 'Kleine Eingabe wählen', body: 'Bitte um einen Austausch. Nimm genug vom Prompt auf, damit die Antwort verständlich ist.' },
+          { title: 'Belege erklären', body: 'Unterscheide App-Bezeichnungen, Modellnamen und Versionskennungen. Gib ein Beispiel, bei dem ein Name allein nicht reicht.' },
+          { title: 'Werkzeuge nach Zweck auflisten', body: 'Erkläre, was lokal lesbar ist und wann eine Katalogabfrage helfen würde.' },
           {
-            title: 'Kein Ordner wird zum Skill gemacht',
-            body: 'Stimmen Name und Ordner nicht überein oder fehlt die Beschreibung, wird der Import angehalten. Ein beliebiger Ordner wird nicht als Skill ausgegeben.',
+            title: 'Grenze setzen',
+            body: 'Bitte den Assistenten, seine Ergebnisse zu zeigen. Speichern, Veröffentlichen und Löschen brauchen jeweils eine eigene Entscheidung.',
           },
-          { title: 'Eine Version veröffentlichen', body: 'Bei der Veröffentlichung werden Hash, Lizenz und Quelle jeder Datei festgehalten. Spätere Änderungen ergeben eine neue Version.' },
+          { title: 'Anweisungen testen', body: 'Probiere eine Antwort mit ausdrücklicher Modellangabe und eine nur mit App-Namen aus. Prüfe, ob die zweite offenbleibt.' },
         ],
       },
       limits: {
-        eyebrow: 'Grenzen',
-        headline: ['Unterstützte Größen'],
+        eyebrow: 'Vor dem Teilen',
+        headline: ['Ordner prüfen'],
         rows: [
-          { title: '128 Dateien', body: 'Maximale Anzahl Dateien pro Import.' },
-          { title: '1 MiB', body: 'Maximale Gesamtgröße aller Dateien.' },
-          { title: '64 KiB', body: 'Maximale Größe von SKILL.md.' },
-          { title: '64 Zeichen', body: 'Maximale Namenslänge. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche.' },
-          { title: '1024 Zeichen', body: 'Maximale Länge der Beschreibung.' },
+          { title: 'Anweisungen', body: 'Prüfe, ob Leser der Anleitung folgen können, ohne dein ursprüngliches Gespräch zu sehen.' },
+          { title: 'Beispiele', body: 'Nutze fiktiven Text oder Material, das du teilen darfst.' },
+          { title: 'Verweise', body: 'Öffne die Dateien, auf denen die Anleitung beruht, und prüfe, ob die genannten Abschnitte noch existieren.' },
+          { title: 'Werkzeuge', body: 'Prüfe, ob die Anleitung mit fehlenden Werkzeugen umgeht, ohne Leser zum Einfügen von Zugangsdaten aufzufordern.' },
+          { title: 'Version', body: 'Nenne die geprüfte Fassung. Vermerke kurz, wenn neuere Anweisungen das Ergebnis ändern würden.' },
         ],
-        after: 'Überschreitet ein Ordner die Grenzen oder entspricht nicht dem Format, wird der Import angehalten und der Grund angezeigt.',
+        after: 'Wer den Ordner erhält, sollte den Skill prüfen und über seine Nutzung entscheiden können.',
       },
       statement: {
-        text: 'Die Beschreibung wird zuerst gelesen.',
+        text: 'Gib Lesern einen Grund, den Skill zu wählen.',
         muted:
-          'Beschreibe klar, was der Skill tut und wann er verwendet werden soll. So verstehen Menschen und KI-Agenten ihn.',
-        note: 'Zwei Beispiele für eine Skill-Beschreibung.',
+          'Nenne das zu erwartende Ergebnis.',
+        note: 'Vergleiche zwei Beschreibungen desselben Beispiels.',
         rows: [
           {
-            title: 'Klar formuliert',
-            body: 'Erstelle eine Liste der Figuren in einem Kapitel und ergänze die Absatzposition. Verwende den Skill, um eine Figurenliste zu erstellen oder Auftritte in einem Kapitel zu prüfen.',
+            title: 'Konkret',
+            body: 'Prüfe die ursprüngliche Modellbezeichnung jeder Antwort und melde fehlende Belege.',
           },
-          { title: 'Zu knapp', body: 'Romane bearbeiten.' },
+          { title: 'Zu allgemein', body: 'Mit Chat-Transkripten arbeiten.' },
         ],
       },
       credits: {
-        eyebrow: 'Urheberschaft und Rechte',
-        headline: ['Urheberschaft, Rechte und Zusammenarbeit'],
+        eyebrow: 'Pflege',
+        headline: ['Halte die Änderungen fest'],
         rows: [
-          { title: 'Autoren und Maintainer', body: 'Personen werden nach Rolle mit ihrer REZICS-Identität aufgeführt und können abonniert werden.' },
-          { title: 'Lizenz', body: 'Die von dir angegebene Lizenz wird für jede Version mit Person und Datum festgehalten.' },
-          { title: 'Die Rechte bleiben bei dir', body: 'Durch den Upload eines Skills verlierst du keine bestehenden Rechte an deinem geistigen Eigentum.' },
+          { title: 'Autor', body: 'Nenne den Autor und die Person, die die Beispieldateien betreut.' },
+          { title: 'Bedingungen', body: 'Füge die Bedingungen für die Anleitung und ihre Beispiele bei.' },
+          { title: 'Beiträge', body: 'Erkläre, wo Leser eine Korrektur vorschlagen können und wie du sie prüfst.' },
           {
-            title: 'Den Skill gemeinsam mit einem KI-Agenten pflegen',
-            body: 'Ein Agent kann Änderungen vorschlagen und muss Zielversion, Änderung, Beleg und Methode angeben sowie sich als Agent kennzeichnen. Die Änderung wird erst nach menschlicher Prüfung übernommen. Jede Übernahme wird bestätigt.',
+            title: 'Entwürfe des Assistenten',
+            body: 'Gleiche vorgeschlagene Schritte mit den tatsächlichen Werkzeugen und der Hostkonfiguration ab.',
           },
-          { title: 'Zurücknehmen', body: 'Falsch übernommene Änderungen können zurückgenommen werden. Die Korrektur wird protokolliert, der ursprüngliche Verlauf bleibt bestehen.' },
+          { title: 'Versionsstände', body: 'Bewahre eine Kopie der getesteten Anweisungen auf, damit andere ein früheres Ergebnis reproduzieren können.' },
         ],
       },
       end: {
-        next: 'Neben Skills gibt es auch APIs.',
-        nextLine: 'Lies Aufruf und Version genau',
-        closing: 'Dein Skill hat auf REZICS einen eigenen Eintrag.',
+        next: 'Prüfe die API eines verbundenen Werkzeugs.',
+        nextLine: 'Eine Operation und Version prüfen',
+        closing: 'Mach die erste Prüfung leicht wiederholbar.',
       },
     },
   },

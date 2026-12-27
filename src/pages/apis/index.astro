@@ -1,11 +1,9 @@
 ---
-// API Hub landing (v3, SITE.md "v3"): the photograph of punched sheets, the six pages as a tile
-// masonry, the directory beside the request picture, the statement on change, the eight parts,
-// the connections beside their picture, the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
+import VersionStrip from '../../sites/apis/VersionStrip.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
@@ -19,6 +17,7 @@ import '../../sites/apis/apis.css';
 import type { PartId } from '../../content/schema';
 
 const s = site.strings.home;
+const { sequence } = site.strings.versions;
 const lines: Record<string, string> = s.pages.rows;
 const notes: Partial<Record<PartId, string>> = s.parts.notes;
 const kind = kindById('apis');
@@ -45,16 +44,18 @@ const phone: MasonryRowPlace[][] = [
   [{ id: 'specs' }, { id: 'connections' }],
   [{ id: 'community' }, { id: 'publishing' }],
 ];
-const parts = kind.parts.map((id) => ({ title: partById(id).name, body: notes[id] ?? kind.partNotes[id] ?? '' }));
+const parts = kind.parts.map((id) => ({ title: partById(id).name, body: notes[id]! }));
 ---
 <MiniSiteLayout>
   <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
-    <ProductCall />
+    <ProductCall label={s.pages.rows.versions} href="#versions" />
   </PhotoHero>
 
-  <Section eyebrow={s.pages.eyebrow} title={s.pages.headline}>
-    <TileMasonry slot="wide" items={tiles} columns={columns} phone={phone} height={520} phoneRow={150} label={s.pages.eyebrow} />
+  <Section id="versions" eyebrow={sequence.eyebrow} title={sequence.headline} lead={sequence.lead}>
+    <VersionStrip slot="wide" />
   </Section>
+
+  <Statement text={s.statement.lead} sub={s.statement.rest} />
 
   <PhotoRow
     side="left"
@@ -65,7 +66,9 @@ const parts = kind.parts.map((id) => ({ title: partById(id).name, body: notes[id
     image={pictures.request}
   />
 
-  <Statement text={s.statement.lead} sub={s.statement.rest} />
+  <Section eyebrow={s.pages.eyebrow} title={s.pages.headline}>
+    <TileMasonry slot="wide" items={tiles} columns={columns} phone={phone} height={520} phoneRow={150} label={s.pages.eyebrow} />
+  </Section>
 
   <Section eyebrow={s.parts.eyebrow} title={s.parts.headline} lead={s.parts.lead}>
     <FactList items={parts} />

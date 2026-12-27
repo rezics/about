@@ -1,6 +1,6 @@
 /**
  * The shape of every visible string on the site. Pages render these objects and contain no
- * copy of their own. See DESIGN.md ("Content model and voice") for the writing rules.
+ * copy of their own. Each mini-site owns its page metadata and editorial content.
  */
 
 export const kindIds = [
@@ -50,8 +50,6 @@ export interface Part {
   id: PartId;
   /** Two to four characters; fits one cell of a square. */
   name: string;
-  /** One sentence: what this part gives any kind. */
-  gives: string;
 }
 
 export interface Item {
@@ -63,29 +61,11 @@ export interface Kind {
   id: KindId;
   /** The name set inside the square, e.g. 書庫, 視覺小說, MCP Hub. */
   name: string;
-  /** The Latin id set small on tiles, e.g. Books, Visual novels, MCP. */
-  tag: string;
   group: 'works' | 'agents';
   /** The navigation tile's line beneath the square: at most 16 CJK characters. */
   summary: string;
-  meta: Meta;
-  hero: {
-    /** The page h1: at most 24 CJK characters. */
-    headline: string;
-    /** 40 to 90 CJK characters. */
-    lede: string;
-  };
-  /** What a person can do here: 4 to 6 items. Titles at most 14 CJK characters. */
-  features: Item[];
-  /** Exactly eight parts; `identity` first. Order = cells, row by row, skipping the centre. */
+  /** The attributes selected for each product example, starting with its identity. */
   parts: PartId[];
-  /** For each part in `parts` (and only those): one sentence on what it gives this kind. */
-  partNotes: Partial<Record<PartId, string>>;
-  /** Two to four neighbouring kinds and how they relate. */
-  connections: { to: KindId; label: string }[];
-  community: { headline: string; body: string };
-  /** Alt text for the kind's generated image. */
-  imageAlt: string;
 }
 
 export interface Module {
@@ -94,20 +74,12 @@ export interface Module {
   name: string;
   /** The navigation tile's line: at most 16 CJK characters. */
   summary: string;
-  meta: Meta;
-  hero: { headline: string; lede: string };
-  /** Three to five points for the sticky narrative. */
-  points: Item[];
-  statement: string;
-  /** Kinds that show this module best, two to five. */
-  usedBy: KindId[];
 }
 
 export interface Principle {
   title: string;
   body: string;
 }
-
 
 export interface Site {
   name: 'REZICS';
@@ -145,45 +117,8 @@ export interface Site {
     principles: { eyebrow: string; headline: string; items: Principle[] };
     finale: { headline: string; body: string };
   };
-  engine: {
-    meta: Meta;
-    hero: { headline: string; lede: string };
-    parts: { headline: string; body: string; pick: string };
-    modules: { headline: string; body: string };
-  };
-  kindPage: {
-    featuresHeading: string;
-    partsHeading: string;
-    partsCaption: string;
-    connectionsHeading: string;
-    next: string;
-  };
-  modulePage: { usedByHeading: string; next: string };
-  developers: {
-    meta: Meta;
-    hero: { headline: string; lede: string };
-    facts: Item[];
-    sample: { caption: string; language: string; code: string };
-    statement: string;
-  };
-  roadmap: {
-    meta: Meta;
-    hero: { headline: string; lede: string };
-    /** A sequence without dates. */
-    steps: Item[];
-    statement: string;
-  };
-  /** The closing panel that ends every page and leads into the product. */
-  product: { headline: string; body: string };
   notFound: { meta: Meta; eyebrow?: string; headline: string; body: string; back: string; imageAlt: string; restart: string };
-  /** Shared control labels (kit primitives such as the composing square). */
-  ui: {
-    /** Pause and resume a moving element (WCAG 2.2.2). */
-    pause: string;
-    play: string;
-    /** Group label for the row of kind buttons under a composing square. */
-    pick: string;
-  };
+
   footer: { tagline: string; sitemap: string; agents: string; source: string; sourceUrl: string; colophon: string; copyright: string };
 }
 

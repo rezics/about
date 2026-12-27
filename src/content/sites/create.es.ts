@@ -1,182 +1,133 @@
-// 創作與發行 /engine/create/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md).
 import type { MiniSite } from '../schema';
-import type { ModuleFamilyStrings, ModuleSection, ModuleStatement } from './community';
-
-export interface CreateStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
-  contentsLabel: string;
-  writing: ModuleSection;
-  world: ModuleSection;
-  chapters: ModuleSection;
-  editions: ModuleSection & {
-    specimen: {
-      label: string;
-      items: { title: string; value: string; unit: string; note: string }[];
-      caption: string;
-    };
-  };
-  copyright: ModuleStatement;
-  rights: ModuleSection;
-  sell: ModuleSection;
-  /** The statement of account: its lines and what fills each, never amounts or shares. */
-  account: ModuleSection & {
-    rows: { label: string; detail: string; kind: 'paid' | 'deduct' | 'net' | 'share' }[];
-    deduct: string;
-    caption: string;
-  };
-  /** The module family (SITE.md): the ring's three labels and the page's closing line. */
-  family: ModuleFamilyStrings;
-}
+import type { CreateStrings } from './create';
 
 const strings: CreateStrings = {
   contentsLabel: 'Contenido de esta página',
   hero: {
-    headline: 'Autores, ediciones y derechos, con todo bien registrado.',
-    lede: 'Escribe, programa y publica capítulos aquí. Cada edición se archiva; las traducciones y las licencias quedan registradas. Al vender libros y juegos directamente, el estado de cuenta muestra cada deducción.',
-    imageAlt: 'Dos pilas de hojas encuadernadas por un borde con tiras de papel gris oscuro. Sus cantos dejan ver capas de color.',
+    headline: 'Escribe el siguiente capítulo.',
+    lede: 'Empieza un libro privado en Studio. Escribe un final o deja que el lector decida qué ocurre cuando llega el último tren.',
+    imageAlt: 'Una encuadernación oscura sujeta páginas dobladas con cantos de colores.',
   },
   writing: {
-    label: 'Escritura',
-    headline: 'Puedes recuperar cada versión guardada.',
-    lead: 'Al escribir una obra, tienes toda la barra de herramientas. Para responder a un debate, solo aparecen los formatos más habituales. En el móvil, la barra queda sobre el teclado y no lo oculta al usarla. Puedes escribir un capítulo largo con la misma comodidad que una respuesta breve.',
+    label: 'Primer borrador',
+    headline: 'Empieza por la escena que imaginas.',
+    lead: 'El jefe de estación oye un silbido mucho después de que haya partido el último tren. Puedes escribir esa escena antes de saber el título del primer capítulo.',
     facts: [
-      { title: 'Cada guardado crea una revisión', body: 'Cada guardado conserva una versión exacta. Si borras todo el contenido de un capítulo, también queda registrada una revisión vacía. Los capítulos vacíos no se pueden publicar.' },
-      { title: 'Publica según tu zona horaria', body: 'Si programas la publicación para el viernes a las ocho de la tarde, saldrá a esa hora en tu zona horaria. La programación se ejecuta en el servidor aunque apagues el ordenador.' },
-      { title: 'Permisos para cada colaborador', body: 'Al invitar a alguien a colaborar, puedes darle permiso para leer, sugerir, editar o publicar. Cada permiso se configura por separado: poder editar no implica poder publicar. Los comentarios de lectores y colaboradores llegan a una misma bandeja.' },
-      { title: 'Llévate la obra completa', body: 'Puedes crear una copia completa de la obra y exportarla en un archivo que conserva el formato. También puedes elegir una versión simplificada en texto sin formato. Importa borradores antiguos en texto o Markdown para seguir escribiendo.' },
-      { title: 'Anotaciones y énfasis', body: 'El editor permite añadir anotaciones, como zhuyin o furigana, y marcas de énfasis. Las obras en japonés admiten la lectura vertical.' },
+      { title: 'Empieza un libro privado', body: 'Elige Nuevo libro en Studio. Añade un título provisional y una introducción, y revisa la licencia.' },
+      { title: 'Guarda la escena', body: 'Elige Nuevo capítulo y escribe unas líneas. Guardar borrador conserva esta versión en Borradores de capítulos.' },
+      { title: 'Vuelve a encontrarla', body: 'Busca «silbido» en tus borradores guardados. La búsqueda incluye capítulos que aún no has colocado en el esquema.' },
+      { title: 'Recupera una frase anterior', body: 'En Historial de versiones, compara los pasajes. Copia el texto anterior en tu borrador de trabajo para revisarlo.' },
+      { title: 'Lee antes de ordenar', body: 'Previsualiza el capítulo. La escena guardada sigue en privado mientras decides dónde colocarla.' },
     ],
   },
   world: {
-    label: 'Guía del mundo',
-    headline: 'Junto a tu manuscrito, un mundo que solo tú puedes ver.',
-    lead: 'Personajes, lugares, facciones, acontecimientos, objetos y detalles del mundo tienen plantillas revisables junto al manuscrito. Solo tú puedes verlos.',
+    label: 'Librojuegos',
+    headline: 'Deja que el lector abra la verja.',
+    lead: 'Un librojuego puede recordar una decisión y cambiar un pasaje posterior. Prueba una opción en este breve ejemplo.',
     facts: [
-      { title: 'Mapa', body: 'Marca lugares en un mapa que hayas dibujado.' },
-      { title: 'Mapa de relaciones', body: 'Conecta las relaciones entre personajes en un diagrama.' },
-      { title: 'Cronología', body: 'La cronología también incluye acontecimientos con fechas inciertas. Cada diagrama tiene una versión en lista que puedes leer punto por punto.' },
-      { title: 'Publica algunas páginas', body: 'Elige qué páginas publicar en la Wiki+ de la obra. Los lectores no ven las revisiones privadas que hagas.' },
-      { title: 'Asistente de continuidad', body: 'El asistente que elijas solo señala contradicciones entre tus notas y el manuscrito. Tú sigues escribiendo los capítulos.' },
-      { title: 'Sin suscripción', body: 'La guía del mundo y las exportaciones completas que puedes volver a importar no requieren una suscripción de pago.' },
+      { title: 'Abre la verja', body: 'Una niña sale al andén. «Cumpliste tu promesa», dice.' },
+      { title: 'Toca la campana', body: 'El revisor responde con dos silbidos cortos. Se abre una ventanilla.' },
+      { title: 'No te muevas', body: 'El tren se aleja. Entre los raíles hay un sobre con tu nombre.' },
+      { title: 'Escribe la elección', body: 'Inserta una Elección del lector en la escena. Cada opción puede continuar aquí o llevar a otro capítulo.' },
+      { title: 'Recuérdala', body: 'Guarda la opción elegida. Usa después un pasaje condicional para que reaparezcan la niña, el silbido o el sobre.' },
+      { title: 'Juega por ambos caminos', body: 'Elige Jugar al borrador. Retrocede hasta la verja y prueba otro camino antes de guardar el capítulo.' },
     ],
   },
   chapters: {
-    label: 'Capítulos',
-    headline: 'Publicar un capítulo es añadir una publicación a un libro.',
-    lead: 'Los capítulos no se convierten en obras independientes. El libro es la obra y reúne las valoraciones, los seguimientos y los créditos de autor. Cada capítulo es una publicación en el índice del libro.',
+    label: 'Esquema',
+    headline: 'Dale un lugar a la escena.',
+    lead: 'Llamaste «Silbido» al borrador. Para el índice prefieres «El pasajero». Conserva ambos títulos.',
     facts: [
-      { title: 'El mismo capítulo en dos sitios', body: 'Un mismo capítulo puede aparecer en una serie y en una recopilación. El texto y los comentarios se guardan una sola vez, y el progreso de lectura se registra por separado en cada lugar.' },
-      { title: 'Puede contener solo imágenes o encuestas', body: 'Puedes publicar una entrada con solo imágenes o una encuesta, sin añadir texto.' },
-      { title: 'Las notas del autor van aparte', body: 'Las notas del autor al final de un capítulo son un complemento de la publicación. No cuentan para el límite de palabras, se omiten en las traducciones y no se incluyen en las ediciones oficiales.' },
-      { title: 'Sigue con el capítulo siguiente', body: 'La sección «Continuar» de la página de inicio abre el siguiente capítulo sin leer. El debate de cada capítulo se ajusta al progreso del lector y oculta los spoilers posteriores.' },
-      { title: 'Los comentarios siguen vinculados al texto', body: 'Los comentarios y las citas conservan la revisión y el párrafo a los que respondían. Si el autor edita el texto, no se desplazan a otra frase.' },
+      { title: 'Añade la versión guardada', body: 'Revisa el texto y la licencia. Ponle al capítulo su título público y añádelo al final del esquema privado.' },
+      { title: 'Cambia el orden', body: 'Abre Editar esquema para colocar la escena después de que el jefe cierre la estación.' },
+      { title: 'Prueba una revisión', body: 'Reescribe la última frase y guárdala. El esquema sigue usando la versión anterior.' },
+      { title: 'Elige el reemplazo', body: 'Revisa el cambio en el esquema, compara los dos pasajes y confirma el que quieras.' },
+      { title: 'Prueba la ruta', body: 'Si la historia es interactiva, sigue cada opción y comprueba que todos los destinos estén en el esquema.' },
     ],
   },
   editions: {
-    label: 'Ediciones',
+    label: 'Publicación',
     specimen: {
-      label: 'Ejemplo de ediciones',
+      label: 'Ejemplo de novela por entregas antes de publicar',
       items: [
-        { title: 'Versión principal', value: '13', unit: 'capítulos', note: 'Sigue actualizándose al añadir capítulos' },
-        { title: 'Primera edición archivada', value: '12', unit: 'capítulos', note: 'Conserva el contenido publicado entonces' },
+        { title: 'Esquema privado', value: '13', unit: 'capítulos', note: 'Un final nuevo y una corrección del capítulo cuatro.' },
+        { title: 'Ejemplar del lector', value: '12', unit: 'capítulos', note: 'El capítulo cuatro original sigue en su sitio.' },
       ],
-      caption: 'Después de añadir el capítulo 13 a la versión principal, la primera edición sigue incluyendo solo los doce primeros.',
+      caption: 'Si solo publicas el capítulo trece, la corrección del cuatro sigue en privado.',
     },
-    headline: 'Las ediciones publicadas se archivan y las posteriores se registran aparte.',
-    lead: 'Cada obra tiene una versión principal que se actualiza con capítulos e idiomas nuevos. Una edición oficial archiva el contenido publicado en ese momento. Las traducciones y ampliaciones posteriores se registran por separado y enlazan con su fuente.',
+    headline: 'Publica solo el nuevo final.',
+    lead: 'Tus lectores esperan el capítulo trece. Aún dudas sobre un cambio en el capítulo cuatro. Elige cuánto publicar del libro.',
     facts: [
-      { title: 'Versión principal', body: 'Cada obra tiene una única versión principal, desde la que acceden todos los lectores. Los capítulos y los idiomas nuevos se añaden aquí sin dividir la identidad de la obra.' },
-      { title: 'Publicación en línea', body: 'Una serie publicada en línea también cuenta como una edición. Como el contenido puede cambiar, se conserva la dirección original y una captura fechada de cada cambio.' },
-      { title: 'Edición fija', body: 'Elige contenido publicado y archívalo como una edición fija. Los capítulos nuevos no se añaden a esa edición.' },
-      { title: 'Una edición, varios canales', body: 'Una edición puede estar disponible en varias tiendas y sitios sin duplicarse. Las versiones compartidas sin permiso tienen un registro aparte y nunca se mezclan con la edición oficial.' },
-      { title: 'Traducción', body: 'Una traducción es una nueva versión del contenido que indica qué revisión o edición usó como fuente. Si no se conoce la fuente, se marca como pendiente de confirmar.' },
-      {
-        title: 'Traducciones de lectores',
-        body: 'Las traducciones de lectores de obras en línea se reúnen en una edición virtual que indica hasta dónde llega, por ejemplo, los primeros veinte de cien capítulos (ejemplo). Esta edición solo organiza los datos en REZICS y no significa que se haya publicado oficialmente.',
-      },
+      { title: 'Añade un capítulo', body: 'Elige Revisar un capítulo para publicar. Selecciona el capítulo nuevo y relee ese texto guardado en concreto.' },
+      { title: 'Comprueba la posición', body: 'Confirma dónde va, incluidos los títulos de las partes y las versiones adjuntas en otros idiomas.' },
+      { title: 'Comprueba el resultado', body: 'Abre Leer desde la versión publicada. Sigue el enlace del capítulo para ver qué puede abrir un lector.' },
+      { title: 'Corrige un capítulo', body: 'Cuando el capítulo cuatro esté listo, sustituye su revisión pública. Comprueba la versión actual antes de confirmar.' },
+      { title: 'Mueve o cambia el título', body: 'Sustituye el índice para mover un capítulo o cambiar el título publicado.' },
+      { title: 'Sustituye todo el libro', body: 'Selecciona todos los capítulos que quieras ofrecer a los lectores. Revisa las omisiones y los cambios antes de publicar.' },
     ],
-    note: 'Cada edición indica si es oficial, no oficial, virtual, descatalogada o cancelada. Si cambia su estado, el registro permanece.',
+    note: 'En la primera publicación, empieza por la introducción del libro. Puedes compartirla mientras todos los capítulos siguen en privado.',
   },
   copyright: {
-    statement: 'Permitir la lectura pública',
-    sub: 'no autoriza a otras personas a republicar, vender, traducir ni usar la obra para entrenar IA.',
+    statement: 'Un capítulo puede empezar como ensayo.',
+    sub: 'En un libro abre la historia. En otro va después del final.',
   },
   rights: {
-    label: 'Traducciones y derechos',
-    headline: 'Cada traducción acredita a su traductor y especifica los derechos.',
-    lead: 'El permiso para traducir, la publicación de una traducción y el uso de IA en una obra nunca se dan por supuestos. Cada declaración indica quién la hizo y cuándo.',
+    label: 'Colaboradores',
+    headline: 'Incorpora a otro autor al libro.',
+    lead: 'Un amigo escribió una publicación sobre el ferrocarril que inspiró tu historia. Quieres incluirla como epílogo.',
     facts: [
-      {
-        title: 'La licencia del servicio tiene límites',
-        body: 'Conservas los derechos de autor. Al publicar contenido en REZICS, solo autorizas a REZICS a almacenarlo, reproducirlo, transmitirlo, mostrarlo, procesarlo y cambiar su formato para ofrecerte el servicio. Esta licencia no permite usarlo en anuncios, vender tu contenido privado, crear nuevas ediciones comerciales ni entrenar IA sin límites.',
-      },
-      { title: 'Cada traducción tiene sus propios créditos', body: 'Una obra puede tener varias traducciones. Los lectores y las comunidades eligen cuál usar, y cada una acredita a su traductor. El autor puede impedir que la página original enlace a una traducción y presentar una reclamación de derechos.' },
-      {
-        title: 'La publicación necesita un fundamento',
-        body: 'Las traducciones de lectores son privadas por defecto. Para publicarlas, debe constar un fundamento: que la obra sea de dominio público, tenga una licencia abierta que permita traducirla, que el autor haya dado su consentimiento o que ya haya autorizado públicamente la traducción. Una votación de la comunidad no permite publicar una traducción.',
-      },
-      {
-        title: 'Progreso por fragmentos',
-        body: 'Cada fragmento de la traducción tiene un estado: borrador, traducido, revisado o final. Si cambia el original, el fragmento correspondiente se marca como pendiente de actualización y permanece en su sitio, sin moverse a otra frase.',
-      },
-      {
-        title: 'Declaración de licencia',
-        body: 'Cada declaración especifica qué autoriza, qué licencia y versión se aplica, quién la hizo, cuándo y qué cubre. Lo que se desconoce queda indicado. La declaración no equivale a una confirmación legal de la licencia. El autor también puede publicar una autorización permanente, como el permiso para traducir. Si la retira, la declaración original no se reescribe.',
-      },
-      {
-        title: 'Declaración sobre el uso de IA',
-        body: 'El texto, las imágenes y las traducciones indican por separado si no se usó IA, si se usó como ayuda o si generó contenido. La revisión humana se indica aparte y los lectores pueden elegir qué mostrar.',
-      },
+      { title: 'Elige el texto', body: 'Elige la versión guardada exacta de la publicación. El ensayo conserva su autor original.' },
+      { title: 'Acuerda el uso', body: 'Si la publicación es privada, su autor da permiso para usar esa versión en este libro.' },
+      { title: 'Coloca el ensayo', body: 'Ponle título en el esquema y colócalo después del último capítulo.' },
+      { title: 'Valora una corrección', body: 'Si el autor revisa la publicación, decide si quieres elegir la versión nueva para el libro.' },
+      { title: 'Cuando termina el acceso', body: 'Si el autor revoca el permiso, los lectores pueden perder el acceso al ensayo incluso en una edición anterior.' },
+      { title: 'Sigue escribiendo', body: 'Tus capítulos son independientes del permiso para usar el epílogo.' },
     ],
   },
   sell: {
-    label: 'Publicación',
-    headline: 'Vende libros y juegos directamente a tus lectores.',
-    lead: 'Los creadores con un contrato con REZICS pueden vender libros y juegos directamente a sus lectores. Los libros se ofrecen en EPUB o PDF, y los juegos y las novelas visuales como archivos descargables. No llevan DRM ni requieren un lanzador.',
+    label: 'Traducción',
+    headline: 'Conserva las opciones en otro idioma.',
+    lead: 'Otra palabra para «verja» debe llevar al lector a la misma niña. Revisa tanto el recorrido como el texto.',
     facts: [
-      { title: 'Consulta los detalles antes de comprar', body: 'Antes del pago se muestran la edición, el idioma, los requisitos de compatibilidad, el precio, los impuestos, el vendedor, la licencia de uso y las condiciones de reembolso.' },
-      { title: 'Muestra, actualizaciones y descargas', body: 'Los lectores pueden consultar una muestra. Las actualizaciones y las descargas posteriores se rigen por las condiciones de compra.' },
-      { title: 'Las compras siguen disponibles', body: 'Si una obra se retira o termina el contrato, quienes ya la compraron conservan la licencia según las condiciones originales y la legislación aplicable.' },
-      { title: 'Privacidad de los lectores', body: 'No recibes el historial de lectura ni la biblioteca de quienes compran tus obras. Solo obtienes los datos agregados necesarios para las cuentas.' },
-      { title: 'El contrato solo autoriza la publicación', body: 'El contrato de publicación solo permite a REZICS alojar, convertir, promocionar y vender la obra. Las traducciones, las adaptaciones, las nuevas ediciones y el entrenamiento de IA requieren tu consentimiento por separado.' },
-      { title: 'Solo se venden obras de creadores contratados', body: 'No es un mercado abierto. No se venden obras con contenido sexual explícito ni obras clasificadas como R18 o R18G.' },
+      { title: 'Elige el original', body: 'En un borrador de capítulo para el nuevo idioma, abre Traducir y elige el capítulo y el idioma de origen.' },
+      { title: 'Completa lo que falta', body: 'Completa las frases marcadas como Pendiente de traducción. Revisa las eliminaciones antes de aplicar los cambios.' },
+      { title: 'Comprueba las opciones', body: 'Verifica que cada opción traducida tenga las reglas y el destino previstos.' },
+      { title: 'Distingue las repeticiones', body: 'Si dos capítulos comparten título, compara sus posiciones en el esquema.' },
+      { title: 'Adjunta el borrador', body: 'Guarda la traducción. Abre Idiomas del texto del capítulo en el capítulo original para adjuntar esa versión.' },
+      { title: 'Lee ambos caminos', body: 'Juega la escena en los dos idiomas. Revisa cada texto adjunto antes de publicarlo.' },
     ],
   },
   account: {
-    label: 'Liquidación',
-    headline: 'Consulta tus cuentas, partida por partida.',
-    lead: 'Los ingresos netos son los pagos recibidos menos los impuestos recaudados, las comisiones de pago y transacción acordadas, los reembolsos, las anulaciones y los contracargos. Los gastos operativos, como alojamiento, salarios y marketing, y los impuestos sobre los ingresos de REZICS no se deducen.',
+    label: 'Comprobación final',
+    headline: 'Recorre el libro por última vez.',
+    lead: 'Comprueba la ruta que vas a ofrecer. Una versión jugable y otra de solo lectura pueden partir del mismo manuscrito.',
     rows: [
-      { label: 'Pago del lector', detail: 'El importe pagado por el lector, incluidos los impuestos', kind: 'paid' },
-      { label: 'Impuestos', detail: 'Impuestos recaudados y remitidos según la ley', kind: 'deduct' },
-      { label: 'Comisiones de pago y transacción', detail: 'Comisiones de pago documentadas y gastos de cambio de divisa y disputas indicados en el contrato', kind: 'deduct' },
-      { label: 'Reembolsos y disputas', detail: 'Importes reembolsados, anulados o impugnados', kind: 'deduct' },
-      { label: 'Ingresos netos', detail: 'Pagos menos las deducciones de transacción acordadas', kind: 'net' },
-      { label: 'Parte del creador', detail: 'El porcentaje que te corresponde según el contrato', kind: 'share' },
-      { label: 'Parte de REZICS', detail: 'El porcentaje que corresponde a la plataforma según el contrato', kind: 'share' },
+      { label: 'Introducción', detail: 'Comprueba el título publicado, la introducción y los enlaces opcionales al catálogo.', kind: 'paid' },
+      { label: 'Capítulos', detail: 'Incluye todos los capítulos a los que pueda llevar una opción.', kind: 'deduct' },
+      { label: 'Punto de partida', detail: 'Elige en qué aparición del capítulo empieza el juego.', kind: 'deduct' },
+      { label: 'Primera elección', detail: 'Comprueba que quien empieza pueda elegir sin puntos ni pistas.', kind: 'deduct' },
+      { label: 'Idiomas', detail: 'Revisa las versiones adjuntas y los destinos que hayan cambiado.', kind: 'net' },
+      { label: 'Edición', detail: 'Lee los cambios propuestos y confirma la selección revisada.', kind: 'share' },
+      { label: 'Lector', detail: 'Abre Índice y comprueba la ruta de la historia. Los lectores también pueden explorar los capítulos libremente.', kind: 'share' },
     ],
-    deduct: 'Deducción',
-    caption: 'Ejemplo de liquidación: cada deducción ocupa una línea y ninguna se cuenta dos veces. Los importes se calculan por transacción.',
+    deduct: 'Revisar la publicación de un librojuego',
+    caption: 'Si se interrumpe una publicación, mantén abierta la revisión y vuelve a intentar la misma operación. Consulta Historial de publicaciones antes de hacer otro cambio.',
   },
-  family: {
-    closing: 'Tú escribes y REZICS registra cada edición y cada cuenta.',
-  },
+  family: { closing: 'Elige qué llega a tus lectores.' },
 };
 
 export default {
   id: 'create',
   base: '/engine/create/',
-  name: 'Creación y publicación',
+  name: 'Studio',
   theme: { module: 'create' },
   pages: [
     {
       slug: '',
       label: 'Inicio',
       meta: {
-        title: 'Creación y publicación: manuscritos, ediciones y liquidaciones',
-        description:
-          'Escribe, programa y publica capítulos en REZICS. Cada guardado conserva una revisión y cada edición publicada se archiva por separado. Las traducciones acreditan a sus traductores y los derechos se declaran punto por punto. También puedes vender libros y juegos directamente y consultar cada deducción en la liquidación.',
+        title: 'Escribe y publica en Studio',
+        description: 'Prueba una opción en un librojuego, sigue un capítulo del borrador a la publicación y descubre cómo publicar un final nuevo mientras una corrección anterior sigue en privado.',
       },
     },
   ],

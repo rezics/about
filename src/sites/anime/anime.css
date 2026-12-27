@@ -1,4 +1,5 @@
 /* Anime's captions, paper crop and compact example composition stay local. */
+[data-site='anime'] :is(#cues, #album) { scroll-margin-top: 3rem; }
 .anime-caption { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--c-muted); }
 @media (min-width: 768px) and (max-width: 1199px) {
   [data-site='anime'] .anime-hero .phero__pic img { object-position: 100% 100%; }
@@ -9,6 +10,6 @@
 @media (max-width: 767px) {
   [data-site='anime'] main .anime-progress-tiles { grid-template-rows: minmax(164px, auto) minmax(112px, auto); }
 }
-@media (max-width: 359px) {
-  [data-site='anime'] main .tile__name { font-size: 20px; }
+@media (min-width: 768px) and (max-width: 959px) {
+  [data-site='anime'] main .masonry { --tile-name: 2.8vw; }
 }

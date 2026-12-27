@@ -1,42 +1,45 @@
 ---
-/**
- * A row of flat tiles 3 px apart (the mock's adaptation chain): examples, kinds, editions. Each
- * tile carries a relation or a Latin id at the top and its name at the foot; with `href` it is a
- * link. `cols` on wide screens (default: one per tile, at most 5); two on phones.
- */
+// A directory in reading order. Each row grows with its longest entry.
 import Tile from './Tile.astro';
+import type { MasonryItem } from './TileMasonry.astro';
 
-export interface RowTile {
-  name: string;
-  bg: string;
-  on: 'paper' | 'ink';
-  href?: string;
-  rel?: string;
-  tag?: string;
-  line?: string;
-}
 interface Props {
-  items: RowTile[];
-  cols?: number;
-  /** Tile height on wide screens and on phones (px). */
-  height?: number;
-  phoneHeight?: number;
-  label?: string;
-  class?: string;
+  items: MasonryItem[];
+  current?: string;
 }
-const { items, cols = Math.min(items.length, 5), height = 220, phoneHeight = 150, label, class: className } = Astro.props;
+const { items, current } = Astro.props;
 ---
-<ul class:list={['trow', className]} role="list" aria-label={label} style={`--tcols:${cols};--th:${height}px;--tph:${phoneHeight}px`}>
-  {items.map((t) => (
-    <li><Tile name={t.name} bg={t.bg} on={t.on} href={t.href} rel={t.rel} tag={t.tag} line={t.line} style="--tile-name: clamp(1.75rem, 2.6vw, 2.375rem)" /></li>
+<ul class:list={['trow', { 'trow--five': items.length === 5 }]} role="list">
+  {items.map(({ id, name, bg, on, href, line, rel }) => (
+    <li aria-current={id === current ? 'page' : undefined}>
+      <Tile name={name} bg={bg} on={on} href={href} line={line} rel={rel} size="m" />
+    </li>
   ))}
 </ul>
 <style>
-  .trow { display: grid; grid-template-columns: repeat(var(--tcols), minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
-  .trow > li { display: flex; min-height: var(--th); min-width: 0; }
-  .trow > li > :global(.tile) { flex: 1 1 auto; }
-  @media (max-width: 767px) {
-    .trow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .trow > li { min-height: var(--tph); }
+  .trow { display: flex; flex-wrap: wrap; gap: 3px; }
+  .trow > li { display: flex; flex: 1 0 30%; min-width: 0; }
+  .trow :global(.tile) {
+    flex: 1;
+    min-height: clamp(144px, 11vw, 196px);
+    gap: 20px;
+    --tile-name: clamp(1.25rem, 1.9vw, 1.75rem);
+  }
+  .trow :global(.tile--link) { padding-top: calc(var(--pad) + 28px); }
+  .trow :global(.tile__top) { position: static; margin-bottom: auto; }
+  .trow :global(.tile__line) { max-width: 30em; hyphenate-limit-chars: 10 4 4; }
+  .trow :global(.tile .nw) { white-space: normal; }
+  @media (min-width: 1120px) {
+    .trow--five > li { flex-basis: 18%; }
+    .trow--five :global(.tile) { min-height: clamp(192px, 15vw, 240px); }
+  }
+  @media (max-width: 719px) {
+    .trow > li { flex-basis: 46%; }
+    .trow :global(.tile) { --tile-name: clamp(1.125rem, 4.7vw, 1.25rem); --pad: 14px; }
+  }
+  @media (max-width: 374px) {
+    .trow > li { flex-basis: 100%; }
+    .trow :global(.tile) { min-height: 0; gap: 12px; }
+    .trow :global(.tile--link) { padding: var(--pad) 44px var(--pad) var(--pad); }
   }
 </style>

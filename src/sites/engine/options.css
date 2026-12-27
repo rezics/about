@@ -1,0 +1,38 @@
+.guide-options {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.guide-options label {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.guide-options input[type="radio"] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  cursor: inherit;
+}
+.guide-options label:has(:checked) {
+  background: var(--field);
+  color: var(--on-field);
+}
+.guide-options label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.guide-options label:has(:focus-visible) input { outline: none; }
+@media (forced-colors: none) {
+  .guide-options input[type="radio"] {
+    appearance: none;
+    padding: 3px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .guide-options input[type="radio"]:checked {
+    background: currentColor content-box;
+  }
+}
+@media (hover: hover) {
+  .guide-options label:not(:has(:checked)):hover { background: var(--tint-strong); }
+}

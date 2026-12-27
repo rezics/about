@@ -1,7 +1,4 @@
 ---
-// 討論 (第 5 話, SITE.md "v3"): the intro, spoilers held at your chapter, ratings that name their
-// target, where people gather (with the two modules it runs on as tiles), the next page and the
-// closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -11,7 +8,8 @@ import Notes from '../../sites/manga/Notes.astro';
 import NextChapter from '../../sites/manga/NextChapter.astro';
 import { nextAfter } from '../../sites/manga/next';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
-import { moduleById, moduleHref } from '../../kit/content';
+import { moduleHref } from '../../kit/content';
+import { siteById } from '../../kit/sites';
 import { moduleFields } from '../../kit/theme';
 import site from '../../content/sites/manga';
 import '../../sites/manga/navigation.css';
@@ -19,7 +17,7 @@ import '../../sites/manga/navigation.css';
 const s = site.strings.community;
 const gatherModules: MasonryItem[] = s.gather.tiles.map((t) => ({
   id: t.module,
-  name: moduleById(t.module).name,
+  name: siteById(t.module)!.name,
   line: t.line,
   href: moduleHref(t.module),
   bg: moduleFields[t.module].field,

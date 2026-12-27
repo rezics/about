@@ -1,7 +1,4 @@
 ---
-// 動畫 landing (v3, src/sites/anime/SITE.md "Pages"): the folded-strip hero, the six pages as a
-// masonry in the accent's tones, the schedule in your time zone, the next episode, discussion
-// with later plot covered, the eight parts, the neighbouring kinds, the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
@@ -11,6 +8,8 @@ import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
+import CueSheet from '../../sites/anime/CueSheet.astro';
+import { cues } from '../../content/media-examples';
 import { partById } from '../../kit/content';
 import { kinds } from '../../content/kinds';
 import site from '../../content/sites/anime';
@@ -20,8 +19,6 @@ import '../../sites/anime/anime.css';
 
 const s = site.strings.landing;
 
-// The six pages: the schedule and the sources run the full height at either end, the four in
-// between alternate deep and light tones.
 const pages = [
   pageTile('seasons', 0),
   pageTile('tracking', 2),
@@ -43,15 +40,21 @@ const pagePhone: MasonryRowPlace[][] = [
 ];
 
 const anime = kinds.find((k) => k.id === 'anime')!;
-const parts = anime.parts.map((id) => ({ title: partById(id).name, body: s.parts.notes[id] ?? anime.partNotes[id] ?? '' }));
+const parts = anime.parts.map((id) => ({ title: partById(id).name, body: s.parts.notes[id]! }));
 
 const neighbours = s.neighbours.tiles.map((t) => kindTile(t.to, t.label));
 const neighbourColumns: MasonryPlace[][] = neighbours.map((t) => [{ id: t.id, h: 1 }]);
 ---
 <MiniSiteLayout>
   <PhotoHero class="anime-hero" title={s.hero.headline} lede={s.hero.lede} image={heroPhoto(s.hero.photo)} bar>
-    <ProductCall />
+    <ProductCall href="#cues" label={cues.action} />
   </PhotoHero>
+
+  <Section id="cues" eyebrow={cues.episode} title={cues.title} lead={cues.intro}>
+    <CueSheet />
+    <p class="cue-summary">{cues.conclusion}</p>
+    <a class="link-draw" href="/anime/credits/">{cues.link}</a>
+  </Section>
 
   <Section eyebrow={s.pages.eyebrow} title={s.pages.headline}>
     <TileMasonry slot="wide" items={pages} columns={pageColumns} phone={pagePhone} height={520} phoneRow={156} label={s.pages.eyebrow} />
@@ -87,3 +90,7 @@ const neighbourColumns: MasonryPlace[][] = neighbours.map((t) => [{ id: t.id, h:
 
   <Closing title={s.closing.headline} body={s.closing.body} />
 </MiniSiteLayout>
+
+<style>
+  .cue-summary { max-width: 42em; color: var(--c-text); line-height: 1.7; padding-block: 1.5rem 1rem; }
+</style>

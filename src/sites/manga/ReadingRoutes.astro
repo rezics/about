@@ -1,0 +1,44 @@
+---
+import { readingRoutes as guide } from '../../content/media-examples';
+import Chapters from './Chapters.astro';
+import Section from '../../kit/components/Section.astro';
+---
+<Section id="routes" eyebrow={guide.series} title={guide.title}>
+  <fieldset class="route">
+    <legend>{guide.intro}</legend>
+    <div class="choices">
+      {guide.choices.map((choice, index) => (
+        <label>
+          <input type="radio" name="reading" value={choice.chapter} checked={index === 0} />
+          {choice.label}
+        </label>
+      ))}
+    </div>
+    <Chapters />
+    <div class="answer" aria-live="polite">
+      {guide.choices.map((choice) => (
+        <div data-chapter={choice.chapter}>
+          <p>{choice.note}</p>
+          <a class="link-draw" data-astro-reload href={`/manga/adaptations/#chapter-${choice.chapter}`}>{guide.link}</a>
+        </div>
+      ))}
+    </div>
+  </fieldset>
+</Section>
+<style>
+  :global(#routes) { scroll-margin-top: 3rem; }
+  .route { border: 0; min-width: 0; margin: 0; padding: 0; }
+  .route legend, .answer { max-width: 38em; font-size: 1.0625rem; line-height: 1.75; color: var(--c-text); }
+  .choices { display: flex; gap: 0.5rem 2rem; margin: 1rem 0 1.5rem; flex-wrap: wrap; }
+  .choices label { overflow-wrap: anywhere; cursor: pointer; display: flex; align-items: center; gap: .625rem; min-height: 44px; font-weight: 500; }
+  .choices input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--c-fg); }
+  .answer { margin-top: 1.25rem; }
+  .answer a { min-height: 44px; margin-top: .5rem; }
+  .answer > div { display: var(--marker, none); }
+  .route:has(input[value="11"]:checked) :global([data-chapter="11"]),
+  .route:has(input[value="13"]:checked) :global([data-chapter="13"]) {
+    --marker: block;
+    --chapter-bg: var(--field);
+    --chapter-ink: var(--on-field);
+  }
+</style>

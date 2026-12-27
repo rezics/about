@@ -1,133 +1,8 @@
-// The games site (遊戲): every visible string of /games/ and its six inner pages.
-// Design record: src/sites/games/SITE.md (section "v3"); sources for every claim:
-// src/sites/games/facts.md. Example data (one fictional adventure game, its releases, versions
-// and playthroughs) is always captioned 示意 on screen; it describes no real game. The one real
-// work named is „A Certain Magical Index“, text only, as an example of how relations are recorded.
-import type { KindId, MiniSite } from '../schema';
-
-export type Lang = 'zh' | 'ja' | 'en';
-export type Platform = 'pc' | 'console' | 'handheld' | 'mobile';
-export type Edition = 'std' | 'deluxe' | 'complete';
-
-export interface Titled {
-  title: string;
-  body: string;
-}
-
-/** A section: the eyebrow, the serif heading and its lead text. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-
-/** A large statement: the first half in ink, the second half muted. */
-export interface Said {
-  text: string;
-  more: string;
-  /** A sentence or two in body size under the statement. */
-  note?: string;
-}
-
-/** One release of the example game, as the release filter shows it. */
-export interface ExampleRelease {
-  id: string;
-  platform: Platform;
-  edition: Edition;
-  /** Shown inside the table cell when a cell holds more than one release (regions). */
-  region?: string;
-  langs: Lang[];
-  /** A state instead of languages (announced, no date yet). */
-  state?: string;
-}
-
-export type GamesStrings = {
-  /** The line under every page's closing statement, above 前往 REZICS. */
-  closingBody: string;
-  /** Alternative text of the paper still-life photographs (public/images/sites/games/). */
-  pictures: Record<'hero' | 'store' | 'library' | 'guides' | 'creators', string>;
-  example: {
-    langNames: Record<Lang, string>;
-    platforms: Record<Platform, string>;
-    editions: Record<Edition, string>;
-    releases: ExampleRelease[];
-  };
-  landing: {
-    hero: { headline: string; lede: string };
-    releases: Head & { items: (Titled & { id: string })[]; caption: string; link: string };
-    versions: Said;
-    store: Head & { link: string };
-    pages: Head & { lines: Record<string, string> };
-    connections: Head & { tiles: { to: KindId; line: string }[] };
-    closing: string;
-  };
-  releases: {
-    hero: { headline: string; lead: string };
-    filter: Head & {
-      groups: { lang: string; platform: string };
-      clear: string;
-      none: string;
-      result: string;
-      resultNone: string;
-      corner: string;
-      caption: string;
-    };
-    states: Head & { items: Titled[] };
-    languages: Head & { items: Titled[] };
-    bundles: Head & { tiles: Titled[]; caption: string };
-    requirements: Head & { tiles: Titled[] };
-    offers: Said;
-    closing: string;
-  };
-  store: {
-    hero: { headline: string; lead: string };
-    checkout: Head & { items: Titled[] };
-    purchase: Head & { steps: Titled[] };
-    keep: Head & { lead: string; more: string };
-    privacy: Said;
-    refuses: Head & { items: Titled[] };
-    closing: string;
-  };
-  library: {
-    hero: { headline: string; lead: string };
-    status: Head & { items: Titled[] };
-    slots: Head & { columns: [string, string, string]; rows: { slot: string; release: string; state: string }[]; caption: string };
-    together: Head & { tiles: { to: KindId; name: string; at: string }[]; caption: string };
-    playtime: Head & { items: Titled[]; note: string };
-    takeout: Said;
-    closing: string;
-  };
-  reviews: {
-    hero: { headline: string; lead: string };
-    versions: Head & { tiles: Titled[]; caption: string };
-    who: Head & { items: Titled[] };
-    targets: Head & { tiles: Titled[] };
-    rules: Head & { items: Titled[] };
-    talk: Said;
-    closing: string;
-  };
-  guides: {
-    hero: { headline: string; lead: string };
-    fog: Head;
-    guides: Head & { lead: string; more: string };
-    rules: Head & { items: Titled[] };
-    adaptations: Head & { lead: string; chain: { to: KindId; name: string; line: string; rel?: string }[]; note: string; caption: string };
-    zone: Said;
-    closing: string;
-  };
-  creators: {
-    hero: { headline: string; lead: string };
-    rights: Head & { items: Titled[] };
-    ledger: Head & { rows: { label: string; op?: string; total?: boolean }[]; note: string; reserve: string; caption: string };
-    name: Head & { tiles: { to?: KindId; name: string; role: string }[]; caption: string };
-    home: Head & { lead: string; more: string };
-    rules: Said;
-    closing: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: 'Versionen finden, Spielzeit festhalten, Rezensionen schreiben und Spiele unabhängiger Entwickler kaufen, alles mit einem Konto.',
+  closingBody: 'Diese Beispiele zeigen Werkzeuge in Entwicklung. Das Handbuch erklärt, wofür sie gedacht sind.',
   pictures: {
     hero: 'Auf warmweißem Papier fächern sich von einer Ecke eines großen blauen Blatts hellere und dunklere blaue, violette und türkisgrüne Blätter auf.',
     store: 'Ein hellblaues Blatt läuft durch einen Schlitz in blauem Papier. Das untere Ende ist leicht aufgerollt.',
@@ -153,409 +28,409 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: 'Jedes Spiel und jede Version klar erfasst.',
-      lede: 'Veröffentlichungen, Versionen und Sprachen sind für jede Plattform getrennt erfasst. Bewertungen nennen die Version, Guides und Wiki+ gehören zum selben Spiel. Hier kannst du auch Spiele unabhängiger Entwickler kaufen und dauerhaft behalten.',
+      headline: 'Finde die richtige Ausgabe.',
+      lede: 'Das Spiel hat eine chinesische Übersetzung. Enthält deine Handheld-Ausgabe sie? Probiere das Beispiel aus The Tide Ledger aus.',
     },
     releases: {
-      label: 'Veröffentlichungen',
-      headline: 'Jede Veröffentlichung eines Spiels wird einzeln erfasst.',
-      lead: 'PC, Konsole, Handheld und Mobilgeräte haben eigene Veröffentlichungen. Auch Regionalversionen, Deluxe- und Kompletteditionen werden einzeln erfasst. Jeder Eintrag nennt Sprachen, Anforderungen und Angebotsverlauf.',
+      label: 'Ein fiktives Abenteuer',
+      headline: 'Ein Spiel, mehrere Antworten.',
+      lead: 'Wähle Sprache und Plattform. Die hervorgehobenen Ausgaben führen beides zusammen auf. Wechsle auf demselben Handheld zu Englisch, um zu sehen, wo die Übersetzung fehlt.',
       items: [
-        { id: 'handheld-asia', title: 'Handheld, Asien-Version', body: 'Text: Traditionelles Chinesisch und Japanisch. Region: Asien. Die Japan-Version wird separat erfasst und enthält nur japanischen Text.' },
-        { id: 'pc-std', title: 'PC, Standard', body: 'Text und Untertitel: Traditionelles Chinesisch, Japanisch und Englisch. Sprachausgabe: Japanisch. Alle drei Angaben werden getrennt erfasst.' },
-        { id: 'console-complete', title: 'Konsole, Komplettedition', body: 'Text: Traditionelles Chinesisch, Japanisch und Englisch. Inhalt: Hauptspiel und alle Erweiterungen mit eigenen Seiten und Bewertungen.' },
-        { id: 'mobile-std', title: 'Mobil, Standard', body: 'Sprache: unbekannt. Status: angekündigt. Solange die Angaben unbestätigt sind, werden keine Sprachen anderer Plattformen übernommen.' },
+        { id: 'handheld-asia', title: 'Handheld', body: 'Die Asien-Ausgabe enthält traditionelles Chinesisch und Japanisch. Die Japan-Ausgabe nennt nur Japanisch.' },
+        { id: 'pc-std', title: 'PC', body: 'Standard und Deluxe enthalten Englisch, Japanisch und traditionelles Chinesisch.' },
+        { id: 'console-complete', title: 'Konsole', body: 'Die Complete-Ausgabe ergänzt die Sprachen der Standard-Ausgabe um traditionelles Chinesisch.' },
+        { id: 'mobile-std', title: 'Mobilgerät', body: 'Die Ankündigung nennt keine Sprachen. Ein Treffer auf dem PC sagt nichts über diese Version aus.' },
       ],
-      caption: 'Beispiel: vier Veröffentlichungen eines fiktiven Abenteuerspiels.',
-      link: 'So findest du eine spielbare Version',
+      caption: 'Die vier Plattformen vergleichen',
+      link: 'Ausgabentabelle ausprobieren',
     },
     versions: {
-      text: 'Bewertungen gelten für die Version. Downloads bestimmen keine Rangliste.',
-      more: 'Nicht auffindbare Angaben werden als „unbekannt“ angezeigt.',
+      text: 'Ein Sprachpaket hat eine eigene Version.',
+      more: 'Prüfe, welche Spielversion es braucht.',
     },
     store: {
-      label: 'Shop',
-      headline: 'Gekaufte Spiele und ihre Dateien bleiben bei dir.',
-      lead: 'Der REZICS-Shop verkauft Spiele und Visual Novels von unabhängigen Vertragspartnern. Ohne DRM und ohne Launcher. Die Entwickler behalten ihr Urheberrecht. Abzüge sind in der Abrechnung einzeln aufgeführt. Auf derselben Seite findest du Bewertungen, Diskussionen und Wiki+.',
-      link: 'Shop und Kaufablauf ansehen',
+      label: 'Zusatzinhalte',
+      headline: 'Das Leuchtturmkapitel gibt es separat.',
+      lead: 'Das Konsolenpaket enthält das Zusatzkapitel. Die PC-Ausgabe führt es als Zusatzinhalt auf. Prüfe vor der Paketwahl das Grundspiel und die benötigte Version.',
+      link: 'Paketinhalt lesen',
     },
     pages: {
-      label: 'Sechs Seiten',
-      headline: 'Sechs Themen, jeweils eine Seite.',
+      label: 'Spielen und mitwirken',
+      headline: 'Von der ersten Installation bis zur Rezension.',
       lines: {
-        releases: 'Sprache, Plattform und Version gemeinsam filtern',
-        store: 'Einmal zahlen und gemäß den Kaufbedingungen erneut herunterladen',
-        library: 'Für jeden Durchgang die Plattform festhalten',
-        reviews: 'Jede Bewertung nennt Version und Gruppe',
-        guides: 'Passend zu deinem Fortschritt anzeigen und mit allen Adaptionen verknüpfen',
-        creators: 'Urheberrecht behalten und Abzüge einzeln abrechnen',
+        releases: 'Ausgabedetails prüfen',
+        store: 'Ein Paket dem Grundspiel zuordnen',
+        library: 'Spielstände im Launcher finden',
+        reviews: 'Die gespielte Version nennen',
+        guides: 'Einen Hinweis für eine einzelne Szene schreiben',
+        creators: 'Den Künstler eines Sprites nennen',
       },
     },
     connections: {
-      label: 'Verwandte Arten',
-      headline: 'Fünf Arten von Verknüpfungen zu Spielen',
-      lead: 'Adaptionen, Vorlagen und gemeinsame Mitwirkende verbinden Spiele mit anderen Arten von Werken. Du kannst vom Roman zur Spieladaption wechseln und Lesefortschritt und Spielstand getrennt festhalten.',
+      label: 'Quer durch den Index',
+      headline: 'Erkenne eine Szene aus einem anderen Werk wieder.',
+      lead: 'Das Boot aus diesem fiktiven Spiel tauchte zuerst in einem Roman auf. Folge Musik, Bildern oder Geschichte, um Änderungen zu entdecken.',
       tiles: [
-        { to: 'visual-novels', line: 'Veröffentlichungen nach Sprache, Plattform und Umfang auswählen' },
-        { to: 'books', line: 'Romanvorlagen und Romane nach dem Spiel' },
-        { to: 'anime', line: 'Spiele als Anime-Adaption und Anime als Spieladaption' },
-        { to: 'manga', line: 'Manga zum selben Stoff mit Verknüpfung zum Spiel' },
-        { to: 'software', line: 'Engines, Entwicklungstools und Mods mit Versionsangaben zum Spiel' },
+        { to: 'visual-novels', line: 'Übersetzung für die PC-Ausgabe finden' },
+        { to: 'books', line: 'Einen Weg im Spielbuch wählen' },
+        { to: 'anime', line: 'Klavieraufnahme zurückverfolgen' },
+        { to: 'manga', line: 'Fehlendes Kapitel lesen' },
+        { to: 'software', line: 'Anforderungen eines Werkzeugs prüfen' },
       ],
     },
-    closing: 'Finde zuerst die passende Version.',
+    closing: 'Wähle eine Ausgabe und prüfe dann die Zusatzinhalte.',
   },
 
   releases: {
     hero: {
-      headline: 'Finde eine Version, die du spielen kannst.',
-      lead: 'Deine Sprache und dein Gerät müssen bei derselben Veröffentlichung verfügbar sein. REZICS erfasst Plattformen, Regionen und Versionen getrennt und gleicht sie beim Filtern gemeinsam ab.',
+      headline: 'Prüfe Plattform und Sprache zusammen.',
+      lead: 'Der Titel auf der Packung kann weiter verbreitet sein als die Übersetzung im Spiel. Vergleiche die Ausgaben dieses fiktiven Spiels.',
     },
     filter: {
-      label: 'Filter',
-      headline: 'Alle Filter gelten für dieselbe Veröffentlichung.',
-      lead: 'Wählst du Traditionelles Chinesisch und Handheld, bleiben nur Veröffentlichungen übrig, die beides erfüllen. Eine andere Version mit chinesischem Text oder ein Handheld-Release auf einer anderen Plattform zählen nicht.',
-      groups: { lang: 'Sprache', platform: 'Plattform' },
+      label: 'Ausgabentabelle',
+      headline: 'Probiere eine andere Plattform aus.',
+      lead: 'Auf dem Handheld nennt die Asien-Ausgabe traditionelles Chinesisch. Wechsle zur Konsole und suche die Complete-Ausgabe.',
+      groups: { lang: 'Textsprache', platform: 'Plattform' },
       clear: 'Filter löschen',
-      none: 'Keine passende Version',
-      result: 'Passende Veröffentlichungen: {count}',
-      resultNone: 'Keine Veröffentlichung erfüllt alle Filter.',
-      corner: 'Plattform / Version',
-      caption: 'Beispiel: Veröffentlichungen eines fiktiven Abenteuerspiels.',
+      none: 'Keine Ausgabe gelistet',
+      result: 'Passende Ausgaben · {count}',
+      resultNone: 'Keine Ausgabe führt beides auf.',
+      corner: 'Ausgabe',
+      caption: 'The Tide Ledger · Beispielausgaben und Textsprachen',
     },
     states: {
-      label: 'Veröffentlichungsstatus',
-      headline: 'Von der Ankündigung bis zum Ende des Angebots, jeder Schritt einzeln erfasst.',
-      lead: 'Daten können sich ändern, der Verlauf bleibt erhalten. Folge einem Spiel und erfahre, wie es weitergeht.',
+      label: 'Belege',
+      headline: 'Ordne das Datum ein.',
+      lead: 'Eine Quelle zu einer geplanten Veröffentlichung sagt oft wenig darüber aus, was Spieler heute bekommen können.',
       items: [
-        { title: 'Angekündigt', body: 'Der Entwickler kündigt das Spiel oder die Version an und nennt die Quelle.' },
-        { title: 'Geplant', body: 'Ein Veröffentlichungsdatum wurde angekündigt. Es ist eine Planung, noch keine Veröffentlichung.' },
-        { title: 'Veröffentlicht', body: 'Das Spiel ist erhältlich und spielbar. Das bestätigte Datum wird angegeben.' },
-        { title: 'Verschoben', body: 'Das Datum wurde geändert. Das vorherige Datum bleibt im Verlauf.' },
-        { title: 'Nicht mehr erhältlich', body: 'Der Verkauf oder die Bereitstellung wurde eingestellt. Der Beginn ist datiert.' },
+        { title: 'Ankündigung', body: 'Bestimme das vom Publisher genannte Spiel und die Plattform.' },
+        { title: 'Zeitplan', body: 'Halte das geplante Datum zusammen mit der Ankündigung fest.' },
+        { title: 'Veröffentlichung', body: 'Prüfe, welche Ausgabe die Spieler tatsächlich erhielten.' },
+        { title: 'Verzögerung', body: 'Suche nach einem späteren Datum desselben Publishers.' },
+        { title: 'Entfernung aus dem Shop', body: 'Ein Shop kann das Angebot entfernen, während Spieler noch ein Exemplar besitzen.' },
       ],
     },
     languages: {
       label: 'Sprache',
-      headline: 'Text, Sprachausgabe und Untertitel, drei Sprachangaben.',
-      lead: '„Chinesisch verfügbar“ kann nur Untertitel oder auch Sprachausgabe bedeuten. REZICS erfasst Text, Sprachausgabe und Untertitel getrennt. Ein übersetzter Titel belegt keine Übersetzung des Spiels.',
+      headline: 'Sieh über den übersetzten Titel hinaus.',
+      lead: 'Kannst du die Menüs lesen, die Dialoge hören oder den Untertiteln folgen? Prüfe die Sprache jedes Teils, den du brauchst.',
       items: [
-        { title: 'Offizielle chinesische Fassung', body: 'Sie wird vom Anbieter bereitgestellt und bei der Veröffentlichung erfasst, in der sie tatsächlich enthalten ist.' },
-        { title: 'Fanübersetzung ins Chinesische', body: 'Das Team wird genannt, ebenso die Basisversion und der Umfang. Die Übersetzung wird nie als offiziell gekennzeichnet.' },
-        { title: 'Später ergänzte Sprachen', body: 'Eine mit einer Aktualisierung hinzugefügte Sprache wird als neue Sprachversion erfasst und auf ihre Quelle zurückgeführt. Der ursprüngliche Eintrag bleibt unverändert.' },
+        { title: 'Enthaltener Text', body: 'Sieh dir die Ausgabe für deine Plattform und Region an.' },
+        { title: 'Separater Patch', body: 'Prüfe Ausgangsausgabe, Übersetzer und Umfang der übersetzten Handlung.' },
+        { title: 'Späteres Update', body: 'Prüfe, welche Version die Sprache hinzugefügt hat, bevor du dich darauf verlässt.' },
       ],
     },
     bundles: {
-      label: 'Sammlungen und Erweiterungen',
-      headline: 'Eine Veröffentlichung kann mehrere Werke enthalten.',
-      lead: 'Enthaltene Werke behalten ihren eigenen Eintrag. Du kaufst eine Veröffentlichung, Bewertungen und Diskussionen gehören weiterhin zu den einzelnen Werken darin.',
+      label: 'Inhalt',
+      headline: 'Sieh dir die Complete-Ausgabe genauer an.',
+      lead: 'In diesem Beispiel enthält das Paket Grundspiel, Erweiterung und Soundtrack. Ein Remake und eine Mod haben eigene Anforderungen.',
       tiles: [
-        { title: 'Komplettedition', body: 'Hauptspiel und alle Erweiterungen' },
-        { title: 'Hauptspiel', body: 'Das Spiel selbst mit eigenen Bewertungen' },
-        { title: 'Erweiterungen', body: 'Eigenständige Inhalte mit eigener Seite und Verknüpfung zum Hauptspiel' },
-        { title: 'Soundtrack', body: 'Ein Musikwerk, aufgeführt beim Komponisten' },
-        { title: 'Remake', body: 'Ein eigenes Werk, mit einer Verknüpfung zum Original' },
-        { title: 'Mod', body: 'Die benötigte Spielversion angeben' },
+        { title: 'Complete', body: 'Ein Konsolenpaket' },
+        { title: 'Hauptspiel', body: 'Die Hafengeschichte' },
+        { title: 'Erweiterungen', body: 'Ein neues Kapitel am Leuchtturm' },
+        { title: 'Soundtrack', body: 'Die Aufnahme des Trios' },
+        { title: 'Remake', body: 'Eine eigenständige Neuerzählung' },
+        { title: 'Mod', body: 'Erfordert die ursprüngliche PC-Ausgabe' },
       ],
-      caption: 'Beispiel: eine Komplettedition und die zugehörigen Werke. Wird dasselbe Spiel unverändert auf eine neue Plattform übertragen, entsteht eine neue Veröffentlichung.',
+      caption: 'Beispielinhalt für The Tide Ledger. Prüfe das Angebot für deine Ausgabe.',
     },
     requirements: {
-      label: 'Anforderungen',
-      headline: 'Bei Anforderungen muss die Quelle dabei stehen.',
-      lead: 'Auf demselben Gerät können die Angaben des Anbieters und die Testergebnisse voneinander abweichen. Beide stehen mit Quelle und Datum nebeneinander.',
+      label: 'Kompatibilität',
+      headline: 'Prüfe, auf welche Version sich der Beleg bezieht.',
+      lead: 'Die Spezifikationen des Publishers und die Erfahrung eines Spielers beantworten unterschiedliche Fragen.',
       tiles: [
-        { title: 'Offizielle Angabe', body: 'Mindest- und empfohlene Anforderungen mit Quelle und Spielversion' },
-        { title: 'Spielertest', body: 'Hardware, Einstellungen, Ergebnis und Testdatum' },
-        { title: 'Noch unbekannt', body: 'Unbekannt, inkompatibel und veraltet sind drei verschiedene Status' },
+        { title: 'Publisher', body: 'Zielplattform und Anforderungen' },
+        { title: 'Spielerbericht', body: 'Getestete Hardware, Einstellungen und Version' },
+        { title: 'Unbekannt', body: 'Keine Belege für diese Konfiguration' },
       ],
     },
     offers: {
-      text: 'Wo Angaben fehlen,',
-      more: 'steht „unbekannt“.',
-      note: 'Angebote und Preise werden für jeden Shop und jede Region mit Datum erfasst. Preisänderungen bleiben nachvollziehbar. Wo Angaben fehlen, wird nicht der Preis eines einzelnen Shops als allgemeingültig ausgegeben.',
+      text: 'Derselbe Titel',
+      more: 'kann eine andere Installation erfordern.',
+      note: 'Vergleiche vor der Wahl einer Mod die Paketanforderungen mit deiner Version.',
     },
-    closing: 'Sprache und Gerät müssen bei derselben Veröffentlichung zusammenpassen.',
+    closing: 'Verfolge eine Ausgabe vom Katalog bis auf dein Gerät.',
   },
 
   store: {
     hero: {
-      headline: 'Einmal kaufen, Dateien behalten.',
-      lead: 'Die Spiele und Visual Novels hier stammen von unabhängigen Entwicklern mit Vertrag bei REZICS. Ohne DRM und Launcher. Gekaufte Spiele lassen sich gemäß den Kaufbedingungen erneut herunterladen.',
+      headline: 'Finde das Zusatzkapitel.',
+      lead: 'Der Leuchtturm ist im Konsolenpaket enthalten. Dein PC-Exemplar endet am Hafen. Prüfe die Anforderungen der separaten Erweiterung.',
     },
     checkout: {
-      label: 'Vor dem Kauf',
-      headline: 'Vor dem Kauf stehen acht Dinge auf der Seite.',
-      lead: 'Jede Spielseite führt diese Angaben auf, bevor du bezahlst.',
+      label: 'Paketinhalt',
+      headline: 'Prüfe, was zum Spiel gehört.',
+      lead: 'Beginne unter „Inhalt“ bei der Ausgabe für deine Plattform. Der Paketname ist nur ein Hinweis.',
       items: [
-        { title: 'Version und Sprache', body: 'Welche Version du kaufst und welche Sprachen enthalten sind.' },
-        { title: 'Systemanforderungen', body: 'Welche Plattformen unterstützt werden und welche Voraussetzungen gelten.' },
-        { title: 'Preis inklusive Steuern', body: 'Vor der Zahlung ist der Gesamtpreis inklusive Steuern sichtbar.' },
-        { title: 'Verkäufer', body: 'Wer das Spiel verkauft und wer deine Zahlung erhält.' },
-        { title: 'Lizenz', body: 'Welche Nutzungslizenz du erhältst.' },
-        { title: 'Rückerstattung', body: 'Wann und wie eine Rückerstattung möglich ist.' },
-        { title: 'Externe Konten', body: 'Benötigt das Spiel ein anderes Konto oder eine Laufzeitumgebung, steht das vor dem Kauf dabei.' },
-        { title: 'Angaben zu KI', body: 'Die Entwickler geben an, ob Bilder, Texte oder Übersetzungen mit KI erstellt wurden.' },
+        { title: 'Grundspiel', body: 'Suche die ursprüngliche Geschichte in der Liste.' },
+        { title: 'Erweiterung', body: 'Prüfe, ob das Zusatzkapitel eigenständig läuft.' },
+        { title: 'Plattform', body: 'Prüfe, ob das Paket für dein Gerät gedacht ist.' },
+        { title: 'Region', body: 'Prüfe die Ausgabe für die Region, in der du dein Exemplar erhalten hast.' },
+        { title: 'Sprache', body: 'Achte neben der Hauptgeschichte auch auf die Sprache des Zusatzkapitels.' },
+        { title: 'Spielversion', body: 'Vergleiche die benötigte Version mit deiner Installation.' },
+        { title: 'Weitere Pakete', body: 'Prüfe, ob eine Laufzeitumgebung oder ein zweiter Zusatzinhalt fehlt.' },
+        { title: 'Quelle', body: 'Suche einen Verweis auf die Versionshinweise des Publishers.' },
       ],
     },
     purchase: {
-      label: 'Einmaliger Kauf',
-      headline: 'Von der Demo bis zum erneuten Download, sechs Schritte nach dem Kauf.',
-      lead: 'Du kaufst direkt auf der Spielseite, neben Bewertungen, Diskussionen und Wiki+.',
+      label: 'Ein Beispiel',
+      headline: 'Folge einem Sprachpaket zu seinen Anforderungen.',
+      lead: 'Paket und Spiel haben unterschiedliche Versionsnummern. Prüfe sie zusammen.',
       steps: [
-        { title: 'Demo spielen', body: 'Probiere die Demo aus, bevor du dich entscheidest.' },
-        { title: 'Bezahlen', body: 'Einmal bezahlen. Der Beleg wird gespeichert.' },
-        { title: 'Herunterladen', body: 'Die Datei für deine Plattform.' },
-        { title: 'Aktualisieren', body: 'Korrekturen enthalten ein Änderungsprotokoll.' },
-        { title: 'Erneut herunterladen', body: 'Melde dich auf einem neuen Rechner an und lade es erneut herunter.' },
-        { title: 'Nach dem Ende des Angebots', body: 'Bei einer normalen Einstellung des Angebots gilt deine Lizenz weiter.' },
+        { title: 'Spiel', body: 'The Tide Ledger' },
+        { title: 'Ausgabe', body: 'PC Standard' },
+        { title: 'Zusatzinhalt', body: 'Lighthouse' },
+        { title: 'Paket', body: 'Version 3.1' },
+        { title: 'Benötigt', body: 'Spiel 1.0' },
+        { title: 'Prüfen', body: 'Installierte Version' },
       ],
     },
     keep: {
-      label: 'Was dir bleibt',
-      headline: 'Drei Dinge, die dir bleiben',
-      lead: 'Die DRM-freien Dateien kannst du gemäß den Kaufbedingungen erneut herunterladen. Belege bleiben in deiner Kaufhistorie. Die vor dem Kauf angegebene Nutzungslizenz wird zusammen mit ihren Bedingungen gespeichert.',
-      more: 'DRM-frei bedeutet nicht, dass du Dateien weiterverkaufen oder verbreiten darfst. Du erhältst eine persönliche Nutzungslizenz. Rückerstattungen richten sich nach den Angaben auf der Seite. Gesetzliche Verbraucherrechte bleiben unberührt.',
+      label: 'Sprachpakete',
+      headline: 'Finde eine separat verkaufte Übersetzung.',
+      lead: 'Im Spieleleitfaden zeigt „Ausgaben“ die für jede Ausgabe genannten Sprachen. Eine separate Übersetzung kann in diesen Ergebnissen fehlen.',
+      more: 'Wähle deine Plattform und „Alle Sprachen anzeigen“. Öffne die Ausgabe und prüfe „Patches, Sprachpakete und weitere Pakete“.',
     },
     privacy: {
-      text: 'Welche Spiele du kaufst,',
-      more: 'bleibt für die Entwickler unsichtbar.',
-      note: 'Entwickler erhalten nur Angaben, die sie für Abrechnung und Support benötigen. Deine Spielhistorie, Listen und andere Aktivitäten werden nicht durch einen Kauf weitergegeben.',
+      text: 'Ein Kauf kann schon in der Bibliothek stehen,',
+      more: 'bevor das Spiel auf diesem Computer ankommt.',
+      note: 'Ein Vermerk zum Kaufort hilft dir, dein Exemplar wiederzufinden. Den Download regelt weiterhin der Shop.',
     },
     refuses: {
-      label: 'Was der Shop nicht tut',
-      headline: 'Was dieser Shop nicht tut',
+      label: 'Vier mögliche Ergebnisse',
+      headline: 'Entscheide, was dir noch fehlt.',
       items: [
-        { title: 'Kein Launcher erforderlich', body: 'Um gekaufte Spiele zu spielen, musst du kein REZICS-Programm installieren.' },
-        { title: 'Kein DRM', body: 'REZICS versieht Dateien nicht mit einer Aktivierungsprüfung.' },
-        { title: 'Keine Spiele ab 18', body: 'Spiele mit den Einstufungen R18 und R18G werden nicht verkauft, auch nicht mit geändertem Etikett oder als Patch.' },
-        { title: 'Keine ungeprüften Angebote', body: 'Spiele im Shop stammen von Entwicklern mit Vertrag bei REZICS. Die Rechte werden vor dem Angebot geprüft.' },
+        { title: 'Enthalten', body: 'Das Paket nennt das Kapitel und die gewünschte Sprache.' },
+        { title: 'Separat', body: 'Das Kapitel braucht ein Paket für deine Ausgabe.' },
+        { title: 'Andere Version', body: 'Das Paket nennt eine ältere Spielversion. Prüfe die Kompatibilitätshinweise des Autors.' },
+        { title: 'Unbestätigt', body: 'Im Angebot fehlt die benötigte Version. Suche eine weitere Quelle.' },
       ],
     },
-    closing: 'Vor dem Kauf alles wissen, danach das Spiel behalten.',
+    closing: 'Prüfe vor der Paketwahl das Grundspiel.',
   },
 
   library: {
     hero: {
-      headline: 'Deine Spielebibliothek, über Plattformen und Arten hinweg.',
-      lead: 'Spiele auf PC, Konsole, Handheld und Mobilgerät stehen am selben Ort. Für jeden Durchgang werden Plattform und Version festgehalten. Gelesene Bücher und gesehene Anime findest du daneben.',
+      headline: 'Ein Titel, zwei Installationen.',
+      lead: 'Du hast eine Übersetzung und das Original auf demselben PC. In welcher Installation liegt der Spielstand vom letzten Sonntag?',
     },
     status: {
-      label: 'Status',
-      headline: 'Von „Möchte ich spielen“ bis „Durchgespielt“, jeder Status einzeln erfasst.',
+      label: 'Den richtigen Eintrag finden',
+      headline: 'Beginne mit der Frage, die du beantworten möchtest.',
       items: [
-        { title: 'Möchte ich spielen', body: 'Markierst du ein Spiel als „Möchte ich spielen“, folgst du ihm. Bei einer neuen Version in einer deiner Sprachen erhältst du eine Benachrichtigung.' },
-        { title: 'Spiele ich gerade', body: 'Bei Spielen mit Kapiteln hältst du Fortschritt und Version fest. Diskussionen und Wiki+ verwenden diese Angaben, um Spoiler auszublenden.' },
-        { title: 'Pausiert', body: 'Du legst das Spiel vorübergehend beiseite. Dein Fortschritt bleibt erhalten, damit du später dort weiterspielen kannst.' },
-        { title: 'Durchgespielt', body: 'Der Abschluss wird für dieses Werk festgehalten. Erweiterungen in einer Komplettedition werden einzeln erfasst.' },
-        { title: 'Abgebrochen', body: 'Wenn du nicht weiterspielen möchtest, markiere es als abgebrochen. Der Eintrag bleibt erhalten. Bei einem neuen Versuch beginnst du einen weiteren Durchgang.' },
+        { title: 'Welche Ausgabe', body: 'Der Katalog nennt Plattform und Version.' },
+        { title: 'Welches Exemplar', body: 'In der Bibliothek hältst du für dich fest, welche Ausgabe du wo erhalten hast.' },
+        { title: 'Welche Installation', body: 'Der Launcher speichert Programm, Arbeitsordner und Speicherorte der Spielstände für jedes lokale Exemplar.' },
+        { title: 'Welche Route', body: 'Das Lesetagebuch einer Visual Novel gehört zu einer Installation.' },
+        { title: 'Wie lange', body: 'Footprints kann neben einzelnen Sitzungen die Gesamtspielzeit einer Plattform festhalten.' },
       ],
     },
     slots: {
-      label: 'Spielverlauf',
-      headline: 'Jeder Durchgang hat einen eigenen Eintrag.',
-      lead: 'Beim zweiten Spielen desselben Titels beginnt ein neuer Durchgang, der den ersten nicht überschreibt. Für jeden Durchgang werden Plattform, Version und Fortschritt festgehalten.',
-      columns: ['Durchgang', 'Plattform und Version', 'Status'],
+      label: 'Notizen eines Spielers',
+      headline: 'Gib jedem Exemplar einen Platz.',
+      lead: 'Dasselbe Abenteuer kann auf einem Spielmodul und in zwei verschiedenen Ordnern eines PCs liegen.',
+      columns: ['Exemplar', 'Veröffentlichung', 'Letzter Besuch'],
       rows: [
-        { slot: 'Erster Durchgang', release: 'Handheld, Asien-Version', state: 'Durchgespielt' },
-        { slot: 'Zweiter Durchgang', release: 'PC, Version 1.2', state: 'Spiele ich gerade, Kapitel 5' },
-        { slot: 'Dritter Durchgang', release: 'Konsole, Komplettedition', state: 'Pausiert, in einer Erweiterung' },
+        { slot: 'Spielmodul', release: 'Handheld, Asien', state: 'Überfahrt abgeschlossen' },
+        { slot: 'Original', release: 'PC, Version 1.0', state: 'Am Kai angekommen' },
+        { slot: 'Übersetzung', release: 'PC, Version 1.2', state: 'Leuchtturm erreicht' },
       ],
-      caption: 'Beispiel: Besitz und Spielverlauf werden getrennt erfasst. Ein Kauf bedeutet nicht, dass du das Spiel gespielt hast.',
+      caption: 'Notizen eines fiktiven Spielers. Ein Kaufbeleg allein verrät nichts über die letzte Szene.',
     },
     together: {
-      label: 'Eine Bibliothek',
-      headline: 'Bücher, Anime, Manga und Spiele in einer Bibliothek.',
-      lead: 'Der Fortschritt wird je nach Werk in passenden Einheiten erfasst. Listen können verschiedene Arten verbinden: Eine Liste für den Sommer kann ein Spiel, den Roman als Vorlage und die Anime-Adaption enthalten. Ordne die Einträge, ergänze Notizen und exportiere die ganze Liste.',
+      label: 'Eine Sammlung',
+      headline: 'Behalte den Rest der Geschichte im Blick.',
+      lead: 'Eine Lesegruppe könnte den Roman lesen, die Folge ansehen und die Adaption spielen. Jedes Medium bietet der Gruppe einen anderen Treffpunkt.',
       tiles: [
-        { to: 'games', name: 'Spiel', at: 'Kapitel 5' },
-        { to: 'books', name: 'Roman', at: 'Band 3' },
+        { to: 'games', name: 'Spiel', at: 'Leuchtturmkapitel' },
+        { to: 'books', name: 'Roman', at: 'Der Brief' },
         { to: 'anime', name: 'Anime', at: 'Folge 8' },
-        { to: 'manga', name: 'Manga', at: 'Kapitel 42' },
-        { to: 'visual-novels', name: 'Visual Novel', at: 'Route 2' },
+        { to: 'manga', name: 'Manga', at: 'Kapitel 11' },
+        { to: 'visual-novels', name: 'Visual Novel', at: 'Die Route des Malers' },
       ],
-      caption: 'Beispiel: fünf Arten von Werken in einer Bibliothek, jeweils mit eigenen Einheiten.',
+      caption: 'Vorgeschlagene Stationen in The Tide Ledger.',
     },
     playtime: {
       label: 'Spielzeit',
-      headline: 'Spielzeit, getrennt nach Plattform und Spielweise.',
-      lead: 'Wenn du wissen möchtest, ob deine Zeit heute Abend für ein Spiel reicht, brauchst du verlässliche Angaben. REZICS verwendet nur freiwillig eingereichte Spielzeiten.',
+      headline: 'Prüfe, ob sich Einträge überschneiden.',
+      lead: 'Eine Plattform meldet 90 Stunden Spielzeit. Dein Laptop hat auch die Sitzung vom Sonntag erfasst. Die Plattform zählt sie vielleicht schon mit.',
       items: [
-        { title: 'Nach Plattform', body: 'Spielzeiten auf PC und Handheld werden getrennt berechnet. Einträge ohne Plattformangabe bilden eine eigene Gruppe.' },
-        { title: 'Nach Spielweise', body: 'Hauptgeschichte und vollständiges Sammeln sind zwei verschiedene Spielweisen.' },
-        { title: 'Nur abgeschlossene Durchgänge', body: 'Nicht abgeschlossene Durchgänge und Einträge ohne Zeitangabe fließen nicht in den Durchschnitt ein.' },
-        { title: 'Mit Anzahl', body: 'Neben dem Durchschnitt stehen der Bereich des Medianwerts und die Zahl der Einträge.' },
+        { title: 'Gesamtzeit der Plattform', body: 'Halte die Gesamtzeit mit ihrer Quelle fest.' },
+        { title: 'Lokaler Durchlauf', body: 'Notiere Installation und Zeit auf diesem Gerät.' },
+        { title: 'Fehlende Startzeit', body: 'Gib Tag oder Dauer an, wenn du dich nur daran erinnerst.' },
+        { title: 'Gemeinsam genutzter Computer', body: 'Wähle nur deine eigenen abgeschlossenen Durchläufe, bevor du sie an Footprints sendest.' },
       ],
-      note: 'Deine Spielzeit ist standardmäßig privat. Nur wenn du sie beitragen möchtest, fließt sie in die Statistik ein. Öffentlich sind nur zusammengefasste Ergebnisse.',
+      note: 'Ein Zeiteintrag allein verrät dir nicht, ob die Geschichte abgeschlossen ist.',
     },
     takeout: {
-      text: 'Deine Spielebibliothek gehört dir,',
-      more: 'und du kannst sie jederzeit mitnehmen.',
-      note: 'Der Export ist kostenlos. Importierte Einträge behalten ihre Quelle und Zuordnung. Auch wenn du dich nicht anmelden kannst, kannst du einen Export anfordern.',
+      text: 'Beim Verschieben eines Spiels',
+      more: 'können Spielstände zurückbleiben.',
+      note: 'Der Launcher ist für Windows x64 in Entwicklung. Seine Anleitung erklärt, wie du nach einem Umzug die Installationsordner prüfst.',
     },
-    closing: 'Jeder Durchgang bleibt in deiner Bibliothek.',
+    closing: 'Finde die Installation mit deinem letzten Spielstand.',
   },
 
   reviews: {
     hero: {
-      headline: 'Nenne zuerst die Version, dann gib deine Bewertung ab.',
-      lead: 'Spiele werden nach ihrer Veröffentlichung weiterentwickelt. Bewertungen für Version 1.0 sollten nicht für 2.0 gelten, und der Geschmack einer Community sollte nicht für alle sprechen. Deshalb nennt jede Bewertung Version und Gruppe.',
+      headline: 'Sag, welche Version du gespielt hast.',
+      lead: 'Deine Rezension beschreibt ein Speicherproblem. Eine Woche später behob ein Update den Fehler. Mit der Versionsnummer bleiben beide Angaben nachvollziehbar.',
     },
     versions: {
-      label: 'Version',
-      headline: 'Jede Version hat ihre eigenen Bewertungen.',
-      lead: 'Deine Bewertung gilt für die Version, die du gespielt hast. Ein versionsübergreifender Gesamtwert ist eine eigene Zahl mit erklärter Berechnung.',
+      label: 'Ein Versionsverlauf',
+      headline: 'Eine Fehlerbehebung ändert die Empfehlung.',
+      lead: 'Vergleiche, was die Spieler ausprobiert haben, bevor du einen Widerspruch in ihren Berichten vermutest.',
       tiles: [
-        { title: 'Version 1.0', body: 'Version am Veröffentlichungstag' },
-        { title: 'Version 1.1', body: 'Aktualisierung mit Korrektur für Spielstände' },
-        { title: 'Version 1.2', body: 'Ein neues Level hinzugefügt' },
-        { title: 'Version 2.0', body: 'Große Aktualisierung' },
-        { title: 'Komplettedition', body: 'Veröffentlichung mit allen Erweiterungen' },
+        { title: '1.0', body: 'Speichern am Kai schlägt fehl' },
+        { title: '1.1', body: 'Der Patch behebt den Speicherfehler' },
+        { title: '1.2', body: 'Fügt ein Kapitel hinzu' },
+        { title: '2.0', body: 'Ändert die Karte' },
+        { title: 'Complete', body: 'Enthält die Erweiterung' },
       ],
-      caption: 'Beispiel: Versionen eines fiktiven Spiels.',
+      caption: 'Ein fiktiver Versionsverlauf für The Tide Ledger.',
     },
     who: {
-      label: 'Gruppe',
-      headline: 'Welche Gruppe hinter einer Bewertung steht',
-      lead: 'Bewertungen der Plattform, deiner Community und der am häufigsten bewertenden Communities stehen nebeneinander. Aktuelle und alle Bewertungen beantworten unterschiedliche Fragen und werden nicht vermischt.',
+      label: 'Publikum',
+      headline: 'Lies die Frage hinter einer Bewertung.',
+      lead: 'Einer Gruppe geht es vielleicht um die Qualität der Übersetzung. Eine andere bewertet womöglich das ganze Abenteuer.',
       items: [
-        { title: 'Anzahl und Verteilung', body: 'Jede Bewertung zeigt Anzahl und Verteilung.' },
-        { title: 'Noch nicht genug Bewertungen', body: 'Solange es nicht genug Bewertungen gibt, werden nur Anzahl und Verteilung angezeigt, kein Durchschnitt.' },
-        { title: 'Importierte Bewertungen', body: 'Bewertungen aus anderen Websites sind getrennt markiert und fließen nicht in die REZICS-Bewertungen ein.' },
+        { title: 'Gegenstand', body: 'Prüfe, welche Ausgabe oder welches Werk die Person bewertet hat.' },
+        { title: 'Gruppe', body: 'Sieh nach, von wem die Bewertung stammt.' },
+        { title: 'Belege', body: 'Lies die zugehörige Rezension, um das Urteil zu verstehen.' },
       ],
     },
     targets: {
-      label: 'Gegenstand der Rezension',
-      headline: 'Geht es um Geschichte, Übersetzung oder Umsetzung?',
-      lead: 'Jede Rezension nennt zuerst ihren Gegenstand. Eine gute Geschichte und eine schlechte Übersetzung lassen sich getrennt beurteilen. Rezensionen können auch ohne Bewertung veröffentlicht werden.',
+      label: 'Schwerpunkt',
+      headline: 'Gib anderen Spielern ein hilfreiches Detail.',
+      lead: 'Wähle den Teil deiner Spielerfahrung, den du beschreiben möchtest.',
       tiles: [
-        { title: 'Geschichte', body: 'Handlung und Figuren' },
-        { title: 'Übersetzung', body: 'Übersetzungsqualität einer Sprachversion' },
-        { title: 'Umsetzung', body: 'Spielmechanik, Grafik, Musik und Technik' },
-        { title: 'Diese Version', body: 'Tatsächliche Leistung auf einer Plattform und Version' },
-        { title: 'Figur in dieser Version', body: 'Ändert nicht die Bewertung der Figur selbst' },
+        { title: 'Geschichte', body: 'Die Entscheidung am Kai' },
+        { title: 'Übersetzung', body: 'Der Wortlaut des Briefs' },
+        { title: 'Umsetzung', body: 'Das Klavier und die Hafenglocken' },
+        { title: 'Veröffentlichung', body: 'Die Behebung des Speicherfehlers auf dem PC' },
+        { title: 'Interpretation', body: 'Die Stimme des Kapitäns in der Synchronfassung' },
       ],
     },
     rules: {
-      label: 'Ranglisten',
-      headline: 'Wie eine Rangliste entsteht, wird erklärt.',
+      label: 'Eine Rezension schreiben',
+      headline: 'Gib eine überprüfbare Empfehlung.',
       items: [
-        { title: 'Downloads werden nicht gezählt', body: 'REZICS erfasst keine Downloads und verwendet sie daher nicht für Sortierungen oder Anzeigen.' },
-        { title: 'Empfehlungen nennen ihren Grund', body: 'Wenn eine Community ein Spiel empfiehlt, verweist der Eintrag auf die Entscheidung dazu.' },
-        { title: 'Beliebtheit ist kein Beleg', body: 'Die Zahl der Bewertungen beeinflusst nur die Sortierung, nicht die Kategorie oder Angaben eines Spiels.' },
-        { title: 'Spoiler werden eigens markiert', body: 'Communities können über Spoiler-Markierungen abstimmen. Diese bleiben von Warnungen des Autors getrennt.' },
+        { title: 'Konfiguration nennen', body: 'Gib die getestete Plattform und Version an.' },
+        { title: 'Zusatzinhalte nennen', body: 'Eine Erweiterung kann erklären, warum du ein anderes Ende gesehen hast.' },
+        { title: 'Spoiler markieren', body: 'Warne, bevor du die letzte Entscheidung besprichst.' },
+        { title: 'Beobachtung datieren', body: 'Nach einem späteren Update erleben andere Spieler die Stelle vielleicht anders.' },
       ],
     },
     talk: {
-      text: 'Diskussionen, Rezensionen und Korrekturen,',
-      more: 'an getrennten Orten.',
-      note: 'Gespräche über Guides, Antworten auf Rezensionen und Korrekturen haben eigene Bereiche. Beim Wechsel zwischen ihnen bleiben die gewählte Version und dein Spoilerfortschritt erhalten.',
+      text: 'Eine Rezension beschreibt deine Erfahrung.',
+      more: 'Eine Korrektur braucht eine Quelle.',
+      note: 'Schlage im Wiki eine Änderung der aufgeführten Anforderungen vor. Nenne die Quelle für die korrigierte Version.',
     },
-    closing: 'Jede Bewertung nennt Version und Gruppe.',
+    closing: 'Wähle das passende Publikum für deine Rezension.',
   },
 
   guides: {
     hero: {
-      headline: 'Sieh nur, was zu deinem Fortschritt passt.',
-      lead: 'Figuren, Orte, Levels und Guides sind mit demselben Spiel verknüpft. Wiki+ blendet Spoiler passend zu deinem Kapitel- oder Routenfortschritt aus.',
+      headline: 'Ein Hinweis für eine Version.',
+      lead: 'Das Boot fehlt am Kai. Prüfe Kapitel und Spielausgabe, bevor du die Lösung verrätst.',
     },
     fog: {
-      label: 'Spoiler',
-      headline: 'Noch nicht erreichte Stellen bleiben ausgeblendet.',
-      lead: 'Bis zu deinem gewählten Fortschritt werden Figuren, Orte und Ereignisse angezeigt. Spätere Inhalte bleiben verborgen, lassen sich aber gemeinsam öffnen. Für abgemeldete Besucher sind Spoiler standardmäßig ausgeblendet.',
+      label: 'Ein erster Hinweis',
+      headline: 'Hebe die Antwort für später auf.',
+      lead: 'Sag dem Spieler, in welche Richtung er schauen soll. Setze die vollständige Lösung mit deutlicher Warnung in einen eigenen Abschnitt.',
     },
     guides: {
-      label: 'Guides',
-      headline: 'Guides nennen ihre Version.',
-      lead: 'Dasselbe Level kann in Version 1.0 und 2.0 ganz anders funktionieren. Guides nennen die passende Version und Plattform. Auch nach einer Aktualisierung ist klar, für welche Version ein Guide geschrieben wurde.',
-      more: 'Von Communities zusammengestellte Mod-Sammlungen nennen die passende Spielversion und ob die Kompatibilität geprüft wurde. Jede Änderung wird protokolliert. Du siehst, wer was geändert hat, kannst Versionen vergleichen und Änderungen rückgängig machen.',
+      label: 'Versionen',
+      headline: 'Auf der erweiterten Karte liegt die Anlegestelle woanders.',
+      lead: 'Ein Leitfaden für Version 1.0 schickt Spieler nach Osten. In Version 2.0 öffnet sich im Westen ein Steg.',
+      more: 'Gib für jede Version eine eigene Wegbeschreibung und erwähne, ob du die Leuchtturmerweiterung genutzt hast.',
     },
     rules: {
-      label: 'Wiki+',
-      headline: 'Fünf Regeln für Wiki+',
+      label: 'Wiki',
+      headline: 'Mach aus einer Spielerbeobachtung eine Korrektur.',
       items: [
-        { title: 'Ein Eintrag, überall gleich', body: 'Infoboxen, Filter und Listen verwenden dieselben Figurendaten. Eine Korrektur gilt überall.' },
-        { title: 'KI-Agenten schlagen vor, Menschen prüfen', body: 'Agenten können neue belegte Angaben vorschlagen. Inhalte von Agenten erscheinen erst nach menschlicher Prüfung.' },
-        { title: 'Eine Figur hat nur einen Eintrag', body: 'Dieselbe Figur in Spiel, Roman und Anime hat nur einen Eintrag. Sprecher werden bei der Figur und dem Werk aufgeführt.' },
-        { title: 'Aus Skripten erfassen', body: 'Bei Visual Novels mit unterstütztem Skriptformat können Personen mit Zugriff auf das Skript Figuren, Orte und Ereignisse lokal abschnittsweise erfassen und als Vorschläge einreichen. REZICS erhält belegte Vorschläge, aber nicht das vollständige Skript.' },
-        { title: 'Alles exportieren', body: 'Wiki-Inhalte und Änderungsverlauf lassen sich exportieren.' },
+        { title: 'Ausgabe finden', body: 'Bestimme die betreffende PC-Version und die Zusatzinhalte.' },
+        { title: 'Quelle suchen', body: 'Suche die Karte in den Versionshinweisen.' },
+        { title: 'Eintrag prüfen', body: 'Vergleiche die vorhandene Ortsangabe mit dieser Quelle.' },
+        { title: 'Änderung vorschlagen', body: 'Gib die Version an und verweise auf die passende Karte.' },
+        { title: 'Ergebnis prüfen', body: 'Verfolge den Vorschlag unter „Verlauf“ und gehe auf weitere Belege ein.' },
       ],
     },
     adaptations: {
-      label: 'Adaptionen',
-      headline: 'Vom Original zum Spiel, Verknüpfung für Verknüpfung.',
-      lead: 'Nehmen wir „A Certain Magical Index“ von Kazuma Kamachi. Die Light Novel hat eine Manga-Fassung, drei Staffeln als Anime-Serie und einen Film. Außerdem gibt es ein Kampfspiel, eine Visual Novel und ein mobiles Rollenspiel. Auf REZICS ist jedes davon ein eigenes Werk, über „Adaptiert von“ mit dem Original verknüpft. Dieselbe Figur hat in jedem Werk denselben Eintrag.',
+      label: 'Andere Fassungen',
+      headline: 'Folge dem Boot durch die Adaptionen.',
+      lead: 'Der ursprüngliche Roman beschreibt einen Brief. Im Spiel kannst du ihn versiegelt lassen. Verfolge jede Szene bis zu dem Werk, das sie erzählt.',
       chain: [
-        { to: 'books', name: 'Light Novel', line: 'Vorlage: Hauptreihe, New Testament und Genesis Testament' },
-        { to: 'manga', name: 'Manga', line: 'Seit 2007 veröffentlicht', rel: 'Adaptiert von' },
-        { to: 'anime', name: 'Anime', line: 'Drei Staffeln als Anime-Serie und ein Film', rel: 'Adaptiert von' },
-        { to: 'visual-novels', name: 'Visual Novel', line: 'Spiel aus dem Jahr 2013', rel: 'Adaptiert von' },
-        { to: 'games', name: 'Spiel', line: 'Kampfspiel und mobiles Rollenspiel', rel: 'Adaptiert von' },
+        { to: 'books', name: 'Roman', line: 'Der Brief erreicht den Hafen' },
+        { to: 'manga', name: 'Manga', line: 'Der Maler reist ins Landesinnere', rel: 'Nach dem Roman' },
+        { to: 'anime', name: 'Anime', line: 'Am Kai erklingt ein Klavier', rel: 'Nach dem Roman' },
+        { to: 'visual-novels', name: 'Visual Novel', line: 'Der Brief öffnet eine Route', rel: 'Nach dem Roman' },
+        { to: 'games', name: 'Spiel', line: 'Das Boot legt im Morgengrauen ab', rel: 'Nach dem Anime' },
       ],
-      note: 'Veröffentlichungsreihenfolge und empfohlene Lese- oder Spielreihenfolge werden getrennt erfasst. Auch eine Reihenfolge nach der Handlungschronologie lässt sich erstellen.',
-      caption: '„A Certain Magical Index“ zeigt beispielhaft, wie Werke miteinander verknüpft werden.',
+      note: 'Eine empfohlene Reihenfolge kann von der Veröffentlichungsreihenfolge abweichen. Erkläre deine Wahl.',
+      caption: 'Ein Beispiel aus den fiktiven Werken von The Tide Ledger.',
     },
     zone: {
-      text: 'Die Community eines Spiels',
-      more: 'kann eine eigene Website haben.',
-      note: 'Die Community eines Spiels hat Mitglieder, Regeln und Diskussionen. Eine Zone ist ihre eigene Website mit eigenem Pfad, eigener Navigation und Gestaltung. Dort finden Guides und Wiki+ Platz. Figuren- und Spieldaten stammen direkt aus dem REZICS-Verzeichnis.',
+      text: 'Ein Club kann Routen vergleichen',
+      more: 'und einen Leitfaden mit Neulingen teilen.',
+      note: 'Nutze einen Realm für die Diskussion. Eine Zone kann den Leitfaden und seine Lesereihenfolge vorstellen.',
     },
-    closing: 'Sieh Inhalte passend zu deinem Fortschritt und folge der Geschichte durch ihre Adaptionen.',
+    closing: 'Nenne die Version, auf die sich eine Korrektur stützt.',
   },
 
   creators: {
     hero: {
-      headline: 'Veröffentliche dein Spiel und behalte dein Urheberrecht.',
-      lead: 'REZICS veröffentlicht Spiele und Visual Novels im Auftrag unabhängiger Entwickler. Spieler erhalten DRM-freie Dateien und Aktualisierungen. Du erhältst eine detaillierte Abrechnung und einen Eintrag, der alle deine Werke verbindet.',
+      headline: 'Nenne den Künstler des Sprites.',
+      lead: 'Der Leuchtturmwärter erscheint auf einem Titelbildschirm und in einem Spiel. Beginne mit der Grafik und prüfe dann, welche Version das Spiel nutzt.',
     },
     rights: {
-      label: 'Rechte',
-      headline: 'Was du behältst und wofür du eine Lizenz erteilst',
+      label: 'Grafikressourcen',
+      headline: 'Verfolge das Bild bis zur Quelle.',
       items: [
-        { title: 'Urheberrecht', body: 'Das Spiel bleibt deins. REZICS erhält eine nicht ausschließliche Lizenz, die Dateien für den vereinbarten Zeitraum und die vereinbarten Regionen zu hosten, zu verkaufen und bereitzustellen.' },
-        { title: 'Zusätzliche Zustimmung', body: 'Für Übersetzungen, Adaptionen, größere Änderungen, neue Versionen und das Training von KI mit deinem Werk ist deine gesonderte Zustimmung erforderlich.' },
-        { title: 'Lizenzangabe', body: 'Die von dir angegebene Lizenz wird zusammen mit Version, Geltungsbereich und Datum festgehalten.' },
-        { title: 'Vertragsende', body: 'Neue Verkäufe enden gemäß Vertrag. Bereits verdiente Beträge werden abgerechnet. Die Lizenzen der Spieler richten sich weiterhin nach den ursprünglichen Bedingungen und dem geltenden Recht.' },
+        { title: 'Grafik', body: 'Bestimme die ursprüngliche Illustration oder den Spritebogen.' },
+        { title: 'Urheber', body: 'Halte den angegebenen Namen und die Rolle beim Werk fest.' },
+        { title: 'Version', body: 'Prüfe Dateiformat und Größe in dieser Ausgabe.' },
+        { title: 'Bedingungen', body: 'Suche die angegebenen Bedingungen für genau die Datei, die du nutzen möchtest.' },
       ],
     },
     ledger: {
-      label: 'Abrechnung',
-      headline: 'Die Abrechnung führt jeden Betrag einzeln auf.',
+      label: 'Ein Spritebogen',
+      headline: 'Gleiche das Raster mit der Datei ab.',
       rows: [
-        { label: 'Vom Spieler gezahlter Betrag' },
-        { label: 'Eingezogene Steuern', op: 'minus' },
-        { label: 'Gebühren für Zahlungsabwicklung und Einzug', op: 'minus' },
-        { label: 'Rückerstattungen und Rückbuchungen', op: 'minus' },
-        { label: 'Nettoerlös', op: 'gleich', total: true },
-        { label: 'Dein Anteil' },
+        { label: 'Der Leuchtturmwärter' },
+        { label: '128 × 64 px', op: 'Bogen' },
+        { label: '4 × 2', op: 'Raster' },
+        { label: '32 × 32 px', op: 'Zelle' },
+        { label: '8 Zellen', op: 'Gesamt', total: true },
+        { label: '6 Einzelbilder im Gehzyklus' },
       ],
-      note: 'Kein Betrag wird doppelt abgezogen. Server, Hosting, Gehälter, Marketing und die Einkommensteuer von REZICS werden nicht von deinem Anteil abgezogen.',
-      reserve: 'Falls eine Rücklage erforderlich ist, werden Grundlage, Betrag oder Höchstgrenze, Prüftermin und Freigaberegel festgehalten.',
-      caption: 'Beispielabrechnung. Anwendbare Transaktionsgebühren, Verkaufsregionen und Anpassungen richten sich nach dem Vertrag.',
+      note: 'Ein Bogen mit acht Zellen kann eine Animation aus sechs Bildern enthalten. Zwei Zellen können Posen für eine andere Szene zeigen.',
+      reserve: 'Eine größere Fassung mit demselben Raster kann andere Zellmaße haben.',
+      caption: 'Beispielgrafik aus The Tide Ledger.',
     },
     name: {
-      label: 'Ein Name',
-      headline: 'Ein Name verbindet alles, woran du gearbeitet hast.',
-      lead: 'Deine Spiele, Romane, Soundtracks und Sprecherrollen gehören zu derselben Identität. Wenn Spieler dir folgen, sehen sie deine neuen Werke und Ankündigungen.',
+      label: 'Mitwirkende',
+      headline: 'Folge einem Namen durch mehrere Werke.',
+      lead: 'Derselbe Künstler kann ein Cover zeichnen und eine Figur für die Adaption entwerfen. Jeder Eintrag sollte die jeweilige Rolle beschreiben.',
       tiles: [
-        { to: 'games', name: 'Spiel', role: 'Entwicklung' },
-        { to: 'books', name: 'Roman', role: 'Autor' },
-        { name: 'Soundtrack', role: 'Komposition' },
-        { to: 'anime', name: 'Anime', role: 'Sprechrolle' },
+        { to: 'games', name: 'Spiel', role: 'Spritezeichner' },
+        { to: 'books', name: 'Roman', role: 'Coverkünstler' },
+        { name: 'Soundtrack', role: 'Plattenhüllenillustrator' },
+        { to: 'anime', name: 'Anime', role: 'Figurendesigner' },
       ],
-      caption: 'Jeder Name im Abspann ist mit einem solchen Werkverzeichnis verknüpft.',
+      caption: 'Mögliche Rollen eines einzigen Künstlers.',
     },
     home: {
-      label: 'Community und Website',
-      headline: 'Nach der Veröffentlichung erhält dein Spiel eine eigene Community und Website.',
-      lead: 'Richte eine Community für Diskussionen und eine Zone als offizielle Website ein. Ankündigungen, Veröffentlichungen und Änderungsprotokolle erscheinen direkt im Verzeichnis. Spieler, die deinem Spiel folgen, erhalten Hinweise in ihrer Sprache.',
-      more: 'Bereite vor einer neuen Version ein Veröffentlichungspaket mit Bildern, Beschreibung und Zeitplan vor, auf das Medien und Spieler verweisen können. Mit dem lokalen Toolkit kannst du dein Skript nach Figuren und Ereignissen durchsuchen und ein Wiki+ für dein Spiel erstellen. Der vollständige Skripttext wird nicht an REZICS gesendet.',
+      label: 'Versionen',
+      headline: 'Hinterlasse dem nächsten Künstler einen hilfreichen Verweis.',
+      lead: 'Gib der Grafik einen Titel, nenne den Urheber und verlinke die im Spiel verwendete Version.',
+      more: 'Ändert eine spätere Ausgabe das Raster, halte die neuen Maße bei dieser Version fest und bewahre die frühere Quelle auf.',
     },
     rules: {
-      text: 'Vor dem Verkauf',
-      more: 'muss alles klar sein.',
-      note: 'Demos, Beschreibungen, Screenshots und Kompatibilitätsangaben müssen stimmen. Benötigt das Spiel ein externes Konto oder eine Laufzeitumgebung, muss das vor dem Kauf angegeben werden. Die KI-Nutzung wird wahrheitsgemäß erklärt. Spiele für Erwachsene dürfen nicht angeboten werden.',
+      text: 'Eine Vorschau hilft beim Erkennen der Grafik.',
+      more: 'Für die Datei gelten eigene Bedingungen.',
+      note: 'Prüfe die Quelle der Datei selbst. Für eine Galerievorschau können andere Bedingungen gelten.',
     },
-    closing: 'Dein Werk bleibt deins und die Abrechnung ist klar.',
+    closing: 'Vergleiche die Grafik mit deiner Datei.',
   },
 };
 
@@ -570,63 +445,63 @@ export default {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'REZICS Spiele: Verzeichnis, Shop und Spielebibliothek',
+        title: 'Spiele nach Ausgabe und Plattform',
         description:
-          'Jedes Spiel hat auf REZICS eine eigene Seite. Plattformen und Versionen werden getrennt erfasst. Finde eine Version für dein Gerät und deine Sprache, halte jeden Durchgang fest und kaufe Dateien unabhängiger Entwickler, die du behalten kannst.',
+          'Probiere die Ausgabentabelle eines fiktiven Adventures aus. Wähle Sprache und Plattform und prüfe dann den Inhalt dieser Ausgabe.',
       },
     },
     {
       slug: 'releases',
-      label: 'Plattform und Version',
+      label: 'Ausgaben',
       meta: {
-        title: 'Plattformen und Versionen: Finde eine spielbare Version',
+        title: 'Wähle eine Spielausgabe, die du spielen kannst',
         description:
-          'Für dasselbe Spiel werden PC-, Konsolen-, Handheld- und Mobilversionen sowie Regional-, Deluxe- und Kompletteditionen auf REZICS einzeln erfasst. Sprache, Anforderungen und Angebote stehen getrennt. Filter gelten für dieselbe Veröffentlichung.',
+          'Prüfe Region, Plattform, Sprache und enthaltene Kapitel derselben Ausgabe, bevor du nach einem Patch suchst.',
       },
     },
     {
       slug: 'store',
-      label: 'Shop',
+      label: 'Zusatzinhalte',
       meta: {
-        title: 'REZICS-Shop: Spiele kaufen und behalten',
+        title: 'Inhalt eines Spielpakets prüfen',
         description:
-          'REZICS veröffentlicht Spiele und Visual Novels von unabhängigen Vertragspartnern. Ohne DRM und Launcher, mit erneutem Download gemäß den Kaufbedingungen. Vor dem Kauf siehst du Version, Sprache, Anforderungen, Preis inklusive Steuern und Rückerstattungsbedingungen.',
+          'Sieh, was mit dem Grundspiel geliefert wird, ob eine Erweiterung ein weiteres Paket braucht und welche Version ein Sprachpaket erfordert.',
       },
     },
     {
       slug: 'library',
       label: 'Spielebibliothek',
       meta: {
-        title: 'Spielebibliothek: Jeder Durchgang bleibt erhalten',
+        title: 'Das richtige Spielexemplar finden',
         description:
-          'Markiere Spiele als „Möchte ich spielen“, „Spiele ich gerade“, pausiert, durchgespielt oder abgebrochen. Für jeden Durchgang werden Plattform und Version festgehalten. Bücher, Anime und Manga sind in derselben Bibliothek. Der kostenlose Export ist jederzeit möglich.',
+          'Unterscheide einen Kauf in der Bibliothek von lokalen Installationen, Spielständen und Mods im Launcher.',
       },
     },
     {
       slug: 'reviews',
-      label: 'Bewertungen und Rezensionen',
+      label: 'Rezensionen',
       meta: {
-        title: 'Spielbewertungen und Rezensionen: Version angeben',
+        title: 'Die gespielte Version besprechen',
         description:
-          'Spielbewertungen auf REZICS nennen Version und Gruppe sowie Anzahl und Verteilung. Rezensionen können ohne Bewertung veröffentlicht werden und unterscheiden Geschichte, Übersetzung und Umsetzung. Downloads beeinflussen keine Ranglisten.',
+          'Nenne in deiner Rezension Plattform und Version, damit andere Spieler prüfen können, ob eine Änderung sie betrifft.',
       },
     },
     {
       slug: 'guides',
-      label: 'Guides und Wiki+',
+      label: 'Leitfäden',
       meta: {
-        title: 'Guides, Wiki+ und Adaptionen',
+        title: 'Einen Leitfaden für eine bestimmte Spielversion schreiben',
         description:
-          'Guides, Figuren und Orte stehen im Wiki+ des Spiels. Spoiler werden passend zu deinem Fortschritt ausgeblendet und alle Änderungen protokolliert. Romane, Anime und Manga als Adaptionen sind mit dem Spiel verknüpft. Communities können eine eigene Website einrichten.',
+          'Bestimme Szene, Ausgabe und optionale Inhalte, bevor du einen Hinweis gibst oder eine Korrektur vorschlägst.',
       },
     },
     {
       slug: 'creators',
       label: 'Entwickler',
       meta: {
-        title: 'Entwickler: Veröffentliche dein Spiel auf REZICS',
+        title: 'Die Künstler eines Spiels nennen',
         description:
-          'Unabhängige Entwickler veröffentlichen Spiele und Visual Novels über REZICS. Sie behalten ihr Urheberrecht, stellen DRM-freie Dateien und Aktualisierungen bereit und erhalten eine Abrechnung mit Steuern, Gebühren und Rückerstattungen. Eine Identität verbindet ihre Spiele, Romane und Musik.',
+          'Verfolge ein Sprite von der Szene bis zu Urheber, Dateiversion und Quelle.',
       },
     },
   ],

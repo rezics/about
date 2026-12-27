@@ -1,111 +1,86 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
-import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site.ko';
-
-export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
-  picker: {
-    label: string;
-    headline: string;
-    lead: string;
-    legend: string;
-    /** `{kind}` */
-    listTitle: string;
-    /** `{kind}` */
-    link: string;
-    note: string;
-  };
-  statement: [string, string];
-  parts: { label: string; headline: string; lead: string; toggle: string; example: string; examples: Record<PartId, string> };
-  modules: { label: string; headline: string; lead: string; roles: Record<ModuleId, string> };
-  config: { label: string; headline: string; lead: string; items: { title: string; body: string }[]; note: string };
-  closing: string;
-}
+import type { MiniSite } from '../schema';
+import type { EngineStrings } from './engine';
 
 export default {
   id: 'engine',
   base: '/engine/',
-  name: shared.nav.engine,
+  name: '이용 방식',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: '개요',
       meta: {
-        title: 'REZICS 모듈: 15개 구성 요소, 5개 모듈',
-        description:
-          '서재와 애니메이션, 게임부터 MCP Hub까지 아홉 가지 유형은 같은 15개 구성 요소로 이루어집니다. 유형을 선택해 어떤 8개 구성 요소를 사용하는지, 어떤 모듈에 속하는지 살펴보세요.',
+        title: 'REZICS 이용 방식',
+        description: '문고본에서 독서 모임까지 빠진 한 장을 따라가 보세요. 카탈로그를 살펴보고 출처를 비교한 뒤 글을 쓸 작업 공간을 고르세요.',
       },
     },
   ],
   strings: {
     hero: {
-      headline: '아홉 가지 유형, 하나의 구성 요소 체계.',
-      lede: '책과 애니메이션, 게임, 소프트웨어, MCP 서버까지 모든 유형은 공용 구성 요소 15개 중 8개로 이루어집니다.',
-      alt: '명도가 다른 회색 종이 다섯 장을 계단처럼 쌓고 맨 위에 작은 색종이 다섯 장을 놓은 모습',
-    },
-    picker: {
-      label: '아홉 가지 유형',
-      headline: '유형을 선택하고 사용하는 구성 요소 8개를 확인하세요.',
-      lead: '구성 요소의 이름은 어디서나 같지만 역할은 유형에 따라 다릅니다. 서재에서 판본은 번역본과 합본을 뜻하고 게임에서는 플랫폼과 지역을 뜻합니다.',
-      legend: '유형 선택',
-      listTitle: '{kind}에 사용하는 구성 요소 8개',
-      link: '{kind} 보기',
-      note: '각 유형은 필요에 따라 공용 구성 요소를 연결합니다. 여기에는 유형을 가장 잘 설명하는 8개를 표시합니다.',
-    },
-    statement: ['구성 요소는 한 번만 만들고,', '유형에 따라 조합만 달라집니다.'],
-    parts: {
-      label: '15개 구성 요소',
-      headline: '15개 구성 요소가 각각 한 가지 일을 합니다.',
-      lead: '같은 구성 요소도 유형에 따라 다른 역할을 합니다. 전체 목록에서 각각의 용도와 예시를 확인할 수 있습니다.',
-      toggle: '구성 요소 목록과 예시 보기',
-      example: '예시',
-      examples: {
-        identity: '같은 작가가 소설과 게임을 만들면 양쪽 제작진 항목이 한 사람으로 연결됩니다.',
-        names: '비주얼 노벨의 일본어 원제와 중국어 번역명, 로마자 표기를 함께 등록해 어떤 이름으로 검색해도 찾을 수 있습니다.',
-        editions: '세 권 합본은 하나의 발행으로 기록하되 세 권은 각각 작품으로 유지합니다.',
-        credits: '성우와 배역, 작품을 하나의 기록으로 연결해 나중에 짜 맞출 필요가 없습니다.',
-        relations: '애니메이션 페이지에는 “원작”, 원작 페이지에는 “각색 작품”으로 표시하며 두 관계는 하나의 기록에서 나옵니다.',
-        facets: '“여성 주인공이 나오는 소설 원작 애니메이션”을 보기로 저장하고 이름을 붙여 팔로우할 수 있습니다.',
-        ratings: '같은 오디오북도 이야기와 번역, 낭독을 따로 평점 매길 수 있습니다.',
-        discussion: '토론은 읽은 위치에 맞춰 표시해 아직 읽지 않은 결말을 미리 보지 않도록 합니다.',
-        wiki: '인물 페이지의 정보 상자는 그래프의 사실을 사용합니다. 한 번 수정하면 이를 사용하는 모든 페이지에 반영됩니다.',
-        lists: '입문 목록에 소설과 만화, 애니메이션을 순서대로 배치하고 각 항목에 이유를 덧붙입니다.',
-        progress: '일본어판 1권부터 10권까지 읽은 뒤 중국어판으로 바꾸면 11권부터 이어서 기록합니다.',
-        follow: '저장한 보기를 팔로우하면 조건에 맞는 새 항목이 생길 때 알림을 받습니다.',
-        offers: '재고 정보가 없으면 알 수 없음으로 표시하며 재고 있음으로 표시하지 않습니다.',
-        specs: '호환성 기록마다 클라이언트와 버전, 확인 날짜를 표시합니다.',
-        schedule: '발표, 예정, 확정, 연기는 각각 별도 상태로 기록합니다.',
-      },
-    },
-    modules: {
-      label: '5개 모듈',
-      headline: '구성 요소는 용도에 따라 5개 모듈로 나뉩니다.',
-      lead: '각 모듈은 하나의 질문에 답하고 필요한 구성 요소를 사용합니다. 신뢰 모듈은 예외입니다. 특정 구성 요소에 속하지 않고 모든 구성 요소에서 출처와 권리, 개인정보를 관리합니다.',
-      roles: {
-        'universal-index': '이 항목은 무엇인가',
-        community: '사람들은 어떻게 이용하는가',
-        zones: '사이트를 어떻게 구성하는가',
-        create: '어떻게 만들고 발행하는가',
-        trust: '무엇을 근거로 신뢰하는가',
-      },
+      headline: '두 친구, 두 결말',
+      lede: '소설의 마지막은 텅 빈 승강장입니다. 친구는 누군가 기차에서 내렸다고 기억합니다. 둘은 같은 책을 읽었습니다.',
+      alt: '겹쳐 쌓은 종이 위에 색종이 견본 다섯 장이 놓여 있습니다.',
     },
     config: {
-      label: '새 유형',
-      headline: '새 유형은 설정만으로 추가할 수 있습니다.',
-      lead: '새 유형을 추가할 때 별도의 백엔드를 만들 필요가 없습니다. 구성 요소는 이미 준비되어 있으며 다섯 가지 설정만 추가하면 됩니다.',
+      label: 'The Last Train',
+      headline: '두 권을 모두 펼쳐 보세요.',
+      lead: 'REZICS에서 책을 찾으세요. 판본에서 온라인 연재본과 친구의 문고본에 실린 장을 비교하세요.',
       items: [
-        { title: '용어', body: '유형과 속성을 정의하고 기존 용어를 최대한 재사용합니다.' },
-        { title: '매핑', body: '외부 데이터의 각 필드를 그래프의 어떤 속성에 연결할지 정합니다.' },
-        { title: '초기 데이터', body: '첫 항목과 항목 사이의 연결입니다.' },
-        { title: '저장된 보기', body: '자주 쓰는 필터 조합을 색인과 탭으로 만듭니다.' },
-        { title: 'Zone', body: '사이트에서 해당 유형의 페이지를 모아 한곳에 구성합니다.' },
+        { title: '온라인 연재본', body: '자정에 역장이 문을 잠급니다. 시간표는 비어 있습니다.' },
+        { title: '문고본', body: '자정을 조금 넘겨 기차가 들어옵니다. 승객 한 명이 내립니다.' },
+        { title: '순서 확인', body: '문고본은 같은 12장 뒤에 \'The Passenger\'라는 후일담이 있습니다.' },
+        { title: '출처 확인', body: '친구가 217쪽에서 후일담을 찾습니다. 목차에서 제목과 위치를 확인합니다.' },
+        { title: '대화로 돌아가기', body: '답글에 문고본과 쪽수를 인용하세요. 이제 다른 독자도 소장본에서 결말을 확인할 수 있습니다.' },
       ],
-      note: '새 동작이 필요하면 한 번만 구현해 새 구성 요소로 만듭니다. 필요한 유형은 이를 연결해 사용할 수 있습니다.',
+      note: '카탈로그가 빈 이유는 아직 누군가 그 장을 추가하지 않았기 때문일 수도 있습니다. 결론을 내리기 전에 책을 확인하세요.',
     },
-    closing: '관심 있는 유형부터 시작하세요. 나머지 여덟 가지도 같은 계정에 연결되어 있습니다.',
+    statement: ['한 장에도 REZICS 페이지가 생길 수 있습니다.', '인쇄된 책에서만 읽을 수 있어도 그렇습니다.'],
+    modules: {
+      label: '이용 방식',
+      headline: '승객을 따라가 보세요.',
+      lead: '후일담 덕분에 모임에 새로 토론할 결말이 생깁니다. 작가에게는 또 다른 이야기의 아이디어가 떠오릅니다.',
+      roles: {
+        'universal-index': '후일담이 있는 판본 찾기',
+        community: '승객을 본 사람이 누구인지 묻기',
+        zones: '모임 안내 만들기',
+        create: '다른 결말 쓰기',
+        trust: '근거 확인',
+      },
+    },
+    picker: {
+      label: '작업 공간',
+      headline: '궁금한 것부터 시작하세요.',
+      lead: '작업을 고르면 안내서가 열립니다. REZICS는 개발 중입니다. 첫 버전은 도서와 REZICS에 게재한 소설에 집중합니다.',
+      legend: '작업 공간 안내',
+      listTitle: '{kind} 탐색',
+      link: '{kind} 알아보기',
+      note: '작업 공간을 즐겨찾기에 추가하면 다음에 그곳에서 시작할 수 있습니다. 만든 것을 공유하려면 완성된 결과물의 링크를 쓰세요.',
+    },
+    parts: {
+      label: '책 너머',
+      headline: '단서는 다른 분야로 이어지기도 합니다.',
+      lead: '영화에서 그 역을 다시 찾거나 게임에서 출발 음악을 듣는다고 상상해 보세요. 색인이 넓어지면 이런 질문에도 답을 찾을 수 있습니다.',
+      toggle: '더 많은 연결 살펴보기',
+      example: '예시',
+      examples: {
+        identity: '소설가가 게임도 집필합니다. 어떤 크레딧이 이 작가의 것일까요?',
+        names: '번역자는 역에 어떤 이름을 썼나요?',
+        editions: '어느 쇄에 면지 지도가 있나요?',
+        credits: '누가 선율을 작곡하고 누가 연주했나요?',
+        relations: '어떤 각색작이 문고본에서 마지막 장면을 가져왔나요?',
+        facets: '야간열차가 배경인 번역 추리소설에는 무엇이 있나요?',
+        ratings: '모임에서 평가한 것은 이야기인가요, 번역인가요?',
+        discussion: '두 번째 승객을 알아챈 독자는 누구인가요?',
+        wiki: '어느 구절에서 역 이름이 나오나요?',
+        lists: '후일담은 영화를 보기 전에 읽을까요, 보고 나서 읽을까요?',
+        progress: '종이책으로 옮기기 전에 연재본을 어디까지 읽었나요?',
+        follow: '작가 소식과 책에 관한 토론 중 무엇을 받아 보고 싶나요?',
+        offers: '특정 상점에서는 어떤 판본을 취급하나요?',
+        specs: '참여형 각색작이 내 기기에서 작동하나요?',
+        schedule: '독서 모임은 언제 만나 마지막 장을 토론하나요?',
+      },
+    },
+    closing: '시작할 곳을 찾으세요.',
   },
 } satisfies MiniSite<EngineStrings>;

@@ -1,16 +1,15 @@
 ---
-// /games/ (SITE.md "v3"): the photograph hero, releases recorded apart, the statement, the site's
-// six pages, the store beside its photograph, the five neighbouring kinds, the closing.
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
+import ReleaseTable from './ReleaseTable.astro';
 import Statement from '../../kit/components/Statement.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
 import Closing from '../../kit/components/Closing.astro';
-import { kindById, kindHref } from '../../kit/content';
-import { pageHref } from '../../kit/sites';
+import { kindHref } from '../../kit/content';
+import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/games';
 import { heroPicture, sectionPicture } from './pictures';
 import { blue, kindTile } from './tiles';
@@ -49,7 +48,7 @@ const pagePhone: MasonryRowPlace[][] = [
 
 const kinds: MasonryItem[] = s.connections.tiles.map((t) => ({
   id: t.to,
-  name: kindById(t.to).name,
+  name: siteById(t.to)!.name,
   line: t.line,
   href: kindHref(t.to),
   ...kindTile(t.to),
@@ -62,12 +61,16 @@ const kindColumns: MasonryPlace[][] = [
 const kindPhone: MasonryRowPlace[][] = [[{ id: 'visual-novels' }], [{ id: 'books' }, { id: 'anime' }], [{ id: 'manga' }, { id: 'software' }]];
 ---
 <PhotoHero class="g-hero" copyMax="min(470px, calc(36vw - var(--gutter)))" eyebrow={site.name} title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
-  <ProductCall />
+  <ProductCall label={s.releases.link} href="#releases" />
 </PhotoHero>
 
-<Section eyebrow={s.releases.label} title={s.releases.headline} lead={s.releases.lead} link={{ href: href('releases'), text: s.releases.link }}>
-  <FactList items={s.releases.items} />
-  <p class="g-cap">{s.releases.caption}</p>
+<Section id="releases" eyebrow={s.releases.label} title={s.releases.headline} lead={s.releases.lead}>
+  <ReleaseTable copy={site.strings.releases.filter} example={site.strings.example} />
+  <details class="g-observations">
+    <summary>{s.releases.caption}</summary>
+    <FactList items={s.releases.items} />
+  </details>
+  <a class="link-draw" href={href('releases')}>{s.pages.lines.releases}</a>
 </Section>
 
 <Statement text={s.versions.text} sub={s.versions.more} note={s.versions.note} />

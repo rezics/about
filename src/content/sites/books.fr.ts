@@ -1,337 +1,212 @@
-// 書庫 (books): every visible string of the books site. Design record and sources:
-// src/sites/books/SITE.md and src/sites/books/facts.md. The eight part notes and the kind's
-// name come from src/content/kinds.ts and are imported by the pages, never copied here.
-// Shapes follow the v3 parts (V3-SPEC): hero, sections (eyebrow, heading, lead), photo rows,
-// facts lists (title left, text right), statements (a line and its muted continuation), tile
-// masonry and the closing.
 import type { MiniSite } from '../schema';
-
-export type TitledText = {
-  title: string;
-  body: string;
-};
-
-/** A section: eyebrow label, serif heading, lead text. */
-type Head = { label: string; headline: string; lead?: string };
-
-/** A large serif statement: `text`, then its muted continuation `sub`; `note` sits under it. */
-export type StatementText = { text: string; sub: string; note?: string };
-
-/** A paper still-life picture: its alt text. Files live in public/images/sites/books/. */
-type Picture = { alt: string };
-
-export type BooksStrings = {
-  /** Shared labels across the site's pages; `closing` ends every page. */
-  common: { contents: string; nextPage: string; nextSite: string; closing: { title: string; body: string } };
-  landing: {
-    hero: { headline: string; lede: string } & Picture;
-    /** Photo row: the editions picture beside one fictional series' editions (示意). */
-    editions: Head & { lead: string; caption: string; link: string } & Picture;
-    /** Facts list: how the bookmark counts across editions and languages (示意). */
-    progress: Head & { steps: TitledText[] };
-    reading: StatementText;
-    /** Photo row: the folded strip beside writing and publishing. */
-    writing: Head & { body: string[]; link: string } & Picture;
-    /** Tile masonry of the site's own pages: a short line per tile. */
-    pages: Head & { rows: { slug: string; line: string }[] };
-    parts: Head;
-    /** Tile masonry of neighbouring kinds. */
-    connections: Head & { tiles: { kind: 'anime' | 'manga' | 'visual-novels' | 'games'; line: string }[] };
-  };
-  work: {
-    hero: { headline: string; lede: string };
-    /** The example's title page (text only, per EXAMPLE-WORK.md). */
-    example: { title: string; original: string; author: string; caption: string };
-    sections: Head & { rows: (TitledText & { example: string })[] };
-    action: Head & { rows: TitledText[]; caption: string };
-    ratings: Head & { rows: TitledText[] };
-    edit: Head & { rows: TitledText[] };
-    languages: StatementText;
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-  wiki: {
-    /** The page head beside the cut-out picture. */
-    hero: { headline: string; lede: string } & Picture;
-    flow: Head & { steps: TitledText[] };
-    position: Head & {
-      control: string;
-      positions: { label: string; chapter: number }[];
-      groups: { people: string; events: string };
-      source: string;
-      aliases: string;
-      entries: { group: 'people' | 'events'; name: string; aliases?: string; chapter: number; note: string }[];
-      /** What a folded entry says: the chapter it appears in (`{n}`). */
-      later: string;
-      status: string;
-      statusAll: string;
-      rail: string;
-      rules: string[];
-    };
-    text: StatementText & { facts: TitledText[] };
-    /** Tile masonry of a wiki's own pages (示意, not links). */
-    zone: Head & { tiles: { name: string; line?: string }[]; caption: string };
-    review: Head & { states: TitledText[]; rules: string[] };
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-  editions: {
-    /** The page head beside the stack picture. */
-    hero: { headline: string; lede: string } & Picture;
-    releases: Head & { kinds: TitledText[] };
-    translations: Head & { rows: TitledText[]; stateLabel: string; states: string[]; notes: string[] };
-    sameWork: Head & { rows: TitledText[]; caption: string };
-    orders: Head & {
-      rows: [string, string];
-      tiles: string[];
-      /** Reading order as indexes into `tiles`. */
-      reading: number[];
-      notes: TitledText[];
-    };
-    isbn: StatementText;
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-  library: {
-    /** The page head beside the three strips. */
-    hero: { headline: string; lede: string } & Picture;
-    /** Three reads of one book as three strips, the photograph seen flat (`share`: its length). */
-    reads: Head & { rows: (TitledText & { share: number })[]; caption: string };
-    move: Head & { steps: TitledText[]; retention: string };
-    continue: StatementText;
-    shelf: Head & { rows: TitledText[] };
-    privacy: Head & { rows: TitledText[] };
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-  serial: {
-    /** The page head beside the folded strip. */
-    hero: { headline: string; lede: string } & Picture;
-    safe: Head & { rows: TitledText[] };
-    mirror: Head & { rows: TitledText[]; notes: string[] };
-    ai: Head & { rows: TitledText[]; notes: string[] };
-    world: Head & { items: string[] };
-    backup: StatementText;
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-  publish: {
-    hero: { headline: string; lede: string };
-    buy: Head & { steps: TitledText[]; caption: string };
-    statement: Head & { rows: TitledText[]; note: string };
-    distributed: Head & { rows: TitledText[]; policy: TitledText[] };
-    community: StatementText;
-    /** The heading of the way on to the next page. */
-    finaleLead: string;
-  };
-};
+import type { BooksStrings } from './books';
 
 const strings: BooksStrings = {
   common: {
     contents: 'Contenu de cette page',
     nextPage: 'Page suivante',
-    nextSite: 'Domaines associés',
+    nextSite: 'Dans tout l’index',
     closing: {
-      title: 'Pour trouver votre prochaine lecture, ouvrez la Bibliothèque.',
-      body: 'Chaque livre, chaque édition et chaque lecture sont réunis dans le même compte.',
+      title: 'Suivez un livre du brouillon au lecteur.',
+      body: 'Partez d’un titre ou d’un ISBN. Comparez le sommaire à celui de votre exemplaire.',
     },
   },
 
   landing: {
     hero: {
-      headline: 'Une œuvre, toutes ses éditions et votre progression.',
-      lede: 'Textes d’origine et traductions, volumes et omnibus sont distincts et liés à la même œuvre. Prochain volume, Wiki et discussions suivent votre progression.',
+      headline: 'Retrouvez le chapitre déplacé.',
+      lede: 'Vous connaissez la scène du feuilleton. Un ami a le livre de poche. Comparez les deux éditions pour retrouver le même passage.',
       alt: 'Une rangée de feuilles vert foncé se déploie autour d’une bande vert clair, comme un marque-page.',
     },
     editions: {
-      label: 'Éditions',
-      headline: 'Chaque publication a sa fiche.',
-      lead: 'Pour un même roman léger, l’original japonais, les éditions en chinois traditionnel et en anglais, ainsi que l’omnibus chinois, sont des publications distinctes aux contenus différents. Avec ou sans ISBN, un texte publié en ligne reste une œuvre dans la Bibliothèque.',
-      caption: 'Exemple : une série fictive de douze volumes de roman léger.',
-      link: 'Voir les éditions et les séries',
+      label: 'Deux éditions',
+      headline: 'Sur papier, la lettre arrive plus tard.',
+      lead: 'Dans le feuilleton, une lettre arrive avant la traversée. Dans le livre de poche, elle arrive sur l’autre rive. Les deux lecteurs se souviennent du bon chapitre.',
+      caption: 'Un exemple tiré du roman fictif The Tide Ledger.',
+      link: 'Comparer les éditions',
       alt: 'Des feuilles vertes de tailles différentes sont empilées, alignées en bas à gauche. L’une est bleu clair.',
     },
     progress: {
-      label: 'Progression de lecture',
-      headline: 'Votre marque-page indique la suite.',
-      lead: 'Reprenons cette série de douze volumes : le chinois traditionnel est paru jusqu’au volume 6, le japonais jusqu’au volume 12, et vous venez de terminer le volume 6 en chinois traditionnel.',
+      label: 'Lire ensemble',
+      headline: 'Donnez un point de départ à votre ami.',
+      lead: 'Le titre du chapitre vous rapproche du passage. L’édition et la page vous mènent à la ligne exacte.',
       steps: [
-        { title: 'Chaque volume est une œuvre', body: 'Chaque volume d’une série est une œuvre. Le volume 7 reste la même œuvre, quelle que soit sa langue de publication.' },
-        { title: 'Un omnibus compte une fois', body: 'L’omnibus en chinois traditionnel rassemble les volumes 1 à 3 et compte comme une publication. Une fois lu, chacun des trois volumes est marqué comme lu, sans doublon.' },
-        { title: 'Le prochain volume dans votre langue', body: 'Le volume 7 n’est pas encore paru en chinois traditionnel. La Bibliothèque indique que vous êtes à jour dans cette langue et vous prévient à sa sortie.' },
-        { title: 'Changer de langue compte aussi', body: 'Si vous lisez les volumes 7 et 8 en japonais avant de reprendre le chinois traditionnel, ils restent marqués comme lus. Les traductions sont des textes d’une même œuvre et votre progression est conservée.' },
-        { title: 'Posséder un livre ne signifie pas l’avoir lu', body: 'La présence d’un livre sur votre étagère est distincte de son statut de lecture.' },
+        { title: 'Choisir le livre', body: 'Cherchez le titre ou l’ISBN dans Livres. Vérifiez l’auteur si plusieurs œuvres portent le même titre.' },
+        { title: 'Comparer les sommaires', body: 'Ouvrez Éditions, choisissez le feuilleton et le livre de poche, puis comparez les chapitres dans l’ordre du sommaire.' },
+        { title: 'Trouver la lettre', body: 'Suivez son entrée dans chaque édition. Si le texte est disponible, ouvrez-le dans le lecteur.' },
+        { title: 'Citer le livre de poche', body: 'Donnez le titre, l’édition et la page de votre exemplaire. Cette référence reste utile même si le texte du chapitre est absent en ligne.' },
+        { title: 'Garder votre place', body: 'Enregistrez l’édition dans Ma bibliothèque. Reprendre vous ramène à votre session de lecture dans cette langue.' },
       ],
     },
     reading: {
-      text: 'Le Wiki et les discussions suivent votre lecture ;',
-      sub: 'personnages, événements et discussions à venir restent masqués, sauf si vous choisissez de tout afficher.',
+      text: 'Un chapitre a sa place dans l’index',
+      sub: 'avant même qu’on puisse le lire en ligne.',
     },
     writing: {
-      label: 'Écriture et publication',
-      headline: 'Les auteurs sont aussi dans la Bibliothèque.',
+      label: 'Studio',
+      headline: 'Écrivez la prochaine traversée.',
       body: [
-        'Les auteurs écrivent, planifient et publient leurs chapitres ici. Les lecteurs reprennent à l’endroit où ils se sont arrêtés.',
-        'Les créateurs sous contrat vendent directement aux lecteurs leurs livres numériques sous licence, sans DRM. La page de vente se trouve à côté des discussions de l’œuvre.',
+        'Créez un manuscrit privé. Enregistrez un chapitre, donnez-lui un titre dans le plan et prévisualisez ce que verront vos lecteurs.',
+        'Vous voulez laisser le lecteur décider s’il ouvre la lettre ? Essayez les deux chemins dans un livre-jeu avant de publier.',
       ],
-      link: 'Voir comment écrire en série',
+      link: 'Écrire un feuilleton dans Studio',
       alt: 'Une longue bande de papier vert foncé est pliée en pages, puis s’étend à plat. Un petit papier vert clair repose sur le pli.',
     },
     pages: {
-      label: 'Pages de la Bibliothèque',
-      headline: 'Trouvez, lisez et écrivez des livres ici.',
+      label: 'Livres',
+      headline: 'Du titre au chapitre publié.',
       rows: [
-        { slug: 'work', line: 'Tout sur une œuvre, sur une seule page' },
-        { slug: 'wiki', line: 'Créez le Wiki d’un livre avec votre agent IA' },
-        { slug: 'editions', line: 'Distinguer traductions, omnibus et séries' },
-        { slug: 'library', line: 'Consigner chaque lecture' },
-        { slug: 'serial', line: 'Écrire et lire chapitre par chapitre' },
-        { slug: 'publish', line: 'Vendre des livres numériques sans DRM' },
+        { slug: 'work', line: 'Retrouver le livre derrière un titre traduit' },
+        { slug: 'wiki', line: 'Citer une page de votre exemplaire' },
+        { slug: 'editions', line: 'Repérer un chapitre déplacé' },
+        { slug: 'library', line: 'Revenir à un passage enregistré' },
+        { slug: 'serial', line: 'Essayer un choix dans un brouillon' },
+        { slug: 'publish', line: 'Publier un chapitre à la fois' },
       ],
     },
     parts: {
-      label: 'Fonctions',
-      headline: 'Huit fonctions pour la Bibliothèque.',
-      lead: 'Les anime, les mangas et les jeux reposent sur ces mêmes fonctions. La Bibliothèque en choisit huit.',
+      label: 'Dans Livres',
+      headline: 'Les liens du catalogue.',
+      lead: 'Suivez une attribution, comparez une source ou tenez votre propre carnet de lecture.',
     },
     connections: {
-      label: 'Domaines associés',
-      headline: 'Les histoires des livres se retrouvent dans d’autres domaines.',
-      lead: 'Depuis la page de l’œuvre d’origine, retrouvez chacune de ses adaptations.',
+      label: 'Adaptations',
+      headline: 'Suivez l’histoire au-delà du livre.',
+      lead: 'La première version privilégie les livres. Ces exemples montrent où les mêmes indices pourraient ensuite mener.',
       tiles: [
-        { kind: 'anime', line: 'L’anime adapté est relié à l’œuvre d’origine' },
-        { kind: 'manga', line: 'Le manga adapté a ses propres notes' },
-        { kind: 'visual-novels', line: 'Un même catalogue et une même Bibliothèque pour les romans légers' },
-        { kind: 'games', line: 'Les jeux du même auteur sous la même identité' },
+        { kind: 'anime', line: 'Identifier une chanson dans l’adaptation' },
+        { kind: 'manga', line: 'Retrouver un chapitre omis dans la saison' },
+        { kind: 'visual-novels', line: 'Vérifier la traduction d’un parcours' },
+        { kind: 'games', line: 'Retrouver l’édition du jeu qui ajoute un chapitre' },
       ],
     },
   },
 
   work: {
     hero: {
-      headline: 'Tout sur une œuvre commence sur cette page.',
-      lede: 'La page de l’œuvre est le centre de la Bibliothèque. Faits, notes, éditions et progression, séries et adaptations, Wiki et discussions sont organisés dans l’ordre utile à la lecture.',
+      headline: 'Partez du titre dont vous vous souvenez.',
+      lede: 'Une œuvre réunit ses éditions. Partez de là pour explorer une histoire, puis choisissez la publication qui correspond à votre exemplaire.',
     },
     example: {
-      title: 'A Certain Magical Index',
-      original: 'とある魔術の禁書目録',
-      author: 'Kazuma Kamachi',
-      caption: 'Le titre s’affiche dans votre langue, tandis que l’original reste visible à côté. Voici un exemple de page, parcourue de haut en bas.',
+      title: 'The Tide Ledger',
+      original: 'Un roman épistolaire',
+      author: 'Mira Vale',
+      caption: 'Exemple fictif. Un ami possède le livre de poche et vous vous souvenez du feuilleton en ligne.',
     },
     sections: {
-      label: 'Huit sections',
-      headline: 'Huit sections, de haut en bas.',
-      lead: 'Les sections inutiles à un type d’œuvre sont omises. L’ordre et les liens des autres restent stables.',
+      label: 'Le catalogue',
+      headline: 'Retrouvez un passage à partir d’un indice.',
+      lead: 'Vous vous souvenez d’une enveloppe cachetée. Votre ami connaît le nom du traducteur.',
       rows: [
         {
-          title: 'Identité et prochaine étape',
-          body: 'Couverture, titre, auteur et notes avec leur échelle, leur nombre et leur périmètre. À côté figurent l’édition choisie, votre statut de lecture et votre progression.',
-          example: 'Vous êtes au volume 5 ; le bouton principal indique « Continuer la lecture ».',
+          title: 'Titre',
+          body: 'Vérifiez l’auteur en plus du titre.',
+          example: 'Deux livres portent ce titre. Un seul mentionne Mira Vale.',
         },
         {
-          title: 'Présentation',
-          body: 'Un résumé sans révélation, les informations principales, quelques tags et des avertissements de contenu. Développez la section pour voir tous les faits, leurs sources et l’option « Proposer une correction ».',
-          example: 'Roman léger écrit par Kazuma Kamachi et illustré par Kiyotaka Haimura. La série principale est publiée depuis 2004.',
+          title: 'Série',
+          body: 'Repérez les autres œuvres de la série et leur ordre.',
+          example: 'L’histoire du port ouvre la série.',
         },
         {
-          title: 'Vos éditions et où les trouver',
-          body: 'L’édition choisie apparaît d’abord, puis quelques éditions correspondantes et enfin la liste complète, consultable par pages.',
-          example: 'L’original japonais et les traductions en chinois traditionnel et en anglais, chacune avec le nom du traducteur.',
+          title: 'Édition',
+          body: 'Comparez la langue, l’éditeur et le format.',
+          example: 'La page de titre du livre de poche cite le traducteur.',
         },
         {
-          title: 'Volumes et relations',
-          body: 'La prochaine partie à lire apparaît en premier, suivie des volumes dans l’ordre, puis des suites et adaptations. Ordre de publication et ordre de lecture recommandé sont séparés.',
-          example: 'Les trois séries, A Certain Magical Index, New Testament et Genesis Testament, sont liées comme suites.',
+          title: 'Sommaire',
+          body: 'Lisez les titres de chaque édition.',
+          example: 'Dans le livre de poche, « The Letter » suit « Crossing ».',
         },
         {
-          title: 'Explorer le Wiki',
-          body: 'Personnages principaux, crédits essentiels, chronologie ou guide des chapitres jusqu’à votre progression, avec des liens vers les pages du Wiki.',
-          example: 'Si vous êtes au volume 5, la chronologie s’arrête au volume 5.',
+          title: 'Chapitre',
+          body: 'Ouvrez la fiche et cherchez un lien de lecture.',
+          example: 'Le feuilleton donne le texte. Le chapitre imprimé renvoie à une page.',
         },
         {
-          title: 'Notes et critiques',
-          body: 'Répartition et nombre de notes, avec la question posée, le public et l’objet évalué. Filtrez par édition ou langue de critique. Une note n’est pas nécessaire pour rédiger une critique.',
-          example: 'La note de l’histoire est distincte de celle d’une traduction.',
+          title: 'Attribution',
+          body: 'Suivez la graphie de cette édition.',
+          example: 'Le traducteur signe la postface d’un pseudonyme.',
         },
         {
-          title: 'Discussions et communautés',
-          body: 'L’œuvre, ses volumes et ses éditions ont chacun leurs discussions. Il n’est pas nécessaire de rejoindre une communauté pour les lire.',
-          example: 'Pour parler du volume 5, ouvrez la discussion depuis sa page.',
+          title: 'Source',
+          body: 'Vérifiez les sources de l’attribution.',
+          example: 'Une note de l’éditeur identifie le pseudonyme.',
         },
         {
-          title: 'Listes et découverte',
-          body: 'Les listes et ordres de lecture qui incluent l’œuvre sont accompagnés de leurs raisons. Plus bas figurent identifiants, sources et historique des révisions.',
-          example: 'Une liste de romans légers pour débuter explique pourquoi elle inclut cette œuvre.',
+          title: 'Collection',
+          body: 'Proposez un ordre de lecture à votre groupe.',
+          example: 'Commencez par « The Letter » pour suivre l’ordre initial du feuilleton.',
         },
       ],
     },
     action: {
-      label: 'Bouton principal',
-      headline: 'Un seul bouton principal en haut de page.',
-      lead: 'Le texte du bouton dépend de votre relation à l’œuvre. Suivi et ajout à une liste sont deux actions distinctes.',
+      label: 'Trois points d’entrée',
+      headline: 'Partez de ce que vous avez.',
+      lead: 'Une fiche du catalogue et un exemplaire à lire répondent à des questions différentes.',
       rows: [
-        { title: 'Aucune édition choisie', body: 'Le bouton indique « Choisir une édition ».' },
-        { title: 'Édition choisie, lecture non commencée', body: 'Le bouton indique « Commencer la lecture ».' },
-        { title: 'Lecture en cours', body: 'Le bouton indique « Continuer la lecture » et vous ramène à votre progression.' },
+        { title: 'Un ISBN', body: 'Cherchez l’édition correspondante et vérifiez sa langue.' },
+        { title: 'Un titre', body: 'Choisissez l’œuvre et ouvrez Éditions pour comparer les publications.' },
+        { title: 'Un livre ouvert', body: 'Utilisez Reprendre pour revenir à votre session de lecture.' },
       ],
-      caption: 'Sur mobile, la couverture est une petite image à côté du titre. Identité, édition, statut et bouton apparaissent sur le premier écran.',
+      caption: 'Avec le seul exemplaire papier, vous pouvez déjà vérifier une attribution ou citer un passage.',
     },
     ratings: {
-      label: 'Notes',
-      headline: 'Chaque note précise ce qu’elle évalue.',
-      lead: 'Les lecteurs de l’original notent l’histoire, ceux d’une traduction peuvent aussi noter la traduction, et les auditeurs d’un livre audio la narration.',
+      label: 'Critiques',
+      headline: 'Indiquez l’édition que vous avez lue.',
+      lead: 'Une critique de la traduction aide à choisir entre plusieurs éditions de poche.',
       rows: [
-        { title: 'Objet de la note', body: 'Histoire, traduction et narration sont notées séparément.' },
-        { title: 'Qui a noté', body: 'Chaque moyenne précise qui a noté : tout le monde, une communauté que vous avez rejointe ou une autre communauté.' },
-        { title: 'Série et volumes', body: 'La note de la série est distincte de celles de ses volumes.' },
+        { title: 'Sujet', body: 'Choisissez l’édition si une traduction précise compte.' },
+        { title: 'Public', body: 'Vérifiez si une note représente un seul Realm ou un groupe plus large.' },
+        { title: 'Portée', body: 'Un premier tome difficile peut ouvrir une série que vous adorez.' },
       ],
     },
     edit: {
-      label: 'Modifications',
-      headline: 'Modifiez vos données ; proposez une correction des faits partagés.',
+      label: 'Corrections',
+      headline: 'Adressez la correction au bon lecteur.',
       rows: [
-        { title: 'Modification directe, annulable', body: 'Statut de lecture, progression, notes et listes. Annulez une modification en un clic.' },
-        { title: 'Correction vérifiée par une personne', body: 'Faits, relations, titres et alias. Chaque proposition cite ses sources et est appliquée après vérification humaine.' },
+        { title: 'Votre étagère', body: 'Modifiez le statut ou l’exemplaire dans Ma bibliothèque.' },
+        { title: 'Informations partagées', body: 'Consultez Sources et proposez une correction de la fiche du catalogue.' },
       ],
     },
     languages: {
-      text: 'Langue de l’interface, des titres et des éditions,',
-      sub: 'chacune se règle séparément.',
-      note: 'Passer l’interface en anglais ne change pas la traduction chinoise que vous lisez. Un titre traduit en chinois ne signifie pas qu’une édition chinoise existe. Les critiques indiquent aussi leur langue.',
+      text: 'Un titre familier',
+      sub: 'peut mener à une autre langue.',
+      note: 'Le titre recherché est peut-être le seul élément traduit. Vérifiez la langue de l’édition avant de commencer.',
     },
-    finaleLead: 'Explorez les pages de l’œuvre chapitre par chapitre, selon votre progression.',
+    finaleLead: 'Signalez dans le wiki un écart relevé dans votre exemplaire.',
   },
 
   wiki: {
     hero: {
-      headline: 'Chaque livre a son Wiki.',
-      lede: 'Le détenteur du livre utilise son agent IA sur son ordinateur pour relever personnages, lieux et événements chapitre par chapitre. Après vérification humaine, le Wiki est publié. Chaque lecteur ne voit que les chapitres qu’il a lus.',
+      headline: 'Votre exemplaire est une source.',
+      lede: 'Le catalogue indique une autre année de publication. Vérifiez le tirage que vous avez en main avant de proposer une modification.',
       alt: 'Des fentes de différentes longueurs sont découpées dans une feuille vert foncé. Les morceaux sont rangés sur un carton bleu clair.',
     },
     flow: {
-      label: 'Du fichier au Wiki',
-      headline: 'D’un fichier à un Wiki.',
+      label: 'Une correction',
+      headline: 'Retrouvez l’année dans les mentions d’édition.',
       steps: [
-        { title: 'Votre fichier', body: 'Le fichier TXT ou EPUB reste sur votre ordinateur.' },
+        { title: 'Identifier l’édition', body: 'Comparez l’éditeur, la langue et l’ISBN à ceux de votre exemplaire.' },
         {
-          title: 'Votre agent IA',
-          body: 'L’outil découpe le texte en passages avec des références précises. Votre agent le lit chapitre par chapitre et relève les personnages et leurs alias, leurs relations, les événements et les lieux.',
+          title: 'Examiner la source',
+          body: 'Ouvrez Détails et choisissez Pourquoi cette valeur pour voir les sources de la date.',
         },
         {
-          title: 'Proposition avec sources',
-          body: 'Chaque fait indique sa position dans le texte et un bref extrait comme preuve. L’agent utilise d’abord l’API pour retrouver les personnages et lieux déjà répertoriés, puis soumet tous les résultats ensemble.',
+          title: 'Proposer la modification',
+          body: 'Citez les mentions d’édition. Si elles indiquent seulement l’année, laissez le mois et le jour en blanc.',
         },
         {
-          title: 'Publication après vérification',
-          body: 'Une personne valide la proposition entière et le Wiki de l’œuvre est mis à jour. Pour un nouveau chapitre, seuls les ajouts et modifications sont soumis.',
+          title: 'Suivre le résultat',
+          body: 'Examinez la comparaison avant l’envoi. Ouvrez Historique pour suivre la proposition.',
         },
       ],
     },
     position: {
-      label: 'Progression de lecture',
-      headline: 'Le Wiki suit votre progression chapitre par chapitre.',
-      lead: 'Exemple illustratif avec un roman fictif : la liste des personnages et événements affichée varie selon votre progression.',
-      control: 'Progression de lecture',
+      label: 'Références aux chapitres',
+      headline: 'Découvrez ce que révèle une source.',
+      lead: 'Essayez un chapitre dans ce guide de lecture fictif. Les notes ci-dessous s’arrêtent au chapitre choisi.',
+      control: 'Lu jusqu’au',
       positions: [
         { label: 'Chapitre 1', chapter: 1 },
         { label: 'Chapitre 3', chapter: 3 },
@@ -341,317 +216,317 @@ const strings: BooksStrings = {
         { label: 'Tout', chapter: 30 },
       ],
       groups: { people: 'Personnages', events: 'Événements' },
-      source: 'Source : chapitre {n}',
-      aliases: 'Alias :',
+      source: 'Chapitre {n}',
+      aliases: 'Autre nom · ',
       entries: [
-        { group: 'people', name: 'Personnage principal', aliases: 'Surnoms, pseudonyme', chapter: 1, note: 'Narrateur de l’histoire, il a grandi dans une ville portuaire.' },
-        { group: 'people', name: 'Sœur du personnage principal', chapter: 1, note: 'Elle travaille dans une librairie en ville.' },
-        { group: 'people', name: 'Nouveau voisin', chapter: 3, note: 'Un jeune homme vient d’emménager dans la maison d’en face.' },
-        { group: 'people', name: 'Peintre en voyage', chapter: 16, note: 'Il séjourne dans un hôtel près du port.' },
-        { group: 'events', name: 'Réouverture de la librairie', chapter: 1, note: 'La librairie où travaille sa sœur a une nouvelle enseigne.' },
-        { group: 'events', name: 'Réception au port', chapter: 9, note: 'Le personnage principal adresse la parole à son voisin pour la première fois lors d’une réception.' },
-        { group: 'events', name: 'Une longue lettre', chapter: 16, note: 'La lettre révèle leur passé commun.' },
-        { group: 'events', name: 'Le navire quitte le port', chapter: 22, note: 'La nouvelle arrive dans une lettre de sa sœur.' },
+        { group: 'people', name: 'Mira', aliases: 'M.', chapter: 1, note: 'La narratrice a grandi dans une ville portuaire.' },
+        { group: 'people', name: 'Ada', chapter: 1, note: 'La sœur de Mira travaille à la librairie.' },
+        { group: 'people', name: 'Le nouveau voisin', chapter: 3, note: 'Un inconnu s’installe dans la maison d’en face.' },
+        { group: 'people', name: 'Le peintre', chapter: 16, note: 'Un client de l’auberge du port se souvient des deux sœurs.' },
+        { group: 'events', name: 'La librairie rouvre', chapter: 1, note: 'Ada accroche une nouvelle enseigne.' },
+        { group: 'events', name: 'Le banquet du port', chapter: 9, note: 'Mira parle à son voisin pour la première fois.' },
+        { group: 'events', name: 'La lettre arrive', chapter: 16, note: 'Une lettre révèle pourquoi le peintre est revenu.' },
+        { group: 'events', name: 'Un navire part', chapter: 22, note: 'Ada annonce son départ.' },
       ],
-      later: 'Apparaît au chapitre {n}. Masqué pour l’instant.',
-      status: 'Progression : chapitre {n}. La suite n’apparaît pas ici.',
-      statusAll: 'Tout le contenu est affiché, y compris la fin.',
-      rail: 'Le livre compte 30 chapitres.',
+      later: 'Dès le chapitre {n}',
+      status: 'Notes visibles jusqu’au chapitre {n}.',
+      statusAll: 'Toutes les notes sont visibles.',
+      rail: 'Exemple de guide pour un roman en 30 chapitres.',
       rules: [
-        'Sans connexion, les révélations sont masquées par défaut et la page le précise.',
-        'Une fois connecté, votre progression par défaut est le dernier chapitre lu. Marquer un livre comme « lu » dans la Bibliothèque signifie que vous l’avez terminé.',
-        'Chacun peut choisir sa progression ou afficher tout le contenu.',
-        'La progression ne vaut que pour une même continuité. Votre lecture de la version en ligne ne révèle pas le contenu de l’édition publiée.',
+        'Comparez le chapitre 9 au chapitre 16 pour voir quand la lettre apparaît.',
+        'Une source sur le banquet ne vous dira pas pourquoi le peintre est revenu.',
+        'Citez le chapitre qui justifie chaque affirmation, même si un personnage est apparu plus tôt.',
+        'Modifier cet exemple ne change pas votre historique de lecture.',
       ],
     },
     text: {
-      text: 'REZICS ne reçoit pas le texte intégral ;',
-      sub: 'il ne reçoit que des propositions, avec leur position dans le texte et un bref extrait.',
+      text: 'Un numéro de page est utile',
+      sub: 'quand le lecteur suivant connaît l’édition.',
       facts: [
-        { title: 'Vous choisissez le modèle', body: 'Avec un modèle en ligne, le texte est transmis au service que vous choisissez. Avec un modèle local, il reste sur votre ordinateur.' },
-        { title: 'Code source ouvert', body: 'L’outil est sous licence Apache-2.0. Aucun compte n’est nécessaire. Il n’envoie pas de données d’utilisation et ne télécharge rien depuis Internet de lui-même.' },
-        { title: 'Aucun déchiffrement ni contournement', body: 'Les fichiers protégés ne peuvent pas être ouverts. L’outil ne contient aucune fonction de déchiffrement ou de contournement, et n’en appelle pas d’autres.' },
-        { title: 'Des extraits limités', body: 'La longueur de chaque extrait et leur volume total par livre sont limités par l’API de REZICS.' },
+        { title: 'Œuvre', body: 'Indiquez le titre et l’auteur.' },
+        { title: 'Édition', body: 'Précisez la langue, le format et l’éditeur.' },
+        { title: 'Chapitre', body: 'Indiquez son titre et sa position s’il figure deux fois.' },
+        { title: 'Passage', body: 'Notez la page ou sélectionnez le texte publié exact que vous avez utilisé.' },
       ],
     },
     zone: {
-      label: 'Zone',
-      headline: 'Un Wiki est une Zone de l’œuvre.',
-      lead: 'Chaque fait des encadrés et des listes est la même donnée que consultent filtres, listes et autres Zones. Corrigez un nom ici, il sera corrigé partout.',
+      label: 'Suivre une référence',
+      headline: 'Un chapitre peut répondre à plusieurs questions.',
+      lead: 'Pour un groupe de lecture, une citation peut mener à un personnage, à un lieu ou à un événement.',
       tiles: [
-        { name: 'Page de l’œuvre', line: 'La page centrale, avec le Wiki en détail' },
-        { name: 'Personnages' },
-        { name: 'Lieux' },
-        { name: 'Chronologie' },
-        { name: 'Guide des chapitres' },
-        { name: 'Relations' },
+        { name: 'The Tide Ledger', line: 'Le roman' },
+        { name: 'Ada' },
+        { name: 'Le port' },
+        { name: 'Le banquet' },
+        { name: 'La lettre' },
+        { name: 'Les sœurs' },
       ],
-      caption: 'Exemple : pages du Wiki d’une œuvre.',
+      caption: 'Exemples d’entrées pour un guide du livre fictif.',
     },
     review: {
-      label: 'Vérification',
-      headline: 'Un agent IA propose, une personne vérifie.',
-      lead: 'Chaque personnage et lieu trouvé par l’agent est comparé aux données du graphe. Quatre résultats sont possibles.',
+      label: 'Sources',
+      headline: 'Vérifiez ce que la page établit vraiment.',
+      lead: 'Les mentions d’édition peuvent confirmer une date tout en laissant planer un doute sur le traducteur.',
       states: [
-        { title: 'Correspondance', body: 'Correspond à un personnage ou un lieu déjà répertorié.' },
-        { title: 'Nouveau', body: 'Absent du graphe ; la proposition crée une fiche.' },
-        { title: 'Incertain', body: 'Plusieurs correspondances possibles ; la personne qui vérifie tranche.' },
-        { title: 'Indisponible', body: 'Aucune correspondance disponible pour l’instant ; à vérifier lors de l’examen.' },
+        { title: 'Même tirage', body: 'Utilisez la page qui identifie l’édition.' },
+        { title: 'Autre tirage', body: 'Vérifiez si les deux dates peuvent être exactes.' },
+        { title: 'Deux noms', body: 'Cherchez une mention qui rattache un pseudonyme à la même personne.' },
+        { title: 'Source absente', body: 'Laissez la case vide en attendant qu’un autre lecteur puisse vérifier.' },
       ],
       rules: [
-        'Les correspondances sont des propositions ; les données ne sont jamais fusionnées automatiquement.',
-        'Une proposition pour un nouveau chapitre ne supprime pas les faits déjà acceptés. Toute révocation doit être motivée.',
-        'Les références des extraits sont vérifiables : avec le même fichier, la personne qui vérifie peut comparer chaque passage à l’original.',
-        'Chaque communauté décide si les agents peuvent rédiger des entrées et si les textes générés sont acceptés. Par défaut, le Wiki n’accepte que des faits et une structure.',
-        'Chaque élément visible par les lecteurs a d’abord été vérifié par une personne.',
+        'Vérifiez les sources existantes avant de proposer un remplacement.',
+        'Expliquez la différence entre les deux tirages.',
+        'Conservez la graphie originale du nom dans la citation.',
+        'Une communauté peut choisir une autre valeur bien documentée pour ses lecteurs.',
+        'Une proposition acceptée peut encore attendre sa sélection pour affichage.',
       ],
     },
-    finaleLead: 'Comment distinguer les éditions d’une même œuvre.',
+    finaleLead: 'Comparez les deux éditions dans l’ordre du sommaire.',
   },
 
   editions: {
     hero: {
-      headline: 'Une œuvre peut avoir plusieurs éditions.',
-      lede: 'Textes d’origine et traductions, livres brochés et numériques, omnibus et feuilletons en ligne sont répertoriés séparément et liés à la même œuvre. Vous savez quelle édition vous avez et gardez votre progression dans la série.',
+      headline: 'Ouvrez les deux sommaires.',
+      lede: 'Le même chapitre peut apparaître plus tôt, plus tard ou deux fois. Comparez ses positions avant de conclure à un changement éditorial.',
       alt: 'Des feuilles vertes de tailles différentes sont empilées, alignées en bas à gauche. L’une est bleu clair.',
     },
     releases: {
-      label: 'Quatre formes de publication',
-      headline: 'Chaque publication est identifiée.',
-      lead: 'Un livre vendu dans trois boutiques garde une seule fiche d’édition, avec trois lieux d’achat. Les copies non autorisées sont consignées séparément et ne sont pas confondues avec l’édition officielle.',
+      label: 'Trouver les éditions',
+      headline: 'Partez de l’exemplaire que vous connaissez.',
+      lead: 'Depuis une œuvre, ouvrez Éditions. Choisissez deux ou trois publications, sélectionnez Comparer et ouvrez Chapitres.',
       kinds: [
-        { title: 'Édition publiée', body: 'Édition en volume, brochée, numérique ou spéciale d’un éditeur. La fiche consigne le contenu réellement publié à cette date, sans ajout ultérieur.' },
-        { title: 'Publication en ligne', body: 'Un feuilleton en ligne est aussi une publication réelle. Son adresse d’origine et ses archives datées sont conservées.' },
-        { title: 'Édition figée de REZICS', body: 'Une sélection de contenu sur REZICS est archivée comme édition à un instant donné. Les révisions ultérieures ne la modifient pas.' },
-        { title: 'Édition virtuelle', body: 'Une traduction d’utilisateur suit la structure d’une publication et précise sa couverture, par exemple les chapitres 1 à 20 d’un livre qui en compte 100. Elle ne signifie pas qu’une édition a réellement été publiée.' },
+        { title: 'Livre de poche', body: 'Vérifiez l’ISBN, l’éditeur et la langue dans les mentions d’édition.' },
+        { title: 'Feuilleton en ligne', body: 'Vérifiez la série et l’auteur. Cherchez un lien de lecture sur le chapitre publié.' },
+        { title: 'Traduction', body: 'Vérifiez le nom du traducteur et la langue du texte.' },
+        { title: 'Édition intégrale', body: 'Repérez les œuvres incluses et les éventuels chapitres ajoutés sur papier.' },
       ],
     },
     translations: {
-      label: 'Traductions',
-      headline: 'Chaque traduction indique son auteur et sa source.',
+      label: 'Contributions',
+      headline: 'Suivez la piste du traducteur.',
       rows: [
-        { title: 'Traduction officielle', body: 'La traduction d’un éditeur est une publication à part entière, avec le nom du traducteur et les droits indiqués.' },
-        { title: 'Traduction de fans', body: 'Elle appartient à son traducteur, correspond à une édition du texte d’origine et n’est jamais indiquée comme officielle.' },
-        { title: 'Traduction automatique', body: 'C’est un nouveau texte comme les autres traductions, avec la mention « générée automatiquement ».' },
-        { title: 'Traduction assistée par IA', body: 'Une personne reste à l’origine de la traduction, avec une aide de l’IA signalée pour permettre le filtrage.' },
+        { title: 'Page de titre', body: 'Recopiez le nom tel qu’il apparaît, même s’il s’agit d’un pseudonyme.' },
+        { title: 'Langue', body: 'Vérifiez la langue du texte à l’intérieur du livre.' },
+        { title: 'Source', body: 'Cherchez des indices sur l’édition utilisée par le traducteur.' },
+        { title: 'Autres œuvres', body: 'Retrouvez les autres livres du traducteur à partir de cette mention.' },
       ],
-      stateLabel: 'Un statut pour chaque passage traduit',
-      states: ['À traduire', 'Traduit', 'Vérifié', 'Finalisé'],
+      stateLabel: 'Parcours dans le catalogue',
+      states: ['Livre', 'Édition', 'Attribution', 'Personne'],
       notes: [
-        'Quand un passage source est modifié, la traduction correspondante est signalée comme à mettre à jour. Elle n’est ni supprimée ni rattachée à un nouveau texte en douce.',
-        'Au départ, vous seul voyez votre traduction. Pour la publier, il faut un fondement : l’œuvre est dans le domaine public, sa licence libre autorise la traduction, l’auteur y consent ou a déjà accordé ce droit.',
-        'L’auteur peut aussi refuser que l’œuvre d’origine soit liée à une traduction.',
-        'Le chinois traditionnel n’est pas converti en chinois simplifié sans avertissement. Le texte converti est signalé et les noms propres restent inchangés.',
+        'Un titre traduit peut apparaître avant qu’une édition traduite existe.',
+        'Un éditeur peut publier une nouvelle traduction sous un ancien titre.',
+        'Une réimpression peut conserver la traduction antérieure et ajouter une préface.',
+        'Vérifiez les mentions d’édition de votre exemplaire avant de corriger une attribution.',
       ],
     },
     sameWork: {
-      label: 'Une œuvre ou deux',
-      headline: 'Quels changements gardent la même œuvre ?',
-      lead: 'Tout dépend de la continuité de l’histoire ou de la volonté de la raconter à nouveau. Le nombre de mots, la langue, l’ISBN et le texte promotionnel ne sont pas des critères.',
+      label: 'Comparaison',
+      headline: 'Lisez les deux listes avant de déclarer un chapitre manquant.',
+      lead: 'Choisissez Ordre du sommaire. Si un chapitre n’a pas d’équivalent visible, chargez davantage d’entrées du côté le plus court.',
       rows: [
-        { title: 'Correction de fautes, révision légère ou ajout de chapitres compatibles', body: 'Même œuvre, éditions et publications distinctes.' },
-        { title: 'Ordre de présentation modifié, événements inchangés', body: 'Même œuvre, les deux ordres sont conservés.' },
-        { title: 'Un nouvel ordre change les causes ou rend les fins incompatibles', body: 'Deux œuvres liées par une « réécriture ».' },
-        { title: 'Le personnage principal change de nom', body: 'S’il s’agit seulement d’un alias, l’œuvre reste la même.' },
-        { title: 'L’histoire est racontée à nouveau depuis le début', body: 'Deux œuvres liées par un « redémarrage ».' },
-        { title: 'La version en ligne est supprimée ou sa suite reste en ligne', body: 'Seuls la couverture et l’accès changent, pas l’identité de l’œuvre.' },
+        { title: 'Même titre', body: 'Vérifiez la fiche correspondante. Deux chapitres peuvent porter le même nom.' },
+        { title: 'Nouveau titre', body: 'Un traducteur peut renommer un chapitre familier.' },
+        { title: 'Nouvelle position', body: 'Retrouvez le même chapitre plus tôt ou plus tard dans le livre.' },
+        { title: 'Chapitre répété', body: 'Gardez les deux positions. Une lettre peut ouvrir le livre et réapparaître dans la scène finale.' },
+        { title: 'Chapitre supplémentaire', body: 'Une édition imprimée peut inclure un épilogue absent du feuilleton.' },
+        { title: 'Aucune correspondance visible', body: 'Vérifiez le reste du sommaire et un exemplaire du livre avant de conclure.' },
       ],
-      caption: 'Votre progression dans la version en ligne ne marque pas comme lu le texte réécrit dans l’édition publiée. Une personne doit vérifier la correspondance entre les chapitres.',
+      caption: 'Si un chapitre manque au catalogue, citez le sommaire pour proposer son ajout.',
     },
     orders: {
-      label: 'Ordre',
-      headline: 'Ordre de publication et ordre de lecture peuvent différer.',
-      lead: 'Exemple : deux ordres de lecture pour une série. L’identifiant de chaque volume reste le même.',
-      rows: ['Ordre de publication', 'Ordre de lecture recommandé'],
-      tiles: ['Volume 1', 'Œuvre dérivée', 'Volume 2', 'Volume 3'],
+      label: 'Exemple',
+      headline: 'La lettre traverse les eaux.',
+      lead: 'Suivez « The Letter » dans deux éditions d’un roman fictif.',
+      rows: ['Feuilleton en ligne', 'Livre de poche'],
+      tiles: ['The Port', 'The Letter', 'Crossing', 'Landfall'],
       reading: [0, 2, 1, 3],
       notes: [
-        { title: 'Omnibus', body: 'Un omnibus est une publication qui rassemble plusieurs volumes. Chaque volume reste une œuvre avec ses propres notes et sa propre progression.' },
-        { title: 'Sous-série', body: 'Les sous-séries peuvent chacune commencer au volume 1, tout en étant reliées par un ordre général.' },
-        { title: 'Terminer une série', body: 'La progression d’une série ne compte que les volumes obligatoires. Les œuvres dérivées et épisodes spéciaux facultatifs ne changent pas son statut de lecture.' },
-        { title: 'Statut de la série', body: 'À jour, tous les volumes parus lus, série terminée et correspondance des chapitres à confirmer sont quatre états distincts.' },
+        { title: 'Dans le feuilleton', body: 'Le lecteur connaît le contenu de la lettre avant le départ du bateau.' },
+        { title: 'Sur papier', body: 'Le lecteur découvre le secret après la traversée.' },
+        { title: 'En discussion', body: 'Un groupe peut souhaiter suivre l’ordre initial. Expliquez votre choix dans une collection.' },
+        { title: 'Dans une citation', body: 'Donnez l’édition, le chapitre et la page pour qu’un ami retrouve le passage.' },
       ],
     },
     isbn: {
-      text: 'Saisissez un ISBN,',
-      sub: 'retrouvez l’édition.',
-      note: 'Un ISBN identifie une publication, pas l’œuvre elle-même. À partir d’un ISBN ou d’une fiche d’édition numérique, retrouvez l’édition, les textes ou traductions qu’elle contient et l’œuvre correspondante. Pour A Certain Magical Index, les éditions japonaise, chinoise traditionnelle et anglaise ont chacune leur ISBN et renvoient à la même œuvre.',
+      text: 'Partez d’un ISBN.',
+      sub: 'Vérifiez le livre trouvé.',
+      note: 'Un ISBN peut mener à une édition. Comparez l’éditeur, la langue et le sommaire à votre exemplaire avant de l’ajouter à Ma bibliothèque.',
     },
-    finaleLead: 'Découvrez ensuite votre propre historique.',
+    finaleLead: 'Distinguez le livre de poche de votre session de lecture.',
   },
 
   library: {
     hero: {
-      headline: 'Votre historique suit votre lecture.',
-      lede: 'Vous interrompez une lecture, la reprenez deux ans plus tard ou passez au livre audio pendant vos trajets. REZICS consigne chaque situation. Votre historique est privé par défaut et exportable en entier.',
+      headline: 'Revenez à votre édition.',
+      lede: 'Ma bibliothèque conserve votre lien avec un livre. Reprendre vous ramène à l’édition et à la langue de votre lecture.',
       alt: 'Trois bandes vert foncé de longueurs différentes sont alignées. Un petit papier vert clair se trouve près de la plus courte.',
     },
     reads: {
-      label: 'Chaque lecture',
-      headline: 'Trois lectures d’un même livre, trois entrées.',
-      lead: 'Une pause est enregistrée comme telle, tout comme un abandon ; aucun des deux ne compte comme une lecture terminée. Une relecture crée une nouvelle entrée sans remplacer la première.',
+      label: 'Sessions de lecture',
+      headline: 'Relisez la même histoire.',
+      lead: 'Une relecture ouvre une session distincte. La terminer laisse la précédente intacte.',
       rows: [
-        { title: 'Première lecture', body: 'Livre imprimé, pause au chapitre 20.', share: 0.62 },
-        { title: 'Deuxième lecture', body: 'Livre numérique, puis livre audio pour la seconde moitié. Lecture terminée.', share: 1 },
-        { title: 'Troisième lecture', body: 'Relecture en cours.', share: 0.24 },
+        { title: 'Première lecture', body: 'Un livre de poche emprunté, en pause à la traversée.', share: 0.62 },
+        { title: 'Deuxième lecture', body: 'Traduction numérique terminée.', share: 1 },
+        { title: 'Troisième lecture', body: 'Retour au port en langue originale.', share: 0.24 },
       ],
-      caption: 'Exemple : chaque entrée correspond à l’édition réellement lue. Une relecture d’une autre édition crée une nouvelle entrée.',
+      caption: 'Trois lectures possibles du même roman. Chaque bande indique où ce lecteur s’est arrêté.',
     },
     move: {
-      label: 'Import et export',
-      headline: 'Importez et exportez votre historique de lecture.',
+      label: 'Enregistrer une édition',
+      headline: 'Gardez le livre qu’un ami vous a envoyé.',
       steps: [
-        { title: 'Importer un fichier', body: 'Un export d’un autre service ou un tableur préparé par vos soins.' },
-        { title: 'Associer à l’édition lue', body: 'Chaque entrée est associée à l’édition réellement lue, sans déduction à partir du titre. Les données sans correspondance ne sont pas attribuées à un autre livre.' },
-        { title: 'Conserver votre progression', body: 'Statut de lecture, dates, notes et critiques sont importés selon les données correspondantes.' },
-        { title: 'Exporter à tout moment', body: 'Exportez votre historique, vos livres, notes et critiques dans un fichier réimportable.' },
+        { title: 'Vérifier le lien', body: 'Comparez la langue, le format et le traducteur à ceux de l’exemplaire de votre ami.' },
+        { title: 'Ajouter à la bibliothèque', body: 'Connectez-vous si nécessaire. Vérifiez le compte indiqué à côté de Ma bibliothèque.' },
+        { title: 'Choisir un statut', body: 'Sélectionnez À lire, vérifiez la visibilité et confirmez.' },
+        { title: 'Vérifier l’étagère', body: 'Ouvrez Ma bibliothèque et cherchez l’édition. Consultez sa fiche d’étagère pour plus de détails.' },
       ],
-      retention: 'Le fichier importé vous appartient. Les champs d’origine sont conservés sept jours à partir de l’envoi, puis leur lecture et leur export sont désactivés avant leur suppression planifiée. Exportez votre Bibliothèque pour les garder.',
+      retention: 'Enregistrer l’édition permet de la retrouver. La session de lecture commence séparément.',
     },
     continue: {
-      text: 'Ouvrez REZICS,',
-      sub: 'la suite vous attend.',
-      note: 'La ligne « Continuer » en haut de l’accueil ouvre directement le prochain chapitre que vous n’avez pas lu.',
+      text: 'Relisez une ligne.',
+      sub: 'Gardez votre place.',
+      note: 'Ouvrez Signets du compte dans Reprendre pour consulter un passage sans perdre votre position actuelle.',
     },
     shelf: {
-      label: 'Étagères',
-      headline: 'Vos étagères font aussi partie de votre historique.',
+      label: 'Sur l’étagère',
+      headline: 'Un livre peut rester sur votre étagère après le don de votre exemplaire.',
       rows: [
-        { title: 'Livres possédés', body: 'L’édition que vous possédez est clairement indiquée. Avoir acheté un livre ne signifie pas l’avoir lu.' },
-        { title: 'Prêts et emprunts', body: 'Indiquez à qui vous avez prêté un livre, la date du prêt, celle du retour prévu et celle du retour réel. Le nom de l’emprunteur est du texte libre, sans lien vers un compte.' },
-        { title: 'Notes de lecture', body: 'Une note privée est rattachée à un passage d’une édition précise. Si vous changez d’édition, elle reste liée au passage d’origine.' },
-        { title: 'Le suivi des lectures en cours', body: 'Ajoutez un livre à « En cours » ou « À lire » pour le suivre. Vous recevez une notification quand un chapitre ou une édition paraît dans votre langue.' },
-        { title: 'Listes', body: 'Une liste peut réunir romans, manga et jeux. Organisez-les, ajoutez des notes et exportez-la.' },
+        { title: 'Exemplaires', body: 'Enregistrez séparément le livre de poche et le livre numérique.' },
+        { title: 'Prêts et emprunts', body: 'Un livre de poche prêté peut côtoyer l’exemplaire numérique que vous utilisez encore.' },
+        { title: 'Étiquettes', body: 'Notez une envie de lecture sur une étiquette privée avant même d’avoir un exemplaire.' },
+        { title: 'Abonnements', body: 'Suivez un auteur pour voir ses nouvelles publications dans les flux.' },
+        { title: 'Collections', body: 'Ordonnez les éditions que votre groupe devrait lire et expliquez pourquoi.' },
       ],
     },
     privacy: {
-      label: 'Vie privée',
-      headline: 'Votre historique de lecture est privé.',
+      label: 'Partage',
+      headline: 'Choisissez quoi partager.',
       rows: [
-        { title: 'Privé par défaut', body: 'Vos brouillons et votre historique de lecture restent privés, sauf si vous choisissez de les partager.' },
-        { title: 'Pas de profil publicitaire', body: 'REZICS n’utilise pas votre historique privé pour créer un profil publicitaire ni en déduire des informations sensibles à des fins marketing.' },
-        { title: 'Aucun consentement implicite à l’entraînement', body: 'Créer un compte, accepter les conditions d’utilisation ou utiliser une fonction d’IA ne vaut pas consentement à entraîner des modèles avec vos données.' },
-        { title: 'Quand vous déléguez la gestion', body: 'Confier à quelqu’un la gestion de votre compte ou de votre communauté ne partage pas votre historique de lecture.' },
+        { title: 'Exemplaires', body: 'Vos exemplaires restent privés quand vous partagez un statut de lecture.' },
+        { title: 'Progression', body: 'Votre position exacte et l’historique des sessions restent privés.' },
+        { title: 'Critique', body: 'Une critique publiée a son propre public.' },
+        { title: 'Anciens exemplaires', body: 'Supprimer un exemplaire conserve vos notes, vos étiquettes et votre progression.' },
       ],
     },
-    finaleLead: 'Passez maintenant à l’écriture.',
+    finaleLead: 'Prenez la plume pour le prochain chapitre.',
   },
 
   serial: {
     hero: {
-      headline: 'Écrivez et lisez chapitre par chapitre.',
-      lede: 'Sur REZICS, écrivez, planifiez et publiez un feuilleton en ligne, une version en série d’un roman léger ou votre propre roman. Vos manuscrits sont conservés et les lecteurs reprennent à l’endroit où ils se sont arrêtés.',
+      headline: 'Écrivez le prochain chapitre dans Studio.',
+      lede: 'Commencez par un manuscrit privé. La fiche du catalogue peut attendre.',
       alt: 'Une longue bande de papier vert foncé est pliée en pages, puis s’étend à plat. Un petit papier vert clair repose sur le pli.',
     },
     safe: {
-      label: 'Manuscrits',
-      headline: 'Vos manuscrits sont conservés.',
+      label: 'Un plan privé',
+      headline: 'Choisissez ce qui figurera dans le livre.',
       rows: [
-        { title: 'Chaque sauvegarde crée une version', body: 'Chaque version est conservée pour comparaison ou restauration. Vider un chapitre enregistre une version vide, mais un chapitre vide ne peut pas être publié.' },
-        { title: 'Planifier selon votre fuseau horaire', body: 'Choisissez l’heure de publication locale. Le serveur publie les chapitres à l’heure prévue, même si le navigateur est fermé.' },
-        { title: 'Quatre rôles pour les collaborateurs', body: 'Lecture, suggestions, modification et publication sont des droits distincts. Une personne qui peut modifier le texte ne peut pas forcément le publier.' },
-        { title: 'La note de l’auteur est séparée du texte', body: 'La note de l’auteur à la fin d’un chapitre est une section distincte. Elle ne compte pas dans le nombre de mots, n’est pas traduite et ne figure pas dans une future édition.' },
+        { title: 'Nouveau livre', body: 'Saisissez un titre et une introduction, vérifiez la licence et créez le livre privé.' },
+        { title: 'Nouveau chapitre', body: 'Écrivez la scène sur le quai et enregistrez un brouillon.' },
+        { title: 'Vérifier l’ajout au plan', body: 'Vérifiez le texte et choisissez un titre pour le sommaire.' },
+        { title: 'Aperçu', body: 'Relisez le passage. Le plan reste inchangé tant que vous n’y sélectionnez pas la nouvelle version enregistrée.' },
       ],
     },
     mirror: {
-      label: 'Auteurs et lecteurs',
-      headline: 'Ce que les lecteurs voient quand l’auteur agit.',
+      label: 'Deux vues',
+      headline: 'Continuez d’écrire pendant que vos lecteurs vous rattrapent.',
       rows: [
-        { title: 'Publier le chapitre 12', body: 'Les lecteurs qui suivent l’œuvre reçoivent une notification pour le nouveau chapitre dans leur langue.' },
-        { title: 'Réviser le chapitre 3', body: 'Les commentaires restent rattachés au passage de la version qu’ils visaient, sans se déplacer.' },
-        { title: 'Inclure le chapitre 5 dans un recueil', body: 'Le texte et les discussions restent uniques, tandis que la progression est enregistrée séparément dans chaque endroit.' },
-        { title: 'Publier le chapitre 13', body: 'Les lecteurs qui ne l’ont pas encore lu ne voient pas de révélation dans leur fil.' },
+        { title: 'Enregistrer une correction', body: 'Une modification du chapitre trois reste dans votre brouillon.' },
+        { title: 'Vérifier le plan', body: 'Sélectionnez le texte corrigé pour une prochaine publication.' },
+        { title: 'Publier le chapitre douze', body: 'Utilisez l’option de chapitre unique pour laisser intacte la version publique du chapitre trois.' },
+        { title: 'Lire le résultat', body: 'Ouvrez l’instantané publié et suivez le lien du chapitre dans le lecteur.' },
       ],
       notes: [
-        'Les lecteurs peuvent régler la taille du texte, la largeur des lignes, la police, l’indentation, les couleurs et l’espacement entre caractères chinois et japonais.',
-        'Les œuvres japonaises peuvent se lire à la verticale, avec furigana et points de mise en relief.',
-        'Les messages des lecteurs arrivent dans la boîte de réception de l’auteur.',
+        'Vérifiez la nouvelle scène à sa place dans le livre.',
+        'Comparez le chapitre publié à la correction avant de le remplacer.',
+        'Utilisez Historique des versions pour reprendre une version antérieure dans un brouillon de travail.',
       ],
     },
     ai: {
-      label: 'Déclaration sur l’IA',
-      headline: 'Indiquez clairement l’usage de l’IA.',
+      label: 'Livres-jeux',
+      headline: 'Donnez le choix au lecteur.',
       rows: [
-        { title: 'Aucune', body: 'Aucune IA générative n’a contribué de manière substantielle à ce texte.' },
-        { title: 'Assistance', body: 'Le texte est principalement écrit par une personne, avec une aide de l’IA pour trouver des idées, reformuler, réviser ou rédiger certains passages.' },
-        { title: 'Génération', body: 'La majeure partie du texte a été générée par l’IA, y compris les traductions automatiques, même si une personne l’a ensuite modifiée.' },
+        { title: 'Choix du lecteur', body: 'Sur le quai, le lecteur peut ouvrir une lettre ou la laisser cachetée.' },
+        { title: 'Mémoriser cette option', body: 'Conservez la décision pour une scène ultérieure.' },
+        { title: 'Passage conditionnel', body: 'À l’arrivée, affichez une autre phrase si le lecteur a ouvert la lettre.' },
       ],
-      notes: ['La vérification humaine est indiquée séparément. Les lecteurs peuvent filtrer selon ces mentions.', 'Cette mention relève de la déclaration de l’auteur. REZICS ne considère pas un détecteur d’IA comme une preuve.'],
+      notes: ['Essayez les deux chemins dans Tester le brouillon. Revenez au choix et changez votre réponse.', 'Après avoir modifié une règle, rejouez la scène et enregistrez la version souhaitée dans le plan.'],
     },
     world: {
-      label: 'Univers',
-      headline: 'Votre univers, à côté du manuscrit.',
-      lead: 'Organisez personnages, lieux, organisations, événements, objets et paramètres avec des modèles. Tout reste privé. Vous pouvez publier certaines pages dans le Wiki sans révéler l’historique privé des révisions.',
+      label: 'Traduction',
+      headline: 'Transférez une décision dans une autre langue.',
+      lead: 'Traduisez un chapitre à partir d’un brouillon source pour reprendre ses choix et ses règles.',
       items: [
-        'Placez les lieux sur vos propres cartes.',
-        'Les relations entre personnages peuvent être visualisées ou consultées sous forme de liste.',
-        'Organisez la chronologie selon le calendrier de l’histoire, même lorsque les dates sont incertaines.',
-        'L’outil de cohérence signale les contradictions entre vos notes et votre manuscrit sans écrire de chapitre à votre place.',
+        'Complétez les lignes qui restent à traduire.',
+        'Vérifiez le chapitre de destination de chaque choix, surtout lorsque les titres se répètent.',
+        'Enregistrez la traduction et joignez-la sous Langues du texte du chapitre.',
+        'Vérifiez chaque langue avant de publier le livre-jeu.',
       ],
     },
     backup: {
-      text: 'Tout votre manuscrit,',
-      sub: 'exportable à tout moment.',
-      note: 'Les révisions, notes et éléments de votre univers peuvent être exportés dans une sauvegarde réimportable. Les exports et les fonctions principales de création d’univers ne sont pas réservés à une offre payante.',
+      text: 'Partagez l’introduction',
+      sub: 'pendant que le premier chapitre reste privé.',
+      note: 'Publiez l’introduction et partagez son lien. Revenez dans Studio quand les chapitres seront prêts.',
     },
-    finaleLead: 'Quand votre texte est prêt, remettez-le à vos lecteurs.',
+    finaleLead: 'Choisissez la version exacte que vos lecteurs ouvriront.',
   },
 
   publish: {
     hero: {
-      headline: 'Le livre est vendu, le fichier reste au lecteur.',
-      lede: 'Sur REZICS, les créateurs sous contrat vendent directement leurs livres numériques, petits jeux et romans visuels autorisés. Les lecteurs reçoivent des fichiers sans DRM. La page de vente se trouve à côté des discussions et du Wiki de l’œuvre.',
+      headline: 'Publiez un chapitre à la fois.',
+      lede: 'Le chapitre douze est prêt. Le chapitre trois contient une correction que vous souhaitez différer. Studio vous permet de vérifier uniquement l’ajout.',
     },
     buy: {
-      label: 'Achat',
-      headline: 'Choisissez une édition pour commencer.',
+      label: 'Mise à jour du feuilleton',
+      headline: 'Ajoutez le chapitre douze.',
       steps: [
-        { title: 'Choisir une édition', body: 'Choisissez la langue et l’édition, vérifiez le nom du traducteur, puis lisez un extrait.' },
-        { title: 'Payer une fois', body: 'Payez une fois, sans abonnement. La licence accordée est indiquée avant l’achat.' },
-        { title: 'Garder le fichier', body: 'Téléchargez un fichier EPUB ou PDF sans DRM. Aucun lanceur ni activation de DRM n’est nécessaire.' },
-        { title: 'Recevoir les mises à jour', body: 'La Bibliothèque vous informe quand l’auteur publie une mise à jour prévue. Votre reçu est conservé et le fichier peut être téléchargé à nouveau selon les conditions d’achat.' },
+        { title: 'Préparer le plan', body: 'Enregistrez le chapitre et ajoutez cette version à votre plan privé.' },
+        { title: 'Choisir un seul chapitre', body: 'Ouvrez Vérifier un chapitre avant publication et choisissez Ajouter un chapitre public.' },
+        { title: 'Vérifier la version', body: 'Sélectionnez le chapitre enregistré, relisez le texte et vérifiez les autres langues.' },
+        { title: 'Confirmer la position', body: 'Vérifiez l’élément parent et la position. Relisez la modification avant de confirmer la publication.' },
       ],
-      caption: 'Sans DRM ne signifie pas que vous pouvez revendre ou distribuer le fichier. La licence indiquée avant l’achat précise les usages autorisés.',
+      caption: 'Pour une première publication, diffusez d’abord l’introduction. Sélectionnez ensuite les chapitres à montrer aux lecteurs.',
     },
     statement: {
-      label: 'Relevé de paiement',
-      headline: 'Le relevé du créateur détaille chaque déduction.',
+      label: 'Publication complète',
+      headline: 'Remplacer le sommaire modifie le livre entier.',
       rows: [
-        { title: 'Paiement du lecteur', body: 'Montant réellement reçu pour cette transaction.' },
-        { title: 'Taxes', body: 'Taxes sur la transaction, comme la taxe de vente ou la TVA, collectées et reversées.' },
-        { title: 'Frais de paiement', body: 'Frais de paiement réellement engagés et documentés.' },
-        { title: 'Remboursements et litiges', body: 'Remboursements, annulations et rétrofacturations.' },
-        { title: 'Revenu net', body: 'Après les frais de transaction convenus, le créateur et REZICS se partagent le revenu selon leur contrat.' },
+        { title: 'Sélection', body: 'Incluez dans la nouvelle publication tous les chapitres que vous souhaitez garder publics.' },
+        { title: 'Versions', body: 'Examinez le texte. Sélectionner tout le plan pourrait inclure la correction du chapitre trois.' },
+        { title: 'Ordre', body: 'Vérifiez les parties et la séquence des chapitres, y compris les titres répétés.' },
+        { title: 'Langues', body: 'Relisez chaque traduction jointe.' },
+        { title: 'Livre-jeu', body: 'Choisissez un chapitre initial et incluez les destinations accessibles par vos choix.' },
       ],
-      note: 'Les coûts d’exploitation comme l’hébergement, les salaires et le marketing ne sont pas déduits de ce revenu. Aucun frais n’est déduit deux fois.',
+      note: 'Ouvrez la publication dans le lecteur pour vérifier le résultat. Un brouillon de travail peut encore différer de ce que voient les lecteurs.',
     },
     distributed: {
-      label: 'Publications proposées',
-      headline: 'Ce qui est vendu ici, et ce qui ne l’est pas.',
+      label: 'Modifications ultérieures',
+      headline: 'Limitez la modification au nécessaire.',
       rows: [
-        { title: 'Livres numériques', body: 'Fichiers EPUB ou PDF sans DRM, avec les droits nécessaires.' },
-        { title: 'Petits jeux et romans visuels', body: 'La version téléchargeable et la plateforme ou le compte nécessaires sont indiqués avant l’achat.' },
-        { title: 'Extrait', body: 'Lisez un extrait avant de décider d’acheter.' },
-        { title: 'Reçus et remboursements', body: 'Chaque achat donne lieu à un reçu et peut faire l’objet d’une demande de remboursement.' },
+        { title: 'Corriger un passage', body: 'Remplacez une révision publique pour conserver son titre et sa position.' },
+        { title: 'Déplacer un chapitre', body: 'Vérifiez le nouveau sommaire proposé.' },
+        { title: 'Mettre à jour l’introduction', body: 'Publiez une mise à jour de l’introduction pour laisser les chapitres en place.' },
+        { title: 'Partager un chapitre', body: 'Ouvrez-le depuis l’instantané publié et partagez ce lien de lecture.' },
       ],
       policy: [
-        { title: 'Créateurs sous contrat', body: 'Les ventes sont réservées aux créateurs sous contrat. Il ne s’agit pas d’une place de marché ouverte à tous.' },
-        { title: 'Non proposés à la vente', body: 'Contenus sexuellement explicites et œuvres classées R18 ou R18G.' },
+        { title: 'Réutiliser une publication', body: 'Sélectionnez la révision exacte. La mention de l’auteur reste en place.' },
+        { title: 'Vérifier l’autorisation', body: 'L’auteur d’une publication privée peut retirer plus tard l’accès à ce texte.' },
       ],
     },
     community: {
-      text: 'La page de vente,',
-      sub: 'se trouve à côté de la communauté de l’œuvre.',
-      note: 'Avant l’achat, consultez critiques, discussions et Wiki. Après l’achat, votre édition, progression et reçu restent liés à l’œuvre. Suivez aussi les créateurs pour retrouver leurs romans et jeux. Ils voient les données de vente agrégées, pas l’historique de lecture des lecteurs.',
+      text: 'Un essai peut servir de préface',
+      sub: 'et de chapitre quatre dans un autre livre.',
+      note: 'Chaque éditeur choisit où placer la publication et quelle version utiliser. Modifier un livre préserve le choix de l’autre éditeur.',
     },
-    finaleLead: 'L’anime adapté renvoie lui aussi à l’œuvre d’origine.',
+    finaleLead: 'Suivez un indice de l’adaptation à l’écran jusqu’à l’enregistrement.',
   },
 };
 
 export default {
   id: 'books',
   base: '/books/',
-  name: 'Bibliothèque',
+  name: 'Livres',
   theme: { kind: 'books' },
   next: 'anime',
   pages: [
@@ -659,63 +534,63 @@ export default {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Bibliothèque : suivez votre lecture',
+        title: 'Livres et romans hébergés',
         description:
-          'Une page par œuvre distingue texte d’origine, traductions, volumes et omnibus. La Bibliothèque suit votre progression et vous indique le prochain livre. Wiki et discussions s’arrêtent au chapitre lu.',
+          'Comparez un livre de poche à un feuilleton, ouvrez un chapitre dans le lecteur et découvrez comment un auteur publie la suite dans Studio.',
       },
     },
     {
       slug: 'work',
-      label: 'Page de l’œuvre',
+      label: 'Œuvre',
       meta: {
-        title: 'Page de l’œuvre : tout au même endroit',
+        title: 'Trouver un livre par titre ou ISBN',
         description:
-          'La page rassemble faits, notes, votre édition et progression, volumes et adaptations, résumé du Wiki et discussions. Un seul bouton principal apparaît en haut, selon votre statut.',
+          'Utilisez l’auteur, la série et le traducteur pour distinguer les titres et trouver l’édition voulue.',
       },
     },
     {
       slug: 'wiki',
-      label: 'Wiki+',
+      label: 'Wiki',
       meta: {
-        title: 'Wiki+ : créez un Wiki avec votre agent IA',
+        title: 'Corriger une fiche de livre dans le wiki',
         description:
-          'Les lecteurs qui possèdent le texte exécutent l’outil open source sur leur ordinateur et demandent à leur agent IA de relever personnages, lieux et événements chapitre par chapitre. Après vérification, le contenu est publié dans le Wiki de l’œuvre. Chaque lecteur ne voit que ce qu’il a lu.',
+          'Vérifiez une information dans votre exemplaire et citez l’édition et la page pour permettre à un autre lecteur de vérifier la correction.',
       },
     },
     {
       slug: 'editions',
-      label: 'Éditions et séries',
+      label: 'Éditions',
       meta: {
-        title: 'Éditions et séries : chaque version est distincte',
+        title: 'Comparer deux sommaires',
         description:
-          'Volumes, omnibus, éditions numériques, feuilletons en ligne et traductions sont des publications distinctes d’une même œuvre sur REZICS. Les séries suivent l’ordre des volumes ; une version dont l’intrigue a été réécrite est une œuvre distincte.',
+          'Suivez un chapitre du feuilleton au livre de poche, même si l’éditeur l’a déplacé ou repris deux fois.',
       },
     },
     {
       slug: 'library',
-      label: 'Historique de lecture',
+      label: 'Ma bibliothèque',
       meta: {
-        title: 'Historique de lecture : consigné et exportable',
+        title: 'Retrouver une édition dans Ma bibliothèque',
         description:
-          'Chaque lecture est consignée séparément : relecture, pause, abandon ou passage du livre imprimé au livre audio. Livres possédés et emprunts sont suivis à part. L’historique est privé par défaut, importable et exportable en entier.',
+          'Quand vous reprenez un livre, distinguez l’exemplaire emprunté, la session de lecture et le signet d’un passage.',
       },
     },
     {
       slug: 'serial',
       label: 'Séries',
       meta: {
-        title: 'Séries : écrire et lire chapitre par chapitre',
+        title: 'Écrire un feuilleton ou un livre-jeu dans Studio',
         description:
-          'Les auteurs peuvent restaurer chaque sauvegarde et planifier les chapitres selon leur fuseau horaire. La publication a lieu même si le navigateur est fermé. Les lecteurs reprennent là où ils s’étaient arrêtés et les discussions masquent la suite.',
+          'Préparez un chapitre, testez un choix et sélectionnez un brouillon enregistré pour le plan privé.',
       },
     },
     {
       slug: 'publish',
       label: 'Publication',
       meta: {
-        title: 'Publication : vendre directement aux lecteurs',
+        title: 'Publier un chapitre dans Studio',
         description:
-          'Sur REZICS, les créateurs sous contrat vendent des livres numériques, petits jeux et romans visuels autorisés. Fichiers sans DRM, extraits, mises à jour et retéléchargements. Le relevé détaille taxes, frais et remboursements.',
+          'Publiez un seul chapitre ou remplacez le sommaire d’un livre, puis ouvrez le résultat comme le ferait un lecteur.',
       },
     },
   ],

@@ -1,3 +1,8 @@
 /* Games' captions and notes. Navigation, links, preloads and tablet heroes use the kit. */
 [data-site='games'] .g-cap { margin-top: 18px; font-size: 14px; line-height: 1.7; color: var(--c-muted); }
 [data-site='games'] .g-note { margin-top: 28px; max-width: 34em; font-size: 16px; line-height: 1.9; color: var(--c-text); }
+[data-site='games'] .g-observations { margin: 1.75rem 0; border-block: 1px solid var(--c-line); }
+[data-site='games'] .g-observations summary { cursor: pointer; font-weight: 500; padding-block: 1rem; }
+@media (min-width: 768px) and (max-width: 959px) {
+  [data-site='games'] main .masonry { --tile-name: 2.8vw; }
+}

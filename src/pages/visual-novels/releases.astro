@@ -1,6 +1,4 @@
 ---
-// 發行版本 (SITE.md "v3"): the release filter, title and content language, coverage, status,
-// following, the next pages and the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -18,7 +16,7 @@ const s = site.strings.releases;
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
   <Section eyebrow={s.matrix.label} title={s.matrix.headline} lead={s.matrix.body}>
-    <ReleaseFilter />
+    <ReleaseFilter slot="wide" />
   </Section>
 
   <Statement text={s.languages.text} sub={s.languages.more} note={s.languages.body} />

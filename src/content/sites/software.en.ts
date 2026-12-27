@@ -1,98 +1,5 @@
-// The software site (軟體): every visible string of /software/ and its six inner pages, in the
-// v3 language (.temp/sites/V3-SPEC.md). Design record and sources: src/sites/software/SITE.md and
-// facts.md. All sample data (the program 範例編輯器, 甲／乙／丙系統, version numbers, dates, sizes,
-// the hash, package names) is fictional and is labelled 示意 wherever it appears.
-import type { Item, KindId, MiniSite } from '../schema';
-
-export type StateId = 'compatible' | 'incompatible' | 'unknown' | 'stale' | 'unavailable';
-/** One compatibility observation: a state, and the date of the adopted measurement where there is one. */
-export type Cell = readonly [StateId, string?];
-/** A section's opening: the eyebrow, the serif heading and its lead text. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-/** A still-life picture in public/images/sites/software/ (`<name>-<width>.avif|webp`). */
-export interface Picture {
-  name: string;
-  alt: string;
-}
-
-export interface SoftwareStrings {
-  common: { nextPage: string; nextSite: string; sample: string; go: string };
-  pictures: Record<'hero' | 'versions' | 'holes' | 'slit' | 'tabs', Picture>;
-  states: Record<StateId, string>;
-  channels: { stable: string; beta: string };
-  sample: {
-    program: string;
-    /** Newest first. */
-    releases: { version: string; channel: 'stable' | 'beta'; date: string; platforms: string; note?: string }[];
-    environments: { name: string; short: string }[];
-    /** Rows follow `environments`, columns follow `releases`. */
-    cells: Cell[][];
-  };
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    pages: Head & { lines: Record<string, string> };
-    compatibility: Head & { link: string };
-    statement: { text: string; sub: string };
-    program: Head & { items: Item[] };
-    neighbours: Head & { link: string; tiles: { kind: KindId; line: string }[] };
-    closing: string;
-  };
-  catalogue: {
-    hero: { headline: string; lede: string };
-    releases: Head;
-    list: { caption: string; columns: [string, string, string, string]; points: Item[] };
-    statement: { text: string; sub: string };
-    identity: Head & { rows: Item[] };
-    browse: Head & { points: Item[] };
-    closing: string;
-  };
-  compatibility: {
-    hero: { headline: string; lede: string };
-    anatomy: Head & { rows: Item[] };
-    states: Head & { body: Record<StateId, string>; caption: string; corner: string };
-    conditions: Head & { example: string; candidates: Item[]; result: string };
-    statement: { text: string; sub: string; note: string };
-    closing: string;
-  };
-  reviews: {
-    hero: { headline: string; lede: string };
-    rules: Head & { facts: Item[] };
-    anatomy: Head & { points: Item[] };
-    statement: { text: string; sub: string };
-    picks: Head & { rows: Item[] };
-    closing: string;
-  };
-  updates: {
-    hero: { headline: string; lede: string };
-    levels: Head & { rows: Item[] };
-    targets: Head & { rows: Item[] };
-    changelog: Head & { more: string; caption: string; start: string };
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-  publishing: {
-    hero: { headline: string; lede: string };
-    record: Head & { caption: string; fields: Item[] };
-    steps: Head & { steps: Item[]; note: string };
-    licence: Head & { points: Item[] };
-    lock: Head & { points: Item[] };
-    statement: { text: string; sub: string; note: string };
-    maintenance: Head & { rows: Item[] };
-    closing: string;
-  };
-  connections: {
-    hero: { headline: string; lede: string };
-    relations: Head & { rows: Item[] };
-    kinds: Head & { rows: { kind: KindId; line: string; body: string }[] };
-    people: Head;
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SoftwareStrings } from './software';
 
 const site = {
   id: 'software',
@@ -105,68 +12,68 @@ const site = {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'Software: editions, platforms, and tested compatibility',
+        title: 'Compare software releases',
         description:
-          'Every software product has one identity in REZICS, with each release listed by platform. Compatibility is based on tests with a method and date. Licenses, ways to get the software, ratings, and update notices are linked to the same identity.',
+          'Check a version against your devices, read the evidence for a feature and distinguish an application from the copy on your computer.',
       },
     },
     {
       slug: 'catalogue',
-      label: 'Catalog and versions',
+      label: 'Releases',
       meta: {
-        title: 'Catalog and versions: one identity per program',
+        title: 'Choose the right software release',
         description:
-          'The REZICS software catalog gives each program one identity. Releases on each platform are archived separately, with versions ordered by their ecosystem’s rules. Forks have their own entries linked to the original project. Filter results include an accurate count.',
+          'Compare release notes, dates and platforms for five fictional versions of an editor. Learn which details belong to the application.',
       },
     },
     {
       slug: 'compatibility',
       label: 'Compatibility',
       meta: {
-        title: 'Compatibility: dated test results',
+        title: 'Check compatibility on the device you use',
         description:
-          'Software compatibility in REZICS is based on recorded tests with a metric, method, conditions, and date, along with the applicable version and files. Compatible, incompatible, unknown, outdated, and unavailable are shown separately. Without a test, the result is unknown.',
+          'Read a worked example and see why a successful beta test can leave a stable release unconfirmed.',
       },
     },
     {
       slug: 'reviews',
       label: 'Reviews',
       meta: {
-        title: 'Reviews: ratings belong to a release',
+        title: 'Write a review that names the software release',
         description:
-          'In REZICS, a software rating can apply to one release and includes its count, distribution, and community. Overall ratings across versions are calculated separately with the method stated. Community picks link to the discussion behind each decision.',
+          'Describe a publishing task, the version you tried, its environment and the part another reader can reproduce.',
       },
     },
     {
       slug: 'updates',
-      label: 'Follow updates',
+      label: 'Changes',
       meta: {
-        title: 'Follow updates: releases and change notes',
+        title: 'Read the release notes before updating',
         description:
-          'Follow a program, developer, or set of filters in REZICS to receive releases and change notes at the notification level you choose. Use the REZICS inbox, push notifications, or email summaries.',
+          'Trace the changes between an installed editor and a proposed upgrade. Check for a missing plugin before switching.',
       },
     },
     {
       slug: 'publishing',
-      label: 'Publishing and licenses',
+      label: 'Packages',
       meta: {
-        title: 'Publishing and licenses: for software publishers',
+        title: 'Plan a package update',
         description:
-          'Developers maintain their program pages on REZICS and publish releases for each platform with file sizes, hashes, change notes, and screenshots. They declare the exact license terms and version and explain how to get the software.',
+          'Check dependencies and licence evidence, preserve the selection in a project snapshot and compare the next release.',
       },
     },
     {
       slug: 'connections',
-      label: 'Relations',
+      label: 'Connections',
       meta: {
-        title: 'Relations: dependencies and extensions',
+        title: 'Trace software dependencies',
         description:
-          'In REZICS, programs link to game mods that depend on them, MCP servers that let AI agents operate them, skills that require them, and related APIs. Each relation has a direction and source and can be found from either end.',
+          'Follow a translation pack to the version it needs and distinguish bundled content, required software and optional tools.',
       },
     },
   ],
   strings: {
-    common: { nextPage: 'Next page', nextSite: 'Next site', sample: 'Example data: the program, systems, versions, and dates are fictional.', go: 'Go to' },
+    common: { nextPage: 'Next page', nextSite: 'Next site', sample: 'Proofroom is fictional. Select each system to compare the same three releases. The dates show when a tester opened a sample chapter.', go: 'Compare releases' },
     pictures: {
       hero: { name: 'hero', alt: 'Sheets of deep teal paper fan out in a staggered stack, with a light blue sheet on top.' },
       versions: { name: 'versions', alt: 'Three folded sheets of deep teal paper sit in a row, each wrapped with a gray blue strip.' },
@@ -177,18 +84,18 @@ const site = {
     states: { compatible: 'Compatible', incompatible: 'Incompatible', unknown: 'Unknown', stale: 'Outdated', unavailable: 'Unavailable' },
     channels: { stable: 'Stable', beta: 'Beta' },
     sample: {
-      program: 'Example editor',
+      program: 'Proofroom',
       releases: [
-        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: 'System A · System B · System C', note: 'Adds split view and fixes slow loading of large files.' },
-        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: 'System A · System B · System C', note: 'Adds workspaces and removes the old plugin format.' },
-        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: 'System A · System B · System C', note: 'Adds a mobile version and improves search speed.' },
+        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: 'System A · System B · System C', note: 'Adds split view for checking a translation against the original.' },
+        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: 'System A · System B · System C', note: 'Adds project workspaces and drops the old annotation plugin format.' },
+        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: 'System A · System B · System C', note: 'Adds a mobile edition and improves search within long chapters.' },
         { version: '3.1', channel: 'stable', date: '2025-11-04', platforms: 'System A · System B' },
         { version: '3.0', channel: 'stable', date: '2025-06-10', platforms: 'System A · System B' },
       ],
       environments: [
-        { name: 'System A · 64 bit', short: 'A 64' },
-        { name: 'System A · 32 bit', short: 'A 32' },
-        { name: 'System B · 64 bit', short: 'B 64' },
+        { name: 'System A · 64-bit', short: 'A 64' },
+        { name: 'System A · 32-bit', short: 'A 32' },
+        { name: 'System B · 64-bit', short: 'B 64' },
         { name: 'System C · Mobile', short: 'C Mobile' },
       ],
       // Columns follow `releases` (4.1, 4.0, 3.2, 3.1, 3.0).
@@ -203,362 +110,362 @@ const site = {
     landing: {
       hero: {
         label: 'Software',
-        headline: 'Every release has dated compatibility tests.',
-        lede: 'REZICS gives each program one identity with a record of every release on each platform. Environments without tests are marked unknown. Licenses, ways to get the software, ratings, and discussions all link to the same identity.',
+        headline: 'Choose a version for your project.',
+        lede: 'Your translators need a stable editor for 64-bit systems A and B. Only one of the three latest releases has test results for both. Explore a software comparison in development.',
       },
       pages: {
-        label: 'Six pages',
-        headline: 'From finding a program to publishing your own.',
+        label: 'Release guide',
+        headline: 'Check what an upgrade would change',
         lines: {
-          catalogue: 'One identity, a record for each release',
-          compatibility: 'Dated test results show what runs',
-          reviews: 'Ratings name the edition',
-          updates: 'Follow programs, developers, and filters',
-          publishing: 'Releases, licenses, and access for developers',
-          connections: 'Mods, MCP servers, skills, and APIs',
+          catalogue: 'Pick the application or a specific version',
+          compatibility: 'Read the dated test results',
+          reviews: 'Describe a task you tried',
+          updates: 'Check what changes after 3.2',
+          publishing: 'Review a dependency plan',
+          connections: 'Trace a pack to the software it needs',
         },
       },
       compatibility: {
         label: 'Compatibility',
-        headline: 'A compatibility claim needs a test.',
-        lead: 'A developer’s list of supported platforms is a claim. A test is a result confirmed by someone in a specific environment on a specific date, with the method and conditions recorded. REZICS uses tests to answer whether software runs.',
-        link: 'See how compatibility is recorded',
+        headline: 'One test can settle only one part of the question',
+        lead: 'Of these three releases, only 3.2 is stable with a successful test on both 64-bit systems. The team can keep using it while someone checks 4.0 on System B. The annotation plugin still needs a test of its own.',
+        link: 'Read the test records',
       },
       statement: {
-        text: 'No test means unknown;',
-        sub: 'it is not assumed compatible or incompatible.',
+        text: 'A missing result leaves a question open.',
+        sub: 'It takes another test to answer it.',
       },
       program: {
-        label: 'One program',
-        headline: 'What connects to one identity.',
+        label: 'Compare entries',
+        headline: 'Review the evidence side by side',
         items: [
-          { title: 'Releases', body: 'Each release on each platform is archived, with stable and beta releases marked separately.' },
-          { title: 'Compatibility', body: 'Operating system, system version, and processor architecture are checked for the same release.' },
-          { title: 'License', body: 'The license terms and version are recorded with who declared them and when.' },
-          { title: 'How to get it', body: 'Official downloads, stores, and package registries appear together. External links are labeled as such.' },
-          { title: 'Ratings', body: 'Rate one edition on its own, with counts and distributions shown beside the score.' },
-          { title: 'Follow', body: 'Follow a program or maintainer to receive new versions and announcements.' },
+          { title: 'Start with two entries', body: 'In Compare, type a name or paste a public entry link or ID on each side. Check the publisher and version before choosing a pair.' },
+          { title: 'Choose the right level', body: 'Compare applications for licences and services. Choose exact releases for version numbers, components and release notes.' },
+          { title: 'Set requirements', body: 'Choose Compare values for a field of interest or select one value you need. Leave unrelated fields on Skip.' },
+          { title: 'Read the source', body: 'Choose Show sources, then Why this value. A store listing can name the platform. Look for the feature in the documentation for the exact release.' },
+          { title: 'Share the question', body: 'Copy link keeps the order, view and requirements. Each visit checks the current public records, so a colleague may see a newer answer.' },
+          { title: 'Keep the reading', body: 'Export the text to keep the values you reviewed. A source link in that file can still change or become unavailable.' },
         ],
       },
       neighbours: {
-        label: 'Relations',
-        headline: 'Programs rarely stand alone.',
-        lead: 'Game mods depend on them, MCP servers let AI agents operate them, and skills may need them to run. Each relation has a direction and source and can be found from either end.',
-        link: 'See all relations',
+        label: 'Connected tools',
+        headline: 'Follow a dependency in either direction',
+        lead: 'Start with an extension and check the program it needs. Start with the program to ask which extensions might stop working after an upgrade.',
+        link: 'Trace the dependencies',
         tiles: [
-          { kind: 'games', line: 'Programs required by mods and loaders' },
-          { kind: 'mcp', line: 'Servers that let agents operate a program' },
-          { kind: 'skills', line: 'Skills that list it as a dependency' },
-          { kind: 'apis', line: 'APIs it provides or calls' },
+          { kind: 'games', line: 'Match a mod to a game release' },
+          { kind: 'mcp', line: 'Check an assistant’s tools' },
+          { kind: 'skills', line: 'Read a task guide' },
+          { kind: 'apis', line: 'Compare API versions' },
         ],
       },
-      closing: 'One program, one identity, every release recorded.',
+      closing: 'Take the comparison back to your project.',
     },
 
     catalogue: {
       hero: {
-        headline: 'Versions change. Identity stays.',
-        lede: 'If a program changes its name, moves to another package registry, or releases on a new platform, it remains the same entry in REZICS. Each release gets its own record of what was actually shipped.',
+        headline: 'Choose a release by its contents.',
+        lede: 'A translation team needs its annotation plugin and mobile access. A single version number cannot tell the team whether both are available.',
       },
       releases: {
-        label: 'Releases',
-        headline: 'Each release is archived separately.',
-        lead: 'A release record lists its version, channel, date, platform, and the files it actually contained. Incorrect details can be corrected with evidence. A later patch becomes a new record.',
+        label: 'Release history',
+        headline: 'Five releases of one editor',
+        lead: 'The fictional Proofroom editor added mobile support in 3.2. Version 4.0 has a newer workspace, but it dropped the team’s plugin format. Look along a single row before combining facts.',
       },
       list: {
-        caption: 'Example editor releases, newest first.',
-        columns: ['Version', 'Channel', 'Date', 'Platform'],
+        caption: 'Proofroom is fictional. The table lists the platforms named in each release announcement.',
+        columns: ['Version', 'Channel', 'Date', 'Platforms'],
         points: [
-          { title: 'Channel', body: 'Stable and beta releases are marked separately. The latest release may not be the right one for you.' },
-          { title: 'Version order', body: 'Versions follow the rules of the program’s ecosystem, rather than being compared as text.' },
-          { title: 'Platform', body: 'The same version released on different platforms has a separate record for each.' },
+          { title: 'Channel', body: 'The team needs a stable release. The 4.1 beta can demonstrate a feature while a stable build still lacks it.' },
+          { title: 'Version', body: 'The team used 3.2. Start reading the change notes there and work forward, including changes that removed support.' },
+          { title: 'Platform', body: 'System A appears on every row. Check the processor architecture and the task tested before choosing a particular build.' },
         ],
       },
       statement: {
-        text: 'REZICS does not count downloads',
-        sub: 'or use them for rankings. Lists state which ranking method they use.',
+        text: 'The publisher lists a platform.',
+        sub: 'The team still needs to try its plugin.',
       },
       identity: {
-        label: 'Names and identity',
-        headline: 'The same name does not mean the same program.',
+        label: 'Identity',
+        headline: 'Work out which entry to open',
         rows: [
-          { title: 'Names in multiple languages', body: 'Chinese names, original names, and common abbreviations are recorded so you can find a program by any of them.' },
+          { title: 'Application', body: 'Start at Proofroom for the project’s name, developer and licence. A similar name in a different registry needs its own evidence.' },
           {
-            title: 'Identifiers',
-            body: 'Names, URLs, and IDs from package registries are recorded with their sources. The same string in two registries does not automatically identify the same program.',
+            title: 'Release',
+            body: 'Open 3.2 to check the first mobile edition and the files available for it. Another build can have a different set of components.',
           },
-          { title: 'Forks', body: 'A forked project gets its own entry, maintainers, and releases, linked back to the original as a fork.' },
-          { title: 'Merge and split', body: 'Duplicate entries are merged with evidence, and old URLs keep working. Incorrect merges can be reverted without double counting saves or ratings.' },
+          { title: 'Personal copy', body: 'Use Library to remember which release you have or want. A saved entry gives no information about the files installed today.' },
+          { title: 'Installation', body: 'For supported software, Launcher manages the installation on this computer. Two working folders can point to the same catalogue entry.' },
         ],
       },
       browse: {
-        label: 'Filters',
-        headline: 'Conditions must match one release.',
-        lead: 'To find a stable release with an open source license that runs on 64 bit System B, REZICS lists only programs with a single release matching every condition. Conditions spread across two releases do not qualify.',
+        label: 'Requirements',
+        headline: 'Check the pair in Compare',
+        lead: 'Use exact release links for 3.2 and 4.0. Choose Requirements, then select the fields that could affect the team’s work.',
         points: [
-          { title: 'Count', body: 'Results include a count. While it is still being calculated, the count says “at least.”' },
-          { title: 'Browse to the end', body: 'Browse the list to the last result. It does not stop at one page.' },
-          { title: 'Save as a view', body: 'Save filters you use often as a view, then follow it.' },
+          { title: 'Compare components', body: 'Check the component lists and version labels side by side. Where a plugin is distributed separately, check its own requirements.' },
+          { title: 'Read both notes', body: 'Use Both entries to see shared details. Choose Different values to focus on changes. A field shown on one side may be missing from the other record.' },
+          { title: 'Confirm the decision', body: 'Read the release notes behind each claim. Test the plugin separately before moving the team’s work.' },
         ],
       },
-      closing: 'Versions change. The records remain available.',
+      closing: 'Find the evidence for the exact release.',
     },
 
     compatibility: {
       hero: {
-        headline: 'Compatibility comes from recorded tests.',
-        lede: 'A developer’s list of supported platforms is a claim. A test is a result confirmed by someone in a specific environment on a specific date. REZICS records them separately and bases compatibility on tests.',
+        headline: 'Check the system you actually use.',
+        lede: 'A release page lists System A. A colleague reports a successful launch. Before relying on it, check whether they tried the same build on the same processor.',
       },
       anatomy: {
         label: 'One test',
-        headline: 'What a test record includes',
-        lead: 'A test record includes these details so others can repeat it and understand where the result applies.',
+        headline: 'Describe a result someone can repeat',
+        lead: 'In this example, a tester launches the fictional Proofroom editor and opens a sample chapter on System A. Every result below covers just that task.',
         rows: [
-          { title: 'Metric', body: 'What was tested: whether it launches, completes a task, or reaches a value. Values include their units.' },
-          { title: 'Method', body: 'Steps are clear enough for someone else to repeat the test.' },
-          { title: 'Conditions', body: 'The operating system version, processor architecture, and relevant settings are tied to one test. A changed condition requires a new test.' },
-          { title: 'Files', body: 'The test names the applicable version and files and includes verified hashes. A hash identifies these bytes only; it does not verify other files.' },
-          { title: 'Date and submitter', body: 'Each test has a date and submitter. People and AI agents can submit tests. Automated accounts identify themselves as automated.' },
-          { title: 'Acceptance', body: 'Tests are submitted as proposals and count only after acceptance. Challenges are marked separately without removing the earlier decision.' },
+          { title: 'Task', body: 'Open the supplied chapter and check that the first paragraph appears in the editor.' },
+          { title: 'Method', body: 'Start with a clean profile. Open the same document and record any warning before retrying.' },
+          { title: 'Environment', body: 'Record the system version, processor and relevant settings. A 64-bit success leaves the 32-bit build untested.' },
+          { title: 'Files', body: 'Note the version and where the installer came from. A checksum, when supplied, lets another tester check the bytes they used.' },
+          { title: 'Date', body: 'An operating system update can change the result. Include the test date alongside the release date.' },
+          { title: 'Limit', body: 'The tester never opened the annotation plugin. Test it separately before promising it works.' },
         ],
       },
       states: {
-        label: 'Five states',
-        headline: 'Five states, each with its own meaning.',
-        lead: 'Alongside compatible and incompatible, three other states are often grouped together. REZICS keeps them separate.',
+        label: 'Test log',
+        headline: 'Read the gaps in the table',
+        lead: 'Start with the row for System B. The newest release has a successful result. The stable release beside it has no result in this example.',
         body: {
-          compatible: 'At least one accepted test completed successfully in this environment, with its date recorded.',
-          incompatible: 'An accepted test shows that it does not run. Evidence and date are included.',
-          unknown: 'There are no tests. Labels, categories, and promotional copy are not used to infer compatibility.',
-          stale: 'The test is past its validity period. The result remains visible but is not treated as current.',
-          unavailable: 'No release is available for this environment, so compatibility cannot be assessed.',
+          compatible: 'The editor opened the sample chapter in that environment on the date shown.',
+          incompatible: 'The tester could reproduce a failure with this release and setup.',
+          unknown: 'There is no result for this combination in the example.',
+          stale: 'The system changed after this test. Check it again before relying on the old result.',
+          unavailable: 'The example offers no build for this combination.',
         },
-        caption: 'Example editor compatibility by version and environment.',
+        caption: 'Proofroom is fictional. Dates refer to tests of the sample chapter, not publication dates.',
         corner: 'Environment',
       },
       conditions: {
-        label: 'Conditions',
-        headline: 'Conditions apply to one test record.',
-        lead: 'When filtering by compatibility, every condition must match the same release and the same test. Combining results from different versions may look like a match, but the software may not run when installed.',
-        example: 'For example, the conditions are “64 bit System B, stable, compatible, version 4.0 or later.” The example editor has two candidate releases:',
+        label: 'Choosing a version',
+        headline: 'Keep every requirement on one release',
+        lead: 'The team wants a stable release, version 4.0 or later, with a successful result on 64-bit System B.',
+        example: 'Two candidates reach the final check.',
         candidates: [
-          { title: '4.1 beta', body: 'Compatible. It has been tested, but is not a stable release.' },
-          { title: '4.0 stable', body: 'Unknown. It is a stable release, but no one has tested it.' },
+          { title: '4.1 beta', body: 'The chapter opened on System B. This release is still a beta.' },
+          { title: '4.0 stable', body: 'The release is stable. A successful test on System A cannot answer the question for System B.' },
         ],
-        result: 'The conditions are split across two releases, so there is no match. REZICS says so without silently relaxing the filters.',
+        result: 'Neither candidate satisfies all three requirements. Test 4.0 on System B or stay with 3.2 if the team can postpone the upgrade.',
       },
       statement: {
-        text: 'Every label has evidence and a scope;',
-        sub: 'an external link alone proves nothing.',
-        note: 'The same applies to scan results. They describe one file and one scan.',
+        text: 'A gap can change your choice',
+        sub: 'without proving the software failed.',
+        note: 'Preserve the evidence behind the decision. If the team later tests 4.0, compare the result with the original requirements.',
       },
-      closing: 'Let test results show what runs.',
+      closing: 'Compare release facts and follow their sources.',
     },
 
     reviews: {
       hero: {
-        headline: 'Name the release before you rate it.',
-        lede: 'A program can change significantly between versions. A rating can apply to the whole program or to one release. A rating for a specific release stays with that release.',
+        headline: 'Review the version you used.',
+        lede: 'Someone choosing an editor for a long translation needs to know which version opened your manuscript and whether your annotations survived.',
       },
       rules: {
-        label: 'Rating rules',
-        headline: 'Averages require enough ratings.',
+        label: 'Target',
+        headline: 'Put the review where it helps',
         facts: [
-          { title: '5', body: 'An average appears after 5 ratings by default. Until then, only the count and distribution appear, along with how many more ratings are needed.' },
-          { title: '50', body: 'Rankings use a weighted score and require at least 50 ratings by default. The weighted average and weights are public.' },
-          { title: '1', body: 'Each person has one active rating for an item and question. Changing a rating updates that one record.' },
+          { title: 'The application', body: 'Discuss the editor as a whole if you have followed the project for years. Identify the releases you have actually tried.' },
+          { title: 'One release', body: 'Choose 3.2 if you are reporting on its mobile edition. A rating on that release can remain useful after 4.0 appears.' },
+          { title: 'One audience', body: 'A club may judge a tool by the needs of its translators. Check the question and audience before comparing its score with a wider one.' },
         ],
       },
       anatomy: {
-        label: 'Questions and subjects',
-        headline: 'Each score answers a specific question.',
-        lead: 'The rating question, scale, and subject are defined together. Scores for different questions are not combined, and a release rating is not automatically included in the program’s overall rating.',
+        label: 'Example',
+        headline: 'A review another translator could use',
+        lead: 'Imagine a reviewer testing the fictional Proofroom editor with a practice chapter.',
         points: [
-          { title: 'Side by side', body: 'Site wide and community scores appear side by side, not blended into one number.' },
-          { title: 'Across versions', body: 'An overall score across versions is a separate measure with its method and number of releases stated.' },
-          { title: 'No invented activity', body: 'REZICS does not fabricate reviews, votes, or participation. Automated accounts are always labeled.' },
+          { title: 'Setup', body: '“I opened Proofroom 3.2 on a 64-bit System A computer with the old annotation plugin enabled.”' },
+          { title: 'Task', body: '“I put comments on two paragraphs, closed the chapter and reopened it. Both comments still pointed to the right lines.”' },
+          { title: 'Judgment', body: '“That was enough for our desktop review. I would still try the mobile edition before using it on a train.”' },
         ],
       },
       statement: {
-        text: 'When no one has rated it, nothing is shown;',
-        sub: 'no zero score and no empty bar chart.',
+        text: 'The result covers two comments on a desktop.',
+        sub: 'The mobile question is still open.',
       },
       picks: {
-        label: 'Picks and alternatives',
-        headline: 'Picks have an owner. Alternatives have a reason.',
+        label: 'Read a review',
+        headline: 'Decide whether it applies to your work',
         rows: [
-          { title: 'Realm picks', body: 'Each program selected by a community links to the discussion behind the decision.' },
-          { title: 'Alternatives', body: '“Can replace it for a specific task” is a relation with a reason and submitter, and it can be challenged.' },
-          { title: 'Lists', body: 'Lists state the target environment and whether compatibility has been checked.' },
-          { title: 'Recommendations', body: 'Each recommendation explains why, such as your followed filters or a community decision. Turn recommendations off at any time.' },
-          { title: 'Report a problem', body: 'A problem with one release is discussed on that release’s page so readers know which one it concerns.' },
+          { title: 'Which release', body: 'Look for the exact version, channel and platform.' },
+          { title: 'Which task', body: 'A successful launch cannot tell you how saving annotations went.' },
+          { title: 'Which comparison', body: 'A review of 4.0 may describe a change from 3.2. Check which part the reviewer tried twice.' },
+          { title: 'Which question', body: 'A score about ease of use and a timing measurement answer different questions.' },
+          { title: 'Which readers', body: 'Look for the population and number of ratings when available. A hidden average gives no basis for assuming that nobody voted.' },
         ],
       },
-      closing: 'Ratings show the release and number of people.',
+      closing: 'Pick a release before weighing the reviews.',
     },
 
     updates: {
       hero: {
-        headline: 'Choose how much to hear about new releases.',
-        lede: 'Follow a program to receive its new releases and change notes. Choose every update, only important ones, or no notifications.',
+        headline: 'Read forward from your installed version.',
+        lede: 'A new release may add a feature and remove another in the same update. Trace what happens to the annotation plugin your team already uses.',
       },
       levels: {
-        label: 'Notification level',
-        headline: 'Three levels for each follow.',
-        lead: 'Change your choice at any time. You can also set a separate notification level for an important release.',
+        label: 'Upgrade plan',
+        headline: 'Compare 3.2 with 4.0',
+        lead: 'Use the fictional Proofroom editor as a rehearsal. The team wants project workspaces but depends on a plugin built for 3.2.',
         rows: [
-          { title: 'All', body: 'Get a notice for every release, announcement, and post.' },
-          { title: 'Highlights', body: 'Get notices for new releases, announcements, and community decisions.' },
-          { title: 'Off', body: 'Receive only replies and mentions that concern you directly.' },
-          { title: 'Where to receive them', body: 'Use the REZICS inbox, push notifications, or email summaries. Unsubscribe from email with one click.' },
+          { title: 'Identify the installation', body: 'Check the version shown by the application. The store page may already describe the next release.' },
+          { title: 'Find the change', body: 'Read the 4.0 notes for the plugin format. A new workspace sounds useful until you discover what the release removes.' },
+          { title: 'Check the dependency', body: 'Find the plugin’s own release notes. Look for a version that supports the new format and preserves existing comments.' },
+          { title: 'Choose a test', body: 'Open a copy of a sample chapter with the proposed combination. Check both the comments and their positions before moving the project.' },
         ],
       },
       targets: {
-        label: 'What to follow',
-        headline: 'Follow more than a program.',
+        label: 'Evidence',
+        headline: 'Keep these dates separate',
         rows: [
-          { title: 'Program', body: 'Its new releases and change notes.' },
-          { title: 'Developer or organization', body: 'New entries and announcements they publish.' },
-          { title: 'Filters', body: 'Save “open source text editors that run on System B” as a view. Matching programs appear in a home page tab, and you can get summaries too.' },
-          { title: 'Realm', body: 'Community announcements and decisions, such as new picks.' },
+          { title: 'Announcement', body: 'A planned update tells the team when to start checking.' },
+          { title: 'Release', body: 'The publisher names what shipped on each platform.' },
+          { title: 'Test', body: 'A teammate can verify that a specific plugin loaded on the machine they tried.' },
+          { title: 'Installation', body: 'Each team member chooses when to change their own copy. Two people can be working on different releases.' },
         ],
       },
       changelog: {
         label: 'Change notes',
-        headline: 'Change notes stay with each release.',
-        lead: 'Change notes are recorded for every release. When you move from 3.2 to 4.1 beta, read what changed in each version in order.',
-        more: 'The “Continue” section on the home page brings compatible package updates together with the next chapter you have not finished. Package updates and rollbacks are locked to exact files, so a rollback restores the original files.',
-        caption: 'Example editor change notes, newest first.',
-        start: 'Start reading here',
+        headline: 'Read the editor’s own history',
+        lead: 'Start at 3.2 and read upward. The 4.0 notes explain why the team needs a separate plugin check.',
+        more: 'The beta adds split view. It says nothing here about restoring the plugin format.',
+        caption: 'Illustrative release notes for the fictional Proofroom editor.',
+        start: 'Installed version',
       },
       statement: {
-        text: 'Your scripts and AI agents',
-        sub: 'read the same update events and resume from the last position after an interruption.',
+        text: 'Split view can wait.',
+        sub: 'The team needs to keep its annotations.',
       },
-      closing: 'Choose what you receive and how often.',
+      closing: 'Check the next version against the same requirements.',
     },
 
     publishing: {
       hero: {
-        headline: 'Make every release easy to find and verify.',
-        lede: 'Developers maintain their programs on REZICS with the version, platform, files, change notes, license terms, and download location for each release. Followers, people using filters, and AI agents all read the same record.',
+        headline: 'Plan a package update.',
+        lede: 'A translation team wants to replace its annotation plugin. A dependency plan can show which editor release the new package requires before anyone changes an installation.',
       },
       record: {
-        label: 'One release',
-        headline: 'Fields in a release record',
-        lead: 'A release cannot be submitted until all required fields are complete. After submission, the record is archived.',
-        caption: 'Example editor version 4.0 release record.',
+        label: 'Example package',
+        headline: 'Check the proposed replacement',
+        lead: 'Suppose Proofroom 4.0 requires a new plugin format. A maintainer offers a replacement called Margins. Read the requirements and the publisher’s file details together.',
+        caption: 'The software, package, files and terms in this example are fictional.',
         fields: [
-          { title: 'Version', body: '4.0' },
-          { title: 'Channel', body: 'Stable' },
-          { title: 'Date', body: '2026-08-25' },
-          { title: 'Platform', body: 'System A · 64 bit, System B · 64 bit, System C · Mobile' },
-          { title: 'File size', body: '48.2 MB' },
-          { title: 'Hash (excerpt)', body: 'sha256 9f2c41d7e41a' },
-          { title: 'License', body: 'Example open source license, version 2.0' },
-          { title: 'How to get it', body: 'Developer website (external link)' },
-          { title: 'Change notes', body: 'Adds workspaces and removes the old plugin format.' },
+          { title: 'Package', body: 'Margins' },
+          { title: 'Release', body: '2.1' },
+          { title: 'Purpose', body: 'Add paragraph comments to a translation' },
+          { title: 'Host requirement', body: 'Proofroom 4.0' },
+          { title: 'Included', body: 'Annotation panel and example chapter' },
+          { title: 'Optional', body: 'A second dictionary' },
+          { title: 'Publisher evidence', body: 'Release notes and file list for 2.1' },
+          { title: 'Missing evidence', body: 'A checksum for the dictionary' },
+          { title: 'Open question', body: 'Can the plugin reopen notes written with the old format?' },
         ],
       },
       steps: {
-        label: 'Release process',
-        headline: 'Five steps to publish a release.',
+        label: 'Dependency plan',
+        headline: 'Review the selection before downloading',
         steps: [
-          { title: 'Confirm maintainer access', body: 'Confirm that you can maintain the project before updating its page and releases.' },
-          { title: 'Enter release details', body: 'Add the version, channel, date, and files for each platform.' },
-          { title: 'Declare the license', body: 'Choose the license terms and version. The declaration records who made it, when, and for what scope.' },
+          { title: 'Open the package', body: 'In the Catalogue, look at the chosen release. Separate what it includes from what you need to obtain.' },
+          { title: 'Resolve dependencies', body: 'In Dependency plan, compare the available releases with the software you have. Confirm the installed versions yourself.' },
+          { title: 'Decide on extras', body: 'Select optional components. Pin an exact release when the project needs it. Allow alternatives only if you want to consider replacements.' },
           {
-            title: 'Explain how to get it',
-            body: 'State who provides the files, where to download them, or which external page to visit for installation. If REZICS only links to another site, it does not say that REZICS installs the software.',
+            title: 'Resolve again',
+            body: 'Inspect conflicts, missing dependencies and skipped components. Save version lock keeps the chosen package and release IDs.',
           },
-          { title: 'Publish', body: 'The release becomes an archived record. Followers receive a notice based on their notification settings.' },
+          { title: 'Save a snapshot', body: 'Review Files and licences where available. Download a project snapshot to keep the selection and available file and licence evidence together.' },
         ],
-        note: 'Complete these steps through the API and MCP to automate each release in your publishing workflow.',
+        note: 'Planning is in development. It leaves the installation unchanged. Paid distribution is outside the first public release.',
       },
       licence: {
-        label: 'License',
-        headline: 'State the exact license terms and version.',
-        lead: 'A license declaration records the exact terms and version, declarant, date, scope, and source. License text imported from an external source is labeled with that source, not treated as your declaration.',
+        label: 'Files and licences',
+        headline: 'Keep the terms with each component',
+        lead: 'A dictionary may have its own publisher and terms even if the plugin includes a link to it.',
         points: [
-          { title: 'Not a certification', body: 'A declaration is not legal certification and does not change anyone’s editing permissions.' },
-          { title: 'Say when it is unknown', body: 'If you do not know who licensed it or when, say that it is unknown.' },
-          { title: 'Filter by license', body: 'Use license terms as a filter to find programs that meet your needs.' },
+          { title: 'Read each licence', body: 'Check the exact version, scope and source. Record any gap before deciding how to distribute the project.' },
+          { title: 'Review credits', body: 'Choose Review credits for a resolved project. Check each credit line with the original source and include only those you reviewed.' },
+          { title: 'Keep the files together', body: 'Save the credit sheet alongside its project snapshot. A change in terms can require a fresh review even when all files match.' },
         ],
       },
       lock: {
-        label: 'Dependencies',
-        headline: 'Dependencies follow each ecosystem’s rules.',
-        lead: 'When REZICS resolves package dependencies, it preserves each ecosystem’s identities, version order, and dependency meaning, then locks the result to exact files.',
+        label: 'Project history',
+        headline: 'Compare the next proposal',
+        lead: 'Open the previous project on the same package or another release of it in the same catalogue context.',
         points: [
-          { title: 'Required and recommended', body: 'Required dependencies and conflicts are recorded separately from suggested combinations and notices.' },
-          { title: 'Removed versions', body: 'Removed versions follow the rules of their ecosystem. Existing locks keep their original file selections.' },
-          { title: 'Report separately', body: 'Unavailable sources, unsupported terms, and budget limits are reported separately from unsolvable dependencies.' },
-          { title: 'Unavailable does not mean absent', body: 'Dependency data that cannot be found is not treated as proof that there are no dependencies.' },
+          { title: 'Select the earlier snapshot', body: 'Use the original JSON file. It remains on your device.' },
+          { title: 'Confirm local versions', body: 'The snapshot preserves the required runtime range. Check what the computer actually has installed now.' },
+          { title: 'Resolve the new selection', body: 'If the new runtime conflicts with the editor, keep the earlier record and decide what to change.' },
+          { title: 'Inspect changed files', body: 'Compare checksums where available. Identical filenames and sizes alone cannot establish that the files match.' },
         ],
       },
       statement: {
-        text: 'Installing does not authorize execution;',
-        sub: 'scripts in a package run only with your explicit approval.',
-        note: 'The REZICS installation process accepts only verified files and places them in an isolated staging area.',
+        text: 'A saved plan records a choice.',
+        sub: 'The machine can still be running yesterday’s build.',
+        note: 'After reviewing the proposal, test the new plugin on a copy of the chapter before changing the team’s installation.',
       },
       maintenance: {
-        label: 'After release',
-        headline: 'Maintenance after release',
+        label: 'Maintenance',
+        headline: 'Leave useful evidence for the next update',
         rows: [
-          { title: 'Screenshots and statements', body: 'The provider is named for screenshots and privacy and accessibility statements.' },
-          { title: 'Withdraw a claim', body: 'Withdraw an outdated claim about a platform without deleting the program, its releases, or discussions.' },
-          { title: 'Store listings', body: 'When software is sold, prices, regions, and validity dates appear in a table. Price changes stay in the record.' },
-          { title: 'Credits', body: 'Maintainers and contributors are listed by role. When a person changes projects, their identity stays the same.' },
+          { title: 'Versions', body: 'Publish a separate description of what changed in the package and the host.' },
+          { title: 'Dependencies', body: 'Specify which components ship together, which are required and which are optional.' },
+          { title: 'Files', body: 'Name the exact files, add checksums where possible and identify mirrors.' },
+          { title: 'Credits', body: 'Keep the creator, release and source beside each licence. Resolve any missing information before publishing credits.' },
         ],
       },
-      closing: 'Publish once. Everyone reads the same record.',
+      closing: 'Review the complete package plan.',
     },
 
     connections: {
       hero: {
-        headline: 'Dependencies and extensions link to the same program.',
-        lede: 'Game mods, MCP servers, skills, and APIs each have an identity in REZICS. Directed relations link them to the programs they need. Follow any relation from either end.',
+        headline: 'Follow a translation pack to its host.',
+        lede: 'A pack numbered 3.1 can require game version 1.0. To decide whether it fits, find the exact game release first.',
       },
       relations: {
-        label: 'Relation names',
-        headline: 'Every relation has a name and direction.',
-        lead: 'Each direction of a relation has its own label, written clearly in every language.',
+        label: 'Requirements',
+        headline: 'Start with the platform and language',
+        lead: 'Check the game’s Releases for an included translation. If none appears, keep the platform selected, show all languages and inspect the packs listed for your release.',
         rows: [
-          { title: 'Requires / required by', body: 'A required dependency. Without it, the program cannot run.' },
-          { title: 'Recommended with / recommended by', body: 'Works better when installed, but is not required.' },
-          { title: 'Conflicts with', body: 'Installing both causes a problem. The relation appears the same from both ends.' },
-          { title: 'Forked from / forked into', body: 'A project maintained independently after another group takes it over.' },
-          { title: 'Can replace / can be replaced by', body: 'Another program that can do the same task, with a reason provided.' },
+          { title: 'Required software', body: 'A translation may need a specific game release and a loader. Follow the pack’s requirements to both.' },
+          { title: 'Bundled files', body: 'If the pack already contains a font, identify its creator and terms before redistributing it.' },
+          { title: 'Optional extras', body: 'A dictionary may help the reader without being necessary to launch the game.' },
+          { title: 'Conflicts', body: 'Two patches may replace the same file. Check the evidence for that combination and release.' },
+          { title: 'Alternatives', body: 'A newer game release may already include the language. Check its contents before adding a separate translation.' },
         ],
       },
       kinds: {
-        label: 'Other kinds',
-        headline: 'Connections to other kinds',
+        label: 'Beyond the game',
+        headline: 'Ask what each tool contributes',
         rows: [
           {
             kind: 'games',
-            line: 'Mods and loaders',
-            body: 'Game mods depend on the game and often on a loader. Required and recommended dependencies are recorded separately. A loader is software too, with its own releases and compatibility.',
+            line: 'Find the matching game',
+            body: 'Check the edition, platform and included languages. A patch can have its own release number.',
           },
           {
             kind: 'mcp',
-            line: 'Let agents operate it',
-            body: 'An MCP server that lets an AI agent operate this program has its own entry. The project, package release, deployed endpoint, and observed capabilities each have separate records.',
+            line: 'Inspect available tools',
+            body: 'An assistant can use a host to inspect a catalogue entry if the host exposes that tool.',
           },
-          { kind: 'skills', line: 'List it as a dependency', body: 'Skills can declare which programs they need. Check capabilities and environment before combining them.' },
-          { kind: 'apis', line: 'Provides or calls', body: 'Public APIs provided or called by a program have their own versions and evidence in API Hub, linked back to the program.' },
+          { kind: 'skills', line: 'Read the task guide', body: 'Instructions can explain which release to look up and where to stop if evidence is missing.' },
+          { kind: 'apis', line: 'Inspect a contract', body: 'A client and the API it calls can have different release histories. Check both before changing versions.' },
         ],
       },
       people: {
-        label: 'People',
-        headline: 'One identity for every creator.',
-        lead: 'The same person can maintain software, write a novel, and review a game under one identity in REZICS. Credits connect these works, and following the creator keeps you up to date across every kind.',
+        label: 'Credits',
+        headline: 'Find the people behind the translation',
+        lead: 'A translator can work on several games and a novel. Follow the credit and check its source before assuming that two names belong to the same person.',
       },
       statement: {
-        text: 'Matching names are not enough. Relations need sources;',
-        sub: 'AI agents can propose a match, but cannot silently assume two entries are the same.',
+        text: 'The same translator can connect two works.',
+        sub: 'A patch still belongs to a particular release.',
       },
-      closing: 'Find the other end from either side.',
+      closing: 'Start your next check with the exact edition.',
     },
   },
 } satisfies MiniSite<SoftwareStrings>;

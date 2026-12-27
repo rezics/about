@@ -9,7 +9,7 @@
  *            1.5 for a small one); `line: false` drops a small tile's line here
  *   phone    rows of `{ id, w }` under 768 px, w a relative width (default: two per row in
  *            item order); `line: false` drops the line on phones
- *   height   the wide masonry's height in px (default 560); `phoneRow` a phone row's least
+ *   height   the wide masonry's minimum height in px (default 560); `phoneRow` a phone row's least
  *            height (default 120)
  *
  * Every id must appear once in `columns` (and in `phone` when given); the build fails
@@ -98,18 +98,30 @@ for (const it of items) {
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
     column-gap: 3px;
-    height: calc(var(--mh) + 3px);
+    min-height: calc(var(--mh) + 3px);
     margin: 0 0 -3px;
     padding: 0;
     list-style: none;
   }
   .masonry__cell { grid-column: var(--c1); grid-row: var(--r1) / span var(--s1); display: flex; min-width: 0; min-height: 0; padding-bottom: 3px; }
   .masonry__cell :global(.tile) { flex: 1 1 auto; }
+  /* Keep a full line for a relationship or a focused link's arrow. With a
+     minimum height the grid can grow when a translation needs another line. */
+  .masonry__cell :global(.tile--link:not(:has(.tile__top))) { padding-top: calc(var(--pad) + 28px); }
+  .masonry__cell :global(.tile__top) { position: static; margin-bottom: auto; padding-bottom: 16px; }
+  .masonry__cell :global(.tile--link .tile__top) { padding-right: 26px; }
+  .masonry__cell :global(.tile .nw) { white-space: normal; }
   @media (max-width: 1023px) {
-    .masonry { height: calc(var(--mh) * 0.86 + 3px); }
+    .masonry { min-height: calc(var(--mh) * 0.86 + 3px); }
   }
   @media (max-width: 767px) {
-    .masonry { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(var(--prow), auto); gap: 3px; height: auto; margin: 0; }
+    .masonry { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(var(--prow), auto); gap: 3px; min-height: 0; margin: 0; }
+    .masonry__cell :global(.tile) { --pad: 14px; --tile-name: clamp(18px, 4.8vw, 24px); }
     .masonry__cell { grid-column: var(--c2) / span var(--s2); grid-row: var(--r2); padding: 0; }
+  }
+  @media (max-width: 374px) {
+    .masonry:has(.tile--link) { grid-auto-rows: minmax(100px, auto); }
+    .masonry:has(.tile--link) .masonry__cell { grid-column: 1 / -1; grid-row: auto; }
+    .masonry__cell :global(.tile--link:not(:has(.tile__top))) { padding: var(--pad) 44px var(--pad) var(--pad); }
   }
 </style>

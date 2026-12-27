@@ -1,184 +1,80 @@
-// API Hub (`apis`): every visible string of /apis/ and its six inner pages. Design record and
-// sources: src/sites/apis/SITE.md and src/sites/apis/facts.md.
-import type { MiniSite, PartId } from '../schema';
-import { kinds } from '../kinds';
-
-const kind = kinds.find((k) => k.id === 'apis')!;
-
-/** A row of a facts list: title on the left, text on the right. */
-export interface ApisRow {
-  title: string;
-  body: string;
-}
-/** An invented example shown as a flat tile: name, a note at the top, one line. */
-export interface ApisTile {
-  name: string;
-  rel?: string;
-  line: string;
-}
-/** A page's first screen: one sentence and one short paragraph. */
-export interface ApisHero {
-  headline: string;
-  lede: string;
-}
-/** A section head: the eyebrow label, the h2 and an optional lead paragraph. */
-export interface ApisSection {
-  eyebrow: string;
-  headline: string;
-  lead?: string;
-}
-/** A large statement: the first half in ink, the second in muted ink, an optional note. */
-export interface ApisStatement {
-  lead: string;
-  rest: string;
-  note?: string;
-}
-
-export interface ApisStrings {
-  /** Prefix of every caption under an invented example. */
-  example: string;
-  /** The row of further pages at the foot of every inner page. */
-  next: { label: string; aria: string };
-  /** The sentence under every page's closing statement. */
-  closingBody: string;
-  /** Text alternatives of the five photographs. */
-  pictures: { hero: string; request: string; versions: string; specs: string; connections: string };
-  home: {
-    hero: ApisHero;
-    pages: ApisSection & { rows: Record<string, string> };
-    directory: ApisSection & { link: string };
-    statement: ApisStatement;
-    parts: ApisSection & { notes: Partial<Record<PartId, string>> };
-    connections: ApisSection & { link: string };
-    closing: string;
-  };
-  directory: {
-    hero: ApisHero;
-    facets: ApisSection & { rows: ApisRow[] };
-    complete: ApisStatement;
-    identity: ApisSection & { rows: ApisRow[] };
-    views: ApisSection & { tiles: ApisTile[]; caption: string };
-    closing: string;
-  };
-  versions: {
-    hero: ApisHero;
-    closed: ApisStatement;
-    sequence: ApisSection & { tiles: ApisTile[]; caption: string };
-    events: ApisSection & { rows: ApisRow[] };
-    follow: ApisSection & { rows: ApisRow[]; footnote: string };
-    closing: string;
-  };
-  specs: {
-    hero: ApisHero;
-    facts: ApisSection & { rows: ApisRow[] };
-    measure: ApisStatement;
-    fields: ApisSection & { rows: ApisRow[]; footnote: string };
-    absent: ApisSection;
-    closing: string;
-  };
-  connections: {
-    hero: ApisHero;
-    relations: ApisSection & { rows: ApisRow[] };
-    both: ApisStatement;
-    provider: ApisSection & { more: string };
-    neighbours: ApisSection & {
-      lines: { mcp: string; skills: string; software: string };
-      developers: { name: string; line: string };
-    };
-    closing: string;
-  };
-  community: {
-    hero: ApisHero;
-    rating: ApisSection & { rows: ApisRow[] };
-    discussion: ApisStatement;
-    lists: ApisSection & { tiles: (ApisTile & { kind: 'apis' | 'software' | 'mcp' | 'skills' })[]; caption: string };
-    zone: ApisSection & { link: string };
-    closing: string;
-  };
-  publishing: {
-    hero: ApisHero;
-    path: ApisSection & { rows: ApisRow[] };
-    proposal: ApisSection & { rows: ApisRow[] };
-    paid: ApisStatement;
-    provider: ApisSection & { more: string };
-    closing: string;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { ApisStrings } from './apis';
 
 export default {
   id: 'apis',
   base: '/apis/',
-  name: kind.name,
+  name: 'API',
   theme: { kind: 'apis' },
   pages: [
     {
       slug: '',
       label: '개요',
       meta: {
-        title: 'API Hub: 공개 API마다 하나의 항목',
+        title: '업그레이드 전 API 버전 확인',
         description:
-          'REZICS는 공개 API마다 항목을 만듭니다. 제공자, 버전, 사양 문서와 인증 방식에 출처와 날짜를 표시합니다. 제공된 항목으로 필터링하고 업데이트를 팔로우하며 평가와 토론의 대상 판본을 확인할 수 있습니다.',
+          '인증 변경이 시간표 앱에 미치는 영향을 살펴보고 REZICS Kernel의 실제 작업을 추적하세요.',
       },
     },
     {
       slug: 'directory',
-      label: '목록',
+      label: '탐색',
       meta: {
-        title: 'API Hub 목록: 사실을 기준으로 API 찾기',
+        title: 'API 작업 찾기',
         description:
-          'API Hub 목록에서 제공자, 인증 방식, 사양 문서와 버전 상태를 조건으로 필터링할 수 있습니다. 마지막 항목까지 결과를 표시하고 개수의 정확도를 밝힙니다. 조건을 보기로 저장해 팔로우할 수도 있습니다.',
+          '설치된 REZICS 계약에서 subject.get을 살펴보세요. 요청에 적용되는 조회 사용자, 버전, 문서를 확인하세요.',
       },
     },
     {
       slug: 'versions',
       label: '버전',
       meta: {
-        title: 'API Hub 버전: 판본마다 기록',
+        title: 'API 버전과 출시 근거 비교',
         description:
-          'API 버전마다 당시 실제로 공개된 내용을 기록합니다. 발표, 일정 확정, 사용 가능, 연기와 철회를 각각 기록하며 팔로우하면 선택한 알림 수준에 따라 소식을 받습니다.',
+          '가상의 시간표 서비스가 접근 요건을 변경합니다. 역 안내판에서 여전히 쓸 수 있는 버전을 알아보세요.',
       },
     },
     {
       slug: 'specs',
-      label: '사양과 인증',
+      label: '명세',
       meta: {
-        title: 'API Hub 사양과 인증',
+        title: 'API 요건과 측정값 읽기',
         description:
-          '각 버전의 인증 방식과 사양 문서를 따로 기록하고 제공자, 가져온 출처 또는 커뮤니티가 제공한 정보인지 표시합니다. 측정 결과에는 지표, 방법, 조건, 단위와 시간을 표시하고 미확인, 0과 해당 없음은 구분합니다.',
+          '작업의 메서드, 경로, 접근 권한, 응답을 확인하세요. 시간 측정 결과로 특정 설치 환경에 대해 무엇을 알 수 있는지 살펴보세요.',
       },
     },
     {
       slug: 'connections',
       label: '연결 항목',
       meta: {
-        title: 'API Hub 연결 항목: API를 기반으로 한 도구',
+        title: '클라이언트에서 서비스까지 API 따라가기',
         description:
-          'API 제공자, 클라이언트 라이브러리, API를 감싼 MCP 서버와 이를 사용하는 스킬을 관계로 연결해 어느 쪽에서든 찾아볼 수 있습니다. 제공자도 자체 페이지에서 참여한 항목을 확인할 수 있습니다.',
+          '에이전트 안내서와 로컬 MCP 호스트, 타입이 지정된 클라이언트, Kernel을 거쳐 Subject 조회를 추적하세요.',
       },
     },
     {
       slug: 'community',
       label: '커뮤니티',
       meta: {
-        title: 'API Hub 커뮤니티: 평가, 토론과 목록',
+        title: 'API 연동 기록하기',
         description:
-          'API 평가에는 질문, 대상 판본, 평가 집단을 표시하고 참여 인원과 분포를 함께 보여 줍니다. 토론은 항목이나 버전에 연결됩니다. 목록에는 API, 소프트웨어와 MCP 서버를 함께 담을 수 있습니다.',
+          '특정 버전을 논의하고 문서를 검토한 뒤 역 안내판의 의존성을 나열하세요.',
       },
     },
     {
       slug: 'publishing',
-      label: '등록',
+      label: '수정',
       meta: {
-        title: 'API Hub 등록: 추가와 수정',
+        title: '근거를 들어 API 예시 수정하기',
         description:
-          'API를 추가하기 전에 중복 항목을 검색하고 새 API, 새 버전 또는 별칭인지 밝힙니다. 제안에 증거를 첨부하고 사람이 검토한 뒤 적용합니다. 제공자와 AI 에이전트도 같은 절차를 따릅니다.',
+          '해당 릴리스를 확인하고 변경의 근거가 되는 명세를 인용하세요. 실행 중 관찰한 내용은 따로 기록하세요.',
       },
     },
   ],
   strings: {
-    example: '예시: ',
-    next: { label: '다음 페이지', aria: 'API Hub의 다른 페이지' },
-    closingBody: '하나의 계정으로 API를 찾고 업데이트를 팔로우하며 연동 경험을 다른 사람과 나누세요.',
+    example: '예시 · ',
+    next: { label: '다음 페이지', aria: '다른 API 안내서' },
+    closingBody: 'REZICS는 개발 중입니다. 첫 공개 버전은 도서와 REZICS에 게재한 소설에 집중합니다. 범용 파트너 API는 추후로 미뤘습니다.',
     pictures: {
       hero: '따뜻한 흰 종이 위에 옅은 파란 종이 몇 장이 겹쳐 있고, 가장자리에 가지런한 구멍이 나 있다. 아래로 짙은 파란 종이가 보인다.',
       request: '옅은 파란 종이 다섯 장이 문처럼 한 줄로 서 있고 짙은 회청색 종이 띠 하나가 각 종이의 틈을 차례로 지난다.',
@@ -188,318 +84,318 @@ export default {
     },
     home: {
       hero: {
-        headline: 'API마다 항목을 만들고 모든 사실에 출처를 표시합니다.',
-        lede: '제공자, 버전, 사양 문서와 인증 방식을 하나의 항목에 정리하고 누가 언제 제공했는지 기록합니다.',
+        headline: '앱이 호출하는 버전을 확인하세요.',
+        lede: '역 안내판은 키 없이 출발 정보를 읽을 수 있습니다. 다음 API 버전은 키를 요구합니다. 가상의 업그레이드 사례를 따라간 뒤 REZICS 개발 API를 확인하는 방법을 알아보세요.',
       },
       pages: {
-        eyebrow: '여섯 페이지',
-        headline: 'API를 찾고 각 버전을 확인하세요.',
+        eyebrow: '연동 안내',
+        headline: '코드에서 근거까지 요청 따라가기',
         rows: {
-          directory: '사실을 조건으로 마지막 결과까지 표시',
-          versions: '이전 버전을 보관하고 새 버전 소식 알림',
-          specs: '인증 방식과 사양 문서의 출처 표시',
-          connections: '라이브러리, MCP 서버와 스킬 연결',
-          community: '평가와 토론의 대상 표시',
-          publishing: '추가와 수정에 같은 절차 적용',
+          directory: '설치된 계약에서 작업 찾기',
+          versions: '버전 비교',
+          specs: '접근 요건 읽기',
+          connections: 'Subject 조회 추적',
+          community: '팀에 결과 설명하기',
+          publishing: '오래된 예시 수정하기',
         },
       },
       directory: {
-        eyebrow: '목록',
-        headline: '각 조건은 출처가 있는 항목의 사실입니다.',
-        lead: '인증 방식, 사양 문서, 버전 상태와 연결된 MCP 서버 및 스킬을 필터 조건으로 사용할 수 있습니다. 지원하는 조건을 조합해 마지막 결과까지 표시합니다.',
-        link: '목록 보기',
+        eyebrow: 'REZICS Kernel',
+        headline: '실행 없이 작업 하나 살펴보기',
+        lead: '설정이 끝난 설치 환경에서 현재 사용자의 OpenAPI 색인부터 열어 보세요. subject.get을 찾아 정의를 살펴보세요. 목록에 나온 작업도 클라이언트가 사용할 때 접근 권한을 확인합니다.',
+        link: 'Subject 작업 찾기',
       },
       statement: {
-        lead: 'API는 버전과 이름이 바뀌고 철회되기도 합니다.',
-        rest: '항목에 모든 변경과 출처를 기록합니다.',
+        lead: '버전 2는 아직 역에서 쓸 수 있습니다.',
+        rest: '버전 3에는 안내판에 없는 키가 필요합니다.',
       },
       parts: {
-        eyebrow: '여덟 가지 구성 요소',
-        headline: 'API 항목은 여덟 가지 구성 요소로 이루어집니다.',
-        lead: '고유 ID를 먼저 배치합니다. 나머지 일곱 가지는 API Hub가 공통 구성 요소 열다섯 가지 중에서 고른 것으로, 책과 애니메이션에도 같은 구성 요소를 사용합니다.',
+        eyebrow: '릴리스 검토',
+        headline: '전환 전 확인할 사항',
+        lead: '시간표 예시에서 역 운영팀은 기존 안내판이 계속 출발 정보를 읽을 수 있는지 판단해야 합니다. 제공자 문서의 작은 변경이 프로젝트 전체에 영향을 줍니다.',
         notes: {
-          identity: '이름을 바꾸거나 식별자를 교체해도 같은 항목으로 유지되며 이전 이름으로도 찾을 수 있습니다.',
-          editions: '각 버전을 별도 기록으로 관리하고 당시 실제로 공개된 내용을 표시합니다.',
-          specs: '인증 방식, 사양 문서와 측정 결과에 각각 출처와 날짜를 표시합니다.',
-          credits: '제공 조직과 관리자를 역할별로 표시하고 각자의 페이지에 연결합니다.',
-          ratings: '평점이 어느 버전과 질문을 대상으로 하는지 함께 표시합니다.',
-          discussion: '토론은 API 전체 또는 특정 버전에 연결합니다.',
-          follow: '새 버전과 철회 소식을 설정한 알림 수준에 따라 전합니다.',
-          lists: 'API, 소프트웨어와 스킬을 한 목록에 담고 각 항목에 메모를 추가합니다.',
+          identity: '새 문서가 같은 제공자와 시간표 서비스를 다루는지 확인하세요.',
+          editions: '기존 v2 호출과 제안된 v3 호출을 나란히 두세요. 안내판이 현재 쓰는 버전을 기록하세요.',
+          specs: '출발 정보 조회 작업의 인증 방식을 비교하세요. 새 버전은 API 키가 필요합니다.',
+          credits: '교통 당국이 명세를 공개합니다. 안내판 소프트웨어는 별도 팀이 관리합니다.',
+          ratings: '문서 품질 점수로는 이전 클라이언트의 작동 여부를 알 수 없습니다.',
+          discussion: '다른 역에 전환 방법을 물을 때는 정확한 버전을 적으세요.',
+          follow: 'v2를 계속 쓰기로 결정하기 전에 제공자 공지에서 지원 종료일을 확인하세요.',
+          lists: '다음 담당자도 확인할 수 있게 안내판과 클라이언트 라이브러리, API 버전을 함께 적으세요.',
         },
       },
       connections: {
         eyebrow: '연결 항목',
-        headline: 'API를 기반으로 한 도구를 서로 연결합니다.',
-        lead: '클라이언트 라이브러리, API를 감싼 MCP 서버, 이를 사용하는 스킬과 제공 조직은 각각 고유한 ID를 가진 항목입니다. 관계를 통해 연결해 어느 쪽에서든 확인할 수 있습니다.',
-        link: '연결 항목 보기',
+        headline: '실제 요청 추적',
+        lead: '어시스턴트는 안내서를 보고 도구를 고를 수 있습니다. 로컬 REZICS 호스트가 도구를 제공하고 클라이언트가 요청을 보내면 Kernel이 독자에게 보여 줄 내용을 결정합니다.',
+        link: '조회 과정 따라가기',
       },
-      closing: 'API를 선택하기 전에 버전과 근거를 확인하세요.',
+      closing: '프로젝트에 필요한 최소한의 연동을 선택하세요.',
     },
     directory: {
       hero: {
-        headline: '사실을 기준으로 API를 찾고 전체 결과를 확인하세요.',
-        lede: '각 조건은 출처가 있는 항목의 사실에 대응합니다. 지원하는 조건을 조합해 앞부분에 그치지 않고 마지막까지 결과를 표시합니다.',
+        headline: '작업 하나를 찾아보세요.',
+        lede: 'REZICS 판본 ID로 해당 카탈로그 레코드를 찾으려 합니다. 사용 중인 설치 환경의 계약부터 확인하세요. 저장소 예시와 다를 수 있습니다.',
       },
       facets: {
-        eyebrow: '조건',
-        headline: '제공된 항목을 조합해 필터링합니다.',
-        lead: '각 조건에는 이름과 값이 있습니다. 값도 하나의 항목이므로 열어서 더 찾아볼 수 있습니다.',
+        eyebrow: '탐색',
+        headline: 'subject.get 찾기',
+        lead: '이 조회에는 설치 운영자가 제공한 Kernel 오리진을 사용합니다. 첫 공개 버전에는 범용 파트너 API가 포함되지 않습니다.',
         rows: [
-          { title: '제공자', body: 'API를 제공하는 조직이나 개인. 같은 제공자의 API를 한 번에 표시합니다.' },
-          { title: '인증 방식', body: '인증 없음, API 키, 사용자 권한 부여를 버전별로 기록합니다.' },
-          { title: '사양 문서', body: '사양 문서 유무와 위치, 제공자를 표시합니다.' },
-          { title: '버전 상태', body: '발표, 사용 가능, 철회 또는 취소.' },
-          { title: '관계', body: 'API를 감싼 MCP 서버, 호출하는 클라이언트 라이브러리, 사용하는 스킬이 있는지 확인합니다.' },
-          { title: '이름과 언어', body: '모든 언어의 이름과 별칭으로 검색할 수 있습니다.' },
-          { title: '평가', body: '평가 질문으로 필터링하고 참여 인원도 표시합니다.' },
-          { title: '날짜', body: '버전 공개 날짜나 사실을 확인한 날짜로 필터링합니다.' },
+          { title: '조회 사용자부터 확인하기', body: '탐색과 실제 조회에 같은 사용자를 쓰세요. 팀원은 접근 권한이 다를 수 있습니다.' },
+          { title: '색인 읽기', body: 'GET /v1/openapi.json?view=index는 이 설치 환경에서 해당 사용자에게 보이는 작업을 나열합니다.' },
+          { title: 'ID 선택', body: 'subject.get을 찾으세요. 작업 ID와 함께 경로와 메서드를 확인하세요.' },
+          { title: '정의 요청', body: 'GET /v1/openapi.json?operationId=subject.get은 이 작업 하나로 계약 범위를 좁힙니다.' },
+          { title: '동작 확인', body: 'Subject 조회에는 subject:read가 명시됩니다. 서비스는 대상에 대한 접근 권한도 확인합니다.' },
+          { title: '입력 확인', body: 'GET /v1/subjects/{id}에는 Subject UUID가 필요합니다. 중괄호 부분을 선택한 판본 ID로 바꾸세요.' },
+          { title: '응답 살펴보기', body: '성공 응답 형식과 가능한 오류를 확인하세요. 앱은 판본을 이용할 수 없는 경우도 처리해야 합니다.' },
+          { title: '맥락 기록', body: '확인한 내용에 설치 버전과 날짜를 덧붙이세요. 공유 메모에서 인증 정보와 비공개 데이터는 빼세요.' },
         ],
       },
       complete: {
-        lead: '미리 보기, 순위와 전체 목록은 서로 다른 기준입니다.',
-        rest: '전체 목록은 마지막 항목까지 표시합니다.',
-        note: '각 결과에 개수의 정확도와 데이터 업데이트 시점을 표시합니다. 페이지 크기가 목록의 끝을 뜻하지 않습니다.',
+        lead: '경로 목록이 비었다면 두 가능성이 있습니다.',
+        rest: '알 수 없는 작업이거나 이 사용자가 이용할 수 없는 작업일 수 있습니다.',
+        note: '철자와 설치된 리비전을 확인하세요. 이름이 비슷하다는 이유로 무관한 작업을 대신 쓰지 마세요.',
       },
       identity: {
-        eyebrow: 'ID',
-        headline: '하나의 API에는 항목이 하나만 있습니다.',
-        lead: '이름이나 식별자를 바꾸거나 중복 등록해도 항목은 하나로 유지됩니다.',
+        eyebrow: '에이전트 도구',
+        headline: '어시스턴트에게 같은 정의 확인 요청하기',
+        lead: 'REZICS 호스트가 연결되면 사용 가능한 도구부터 나열하세요. 다음 단계는 계약만 읽습니다.',
         rows: [
-          { title: '식별자에 출처 기록', body: '각 식별자가 어느 네임스페이스에 속하고 어디에서 왔는지 기록합니다. 다른 곳에서 이름이 같아도 같은 항목으로 처리하지 않습니다.' },
-          { title: '이전 이름도 검색 가능', body: '별칭, 이전 이름과 언어별 표기를 따로 보관해 어느 이름으로 검색해도 찾을 수 있습니다.' },
-          { title: '중복 항목 병합', body: '중복 항목이 발견되면 병합 전에 영향을 받는 평가, 리뷰와 팔로우를 표시합니다. 사람이 결정한 뒤 실행하며 병합을 되돌릴 수 있습니다.' },
-          { title: '이전 URL을 새 항목으로 연결', body: '병합된 항목은 남은 항목으로 연결하고 병합 이유를 기록합니다.' },
+          { title: 'rezics_capabilities', body: '이 세션의 API 탐색 도구를 찾으세요. 안내서에는 호스트에서 비활성화한 도구가 나올 수도 있습니다.' },
+          { title: 'rezics_operations', body: 'GET 메서드와 subject, get 단어로 검색하세요. 결과가 더 있으면 다음 오프셋을 사용하세요.' },
+          { title: 'rezics_operation', body: '정확한 작업 ID를 전달하세요. 동작과 공개 범위, 응답 코드, 사용 가능한 섹션을 검토하세요.' },
+          { title: 'section', body: '더 자세히 보려면 responses 섹션을 요청하세요. 결과가 크면 반환된 키로 범위를 좁히세요.' },
         ],
       },
       views: {
-        eyebrow: '보기',
-        headline: '자주 쓰는 조건을 저장하고 팔로우하세요.',
-        lead: '조건을 보기로 저장하면 이름을 붙여 다른 사람과 공유할 수 있습니다. 보기를 팔로우하면 조건에 맞는 새 항목이 팔로우 피드에 표시되며 요약 이메일로 받을 수도 있습니다.',
+        eyebrow: '판단',
+        headline: '네 가지 답을 함께 보관하세요',
+        lead: '판본을 조회하기 전에 계약에서 확인한 내용을 적으세요. 네 가지가 모두 일치할 때만 설정된 클라이언트를 사용하세요.',
         tiles: [
-          { name: '인증 불필요, 사양 문서 있음', line: '문서가 있고 인증이 필요 없는 API' },
-          { name: '같은 제공자', line: '한 조직이 제공하는 API 모아 보기' },
-          { name: 'MCP 서버 있음', line: 'MCP 서버와 관계가 있는 API' },
-          { name: '번체 중국어 이름 있음', line: '중국어 이름이 등록된 API' },
+          { name: '작업', line: 'subject.get' },
+          { name: '메서드', line: 'GET' },
+          { name: '경로', line: '/v1/subjects/{id}' },
+          { name: '동작', line: 'subject:read' },
         ],
-        caption: '보기 이름과 내용은 예시입니다.',
+        caption: 'REZICS 개발 계약의 필드입니다. 사용 가능 여부는 현재 설치 환경에 따라 달라집니다.',
       },
-      closing: '출처가 있는 사실에서 API 검색을 시작하세요.',
+      closing: '계약을 확인한 뒤 클라이언트를 고르세요.',
     },
     versions: {
       hero: {
-        headline: '이전 버전은 보관하고 새 버전 소식은 알려 드립니다.',
-        lede: '각 버전이 공개 당시의 모습으로 보관되며 철회된 버전도 확인할 수 있습니다. API를 팔로우하면 새 버전이 발표, 공개 또는 철회될 때 설정한 방식으로 알림을 받습니다.',
+        headline: '시간표 업그레이드로 조회 대상이 바뀝니다.',
+        lede: '가상의 역에서는 시간표 API 버전 2로 출발 정보를 표시합니다. 팀은 접근 요건이 다른 새 버전을 검토 중입니다.',
       },
       closed: {
-        lead: '공개된 버전의 기록은 수정하지 않습니다.',
-        rest: '이후 변경 사항은 다음 버전으로 기록합니다.',
+        lead: '기존 안내판은 여전히 승객에게 정보를 제공합니다.',
+        rest: '업그레이드하려면 새 요건에 대응할 계획이 필요합니다.',
       },
       sequence: {
-        eyebrow: '버전 순서',
-        headline: '같은 API도 버전마다 근거가 다를 수 있습니다.',
-        lead: '가상의 날씨 데이터 API 예시입니다. 3판은 API 키 인증을 사용하지만 2판의 인증 불필요 기록은 그대로 보관합니다. 기록이 잘못됐다면 증거를 첨부해 수정하고 이후에 추가되는 내용은 다음 버전으로 만듭니다.',
+        eyebrow: '릴리스 기록',
+        headline: '시간표 서비스 하나의 네 가지 버전',
+        lead: '릴리스 노트와 제공자 공지를 함께 읽으세요. 안내판은 익명 요청을 보냅니다. 여기서 사용 가능한 버전 중 하나만 익명 요청을 허용합니다.',
         tiles: [
-          { name: 'v1', rel: '철회됨', line: '인증 불필요. 제공자 공지, 2026/06/18 확인.' },
-          { name: 'v2', rel: '사용 가능', line: '인증 불필요. 제공자 버전 안내, 2026/08/12 확인.' },
-          { name: 'v3', rel: '사용 가능', line: 'API 키. 제공자 사양 문서, 2026/10/01 확인.' },
-          { name: 'v4', rel: '발표됨', line: 'API 키. 제공자 예고, 2026/10/19 확인.' },
+          { name: 'v1', rel: '철회됨', line: '6월 18일에 익명 조회가 종료됐습니다.' },
+          { name: 'v2', rel: '사용 가능', line: '8월 12일자 노트는 익명 조회를 허용합니다.' },
+          { name: 'v3', rel: '사용 가능', line: '10월 1일자 명세는 키를 요구합니다.' },
+          { name: 'v4', rel: '발표됨', line: '10월 19일자 공지는 같은 규칙을 제안합니다.' },
         ],
-        caption: '날씨 데이터 API, 버전, 인증 방식, 출처와 날짜는 가상의 예시입니다.',
+        caption: '서비스, 버전, 날짜, 접근 규칙은 모두 가상입니다.',
       },
       events: {
-        eyebrow: '다섯 가지 상태',
-        headline: '발표부터 철회까지 각 상태를 따로 기록합니다.',
-        lead: '하나의 버전에도 여러 기준 시점이 있습니다. REZICS는 이를 하나의 날짜로 합치지 않습니다.',
+        eyebrow: '근거',
+        headline: '날짜와 사건을 정확히 연결하세요',
+        lead: '팀은 v4 발표를 보고 v2가 종료됐는지 궁금해합니다. 각 사건의 근거를 따로 찾으세요.',
         rows: [
-          { title: '발표', body: '제공자가 새 버전을 예고했습니다. 공지이며 아직 공개된 것은 아닙니다.' },
-          { title: '일정 확정', body: '예정 날짜가 공개되었습니다. 날짜가 바뀌면 이전 날짜도 기록에 남습니다.' },
-          { title: '사용 가능', body: '사용할 수 있다고 확인했으며 확인 출처를 첨부합니다.' },
-          { title: '연기', body: '예정 날짜가 뒤로 미뤄졌습니다. 연기와 취소는 다르며 취소는 따로 표시합니다.' },
-          { title: '철회', body: '제공자가 버전을 철회했습니다. 기록은 보관하고 상태는 철회됨으로 바꿉니다.' },
+          { title: '발표', body: '공지에 v4 변경안이 나옵니다.' },
+          { title: '일정', body: '목표일은 다시 확인할 시점을 알려 줍니다. 실제 출시 여부는 알 수 없습니다.' },
+          { title: '이용 가능 여부', body: 'v3 출시 공지는 새 요건을 충족하는 클라이언트가 해당 작업을 사용할 수 있다고 밝힙니다.' },
+          { title: '연기', body: '제공자가 v4 일정을 바꾸면 다른 담당자도 변경 과정을 확인할 수 있게 두 공지를 모두 보관하세요.' },
+          { title: '종료', body: 'v1 공지는 서비스 종료를 명시합니다. v2도 종료됐다고 판단하기 전에 같은 내용의 공지를 찾으세요.' },
         ],
       },
       follow: {
-        eyebrow: '팔로우',
-        headline: 'API를 팔로우하고 알림 수준을 선택하세요.',
-        lead: '상대방의 허락이나 비용 없이 팔로우할 수 있습니다. 팔로우마다 알림 수준을 설정해 받은 편지함에 표시할 소식을 정합니다.',
+        eyebrow: '판단',
+        headline: '역의 다음 단계 계획하기',
+        lead: '팀이 대안을 검토하는 동안 안내판은 v2를 계속 써도 됩니다. 이 예시에서 제공자는 해당 버전의 종료일을 밝히지 않았습니다.',
         rows: [
-          { title: '모두', body: '새 버전, 공지와 결정뿐 아니라 일반 게시물도 알립니다.' },
-          { title: '주요 소식', body: '새 버전, 공지와 결정만 알립니다.' },
-          { title: '끄기', body: '일반 소식은 팔로우 피드에 표시합니다. 답글이나 멘션처럼 직접 참여한 내용은 계속 알립니다.' },
-          { title: '버전별 설정', body: '특정 버전의 알림을 별도로 설정할 수 있습니다.' },
+          { title: '필수 필드 확인', body: '새 서비스도 승강장 번호와 출발 예정 시각을 제공하는지 확인하세요.' },
+          { title: '제공자 약관 읽기', body: '제공자가 허용하는 클라이언트와 데이터의 사용 목적을 확인하세요.' },
+          { title: '클라이언트 라이브러리 살펴보기', body: '제안된 API 버전을 지원하는 릴리스를 찾으세요. 두 버전 번호를 모두 기록하세요.' },
+          { title: '전체 과정 시험하기', body: '응답을 확인한 뒤 안내판을 확인하세요. 요청이 성공해도 잘못된 승강장에 출발 정보가 표시될 수 있습니다.' },
         ],
-        footnote: '알림은 받은 편지함, 푸시 또는 이메일 요약으로 받을 수 있습니다. 이메일 요약은 한 번의 클릭으로 구독을 취소할 수 있습니다.',
+        footnote: '결정 내용과 테스트 날짜를 함께 보관하세요. 변경 전에 제공자 공지를 다시 확인하세요.',
       },
-      closing: '버전 업데이트 소식을 원하는 방식으로 받으세요.',
+      closing: '내 클라이언트가 쓰는 버전을 추적하세요.',
     },
     specs: {
       hero: {
-        headline: '호출 전에 필요한 정보를 확인하세요.',
-        lede: '각 버전의 인증 방식, 사양 문서 위치와 측정 결과를 버전 아래에 기록하고 누가 언제 제공했는지 표시합니다.',
+        headline: '호출 한 번에 필요한 요건을 읽어 보세요.',
+        lede: '시간표 API에서 오늘의 출발 정보를 읽는 일과 일정을 바꾸는 일은 서로 다른 권한이 필요할 수 있습니다. 보고서를 비교하기 전에 정확한 작업과 릴리스를 확인하세요.',
       },
       facts: {
-        eyebrow: '버전에 기록',
-        headline: '인증 방식과 사양 문서를 버전마다 기록합니다.',
-        lead: '같은 API의 버전마다 인증 방식이 다를 수 있습니다. 각 사실을 버전에 연결하고 출처를 표시합니다.',
+        eyebrow: '명세',
+        headline: '제공자의 문서를 꼼꼼히 읽으세요',
+        lead: '가상 예시의 출발 정보 조회 작업은 v2에서 익명 조회를 허용하다가 v3부터 API 키를 요구합니다.',
         rows: [
-          { title: '인증 방식', body: '인증 없음, API 키 또는 사용자 권한 부여를 버전마다 기록합니다. 새 버전의 인증 방식이 바뀌어도 이전 기록은 그대로 유지됩니다.' },
-          { title: '사양 문서', body: '문서 위치와 제공자, 확인 날짜를 항목에 기록합니다.' },
-          { title: '측정', body: '측정 결과에 지표, 방법, 조건, 단위와 시간을 첨부합니다.' },
-          { title: '출처', body: '각 사실이 제공자, 공개 데이터 가져오기 또는 커뮤니티 측정 중 어디에서 왔는지 표시합니다. 가져온 데이터에는 출처와 라이선스 링크를 첨부합니다.' },
+          { title: '작업', body: '메서드와 경로를 확인하세요. 정류장 조회가 돼도 안내판이 출발 정보를 읽을 수 있는지는 알기 어렵습니다.' },
+          { title: '접근 권한', body: '해당 작업과 버전의 요건을 확인하세요. 서비스의 공개 웹사이트만 보고 일반화하지 마세요.' },
+          { title: '응답', body: '승강장 번호 필드와 값이 없을 때의 규칙을 찾으세요. 승강장을 모를 때 안내판에 무엇을 표시할지 정하세요.' },
+          { title: '출처', body: '각 주장에 문서 버전과 발행일, 해당 섹션을 붙이세요. 이후 테스트는 시험한 환경에만 해당합니다.' },
         ],
       },
       measure: {
-        lead: '측정과 평가는 다릅니다.',
-        rest: '평가는 사람들의 의견이고 측정은 어떤 조건에서 무엇을 측정했는지 나타냅니다.',
+        lead: '제공자는 예상 동작을 설명합니다.',
+        rest: '측정값은 실제 결과를 기록합니다.',
       },
       fields: {
         eyebrow: '측정',
-        headline: '측정 기록에서 다섯 가지 정보를 확인하세요.',
-        lead: '지표, 방법, 조건, 단위와 시간을 먼저 확인합니다. 비교할 때는 결과, 대상과 적용 범위도 확인합니다.',
+        headline: '시간 측정 결과를 유용하게 남기기',
+        lead: '한 역에서 시간 중앙값을 180밀리초로 보고했다고 가정해 보세요. 다른 역과 비교하려면 먼저 측정 방법을 확인하세요.',
         rows: [
-          { title: '지표', body: '무엇을 측정했는지.' },
-          { title: '방법', body: '어떤 방법으로 측정했는지.' },
-          { title: '조건', body: '어떤 상황에서 측정했는지.' },
-          { title: '단위', body: '수치에 사용한 단위.' },
-          { title: '시간', body: '측정 날짜. 이전 결과에는 이전 날짜를 표시합니다.' },
+          { title: '지표', body: '요청을 보낸 때부터 전체 응답이 도착할 때까지의 시간입니다.' },
+          { title: '방법', body: '역에서는 성공한 요청 21건의 중앙값을 구하고 실패 건은 따로 보고했습니다.' },
+          { title: '조건', body: '한 역의 유선 연결에서 캐시를 채워 둔 채 같은 v2 요청으로 테스트했습니다.' },
+          { title: '단위', body: '모든 값은 밀리초로 기록하세요. 초 단위 결과는 비교 전에 변환하세요.' },
+          { title: '시간', body: '날짜와 시간대를 남기세요. 아침 운행 시간에는 제공자에 걸리는 부하가 다를 수 있습니다.' },
         ],
-        footnote: '같은 지표의 결과를 기록으로 쌓아 다른 API와 표로 비교할 수 있습니다.',
+        footnote: '이 수치는 방법을 설명하는 예시입니다. 실제 서비스나 REZICS의 성능과 무관합니다.',
       },
       absent: {
         eyebrow: '누락된 데이터',
-        headline: '미확인, 0, 해당 없음은 서로 다릅니다.',
-        lead: '측정하지 않았다면 미확인으로 표시하고 0으로 기록하지 않습니다. 해당하지 않는 지표는 누락된 데이터로 처리하지 않습니다. 데이터가 없다는 이유로 오해를 부르는 점수를 만들지 않습니다.',
+        headline: '알 수 없는 값은 그대로 표시하세요',
+        lead: '승강장 번호가 없으면 승객도 어디로 갈지 알 수 없습니다. 다른 역에서는 0이 실제 승강장 번호일 수 있습니다. 대체 표시를 정하기 전에 제공자가 각각을 어떻게 표현하는지 확인하세요.',
       },
-      closing: '연동하기 전에 인증 방식을 확인하세요.',
+      closing: '클라이언트를 작성하기 전에 정확한 계약을 읽어 보세요.',
     },
     connections: {
       hero: {
-        headline: 'API와 이를 기반으로 한 도구를 연결합니다.',
-        lede: '클라이언트 라이브러리, API를 감싼 MCP 서버, 이를 사용하는 스킬과 제공 조직은 REZICS에서 각각 고유한 ID를 가진 항목이며 관계를 통해 연결됩니다.',
+        headline: '네 도구를 거쳐 조회를 추적하세요.',
+        lede: '독자가 번역자가 참여한 판본을 묻습니다. 안내서와 호스트, 클라이언트, 서비스는 각각 다른 역할을 합니다.',
       },
       relations: {
-        eyebrow: '관계',
-        headline: '관계 유형과 방향을 표시합니다.',
-        lead: '각 관계의 유형과 역할을 표시합니다. API 페이지와 연결된 다른 항목의 페이지에서 모두 확인할 수 있습니다.',
+        eyebrow: 'REZICS 예시',
+        headline: '어시스턴트에서 카탈로그까지',
+        lead: 'Subject 조회가 활성화된 개발 환경에 연결한 사례를 살펴보세요. 공개 판본 링크에서 시작합니다.',
         rows: [
-          { title: '클라이언트 라이브러리', body: '이 API를 호출하는 라이브러리는 자체 버전과 의존성을 가진 소프트웨어 항목입니다.' },
+          { title: '스킬', body: 'Subjects 안내서는 작품과 판본을 구분하고 크레딧을 출처와 대조하는 방법을 설명합니다.' },
           {
-            title: 'MCP 서버로 래핑',
-            body: 'API를 MCP 서버로 래핑한 프로젝트는 MCP Hub에 별도의 항목이 있으며 프로젝트, 패키지와 배포 엔드포인트를 각각 기록합니다.',
+            title: 'MCP 호스트',
+            body: '로컬 호스트가 이 세션에 subject_inspect를 제공할 수 있습니다. 정확한 Subject ID를 받으며 속성 하나로 조회 범위를 제한할 수 있습니다.',
           },
           {
-            title: 'API를 사용하는 스킬',
-            body: '이 API를 사용하는 스킬은 Skill Hub의 별도 항목으로 등록하고 관계를 통해 여기에 연결합니다.',
+            title: '타입 지정 클라이언트',
+            body: '호스트는 설정된 Kernel 클라이언트로 요청합니다. 클라이언트 업데이트로 어시스턴트가 받는 필드가 바뀔 수 있습니다.',
           },
-          { title: '같은 제공자의 다른 API', body: '제공자 페이지에서 해당 제공자의 다른 API를 찾을 수 있습니다.' },
+          { title: 'Kernel', body: '서비스는 레코드를 반환하기 전에 접근 권한을 확인합니다. 어시스턴트는 판본을 밝히고 근거가 되는 크레딧을 인용해야 합니다.' },
         ],
       },
       both: {
-        lead: 'API에서 MCP 서버를 찾고',
-        rest: 'MCP 서버에서도 API를 찾을 수 있습니다.',
+        lead: '도구가 제목을 반환해도',
+        rest: '크레딧은 아직 확인되지 않았을 수 있습니다.',
       },
       provider: {
-        eyebrow: '제공자',
-        headline: '제공자마다 자체 페이지가 있습니다.',
-        lead: 'API를 제공하는 조직이나 개인은 계정과 무관한 공개 ID를 가집니다. 제공하는 API, 공개한 소프트웨어와 유지 관리하는 MCP 서버를 역할별로 페이지에 표시합니다.',
-        more: '한 사람이 소설을 쓰고 소프트웨어를 만들며 API를 관리해도 REZICS에서는 같은 ID를 사용합니다.',
+        eyebrow: '기여자 표기',
+        headline: '누락된 정보를 알맞은 곳에 알리세요',
+        lead: '작업이 없다면 호스트의 주제와 설치 환경의 계약을 확인하세요. 레코드에 크레딧이 없다면 제안 전에 출판사 자료를 찾으세요.',
+        more: '도구 버전과 판본의 수정 이력을 구분하세요. 소프트웨어 업데이트와 편집 수정은 서로 다른 날에 이뤄질 수 있습니다.',
       },
       neighbours: {
-        eyebrow: '관련 항목',
-        headline: '세 가지 관련 항목과 개발자 사이트.',
+        eyebrow: '다음 단계',
+        headline: '요청의 각 부분 살펴보기',
         lines: {
-          mcp: 'API를 도구로 감싼 MCP 서버',
-          skills: 'AI 에이전트가 사용하는 스킬',
-          software: 'API를 호출하는 라이브러리와 애플리케이션',
+          mcp: '세션 도구 확인',
+          skills: 'Subjects 안내서 읽기',
+          software: '클라이언트 릴리스 비교',
         },
-        developers: { name: '개발자', line: 'REZICS API는 여기에서 확인하세요' },
+        developers: { name: '개발자', line: 'Kernel 작업 찾기' },
       },
-      closing: '어느 쪽에서 시작해도 연결된 항목을 찾을 수 있습니다.',
+      closing: '프로젝트에 실제로 필요한 조회부터 시작하세요.',
     },
     community: {
       hero: {
-        headline: '각 평가에서 대상 버전을 명확히 표시합니다.',
-        lede: 'API를 평가할 때는 질문과 대상 버전을 먼저 밝힙니다. 점수와 함께 참여 인원과 분포를 표시하며 토론, 목록과 커뮤니티도 같은 항목에 연결됩니다.',
+        headline: '유용한 연동 보고서를 작성하세요.',
+        lede: '한 팀은 v3 시간표 안내서가 명확하다고 느껴도 다른 팀은 역 안내판 업데이트에 어려움을 겪을 수 있습니다. 각 리뷰가 답하는 질문을 읽어 보세요.',
       },
       rating: {
-        eyebrow: '평가',
-        headline: '평가에는 다섯 가지 정보가 있습니다.',
-        lead: '예시: “문서가 명확한가요?”라는 질문을 5점 척도로 3판에 대해 전체 사용자가 평가합니다.',
+        eyebrow: '리뷰 예시',
+        headline: '안내서의 목적에 맞게 평가하세요',
+        lead: '한 팀이 가상 시간표 명세의 명확성을 평가한다고 생각해 보세요. 다음 팀이 자신들에게도 적용되는 경험인지 판단할 수 있도록 맥락을 남기세요.',
         rows: [
-          { title: '질문', body: '어떤 질문에 대한 평가인지 표시합니다. 질문이 다른 점수는 합산하지 않습니다.' },
-          { title: '척도', body: '몇 점 척도인지와 각 점수의 의미를 미리 밝힙니다.' },
-          { title: '대상', body: '평가하는 판본을 표시합니다. 한 판본의 점수를 다른 판본에 합산하지 않습니다.' },
-          { title: '집단', body: '어떤 집단이 평가했는지 점수 옆에 표시합니다.' },
-          { title: '참여 인원과 분포', body: '각 점수에 평가 인원과 분포를 함께 표시합니다. 인원이 적으면 평균 없이 인원과 분포만 표시합니다.' },
+          { title: '질문', body: '새 담당자가 출발 정보 조회 요건을 찾을 수 있었나요?' },
+          { title: '척도', body: '질문 전에 척도의 양 끝을 정의하세요. 1점은 요건이 누락된 경우, 5점은 예시가 요건을 빠짐없이 설명한 경우로 정할 수 있습니다.' },
+          { title: '버전', body: 'v3 안내서의 개정판을 명시하세요. 이후 개정판에 새 예시가 추가되면 답이 달라질 수 있습니다.' },
+          { title: '집단', body: '역 관리 담당자와 명세를 발행하는 팀은 필요한 것이 다릅니다.' },
+          { title: '응답 수', body: '예시를 함께 따라 해 본 동료 세 명의 시각은 독립적인 여러 팀의 시각보다 좁습니다.' },
         ],
       },
       discussion: {
-        lead: '연동 중 발생한 문제는 해당 버전에서 토론합니다.',
-        rest: '버전이 바뀌어도 이전 버전의 토론은 그대로 남습니다.',
+        lead: '문제를 발견한 곳에 내용을 적으세요.',
+        rest: '수정 사항을 문제가 해결된 버전과 연결하세요.',
       },
       lists: {
-        eyebrow: '목록',
-        headline: '프로젝트에 필요한 항목을 하나의 목록에 담습니다.',
-        lead: '목록에는 API, 클라이언트 라이브러리, MCP 서버와 스킬을 함께 정리하고 각 항목에 메모를 추가할 수 있습니다. 공개 범위를 설정하고 정렬해 내보낼 수 있습니다.',
+        eyebrow: '프로젝트 목록',
+        headline: '다음 담당자에게 출발점을 알려 주세요',
+        lead: '이 예시 프로젝트는 역 안내판의 구성 요소와 문서 확인에 쓴 어시스턴트를 나열합니다. 각 항목에 역할을 설명합니다.',
         tiles: [
-          { kind: 'apis', rel: 'API', name: '날씨 데이터 API', line: '예보 데이터 출처' },
-          { kind: 'apis', rel: 'API', name: '지도 타일 API', line: '화면의 기본 지도' },
-          { kind: 'software', rel: '소프트웨어', name: '클라이언트 라이브러리', line: '프로그램에서 날씨 데이터 API 호출' },
-          { kind: 'mcp', rel: 'MCP 서버', name: '날씨 MCP 서버', line: 'AI 에이전트가 날씨를 조회' },
-          { kind: 'skills', rel: '스킬', name: '일정 정리 스킬', line: '날씨에 따라 일정을 조정' },
+          { kind: 'apis', rel: 'API', name: '출발 정보 v2', line: '시각과 승강장 번호' },
+          { kind: 'apis', rel: 'API', name: '정류장 조회', line: '역 이름과 식별자' },
+          { kind: 'software', rel: '소프트웨어', name: '안내판 클라이언트', line: '각 응답을 한 행으로 변환' },
+          { kind: 'mcp', rel: 'MCP', name: '안내서 리더', line: '선택한 명세 읽기' },
+          { kind: 'skills', rel: '스킬', name: '릴리스 확인', line: '두 버전 비교' },
         ],
-        caption: '가상의 프로젝트 목록이며 이름은 예시입니다.',
+        caption: '가상의 역 프로젝트입니다. 실제 서비스는 연결되지 않았습니다.',
       },
       zone: {
         eyebrow: '커뮤니티와 Zone',
-        headline: 'API 종류에 맞는 Zone을 만드세요.',
-        lead: '커뮤니티를 만들고 자체 규칙을 정해 항목의 사실을 직접 해석할 수 있습니다. Zone을 만들어 전문 API 디렉터리 사이트로 운영해도 데이터는 같은 그래프에서 가져옵니다.',
-        link: '사이트 모듈 보기',
+        headline: '토론과 안내서 구분하기',
+        lead: 'Realm에서는 업그레이드를 논의할 수 있습니다. 합의한 뒤에는 Zone에 짧은 읽기 안내를 실을 수 있습니다. 첫 공개 버전은 작성자가 직접 만든 Zone 페이지를 목표로 합니다.',
+        link: 'Zone 둘러보기',
       },
-      closing: '각 평가와 토론의 대상을 명확히 표시합니다.',
+      closing: '다른 독자도 확인할 수 있게 구체적으로 공유하세요.',
     },
     publishing: {
       hero: {
-        headline: '먼저 검색하고 추가하세요.',
-        lede: '추가와 수정은 모두 제안으로 제출합니다. 변경할 내용과 근거를 설명하고 사람이 검토한 뒤 적용하며 영수증을 남깁니다. 사람, 제공자와 AI 에이전트가 같은 절차를 사용합니다.',
+        headline: '특정 버전에 관한 설명을 바로잡으세요.',
+        lede: '연동 안내서 예시에는 어느 역이든 익명으로 출발 정보를 조회할 수 있다고 적혀 있습니다. v2에는 맞는 설명입니다. 같은 문장이 v3 독자에게는 혼란을 줍니다.',
       },
       path: {
-        eyebrow: '절차',
-        headline: '항목은 다음 절차로 등록됩니다.',
+        eyebrow: '수정',
+        headline: '고쳐 쓰기 전에 설명 범위를 좁히세요',
         rows: [
-          { title: '먼저 검색', body: '양식을 열기 전에 이름, 별칭과 식별자로 검색합니다. 이미 있으면 별칭이나 새 버전을 추가하고 항목을 새로 만들지 않습니다.' },
-          { title: '항목 설명', body: '새 API, 기존 API의 새 버전 또는 특정 버전의 일부인지 제출자가 설명합니다. 모델은 제안할 수 있지만 사람을 대신해 결정할 수 없습니다.' },
-          { title: '증거 첨부', body: '각 제안에 수정할 위치와 근거가 된 출처 및 방법을 명시합니다.' },
-          { title: '사람이 검토', body: '검토자는 증거를 확인한 뒤 결정합니다. 제안 후 항목이 바뀌면 다시 검토하도록 돌려보냅니다.' },
-          { title: '미검증으로 표시', body: '새 항목은 먼저 공개할 수 있지만 미검증으로 표시하고 각 항목의 출처를 보여 줍니다. 검증 전에는 신뢰할 수 있는 내보내기와 추천에 포함하지 않습니다.' },
-          { title: '영수증 기록', body: '적용 후 영수증을 남깁니다. 변경을 취소할 때는 기록을 수정하지 않고 정정 절차를 거칩니다.' },
+          { title: '해당 문서 찾기', body: '안내서의 정확한 버전과 출발 정보를 다루는 문단을 기록하세요.' },
+          { title: '서비스 확인', body: '제공자와 작업, API 릴리스를 안내서의 예시와 대조하세요.' },
+          { title: '출처 찾기', body: '제공자의 v3 명세에서 접근 권한을 설명한 섹션을 적어 두세요.' },
+          { title: '필요한 만큼만 수정하기', body: 'v2는 익명 조회를 허용하고 v3는 키가 필요하다고 설명하세요. 기존 예시는 해당 버전 아래에 유지하세요.' },
+          { title: '불확실한 점 밝히기', body: '아직 팀에는 v4 출시 공지가 없습니다. 제안된 요건은 현행 지침과 구분하세요.' },
+          { title: '결과 확인', body: '수정한 문단으로 돌아가 출처를 따라가 보세요. 새 담당자의 관점에서 다시 살펴보세요.' },
         ],
       },
       proposal: {
-        eyebrow: '제안 형식',
-        headline: 'AI 에이전트도 같은 형식으로 제안합니다.',
-        lead: '공식 에이전트와 외부 에이전트는 같은 형식으로 제안합니다. 에이전트가 자신의 결과를 보증할 수 없으며 다시 가져온 데이터도 마찬가지입니다.',
+        eyebrow: '검토 지원',
+        headline: '어시스턴트에게 범위를 좁혀 질문하세요',
+        lead: '먼저 초안을 요청하세요. REZICS에서 카탈로그 제안을 하려면 이용 가능한 Subject와 적절한 속성, 기여 권한이 필요합니다. 여기서는 가상의 안내서를 다룹니다.',
         rows: [
-          { title: '대상과 버전', body: '수정할 정확한 항목과 에이전트가 읽은 수정 판본.' },
-          { title: '변경 사항', body: '추가, 수정 또는 삭제할 내용.' },
-          { title: '증거', body: '변경을 뒷받침하는 출처와 위치.' },
-          { title: '방법', body: '어떻게 결과를 얻었고 어떤 입력을 사용했는지.' },
-          { title: '신뢰도', body: '에이전트가 주장하는 확신 수준. 에이전트의 의견이며 REZICS가 보증하지 않습니다.' },
-          { title: '공개', body: '자동화된 제안임을 밝히고 담당자를 표시합니다.' },
+          { title: '대상', body: '정확한 문서와 개정판을 명시하세요.' },
+          { title: '변경 사항', body: '출발 정보 조회 작업에 관한 문장 하나를 고쳐 달라고 요청하세요.' },
+          { title: '증거', body: '제공자의 버전별 안내서에서 정확한 섹션을 인용해 달라고 하세요.' },
+          { title: '방법', body: '두 버전을 비교하고 원문이 다룬 버전을 설명해 달라고 하세요.' },
+          { title: '불확실성', body: '릴리스가 불분명하면 판단을 보류하고 다른 출처를 요청하세요.' },
+          { title: '승인', body: '공개 기여를 승인하기 전에 최종 문구와 게시 위치를 검토하세요.' },
         ],
       },
       paid: {
-        lead: '비용을 지불해도 결정은 바뀌지 않습니다.',
-        rest: '후원이나 구독으로 검토 결과를 바꿀 수 없습니다.',
+        lead: '성공한 테스트는 관찰 내용의 근거가 될 수 있습니다.',
+        rest: '공개된 약관은 별도의 출처가 필요합니다.',
       },
       provider: {
-        eyebrow: '제공자',
-        headline: '제공자도 같은 절차를 따릅니다.',
-        lead: 'API 제공자는 네임스페이스의 소유권을 증명하고 제공자가 제시한 사실을 표시할 수 있습니다. 제공자의 주장도 하나의 주장으로 기록하며 커뮤니티의 측정 결과와 토론도 항목에 남습니다.',
-        more: '제공자가 자신의 주장을 철회하면 해당 근거만 삭제합니다. 가져온 사실에는 출처와 라이선스를 첨부합니다. 확인되고 보호된 항목을 이후 가져오기가 조용히 덮어쓰지 않습니다.',
+        eyebrow: '후속 조치',
+        headline: '제공자가 안내서를 개정할 때',
+        lead: '개정일을 기록하세요. 나중에 추가된 설명이 원문은 그대로 두면서 이전 결과를 설명할 수 있습니다.',
+        more: '기존 보고서에는 원래 참조를 유지하고 수정 사항 옆에 새 참조를 추가하세요. 둘 다 같은 작업을 가리키는지 확인하세요.',
       },
-      closing: '추가와 수정은 모두 사람이 검토합니다.',
+      closing: '독자가 다시 확인할 수 있는 출처를 쓰세요.',
     },
   },
 } satisfies MiniSite<ApisStrings>;

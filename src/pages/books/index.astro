@@ -1,8 +1,4 @@
 ---
-// 書庫 landing (v3, SITE.md "Pages"): the photograph hero with the bookmark, the editions photo
-// row, the bookmark's rules as facts, the reading-position statement, writing and publishing
-// beside the folded strip, the site's own pages and the neighbouring kinds as tile masonry, the
-// eight parts, and the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
@@ -12,13 +8,14 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry from '../../kit/components/TileMasonry.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
 import Closing from '../../kit/components/Closing.astro';
-import { kindById, kindHref } from '../../kit/content';
+import { kindHref } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
-import { pageHref } from '../../kit/sites';
+import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/books';
 import { pictures } from '../../sites/books/pictures';
 import { tones } from '../../sites/books/tones';
 import Parts from '../../sites/books/Parts.astro';
+import Orders from '../../sites/books/Orders.astro';
 import '../../sites/books/books.css';
 
 const s = site.strings.landing;
@@ -35,7 +32,7 @@ const pageTiles = s.pages.rows.map((r) => {
 
 const kindTiles = s.connections.tiles.map((t) => ({
   id: t.kind,
-  name: kindById(t.kind).name,
+  name: siteById(t.kind)!.name,
   line: t.line,
   href: kindHref(t.kind),
   bg: kindFields[t.kind].field,
@@ -45,20 +42,26 @@ const kindTiles = s.connections.tiles.map((t) => ({
 ---
 <MiniSiteLayout>
   <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={{ ...pictures.hero, alt: s.hero.alt }} bar>
-    <ProductCall />
+    <ProductCall href="#comparison" label={s.editions.link} />
   </PhotoHero>
 
+  <Section id="comparison" eyebrow={s.editions.label} title={s.editions.headline} lead={s.editions.lead}>
+    <Orders />
+    <p class="bk-note">{s.editions.caption}</p>
+    <a class="link-draw" href={href('editions')}>{s.pages.rows.find((r) => r.slug === 'editions')!.line}</a>
+  </Section>
+
   <PhotoRow
-    eyebrow={s.editions.label}
-    title={s.editions.headline}
-    body={[s.editions.lead, s.editions.caption]}
-    link={{ href: href('editions'), text: s.editions.link }}
+    eyebrow={s.progress.label}
+    title={s.progress.headline}
+    body={s.progress.lead}
+    link={{ href: href('work'), text: s.pages.rows.find((r) => r.slug === 'work')!.line }}
     image={{ ...pictures.editions, alt: s.editions.alt }}
   />
 
-  <Section eyebrow={s.progress.label} title={s.progress.headline} lead={s.progress.lead}>
-    <FactList items={s.progress.steps} />
-  </Section>
+  <div class="grid bk-steps">
+    <FactList items={s.progress.steps} numbered class="col-4-12" />
+  </div>
 
   <Statement text={s.reading.text} sub={s.reading.sub} />
 

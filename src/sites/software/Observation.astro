@@ -1,0 +1,31 @@
+---
+import site, { type Cell } from '../../content/sites/software';
+
+interface Props {
+  cell: Cell;
+}
+const { cell: [state, date] } = Astro.props;
+---
+<div class="observation">
+  <span class={state}>{site.strings.states[state]}</span>
+  {date && <time datetime={date}>{date}</time>}
+</div>
+<style>
+  .observation {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 2px 12px; line-height: 1.6; font-size: 15px;
+  }
+  span { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+  span::before {
+    content: ''; flex: none; width: 11px; height: 11px;
+    border: 1px solid currentColor; border-radius: 50%;
+  }
+  .compatible::before { border: none; background: color-mix(in oklab, var(--field) 60%, currentColor); }
+  .incompatible::before { border: 3px double currentColor; border-radius: 0; }
+  .stale::before { border-inline-start-width: 6px; }
+  .unavailable::before { height: 1px; border: 0; border-radius: 0; background: currentColor; }
+  time {
+    font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums;
+    white-space: nowrap; color: var(--c-text);
+  }
+</style>

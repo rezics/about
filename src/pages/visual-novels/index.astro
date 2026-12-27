@@ -1,7 +1,4 @@
 ---
-// 視覺小說, the landing (SITE.md "v3"): the routes photograph, the one-release idea with its
-// picture and three queries, the statement, the eight parts, the site's pages, the neighbouring
-// kinds and the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
@@ -11,9 +8,10 @@ import FactList from '../../kit/components/FactList.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
+import ReleaseFilter from '../../sites/visual-novels/ReleaseFilter.astro';
 import { kindById, kindHref, partById } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
-import { pageHref } from '../../kit/sites';
+import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/visual-novels';
 import { exampleSelections, matches } from '../../sites/visual-novels/releases';
 import { pictures } from '../../sites/visual-novels/pictures';
@@ -58,7 +56,7 @@ const pagePhone: MasonryRowPlace[][] = [
 
 const neighbourTiles: MasonryItem[] = s.neighbours.items.map((n) => ({
   id: n.kind,
-  name: kindById(n.kind).name,
+  name: siteById(n.kind)!.name,
   line: n.label,
   href: kindHref(n.kind),
   bg: kindFields[n.kind].field,
@@ -68,8 +66,15 @@ const neighbourColumns: MasonryPlace[][] = s.neighbours.items.map((n) => [{ id: 
 ---
 <MiniSiteLayout>
   <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={pictures.routes} bar>
-    <ProductCall />
+    <ProductCall label={s.pagesIndex.rows.releases} href="#versions" />
   </PhotoHero>
+
+  <Section id="versions" eyebrow={site.strings.releases.matrix.label} title={site.strings.releases.matrix.headline} lead={site.strings.releases.matrix.body}>
+    <div slot="wide">
+      <ReleaseFilter />
+      <a class="link-draw vn-more" href="/visual-novels/releases/">{site.strings.releases.hero.headline}</a>
+    </div>
+  </Section>
 
   <PhotoRow side="right" eyebrow={s.match.label} title={s.match.headline} body={s.match.body} image={pictures.window} />
   <div class="vn-after">

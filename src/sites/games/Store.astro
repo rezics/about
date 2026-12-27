@@ -1,7 +1,4 @@
 ---
-// /games/store/ (SITE.md "v3"): the opening with the slit photograph, eight things shown before
-// paying, six purchase steps as a row of tiles, what you keep (prose), the privacy statement,
-// what the store does not do, the closing.
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -15,7 +12,6 @@ import './games.css';
 
 const s = site.strings.store;
 const pad = (n: number) => String(n).padStart(2, '0');
-// The six steps from light to deep: a purchase that settles in.
 const steps: MasonryItem[] = s.purchase.steps.map((t, i) => ({ id: `step-${i + 1}`, rel: pad(i + 1), name: t.title, line: t.body, ...sequence[i]! }));
 const columns = steps.map((t) => [{ id: t.id, h: 1 }]);
 const phone = [0, 2, 4].map((i) => [{ id: steps[i]!.id }, { id: steps[i + 1]!.id }]);

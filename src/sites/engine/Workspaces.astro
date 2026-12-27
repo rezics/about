@@ -1,0 +1,74 @@
+---
+import './options.css';
+import Arrow from '../../kit/components/Arrow.astro';
+import { kindFields, fieldStyle } from '../../kit/theme';
+import { workspaces, guide } from './guide';
+import site from '../../content/sites/engine';
+
+const picker = site.strings.picker;
+const ids = Object.keys(workspaces) as (keyof typeof workspaces)[];
+---
+<fieldset class="guide-options" style={fieldStyle(kindFields.books)}>
+  <legend class="sr-only">{picker.legend}</legend>
+  <div class="workspaces">
+    {ids.map((id) => {
+      const { name, task, detail } = guide.workspaces[id];
+      return (
+        <>
+          <label>
+            <input type="radio" name="workspace" value={id} checked={id === 'compare'} aria-describedby={`task-${id}`} />
+            {task}
+          </label>
+          <div class="guide">
+            <div id={`task-${id}`}>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </div>
+            <a class="link-draw" href={workspaces[id]}>{picker.link.replace('{kind}', name)}<Arrow /></a>
+          </div>
+        </>
+      );
+    })}
+  </div>
+</fieldset>
+<p class="note">{picker.note}</p>
+<style>
+  .workspaces { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); column-gap: var(--gutter); }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    min-height: 48px;
+    border-top: 1px solid var(--c-line);
+    font-size: var(--t-body);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  label:last-of-type { border-bottom: 1px solid var(--c-line); }
+  .guide {
+    grid-area: 1 / 2 / span 9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: clamp(32px, 4vw, 64px);
+    background: var(--c-surface);
+  }
+  label:not(:has(:checked)) + .guide { display: none; }
+  h3 { font-size: var(--t-statement); line-height: 1.25; }
+  .guide p { margin-top: 20px; max-width: 29em; color: var(--c-text); line-height: 1.8; }
+  .note { margin-top: 20px; max-width: 47em; color: var(--c-text); font-size: var(--t-s); line-height: 1.7; }
+  @media (max-width: 1023px) {
+    label { font-size: var(--t-s); padding: 10px; gap: 8px; }
+    .guide { padding: 24px; }
+  }
+  @media (max-width: 767px) {
+    .workspaces { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
+    label { min-height: 44px; font-size: 14px; }
+    label:last-of-type { grid-column: 1 / -1; }
+    .guide { grid-area: 6 / 1 / 7 / -1; gap: 16px; padding: 20px; }
+    .guide p { margin-top: 10px; font-size: var(--t-s); }
+  }
+</style>

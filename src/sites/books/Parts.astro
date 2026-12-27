@@ -1,11 +1,12 @@
 ---
 // The landing's eight parts (books): a compact two-column hairline list, the part's name in the
-// serif over this kind's note (kinds.ts), so the eight read as one calm block instead of eight
+// serif over this kind's note (media-examples.ts), so the eight read as one calm block instead of eight
 // full-width rows. One column on phones.
 import { kindById, partById } from '../../kit/content';
+import { bookNotes } from '../../content/media-examples';
 
 const kind = kindById('books');
-const rows = kind.parts.map((id) => ({ id, name: partById(id).name, note: kind.partNotes[id] ?? partById(id).gives }));
+const rows = kind.parts.map((id) => ({ id, name: partById(id).name, note: bookNotes[id] }));
 ---
 <ul class="bk-parts" role="list">
   {rows.map((r) => (

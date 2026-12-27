@@ -1,137 +1,100 @@
-// 站點 (/engine/zones/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). The example
-// Zone is an illustrative (示意) 《魔法禁書目錄》 Wiki+ in zh-Hant; text only, per
-// .temp/sites/EXAMPLE-WORK.md. Its handle, routes and revision log are not REZICS data.
 import type { MiniSite } from '../schema';
-import { modules } from '../modules.ko';
-import { site as shared } from '../site.ko';
-
-const mod = modules.find((m) => m.id === 'zones')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface ZonesStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  routes: {
-    label: string;
-    headline: string;
-    lead: string;
-    caption: string;
-    /** Route title and its path; `depth` indents a child route. */
-    entries: { title: string; path: string; depth?: 1; note?: string }[];
-    note: string;
-  };
-  templates: { label: string; headline: string; lead: string; steps: Item[]; note: string };
-  themes: { label: string; headline: string; lead: string; items: Item[] };
-  wiki: { label: string; headline: string; lead: string; items: Item[] };
-  shared: { label: string; headline: string; lead: string; more: string; alt: string };
-  log: { label: string; headline: string; lead: string; caption: string; entries: Item[]; items: Item[] };
-  closing: string;
-}
+import type { ZonesStrings } from './zones';
 
 export default {
   id: 'zones',
   base: '/engine/zones/',
-  name: mod.name,
+  name: 'Zone',
   theme: { module: 'zones' },
   pages: [
     {
       slug: '',
       label: '개요',
       meta: {
-        title: 'Zone: 공유 그래프 위에 사이트 만들기',
-        description:
-          'Zone은 REZICS의 공유 데이터 위에 커뮤니티가 만드는 완전한 사이트입니다. 경로, 템플릿, 탐색 구조와 테마를 직접 정할 수 있습니다. Wiki+의 구성, 스포일러 방지와 업데이트 방식을 살펴보세요.',
+        title: '독자와 모임을 위한 Zone',
+        description: '독서 모임 사이트를 방문해 이번 주에 읽을 장을 찾거나 직접 안내서를 만드세요. Zone에서 공유할 수 있는 내용과 가입이 필요한 토론을 알아보세요.',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: shared.nav.engine,
-      headline: '사이트는 직접 만들고 데이터는 함께 씁니다.',
-      lede: 'Zone마다 홈, 탐색 구조와 레이아웃이 있습니다. 커뮤니티가 사이트를 구성하고 작품, 인물과 사실은 공유 데이터를 사용합니다.',
-      alt: '짙은 회색 종이를 지붕 없는 작은 집 모양으로 접고 앞쪽 벽에 문을 냈습니다. 두 공간에는 장미색과 파란 종이 조각이 하나씩 놓여 있습니다.',
+      eyebrow: '이용 방식',
+      headline: '새 독자에게 시작할 곳을 알려 주세요.',
+      lede: 'Zone은 주제나 모임을 위한 사이트입니다. 모임의 첫 페이지와 읽는 순서, 가입 방법을 설명할 공간을 만드세요.',
+      alt: '문 너머로 방마다 색종이가 있는 접은 종이집이 보입니다.',
     },
     routes: {
-      label: '경로',
-      headline: '주소의 모든 단계를 커뮤니티가 정합니다.',
-      lead: '각 경로는 고정된 항목을 가리키며 경로에는 중국어를 사용할 수 있습니다. 상세 페이지는 이 Zone에 포함된 데이터만 엽니다. 경로를 만들어도 데이터 항목이 추가되지는 않습니다. 탐색 구조는 별도로 순서를 정합니다.',
-      caption: '예시: 《어떤 마술의 금서목록》 Wiki+의 경로',
+      label: 'The Night Train Club',
+      headline: '새 회원은 금요일에 시작합니다.',
+      lead: '모임 대부분이 12장까지 읽었습니다. 새 독자가 결말을 보지 않고 따라잡고 싶어 합니다. 이번 주 페이지를 보내 주세요.',
+      caption: '가상 독서 모임 Zone의 페이지 예시',
       entries: [
-        { title: '홈', path: '/z/index-wiki' },
-        { title: '작품', path: '/z/index-wiki/작품' },
-        { title: '《신약》', path: '/z/index-wiki/작품/신약', depth: 1 },
-        { title: '인물', path: '/z/index-wiki/인물' },
-        { title: '읽는 순서', path: '/z/index-wiki/읽는-순서', note: '맞춤 페이지' },
-        { title: '연표', path: '/z/index-wiki/연표' },
-        { title: '검색', path: '/z/index-wiki/검색' },
+        { title: '환영합니다', path: '/' },
+        { title: '읽는 순서', path: '/reading' },
+        { title: '이번 금요일', path: '/reading/friday', depth: 1 },
+        { title: '가져올 판본', path: '/editions' },
+        { title: '마지막 장 이후', path: '/ending', note: '스포일러' },
+        { title: '가입 방법', path: '/join' },
+        { title: '모임 기록', path: '/archive' },
       ],
-      note: '경로는 Zone의 경로 표에서 관리합니다. 플랫폼이 예약한 경로는 적어 사이트 주소를 침범하지 않습니다. 토론은 커뮤니티 쪽의 /r/index-wiki에 있으며 양쪽이 서로 연결됩니다.',
+      note: '모임 사이트의 경로입니다. 링크 복사로 방문자에게 저장된 페이지의 전체 주소를 줄 수 있습니다.',
     },
     templates: {
-      label: '템플릿',
-      headline: '가장 구체적인 템플릿부터 찾습니다.',
-      lead: '페이지의 각 영역은 현재 데이터, 속성, 문서, 목록 또는 저장된 검색 중 하나를 사용합니다. 영역 안의 목록은 마지막 항목까지 볼 수 있습니다.',
+      label: 'Zone 만들기',
+      headline: '두 페이지로 시작하세요.',
+      lead: '첫 모임에는 환영 인사와 독서 안내면 충분합니다. 첫 공개 버전은 직접 작성하는 페이지에 집중합니다.',
       steps: [
-        { title: '경로 지정', body: '경로에 템플릿이 지정되어 있으면 해당 템플릿을 사용합니다.' },
-        { title: '유형', body: '지정되지 않았다면 해당 유형의 템플릿을 사용합니다. 예를 들어 모든 인물 페이지가 하나의 템플릿을 공유할 수 있습니다.' },
-        { title: '구조', body: '유형 템플릿도 없으면 해당 구조의 템플릿을 사용합니다.' },
-        { title: '공통 페이지', body: '어느 템플릿도 없으면 공통 페이지를 사용합니다. 이름, 식별자, 설명과 출처, 양방향 관계를 모두 표시합니다.' },
+        { title: '사이트 이름 짓기', body: '내 Zone에서 Zone 만들기를 고르세요. 제목과 본문을 넣을 간단한 페이지로 시작하세요.' },
+        { title: '방문자 환영', body: '무엇을 읽고 얼마나 자주 만나며 어디서 시작하면 되는지 설명하세요.' },
+        { title: '독서 안내 추가', body: '두 번째 페이지에 장 제목과 멈출 지점을 적으세요. 페이지를 탐색 메뉴에 추가하세요.' },
+        { title: '다시 읽기', body: '사이트를 저장하세요. 저장된 미리 보기에서 새 회원과 같은 경로를 따라가 보세요.' },
       ],
-      note: '익숙하지 않은 유형에 책의 버튼을 그대로 적용하지 않습니다. 해당 유형에 필요한 구성 요소만 페이지에 배치합니다.',
+      note: '새 페이지를 저장한 뒤 링크를 보내세요.',
     },
     themes: {
-      label: '테마',
-      headline: '테마는 모양을 바꾸지만 보호 항목은 바꾸지 못합니다.',
-      lead: '브랜드, 색상, 글꼴과 레이아웃은 커뮤니티가 정합니다. 플랫폼이 보호하는 일부 항목은 어떤 테마를 사용해도 그대로 유지됩니다.',
+      label: '공개 범위',
+      headline: '방문할 수 있는 사람을 고르세요.',
+      lead: 'Zone의 공개 범위 변경은 모든 페이지에 적용됩니다. 공개 전에 선택을 확인하세요.',
       items: [
-        { title: '커뮤니티가 결정', body: '로고, 색상, 글꼴과 레이아웃입니다.' },
-        { title: '플랫폼이 보호', body: '항목 식별, 검색, 언어 전환, 출처와 접근성입니다.' },
-        {
-          title: '자체 렌더링 코드',
-          body: '더 많은 기능이 필요하면 Zone에 자체 렌더링 코드를 추가할 수 있습니다. 코드는 먼저 검토를 받아야 하며 독자는 언제든 표준 레이아웃으로 전환할 수 있습니다. 백엔드는 하나로 유지됩니다.',
-        },
+        { title: '비공개', body: '먼저 검토할 변경 내용을 작성하는 동안 사이트를 비공개로 두세요.' },
+        { title: '미등록', body: '유효한 링크를 가진 사람이 방문할 수 있습니다. 비공개 모임 정보는 본문에서 빼세요.' },
+        { title: '공개', body: '독서 안내를 널리 공유하세요. 비회원으로 공개 결과를 확인하세요.' },
       ],
     },
     wiki: {
-      label: 'Wiki+',
-      headline: 'Wiki+는 읽은 곳에서 멈춥니다.',
-      lead: 'Wiki+는 작품 전용 Zone입니다. 인물, 장소, 연표와 읽는 순서마다 페이지가 있습니다. 정보 상자는 그래프의 사실을 읽으며 다른 페이지도 같은 사실을 사용합니다.',
+      label: '읽는 순서',
+      headline: '책 한 권, 두 번의 금요일',
+      lead: '독자가 따라갈 일정을 만들려면 목록에서 컬렉션을 만드세요. Zone의 링크에서 공개된 안내로 이어질 수 있습니다.',
       items: [
-        { title: '로그인 전', body: '이야기 시작부터 볼 수 있고 아직 공개되지 않은 사실은 숨겨집니다.' },
-        { title: '로그인 후', body: '기본적으로 읽은 곳에서 멈춥니다. 전체 내용을 보도록 설정할 수도 있습니다.' },
-        {
-          title: '한 번에 만들기',
-          body: '텍스트를 보유한 사람은 자신의 컴퓨터에서 AI 에이전트를 선택해 장마다 인물, 장소, 관계와 사건을 정리합니다. 각 항목에 위치와 짧은 인용문을 붙여 제안서로 제출합니다. 검토자가 승인한 뒤에 게시되며 REZICS는 전체 텍스트를 받지 않습니다.',
-        },
-        { title: '커뮤니티가 결정', body: '에이전트가 초안을 작성하도록 허용할지, 생성된 문장을 받을지는 각 커뮤니티가 정합니다.' },
+        { title: '첫 모임', body: '소설을 추가하고 12장에서 멈추도록 정하세요. 누가 아직 승강장에서 기다릴지 물어보세요.' },
+        { title: '두 번째 모임', body: '같은 책을 다시 추가하세요. 후일담에서 멈추도록 정하고 이 모임만의 질문을 적으세요.' },
+        { title: '한 주씩', body: '방문자로 목록을 미리 보세요. 독자가 맞는 질문에 도착하도록 이번 주 항목 링크를 공유하세요.' },
+        { title: '놀라움을 남겨 두기', body: '독자는 준비되면 예정된 질문을 펼쳐 볼 수 있습니다. 해당 항목에 접근할 수 있다면 누구나 읽을 수 있습니다.' },
       ],
     },
     shared: {
-      label: '공유',
-      headline: '사이트는 독립적으로 운영하고 데이터는 함께 사용합니다.',
-      lead: '중국어 번체 Wiki+와 영어 독서 모임 사이트가 같은 작품과 인물을 공유할 수 있습니다. 한쪽에서는 《어떤 마술의 금서목록》, 다른 쪽에서는 A Certain Magical Index로 표시하지만 같은 항목에 연결됩니다. 이름, 소개, 순서와 채택할 주장은 각각 정합니다.',
-      more: '하나의 Zone에 책, 애니메이션과 게임을 함께 모아 작품 세계 전체를 위한 사이트를 만들 수도 있습니다.',
-      alt: '짙은 회색 종이 두 장을 따로 접어 연한 파란 종이 띠 위에 앞뒤로 놓았습니다.',
+      label: '모임',
+      headline: '토론은 Realm에서 하세요.',
+      lead: 'Zone은 참여 방법을 설명합니다. Realm은 회원과 규칙, 토론이 있는 커뮤니티입니다. 안내 링크를 따라 대화로 이동할 수 있습니다.',
+      more: '공개 안내도 회원 전용 토론에 연결할 수 있습니다. 열려면 여전히 Realm 접근 권한이 필요합니다.',
+      alt: '같은 연한 파란색 띠 위에 접은 종이 구조물 두 개가 떨어져 서 있습니다.',
     },
     log: {
-      label: '버전 업데이트',
-      headline: '모든 업데이트를 기록으로 남깁니다.',
-      lead: '업데이트는 경로, 탐색 구조, 템플릿, 테마와 검색을 하나의 버전으로 묶습니다. 게시 전에 미리 보고 검증할 수 있으며 게시 후에는 이전 버전으로 복원하거나 사이트 전체를 내보낼 수 있습니다.',
-      caption: '예시: 하나의 Wiki+ 업데이트 기록',
+      label: '이후 편집',
+      headline: '모임이 토요일로 옮겨집니다.',
+      lead: '공개 또는 미등록 Zone에서 편집 내용을 저장하면 즉시 보입니다. 크게 고쳐 쓰기 전에는 사이트를 비공개로 되돌리세요.',
+      caption: '변경 후 모임 운영자가 확인할 사항',
       entries: [
-        { title: '세 번째 버전', body: '“읽는 순서” 페이지를 추가하고 탐색 항목을 늘립니다. 미리 보고 검증한 뒤 게시합니다.' },
-        { title: '두 번째 버전', body: '인물 페이지에 새 템플릿을 적용합니다. 게시 후 첫 번째 버전으로 복원합니다.' },
-        { title: '첫 번째 버전', body: '홈, 작품, 인물과 연표를 게시합니다.' },
+        { title: '사이트', body: '환영 페이지와 이번 주 안내를 업데이트하세요.' },
+        { title: '일정', body: '컬렉션 항목의 날짜를 바꾸세요. 해당 항목 링크에도 변경이 반영됩니다.' },
+        { title: '대화', body: 'Realm에서 모임에 알리세요. Zone만 팔로우하는 독자는 제한된 답글을 놓칠 수 있습니다.' },
       ],
       items: [
-        { title: '네 가지 권한', body: '사이트 편집, 게시, 커뮤니티 운영과 그래프 기여 권한을 분리합니다. 레이아웃을 바꾸는 사람이 그래프 데이터를 수정할 수 있는 것은 아닙니다.' },
-        { title: '두 가지 설정', body: '공개 여부와 검색 및 추천에 표시할지는 별도로 설정합니다.' },
-        { title: '같은 경로', body: '사람은 웹에서, 에이전트는 API에서 수정하지만 같은 경로를 사용합니다.' },
+        { title: '한 페이지 공유', body: '저장된 페이지를 열고 링크 복사를 쓰세요.' },
+        { title: '사이트 소식 받기', body: 'Zone을 팔로우하세요. 로그인하면 사이드바에서 팔로우한 Zone을 찾을 수 있습니다.' },
+        { title: '실시간 목록 표시', body: '컬렉션 삽입과 저장한 검색, 실시간 카탈로그 결과는 첫 공개 버전 이후 별도 접근 권한이 필요합니다.' },
       ],
     },
-    closing: 'REZICS에서 Zone을 열어 커뮤니티 사이트를 만들어 보세요.',
+    closing: '다음에 가입할 사람을 위한 안내를 만드세요.',
   },
 } satisfies MiniSite<ZonesStrings>;

@@ -1,0 +1,56 @@
+---
+import { cues } from '../../content/media-examples';
+
+// On Credits each cue has a different next step, depending on what is known.
+interface Props {
+  links?: { href: string; text: string }[];
+}
+const { links } = Astro.props;
+---
+<ol role="list" class:list={['cues', links && 'credits']} aria-label={cues.episode}>
+  {cues.scenes.map((cue, i) => (
+    <li>
+      <span class="cue-time serif">{cue.time}</span>
+      {!links && (
+        <div class="cue-text">
+          <h3>{cue.title}</h3>
+          <p>{cue.sound}</p>
+        </div>
+      )}
+      <div class="cue-text">
+        <strong>{cue.credit}</strong>
+        <p>{cue.evidence}</p>
+      </div>
+      {links?.[i] && <a class="link-draw" href={links[i].href}>{links[i].text}</a>}
+    </li>
+  ))}
+</ol>
+<style>
+  .cues { width: 100%; min-width: 0; border-bottom: 1px solid var(--c-line); }
+  .cues li {
+    display: grid;
+    grid-template-columns: minmax(max-content, 2fr) minmax(0, 3fr) minmax(0, 4fr);
+    gap: 1rem var(--gutter);
+    padding-block: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+  .cue-time {
+    background: var(--field); color: var(--on-field); font-size: clamp(1.625rem, 3vw, 3.5rem);
+    letter-spacing: var(--track-display); white-space: nowrap; font-variant-numeric: tabular-nums;
+    display: flex; align-items: end; padding: 0.25em 0.4em; line-height: 1.1;
+  }
+  .cues li + li .cue-time { background: var(--c-fg); color: var(--c-bg); }
+  .cue-text { padding-block: .5rem; overflow-wrap: anywhere; }
+  .cue-text h3 { font-size: 1.375rem; }
+  .cue-text strong { font-size: 0.9375rem; }
+  .cue-text p { color: var(--c-text); line-height: 1.7; margin-top: .5rem; }
+  .credits li { grid-template-columns: max-content minmax(0, 5fr) minmax(0, 3fr); align-items: center; }
+  .credits .cue-time { font-size: 1.5rem; min-height: 4rem; }
+  .credits .cue-text { padding: 0; }
+  .credits a { justify-self: start; max-width: calc(100% - 1.25rem); min-height: 44px; overflow-wrap: anywhere; }
+  @media (max-width: 959px) {
+    .cues li { grid-template-columns: max-content minmax(0, 1fr); gap: .75rem 1.125rem; }
+    .cue-text, .credits a { grid-column: 2; padding: 0; }
+    .cue-time, .credits .cue-time { font-size: 1.375rem; align-self: start; min-height: 3.75rem; }
+  }
+</style>

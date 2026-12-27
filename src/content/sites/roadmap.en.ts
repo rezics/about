@@ -1,22 +1,5 @@
-// 路線圖 (/roadmap/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). A sequence
-// without dates or status labels: one engine across every kind, one community at a time.
 import type { MiniSite } from '../schema';
-import { site as shared } from '../site';
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface RoadmapStrings {
-  hero: { headline: string; lede: string; alt: string };
-  order: { label: string; headline: string; lead: string; steps: Item[] };
-  further: { label: string; headline: string; lead: string; items: Item[] };
-  statement: [string, string];
-  promises: { label: string; headline: string; lead: string; items: Item[] };
-  constant: { label: string; headline: string; items: Item[] };
-  closing: string;
-}
+import type { RoadmapStrings } from './roadmap';
 
 export default {
   id: 'roadmap',
@@ -27,76 +10,66 @@ export default {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'REZICS roadmap: Build across, open one by one',
-        description:
-          'REZICS has one engine and opens one community at a time. All nine kinds are on REZICS, and each new kind uses the same parts. New capabilities are built once.',
+        title: 'The REZICS roadmap',
+        description: 'Books and hosted novels lead the first public release. See what readers, writers and reading groups can expect, and which ideas are still under consideration.',
       },
     },
   ],
   strings: {
     hero: {
-      headline: 'One engine across every kind, one community at a time.',
-      lede: 'REZICS does not build a separate system for each field. One engine spans every kind, while communities open one at a time and grow into complete spaces.',
-      alt: 'A long strip of dark gray paper unfurls from a roll with six small colored sheets arranged along it',
+      headline: 'Books come first.',
+      lede: 'REZICS is in development. The first public release will focus on finding a book, reading available chapters and publishing your own.',
+      alt: 'A long strip of charcoal paper unrolls, carrying a sequence of colored paper markers.',
     },
     order: {
-      label: 'Order',
-      headline: 'No dates, just an order.',
-      lead: 'Each step builds on the last, carrying forward the identities and relations already established.',
+      label: 'First public release',
+      headline: 'From the first page to a return visit.',
+      lead: 'The aim is to make a book worth coming back to, whether it lives on your shelf or an author publishes it here.',
       steps: [
-        { title: 'Start with parts', body: 'The fifteen shared parts are built once and connected as each kind needs them.' },
-        {
-          title: 'Nine kinds',
-          body: 'The Library, anime, manga, games, software, visual novels, MCP Hub, Skill Hub, and API Hub are on REZICS, along with recipes. Wiki+ for every work and library tracking are central to it.',
-        },
-        { title: 'One community at a time', body: 'Each time, one community opens. It must already have people investing in it and bring new connections to the graph.' },
-        {
-          title: 'More kinds',
-          body: 'Interactive fiction, science fiction and fantasy catalogues, models, and evaluations are added one kind at a time. Each addition is configuration, with no kind specific backend code.',
-        },
-        {
-          title: 'New capabilities',
-          body: 'Build a new behavior once for every kind that needs it. Places, statistics, rankings, automation, challenges, record imports, invitations, verified names, and paid memberships all work this way.',
-        },
+        { title: 'Find your edition', body: 'Start with the title or ISBN. Check the language, translator and chapter order against your copy.' },
+        { title: 'Read or play', body: 'Open available text in Reader. In a Gamebook, follow a choice or browse another chapter without moving your saved route.' },
+        { title: 'Keep your place', body: 'Record a borrowed paperback in Library. Use Continue to reopen a reading session.' },
+        { title: 'Compare notes', body: 'Save a private thought, propose a Wiki correction or discuss an ending with a reading group.' },
+        { title: 'Publish a chapter', body: 'Write in Studio, choose the saved version to release and check the result in Reader.' },
       ],
     },
     further: {
-      label: 'More kinds',
-      headline: 'More than nine kinds.',
-      lead: 'These use the same parts. Work events, pilgrimage locations, and specialist bookstores also use the location capability.',
+      label: 'Beyond launch',
+      headline: 'Some tools have a different timetable.',
+      lead: 'A guide can describe work still in development. Here is what falls outside the first public release.',
       items: [
-        { title: 'Science fiction and fantasy', body: 'Each story in an anthology is its own work. Find which edition contains the translation you want and avoid buying it twice.' },
-        { title: 'Interactive fiction', body: 'Find short works in a language you read, with the required interpreter and platform, and a link to where you can play them.' },
-        { title: 'Models and evaluations', body: 'Each score lists the model version, evaluation conditions, dataset, and date. User reviews are separate.' },
-        { title: 'Work events', body: 'Conventions, signings, and release events link to works, creators, venues, and dates. Tickets are sold on the organizer’s site.' },
-        { title: 'Pilgrimage locations', body: 'Public locations featured in works avoid spoilers based on your progress. Private homes are excluded, and your movements are not tracked.' },
-        { title: 'Specialist bookstores', body: 'Bookstores confirmed by their owners. Edition availability comes only from participating stores and is marked unknown when no data is available.' },
+        { title: 'Library transfers', body: 'Importing reading histories from other catalogues and exporting a personal Library are planned for a later release.' },
+        { title: 'More ways to search', body: 'Advanced filters and sorting books by a particular community’s ratings come later.' },
+        { title: 'Live lists in Zones', body: 'A club can start with pages it writes. Embedding a changing catalogue or Collection requires separate access.' },
+        { title: 'Private messages', body: 'The first release focuses on discussion threads and Inbox notices. Direct messaging stays closed.' },
+        { title: 'Purchases', body: 'A Library can record a copy you already have. Checkout, orders and creator payouts stay closed.' },
+        { title: 'Vault', body: 'The hosted Vault beta has its own access list. A REZICS account alone does not open it.' },
       ],
     },
-    statement: ['The number of parts grows slowly, while the kinds keep growing.', 'Each new kind uses the same engine.'],
+    statement: ['What could you learn tomorrow', 'about a book you finished ten years ago?'],
     promises: {
-      label: 'One graph',
-      headline: 'What one graph makes possible.',
-      lead: 'More kinds mean more connections. These things are possible because every kind is on the same graph.',
+      label: 'Longer term',
+      headline: 'Connections worth exploring.',
+      lead: 'These are questions guiding the work. Each needs evidence before it can become part of a public product.',
       items: [
-        { title: 'Follow a story through', body: 'Follow reading and viewing order and where to find each part, from novel to manga, anime, and game.' },
-        { title: 'A library that knows what comes next', body: 'Keep what you read, watch, and play in one library, with progress, editions, and languages specific to each kind.' },
-        { title: 'Turn lists into plans', body: 'Order and annotate lists across kinds, then turn them into a calendar or map.' },
-        { title: 'Follow a person', body: 'Follow a creator to see their books, games, credits, and contributions under one identity.' },
-        { title: 'Take it into the world', body: 'Know when a work you follow has a convention, signing, or pilgrimage location.' },
+        { title: 'After the credits', body: 'A series rearranges two chapters. Where should someone who finished the show pick up the novel?' },
+        { title: 'A familiar tune', body: 'The same melody opens a game and closes a film. Are you hearing the same recording or two performances?' },
+        { title: 'A different name', body: 'A translator signs a screenplay with a pen name. Which credit links the film to the book on your shelf?' },
+        { title: 'A second opinion', body: 'Two labs give the same model different scores. Did they test the same release under the same conditions?' },
+        { title: 'A place in the story', body: 'Three towns share a name. Which one appears on the map tucked inside the original edition?' },
       ],
     },
     constant: {
-      label: 'What stays the same',
-      headline: 'What will not change along the way.',
+      label: 'What carries over',
+      headline: 'Keep the details that made it yours.',
       items: [
-        { title: 'One engine', body: 'No separate site for every field or separate database for every language.' },
-        { title: 'No page farms', body: 'Pages are not built around ads or generated in bulk for search rankings or AI citations.' },
-        { title: 'Creator earnings', body: 'Creator earnings are not used to cover operating expenses.' },
-        { title: 'Contributor licenses', body: 'Data is not used beyond the scope of contributor licenses.' },
-        { title: 'Places and events', body: 'Only places and events connected to works and creators are included.' },
+        { title: 'The exact edition', body: 'A later printing can move a passage. Your citation still needs the page in the copy you read.' },
+        { title: 'The evidence', body: 'A new source might settle an old argument. A reader should be able to see what supports a correction.' },
+        { title: 'Your own shelf', body: 'Giving a book away need not erase the notes you made while reading it.' },
+        { title: 'The club’s view', body: 'Two groups can disagree about the same story and keep their own discussions.' },
+        { title: 'Access to the work', body: 'We want to offer more works directly. Availability depends on the rights for each version, language and territory.' },
       ],
     },
-    closing: 'When another kind is added, your account and records stay where they are.',
+    closing: 'See what the first release covers.',
   },
 } satisfies MiniSite<RoadmapStrings>;

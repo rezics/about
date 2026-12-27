@@ -1,133 +1,24 @@
-// The developers site (design record in src/sites/developers/SITE.md, sources for every claim and
-// sample in src/sites/developers/facts.md). Values under a `code` key are code, paths, tool names
-// and field names: they are copied from the REZICS source and skipped by the copy rules.
-import type { KindId, MiniSite } from '../schema';
+import type { MiniSite } from '../schema';
 import { site as shared } from '../site';
-
-/** Languages used by the site's real code excerpts; `text` is plain. */
-export type CodeLanguage = 'http' | 'json' | 'ts' | 'sh' | 'text';
-
-export interface CodeSample {
-  language: CodeLanguage;
-  code: string;
-}
-/** A hairline row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A row whose title is a field name, path or command (set in mono). */
-export interface CodeRow {
-  code: string;
-  body: string;
-}
-/** A row with a plain title and the field name, path or command it is about. */
-export interface NamedRow extends Row {
-  code: string;
-}
-/** A section's meta label, heading and optional lead. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-export interface Hero {
-  headline: string;
-  lede: string;
-}
-export interface Said {
-  text: string;
-  sub: string;
-  note?: string;
-}
-export interface Shown {
-  label: string;
-  sample: CodeSample;
-  caption?: string;
-}
-/** A photo row's text: eyebrow, heading and one paragraph or several. */
-export interface Photo {
-  label: string;
-  headline: string;
-  body: string[];
-}
-
-export type DevelopersStrings = {
-  common: { nextSite: string; more: Head; closing: { title: string; body: string } };
-  /** Descriptions of the paper still-lifes (SITE.md "Pictures"). */
-  alts: Record<'hero' | 'mcp' | 'apps' | 'wiki' | 'zones', string>;
-  landing: {
-    hero: Hero;
-    ways: Head & {
-      person: { label: string; body: string };
-      calls: Shown[];
-      shared: Shown;
-    };
-    pages: Head & { lines: Record<string, string> };
-    statement: Said;
-    rules: Head & { rows: NamedRow[] };
-    hubs: Head & { items: { kind: KindId; line: string }[] };
-  };
-  api: {
-    hero: Hero;
-    anatomy: Head & { request: CodeSample; caption: string; rows: NamedRow[] };
-    replay: Head & { responses: Shown[] };
-    sdk: Head & { sample: CodeSample; caption: string; openapi: string; code: { path: string } };
-    reads: Head & { rows: CodeRow[] };
-  };
-  mcp: {
-    hero: Hero;
-    adapter: Photo;
-    connect: Head & { rows: NamedRow[] };
-    same: Head & { calls: Shown[]; shared: Shown; caption: string };
-    tools: Head & {
-      scopes: string;
-      groups: { name: string; tools: { title: string; code: { tool: string; op: string; scopes: string[] } }[] }[];
-    };
-    limits: Head & { rows: Row[] };
-  };
-  apps: {
-    hero: Hero;
-    layers: Photo;
-    each: Head & { rows: Row[] };
-    authorize: Head & { sample: CodeSample; caption: string };
-    consent: Head & { rows: { text: string; code: string }[]; note: string };
-    revoke: Head & { rows: Row[] };
-  };
-  wiki: {
-    hero: Hero;
-    boundary: Photo;
-    steps: Head & { sample: CodeSample; caption: string; rows: NamedRow[] };
-    limits: Head & { rows: Row[] };
-    statement: Said & { licence: string };
-  };
-  zones: {
-    hero: Hero;
-    theme: Photo;
-    settings: Head & { tokens: CodeSample; caption: string };
-    slots: Head & { pkg: CodeSample; caption: string };
-    rules: Head & { rows: Row[] };
-    review: Head & { rows: Row[] };
-    statement: Said;
-  };
-  open: {
-    hero: Hero & { link: string; href: string };
-    licences: Head & { rows: { line: string; code: { name: string; paths: string } }[] };
-    map: Head & { rows: (CodeRow & { licence: string })[] };
-    run: Head & { blocks: { sample: CodeSample; caption: string }[] };
-    statement: Said;
-  };
-};
+import type { DevelopersStrings } from './developers';
 
 const lines = (...l: string[]) => l.join('\n');
+
+const edition = '01a17a3b-0884-721b-91ef-d7ffd7bb58e4';
+const saveLink = (language: string, label: string) => lines(
+  `<a href="https://rezics.com/${language}/subjects/${edition}?slot=save"`,
+  `   lang="${language}" target="_blank" rel="noopener noreferrer">`,
+  `  ${label}`,
+  '</a>',
+);
 
 const strings: DevelopersStrings = {
   common: {
     nextSite: 'Nächste Website',
-    more: { label: 'Entwickler', headline: 'Weitere Seiten' },
+    more: { label: 'Entwickler', headline: 'Andere Integration wählen' },
     closing: {
-      title: 'Schreibe eigene Werkzeuge mit derselben API.',
-      body: 'Lass dein Programm Werke, deine Bibliothek und Community-Daten lesen und schreiben. Jeder Vorgang folgt denselben Identitäts- und Berechtigungsregeln von REZICS.',
+      title: 'Beginne bei der Entscheidung des Lesers.',
+      body: 'Prüfe die genauen Felder, Berechtigungen und den Versionsumfang, bevor du deine Werkzeuge verbindest.',
     },
   },
   alts: {
@@ -140,524 +31,433 @@ const strings: DevelopersStrings = {
 
   landing: {
     hero: {
-      headline: 'Jede Schaltfläche löst einen API-Vorgang aus.',
-      lede: 'Die REZICS-Website verwendet dieselbe API. Dein Programm sendet HTTP-Anfragen, ein KI-Agent ruft Werkzeuge über den MCP-Server auf. Beide erreichen denselben Vorgang.',
+      headline: 'Füge einem Buch einen Link zum Speichern hinzu.',
+      lede: 'Hilf Lesern, genau die angezeigte Ausgabe zu speichern. Sie bestätigen in REZICS, der Shop erhält keinen Rückruf. Diese Integration ist in Entwicklung.',
     },
     ways: {
-      label: 'Drei Wege',
-      headline: 'Drei Wege hinein, dieselbe Antwort zurück.',
-      lead: 'Wenn du in deiner Bibliothek auf „Bibliothek herunterladen“ klickst, sendet die Website diese Anfrage. Dein Programm und dein Agent senden dieselbe Anfrage, durchlaufen dieselben Prüfungen und erhalten denselben Export.',
-      person: { label: 'Person', body: 'Klicke in deiner REZICS-Bibliothek auf „Bibliothek herunterladen“.' },
+      label: 'Speicherlinks vergleichen',
+      headline: 'Dieselbe Ausgabe, verschiedene Sprachen',
+      lead: 'Angenommen, du verkaufst das französische Taschenbuch an Leser in zwei Sprachen. Wähle im Entwicklerleitfaden „Link zum Speichern in REZICS erstellen“. Vergleiche Sprache, Verlag und ISBN mit deinem Exemplar.',
+      person: { label: 'Linksprache', body: 'Wechsle die Sprache, um das HTML zu vergleichen. Ersetze die Beispiel-ID durch die geprüfte Subject-ID aus dem Generator.' },
       calls: [
         {
-          label: 'Programm',
-          sample: { language: 'http', code: lines('GET /v1/me/library-export', '  ?actingSubject=…&limit=20', 'Authorization: Bearer …') },
+          label: 'Englisch',
+          sample: { language: 'html', code: saveLink('en', 'Save to REZICS') },
         },
         {
-          label: 'Agent',
+          label: 'Französisch',
           sample: {
-            language: 'json',
-            code: lines(
-              '{',
-              '  "name": "library_export",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "actingSubject": "…",',
-              '      "limit": 20',
-              '    }',
-              '  }',
-              '}',
-            ),
+            language: 'html',
+            code: saveLink('fr', 'Enregistrer dans REZICS'),
           },
-          caption: 'Parameter für tools/call. Du bestimmst die Identität.',
+          caption: 'Die Sprache der Zielseite ändert sich. Das Buch bleibt französisch.',
         },
       ],
       shared: {
-        label: 'Derselbe Vorgang',
-        sample: { language: 'text', code: lines('operationId', '  getV1MeLibrary-export', 'profile', '  rezics-library-export-v1') },
+        label: 'Beispiel-ID einer Ausgabe',
+        sample: { language: 'text', code: edition },
       },
     },
     pages: {
-      label: 'Sechs Bereiche',
-      headline: 'Sechs Dinge, die du brauchst',
-      lead: 'Pfade, Felder und Befehle auf jeder Seite stammen aus dem REZICS-Quellcode.',
+      label: 'Integrationen',
+      headline: 'Wähle, wie viel Zugriff du brauchst',
+      lead: 'Ein Speicherlink braucht keine Registrierung. Für Anmeldung, Agentenwerkzeuge und die Entwicklungs-API gelten jeweils eigene Anforderungen. Eine allgemeine Partner-API ist für die erste öffentliche Version nicht vorgesehen.',
       lines: {
-        api: 'Schreibvorgänge lassen sich sicher wiederholen. Fehler haben feste Codes.',
-        'mcp-server': 'KI-Agenten verbinden sich über /mcp. Werkzeuge richten sich nach den Berechtigungen.',
-        apps: 'Autorisierung per OAuth, jederzeit widerrufbar',
-        'wiki-toolkit': 'Lokal auslesen und nur Vorschläge senden',
-        zones: 'Ein eigenes Layout für die Community-Website erstellen',
-        'open-source': 'Plattform unter AGPL-3.0, eigenständige Pakete unter Apache-2.0',
+        api: 'Eine Ausgabe mit dem typisierten Client lesen',
+        'mcp-server': 'Einen Assistenten mit einem lokalen Host verbinden',
+        apps: 'Um Freigabe eines Lesestatus bitten',
+        'wiki-toolkit': 'Eine Mitwirkung mit Quelle vorschlagen',
+        zones: 'Einen Leseführer für einen Buchclub veröffentlichen',
+        'open-source': 'Lokale Beispiele ausführen',
       },
     },
     statement: {
-      text: 'Die REZICS-Website greift nicht direkt auf die Datenbank zu. Alle Lese- und Schreibvorgänge laufen über die API.',
-      sub: 'Was auf der Website möglich ist, ist auch über die API möglich.',
+      text: 'Ein Klick zeigt dir, dass jemand einem Link gefolgt ist.',
+      sub: 'Der Shop erfährt über den Link nie, ob der Leser das Buch gespeichert hat.',
     },
     rules: {
-      label: 'Regeln',
-      headline: 'Derselbe Weg, dieselben Regeln',
+      label: 'Linkprüfung',
+      headline: 'Bevor du die Schaltfläche einfügst',
       rows: [
-        { title: 'Dieselbe Identität', code: 'actingSubject', body: 'Bei jedem Schreibvorgang gibst du an, mit welcher Identität du handelst. Das Token wählt sie nicht für dich. Der Server prüft sie jedes Mal neu.' },
-        { title: 'Dieselbe Berechtigungsgrenze', code: 'scope', body: 'Anwendungen und Agenten erhalten höchstens so viele Berechtigungen wie die Person selbst, meist weniger.' },
-        { title: 'Derselbe Beleg', code: 'Idempotency-Key', body: 'Schreibvorgänge enthalten einen Idempotenzschlüssel. Wiederholst du eine Anfrage nach einer Zeitüberschreitung, erhältst du das ursprüngliche Ergebnis. Der Vorgang wird nicht doppelt ausgeführt.' },
-        { title: 'Dieselben Fehlercodes', code: 'application/problem+json', body: 'Bei einem Fehler kommen Problemdetails mit einem festen Code zurück. Dein Programm reagiert auf den Code und muss keine Meldung auswerten.' },
+        { title: 'Genaue Ausgabe prüfen', code: 'subjectId', body: 'Suche nach einem Titel oder füge eine öffentliche Subject-Adresse ein. Nutze die UUID der passenden Ausgabe. Zwei Übersetzungen können dasselbe Cover haben.' },
+        { title: 'Oberfläche wählen', code: '/en/ · /fr/', body: 'Stelle die Sprache für den Leser ein. Prüfe in der Vorschau, ob weiterhin dieselbe Ausgabe genannt ist.' },
+        { title: 'Prüfansicht öffnen', code: '?slot=save', body: 'Nutze einen normalen Link, der die Seite direkt öffnet. Der Leser kann sich anmelden, Status und Sichtbarkeit wählen und dann bestätigen oder die Seite verlassen.' },
+        { title: 'Entscheidung privat halten', code: 'rel="noopener noreferrer"', body: 'Beim Speichern geht kein Rückruf an den Shop. Braucht eine Lesegruppe den Status eines Mitglieds, frage ihn separat über einen registrierten Client an.' },
       ],
     },
     hubs: {
-      label: 'Verzeichnis',
-      headline: 'Auch Werkzeuge anderer haben einen Eintrag',
-      lead: 'REZICS führt auch MCP-Server, Skills und APIs anderer auf. Dazu gehören Versionen, Quellen, Messungen oder Nutzungsberichte, Bewertungen und Diskussionen.',
+      label: 'Agentenwerkzeuge',
+      headline: 'Verfolge ein Werkzeug bis zu seiner Quelle',
+      lead: 'Suche die Anleitung, die eine Aktion empfiehlt, den Host, der das Werkzeug anbietet, und die API, die den Zugriff prüft. Alle drei können sich unabhängig voneinander ändern.',
       items: [
-        { kind: 'mcp', line: 'Verzeichnis der MCP-Server' },
-        { kind: 'skills', line: 'Verzeichnis der Skills für KI-Agenten' },
-        { kind: 'apis', line: 'Verzeichnis öffentlicher APIs' },
+        { kind: 'mcp', line: 'Werkzeugliste eines Hosts prüfen' },
+        { kind: 'skills', line: 'Anleitung zu einer Aufgabe lesen' },
+        { kind: 'apis', line: 'Eine bestimmte Operation prüfen' },
       ],
     },
   },
 
   api: {
     hero: {
-      headline: 'Ein Buch als gelesen markieren: ein API-Vorgang.',
-      lede: 'Wenn du ein Werk in deiner Bibliothek als „Gelesen“ markierst, sendet die Website die folgende Anfrage. Dein Programm sendet dieselbe Anfrage, erhält dasselbe Ergebnis und durchläuft dieselben Prüfungen.',
+      headline: 'Lies die Ausgabe hinter einem Link aus.',
+      lede: 'Beginne mit der Subject-ID einer Ausgabe. Der typisierte Client kann diesen Eintrag aus einer REZICS-Installation lesen. Diese Entwicklungsverträge beschreiben den Kernel, den Dienst hinter der Website. Eine allgemeine Partner-API ist zurückgestellt.',
     },
     anatomy: {
-      label: 'Schreiben',
-      headline: 'Eine Schreibanfrage, Zeile für Zeile',
+      label: 'Suche',
+      headline: 'Zuerst die Operation nachschlagen',
       request: {
         language: 'http',
-        code: lines(
-          'PUT /v1/works/{id}/reader-status',
-          'Authorization: Bearer …',
-          'Idempotency-Key: 7f3c2a9e-read',
-          'Content-Type: application/json',
-          '',
-          '{',
-          '  "actingSubject":',
-          '    "https://rezics.com/id/…",',
-          '  "expectedVersion": 3,',
-          '  "status": "read",',
-          '  "finishedOn": "2026-10-19"',
-          '}',
-        ),
+        code: lines('GET /v1/openapi.json?view=index', 'GET /v1/openapi.json?operationId=subject.get'),
       },
-      caption: 'Versionsnummer, Datum und Idempotenzschlüssel sind Beispiele.',
+      caption: 'Zwei getrennte Anfragen an die für deine Installation konfigurierte Kernel-Origin. Nutze für beide dasselbe Konto.',
       rows: [
-        { code: '{id}', title: 'Der Pfad verweist auf ein Werk', body: 'Jedes Objekt auf REZICS hat eine feste Kennung mit dem Präfix https://rezics.com/id/. Sie bleibt über Sprachen und Websites hinweg gleich.' },
-        { code: 'actingSubject', title: 'Identität angeben', body: 'Ein Konto kann für dich oder eine Organisation handeln. Bei jedem Schreibvorgang gibst du die verwendete Identität an. Der Server prüft ihre Berechtigungen vor der Ausführung.' },
-        { code: 'Idempotency-Key', title: 'Anfragen sicher wiederholen', body: 'Jeder Schreibvorgang enthält einen Idempotenzschlüssel. Nach einer Zeitüberschreitung oder Verbindungsunterbrechung kannst du dieselbe Anfrage mit demselben Schlüssel wiederholen, ohne doppelt zu schreiben.' },
-        { code: 'expectedVersion', title: 'Überschreiben verhindern', body: 'Wenn du Version 3 gelesen hast, gib Version 3 an. Hat jemand inzwischen etwas geändert, überschreibt dein Schreibvorgang die Änderungen nicht.' },
-        { code: 'application/problem+json', title: 'Fehler enthalten Problemdetails', body: 'Bei einem Fehler ist der Code festgelegt. Dein Programm kann danach verzweigen, ohne den Meldungstext zu vergleichen.' },
+        { code: 'view=index', title: 'Operation finden', body: 'Suche im Index die Operation zum Lesen eines einzelnen Subject. Die installierte Version und der aktuelle Nutzer bestimmen, was erscheint.' },
+        { code: 'operationId=subject.get', title: 'Vertrag lesen', body: 'Prüfe Parameter und Antworten. Leere Pfade bedeuten, dass die Operation unbekannt oder für diesen Nutzer nicht verfügbar ist.' },
+        { code: 'subject:read', title: 'Zugriff prüfen', body: 'Auch eine im Index aufgeführte Operation kann eine bestimmte Anfrage ablehnen. Prüfe das Ziel mit derselben Identität.' },
+        { code: 'GET /v1/subjects/{id}', title: 'Ausgaben-ID verwenden', body: 'Ersetze den Platzhalter durch die geprüfte öffentliche UUID. Ein Buch und seine Taschenbuchausgabe haben eigene IDs.' },
+        { code: 'application/problem+json', title: 'Fehlercode lesen', body: 'Wähle die Reaktion anhand des Fehlercodes. Eine übersetzte Meldung kann sich ändern, während der Code gleich bleibt.' },
       ],
     },
     replay: {
-      label: 'Wiederholen',
-      headline: 'Dieselbe Anfrage liefert bei einer Wiederholung dasselbe Ergebnis.',
-      lead: 'Sendest du dieselbe Anfrage mit demselben Schlüssel erneut, gibt der Server das erste Ergebnis zurück. Die Version bleibt 4 und replayed wird true. Verwendest du denselben Schlüssel mit anderem Inhalt, kommt 409 reader_status_conflict zurück. Ist die Version nicht mehr 3, kommt 409 stale_reader_status zurück. Lies die aktuelle Version und sende die Änderung erneut.',
+      label: 'Aus Sicht eines Agenten',
+      headline: 'Prüfe denselben Vertrag mit einem Assistenten',
+      lead: 'Ein verbundener Host kann zwei Suchwerkzeuge anbieten. Suche mit rezics_operations und rufe dann mit rezics_operation die genaue ID oder einen Abschnitt ab. Diese Eingaben lesen die Dokumentation, ohne die Operation auszuführen.',
       responses: [
         {
-          label: 'Erster Aufruf',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": false', '}') },
+          label: 'Suchen',
+          sample: { language: 'json', code: lines('{', '  "query": "subject get",', '  "method": "GET"', '}') },
         },
         {
-          label: 'Wiederholen',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": true', '}') },
+          label: 'Prüfen',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get"', '}') },
         },
         {
-          label: 'Version veraltet',
-          sample: { language: 'json', code: lines('409', '{', '  "status": 409,', '  "code":', '    "stale_reader_status"', '}') },
+          label: 'Antworten prüfen',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get",', '  "section": ["responses"]', '}') },
         },
       ],
     },
     sdk: {
-      label: 'Typen',
-      headline: 'API und Typen aus derselben Definition',
-      lead: 'Die REZICS-Website ruft die API mit TypeScript auf. Die Typen für Anfragen und Antworten stammen direkt aus den Routendeklarationen des Servers. Ändert sich ein Feldname oder kommt ein Fehlercode hinzu, erfährt es der aufrufende Code schon beim Kompilieren. Das TypeScript-SDK wird aus derselben Definition erstellt und verwendet dieselben Typen wie die Website.',
+      label: 'TypeScript',
+      headline: 'Ein einzelnes Subject lesen',
+      lead: 'Das Repository enthält @rezics/client. Übergib aus deiner Anwendung die Kernel-Origin und die gewählte UUID an diese Funktion. Vergleiche das zurückgegebene Subject mit der vom Leser gewählten Ausgabe.',
       sample: {
         language: 'ts',
-        code: lines(
-          'main().v1',
-          '  .works({ id: uuid(work) })',
-          "  ['reader-status'].put({",
-          '    actingSubject,',
-          '    expectedVersion,',
-          "    status: 'read',",
-          '    ...dates,',
-          '  }, headers())',
-        ),
+        code: lines('import {', '  createKernelClient, decodeKernelFailure,', "} from '@rezics/client';", '', 'async function readEdition(origin: string, id: string) {', '  const client = createKernelClient(origin);', '  const result = await client.subjects({ id }).get();', '  if (result.error) throw decodeKernelFailure(result);', '  return result.data.subject;', '}'),
       },
-      caption: 'Auszug aus der Bibliotheksfunktion der REZICS-Website.',
-      openapi: 'Auch die OpenAPI-3.1-Dokumentation wird aus denselben Routendeklarationen erstellt. Sie beschreibt die Prüfung, das Anfrageformat und die Antwort für jeden Statuscode.',
-      code: { path: 'generated/openapi/main/public.json' },
+      caption: 'Nach dem Clientbeispiel im Workspace. Der Aufrufer behandelt den dekodierten Fehler.',
+      openapi: 'Der generierte Client und die OpenAPI-Dokumente beschreiben dieselben eingebundenen Operationen. Prüfe bei unterschiedlichen Versionen den Vertrag deiner Installation.',
+      code: { path: 'packages/client/README.md' },
     },
     reads: {
-      label: 'Lesen',
-      headline: 'Auch das Lesen folgt festen Regeln',
+      label: 'Fehlerbehebung',
+      headline: 'Wähle den nächsten Schritt anhand des Ergebnisses',
       rows: [
-        { code: 'nextCursor · snapshot', body: 'Lange Listen enthalten einen Cursor für die nächste Seite und lassen sich bis zum Ende durchgehen. Ein Bibliotheksexport enthält außerdem einen Snapshot. Ändern sich Daten während des Exports, wird das klar angezeigt, statt dir eine unvollständige Datei zu geben.' },
-        { code: 'count.precision', body: 'Bei der Gesamtzahl der Suchergebnisse steht dabei, ob sie genau ist oder nur „mindestens“ angibt.' },
-        { code: 'title.language · basis', body: 'Titel enthalten eine Sprachkennung und Schreibrichtung. Außerdem steht dabei, ob die Sprache angefragt, in derselben Schrift, in einer anderen Schrift oder als Ersatz gewählt wurde.' },
-        { code: '404 resource_unavailable', body: 'Für Ressourcen ohne deine Berechtigung sieht die Antwort genauso aus wie für nicht vorhandene Ressourcen. Sie verrät nicht, dass es sie gibt.' },
+        { code: 'problem', body: 'Ein bestätigter Fehler enthält einen Code und eine Anfrage-ID. Lass private Details aus Nutzermeldungen heraus.' },
+        { code: 'http · malformed · transport', body: 'Eine Antwort kann ein anderes Format haben, die Validierung nicht bestehen oder ganz ausbleiben. Melde, dass kein Ergebnis verfügbar ist, ohne einen Grund zu erfinden.' },
+        { code: 'effect_status', body: 'Lies nach einem als applied markierten Schreibvorgang den Zustand erneut aus. Ist die Zustellung ungewiss, behalte die ursprüngliche Eingabe und den Schlüssel, während du den Ablauf prüfst.' },
+        { code: 'Retry-After', body: 'Beachte vor einem erneuten Versuch die Wartezeit. Lies bei einem veralteten Stand die neueste Version und prüfe die Änderung erneut.' },
       ],
     },
   },
 
   mcp: {
     hero: {
-      headline: 'Dein KI-Agent verbindet sich über /mcp.',
-      lede: 'REZICS stellt unter /mcp einen entfernten MCP-Server bereit. Der Agent verbindet sich mit deinem autorisierten Token. Die angezeigten Werkzeuge richten sich nach seinen aktuellen Berechtigungen. Jedes Werkzeug entspricht einem HTTP-Vorgang.',
+      headline: 'Gib einem Assistenten eine lokale Anleitung.',
+      lede: 'Starte den REZICS-Host für das Model Context Protocol aus einem vertrauenswürdigen Checkout. Er kann die Bestimmung einer Ausgabe erklären, bevor du einen Dienst verbindest oder dich anmeldest.',
     },
     adapter: {
-      label: 'Weiterleitung',
-      headline: 'MCP leitet Anfragen weiter. Es ist kein eigener Schreibweg.',
+      label: 'Lokale Werkzeuge',
+      headline: 'Beginne mit einer Frage zu einem Buch',
       body: [
-        'Jeder Werkzeugaufruf wird genau einmal an den entsprechenden HTTP-Vorgang weitergeleitet, mit demselben Token und Idempotenzschlüssel. Der Vorgang bestimmt, wer handelt, was erlaubt ist und wie viel Anfragebudget verbraucht wird.',
-        'Werktexte und Webseiten, die ein Werkzeug liest, gelten immer als Daten und nie als Anweisungen.',
+        'Lass den Assistenten die Anleitung zur Zuordnung zweier Übersetzungen zu den richtigen Ausgaben suchen. Ohne Verbindung kann er die Prüfschritte erklären und die benötigten Felder auflisten.',
+        'Zum Nachschlagen eines echten Buchs braucht der Host eine Kernel-Origin und Zugriff auf die passenden Werkzeuge. Lass die Zuordnung offen, wenn die Belege keine Unterscheidung zulassen.',
       ],
     },
     connect: {
-      label: 'Verbindung',
-      headline: 'Vier Schritte zur Verbindung',
+      label: 'Einrichtung',
+      headline: 'Einen kompatiblen Client verbinden',
       rows: [
-        { title: 'Ressourcenmetadaten lesen', code: 'GET /.well-known/oauth-protected-resource/mcp', body: 'Anfragen ohne Token erhalten 401. Der Header verweist auf diese Metadaten mit Angaben zum Autorisierungsserver und den unterstützten Berechtigungsbereichen.' },
-        { title: 'Registrieren und Token erhalten', code: 'RFC 7591 · PKCE', body: 'Der Client eines Agenten kann sich selbst registrieren und mit Authorization Code und PKCE ein Token erhalten. Die Registrierung verleiht keine Berechtigungen für Ressourcen.' },
-        { title: 'Werkzeuge auflisten', code: 'tools/list', body: 'Die Liste enthält nur Werkzeuge, die diese Identität gerade verwenden darf.' },
-        { title: 'Werkzeug aufrufen', code: 'tools/call', body: 'Das Ergebnis enthält unverändert den HTTP-Statuscode, die Header und den Inhalt. Statuscodes ab 400 werden als Fehler markiert.' },
+        { title: 'Workspace prüfen', code: 'bun examples/agents/cli.ts tools', body: 'Prüfe nach Installation der Bun-Abhängigkeiten im Stammverzeichnis des Repositorys die aktivierten Werkzeuge und Eingabeschemas.' },
+        { title: 'Arbeitsverzeichnis festlegen', code: 'bun examples/agents/cli.ts mcp', body: 'Nutze das Stammverzeichnis des Checkouts. Setze den Clientbefehl auf bun und die Argumente auf ["examples/agents/cli.ts","mcp"]. Der Host nutzt Standardeingabe und Standardausgabe.' },
+        { title: 'Sitzung prüfen', code: 'tools/list', body: 'Lass den Client die verfügbaren Werkzeuge auflisten. Rufe rezics_capabilities mit einem leeren Objekt auf, um Zugriffsstufen und Anleitungen zu sehen.' },
+        { title: 'Lies die Anweisungen', code: 'resources/read', body: 'Wähle eine von resources/list zurückgegebene URI. Ein Client, der nur Werkzeugaufrufe unterstützt, kann rezics_guide mit demselben Thema nutzen.' },
       ],
     },
     same: {
-      label: 'Derselbe Vorgang',
-      headline: 'Der Agent wird an denselben HTTP-Vorgang weitergeleitet.',
+      label: 'Vertrag nachschlagen',
+      headline: 'Ein verbundenes Werkzeug mit der API abgleichen',
       calls: [
-        { label: 'Programm', sample: { language: 'http', code: lines('GET /v1/search/catalogue', '  ?q=Reise&limit=5') } },
+        { label: 'Kernel-Anfrage', sample: { language: 'http', code: 'GET /v1/openapi.json?operationId=subject.get' } },
         {
-          label: 'Agent',
+          label: 'MCP-Werkzeugaufruf',
           sample: {
             language: 'json',
-            code: lines(
-              '{',
-              '  "name": "search_catalogue",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "q": "Reise",',
-              '      "limit": 5',
-              '    }',
-              '  }',
-              '}',
-            ),
+            code: lines('{', '  "name": "rezics_operation",', '  "arguments": {', '    "operationId": "subject.get"', '  }', '}'),
           },
-          caption: 'Diese Parameter werden mit tools/call gesendet.',
+          caption: 'Nutze diese Parameter für tools/call auf einem Host mit aktivierter API-Erkundung.',
         },
       ],
       shared: {
-        label: 'Dieselbe Antwort',
-        sample: { language: 'text', code: lines('operationId', '  getV1SearchCatalogue', 'profile', '  public-catalogue-ranked-v1') },
+        label: 'Zu vergleichende Felder',
+        sample: { language: 'text', code: lines('subject.get', 'GET /v1/subjects/{id}', 'subject:read') },
       },
-      caption: 'Beispiel: Suche im Verzeichnis nach „Reise“. Der Agent erhält dieselbe Antwort, ergänzt um HTTP-Statuscode und Header. Die Parameter sind nach path, query, headers und body gruppiert.',
+      caption: 'Dieses Beispiel liest die Definition. Prüfe eine tatsächliche Ausgabe mit subject_inspect und ihrer verifizierten Subject-ID auf einem Host, der dieses Werkzeug anbietet.',
     },
     tools: {
-      label: 'Werkzeuge',
-      headline: 'Werkzeugliste',
-      lead: 'Werkzeuge werden aus den Fähigkeitsdeklarationen der API erstellt. Darin stehen Name, Zweck und benötigte Berechtigungsbereiche. Doppelte Namen oder fehlende Vorgänge führen zu einem Fehler.',
-      scopes: 'Benötigte Berechtigungen',
+      label: 'Werkzeugreferenz',
+      headline: 'Vom Transkript zur Notiz mit Quellen',
+      lead: 'Jede Zeile zeigt die Zugriffsstufe und ausgewählte Eingabefelder eines Werkzeugs. Das vollständige Schema steht in der Werkzeugliste der Sitzung. Ein Host kann nur einen Teil dieser Werkzeuge bereitstellen.',
+      scopes: 'Zugriffsstufe',
       groups: [
         {
-          name: 'Verzeichnis lesen',
+          name: 'Ein Subject bestimmen',
           tools: [
-            { title: 'Im Verzeichnis nach Stichworten suchen', code: { tool: 'search_catalogue', op: 'GET /v1/search/catalogue', scopes: ['work:read'] } },
-            { title: 'Eine Ressource lesen', code: { tool: 'read_resource', op: 'GET /v1/resources/{resource}', scopes: ['work:read', 'context:read'] } },
-            { title: 'Zusammenfassungen mehrerer Ressourcen lesen', code: { tool: 'resource_summaries', op: 'POST /v1/resources/summaries', scopes: ['work:read', 'context:read'] } },
-            { title: 'Verknüpfungen einer Ressource lesen', code: { tool: 'resource_relations', op: 'GET /v1/resources/{resource}/relations', scopes: ['work:read'] } },
-            { title: 'Versionen eines Werks lesen', code: { tool: 'work_editions', op: 'GET /v1/works/{id}/releases', scopes: ['work:read'] } },
+            { title: 'Liste die hier verfügbaren Anleitungen und Zugriffsstufen auf.', code: { tool: 'rezics_capabilities', op: 'local', scopes: ['{}'] } },
+            { title: 'Finde ein Buch nach Titel und Sprache.', code: { tool: 'subject_search', op: 'read', scopes: ['text', 'language'] } },
+            { title: 'Schlage ein Feld für einen bestimmten Typ nach.', code: { tool: 'subject_describe', op: 'read', scopes: ['typeId', 'propertyId'] } },
+            { title: 'Lies die aktuellen Belege für eine Ausgabe.', code: { tool: 'subject_inspect', op: 'read', scopes: ['subjectId'] } },
+            { title: 'Prüfe die Entscheidung zu einem früheren Vorschlag anhand seiner gespeicherten Bestätigung.', code: { tool: 'subject_proposal_status', op: 'read', scopes: ['candidate'] } },
           ],
         },
         {
-          name: 'Bibliothek',
+          name: 'Ein Gespräch prüfen',
           tools: [
-            { title: 'Die ganze Bibliothek exportieren', code: { tool: 'library_export', op: 'GET /v1/me/library-export', scopes: ['work:read', 'rating:read'] } },
-            { title: 'Eine Bibliotheksdatei hochladen', code: { tool: 'library_import_create', op: 'POST /v1/me/library-imports', scopes: ['work:read', 'library:write'] } },
-            { title: 'Abgleiche Zeile für Zeile ansehen', code: { tool: 'library_import_rows', op: 'GET /v1/me/library-imports/{id}/rows', scopes: ['work:read'] } },
-            { title: 'Ein Werk für eine Zeile auswählen', code: { tool: 'library_import_resolve', op: 'PUT /v1/me/library-imports/{id}/rows/{row}', scopes: ['work:read', 'library:write'] } },
-            { title: 'Ein vorgeschlagenes Werk außerhalb des Verzeichnisses übernehmen', code: { tool: 'library_import_adopt', op: 'POST /v1/me/library-imports/{id}/rows/{row}/adoptions', scopes: ['work:read', 'library:write', 'work:create'] } },
-            { title: 'Den geprüften Import anwenden', code: { tool: 'library_import_apply', op: 'POST /v1/me/library-imports/{id}/apply', scopes: ['work:read', 'library:write', 'collection:edit', 'rating:read', 'rating:submit'] } },
-            { title: 'Importfortschritt ansehen', code: { tool: 'library_import_status', op: 'GET /v1/me/library-imports/{id}/apply', scopes: ['work:read'] } },
-            { title: 'Die hochgeladene Datei löschen', code: { tool: 'library_import_delete', op: 'DELETE /v1/me/library-imports/{id}', scopes: ['work:read', 'library:write'] } },
+            { title: 'Behalte nur ausgewählte Nachrichten aus einem lokalen Import.', code: { tool: 'conversation_project', op: 'local', scopes: ['conversation', 'selection'] } },
+            { title: 'Speichere eine lokale Kopie im gewählten Format.', code: { tool: 'conversation_export', op: 'local', scopes: ['conversation', 'format'] } },
+            { title: 'Prüfe einen Export und lies die Warnungen auf diesem Gerät.', code: { tool: 'conversation_import', op: 'local', scopes: ['source'] } },
+            { title: 'Lies eine öffentliche Fassung für ein Zitat.', code: { tool: 'conversation_get', op: 'read', scopes: ['id', 'revisionId'] } },
+            { title: 'Prüfe die genaue Auswahl aus einem privaten Entwurf.', code: { tool: 'conversation_preview', op: 'private', scopes: ['id', 'expectedRevisionId', 'selection'] } },
+            { title: 'Veröffentliche die geprüfte Auswahl nur mit Erlaubnis des Autors.', code: { tool: 'conversation_publish', op: 'publish', scopes: ['id', 'selection', 'previewSha256', 'permissionConfirmed', 'key'] } },
+            { title: 'Öffne einen privaten Entwurf erneut zur Prüfung.', code: { tool: 'conversation_draft', op: 'private', scopes: ['id'] } },
+            { title: 'Speichere das geprüfte Gespräch privat.', code: { tool: 'conversation_create', op: 'draft', scopes: ['conversation', 'key'] } },
           ],
         },
         {
-          name: 'Wiki',
+          name: 'Eine Notiz schreiben',
           tools: [
-            { title: 'Extrahierte Namen abgleichen', code: { tool: 'wiki_candidates', op: 'POST /v1/wiki/candidates', scopes: ['wiki:propose'] } },
-            { title: 'Eine Extraktion vorab prüfen', code: { tool: 'wiki_validate', op: 'POST /v1/wiki/validations', scopes: ['wiki:propose'] } },
-            { title: 'Angenommene Wiki-Inhalte lesen', code: { tool: 'wiki_history', op: 'GET /v1/wiki/{work}/history', scopes: ['work:read'] } },
-            { title: 'Quellen und Zitate eines Eintrags lesen', code: { tool: 'wiki_evidence', op: 'GET /v1/wiki/evidence/{id}', scopes: ['work:read'] } },
+            { title: 'Stelle Text und Zitate lokal dar.', code: { tool: 'knowledge_prepare', op: 'local', scopes: ['content'] } },
+            { title: 'Liste private Notizbücher für ein Subject auf.', code: { tool: 'knowledge_notebooks', op: 'private', scopes: ['subjectId'] } },
+            { title: 'Speichere einen Entwurf im gewählten Notizbuch.', code: { tool: 'knowledge_create', op: 'draft', scopes: ['notebookId'] } },
+            { title: 'Lies die öffentliche Fassung separat aus, falls der Autor sie veröffentlicht.', code: { tool: 'knowledge_get', op: 'read', scopes: ['documentId'] } },
           ],
         },
       ],
     },
     limits: {
-      label: 'Grenzen',
-      headline: 'Grenzen für jeden Aufruf',
+      label: 'Berechtigungen',
+      headline: 'Wähle den Zugriff für diese Sitzung',
       rows: [
-        { title: '30 Sekunden', body: 'Zeitlimit für jeden Werkzeugaufruf.' },
-        { title: '1 MiB', body: 'Maximale Größe normaler Werkzeuganfragen. Bibliotheksdateien zählen gesondert.' },
-        { title: 'Zustandslos', body: 'Jede Anfrage prüft das Token erneut. Der Server speichert keine Sitzung.' },
+        { title: 'Lokal', body: 'Anleitungen und Importwerkzeuge funktionieren ohne Origin. Ein entferntes Modell kann weiterhin die Prompts und Werkzeugergebnisse sehen, die du ihm übergibst.' },
+        { title: 'Verbunden', body: 'REZICS_ORIGIN wählt den Kernel aus. Private Abrufe brauchen zusätzlich Konto und Token im vertrauenswürdigen Host. Halte Zugangsdaten aus Nachrichten und Werkzeugargumenten heraus.' },
+        { title: 'Änderungen', body: 'REZICS_AGENT_ACCESS steht standardmäßig auf read. Nutze draft für private Änderungen und publish für freigegebene öffentliche Beiträge. Der Dienst prüft jede Aktion.' },
       ],
     },
   },
 
   apps: {
     hero: {
-      headline: 'Anwendungen erhalten nie mehr Berechtigungen als du.',
-      lede: 'REZICS hält Anmeldung, handelnde Identität, Ressourcenberechtigungen und Anwendungsfreigaben getrennt. Tokens für Anwendungen und KI-Agenten können diese Grenzen nur weiter einschränken.',
+      headline: 'Frag nach einem Buch.',
+      lede: 'Eine Lesegruppe möchte wissen, wer die Ausgabe dieses Monats zu Ende gelesen hat. Mitglieder können sich mit REZICS anmelden und separat entscheiden, ob sie ihren Status teilen.',
     },
     layers: {
-      label: 'Vier Ebenen',
-      headline: 'Jede Ebene schränkt die nächste ein',
-      body: ['Konto, Identität, Installation und Zustimmung sowie Token-Berechtigungen werden auf vier Ebenen getrennt erfasst. Die innere Ebene bleibt immer innerhalb der äußeren. Eine Anwendung erhält nur die engste Ebene.'],
+      label: 'Entscheidung beim Lesen',
+      headline: 'Ermögliche die Teilnahme in beiden Fällen',
+      body: ['Ein Mitglied teilt eine Momentaufnahme. Ein anderes meldet sich an und überspringt alle optionalen Felder. Beide sollten die Diskussion erreichen. In beiden Fällen bleibt die Bibliothek für die Gruppe verborgen.'],
     },
     each: {
-      label: 'Ebene für Ebene',
-      headline: 'Was jede Ebene regelt',
+      label: 'Registrierung',
+      headline: 'Teste einen Client mit dem richtigen Herausgeber',
       rows: [
-        { title: 'Konto', body: 'Der Kontodienst bestätigt deine Identität. Eine Anmeldung allein erlaubt keinen Zugriff auf Ressourcen.' },
-        { title: 'Identität', body: 'Du handelst als Person oder Organisation. Der Server prüft die Vertretungsbeziehung und die Ressourcenberechtigungen.' },
-        { title: 'Installation und Zustimmung', body: 'Installation und Zustimmung setzen zwei getrennte Grenzen. Die Registrierung einer Anwendung verleiht selbst keine Ressourcenberechtigungen.' },
-        { title: 'Token-Berechtigungen', body: 'Das Token enthält nur die Berechtigungen, denen du zugestimmt hast, etwa library:write. Jeder Vorgang prüft erneut, mit welcher Identität du handelst.' },
+        { title: 'Herausgeber wählen', body: 'Öffne im Konto die „Entwicklerkonsole“. Wähle „Persönliche Apps“ oder „Organisations-Apps verwalten“. Die Registrierung bleibt beim ursprünglichen Herausgeber.' },
+        { title: 'Client hinzufügen', body: 'Wähle unter „Neue App“ die Plattform, registriere die genaue Rücksprungadresse und aktiviere nur die benötigten optionalen Felder. Lege für andere Berechtigungen einen weiteren Client an.' },
+        { title: 'Lokale Anmeldung testen', body: 'Nutze das Beispiel in der Anleitung. Teste als Eigentümer oder aktuelles Mitglied der herausgebenden Organisation. Prüfe Zustimmung und Ablehnung.' },
+        { title: 'Prüfung beantragen', body: 'Reiche für die öffentliche Nutzung jeden Client mit Startseite, Datenschutzerklärung und Supportseite unter derselben HTTPS-Origin wie der Callback ein. Der Verzeichniseintrag ist optional.' },
       ],
     },
     authorize: {
-      label: 'Autorisierung',
-      headline: 'Autorisierungscode mit PKCE',
+      label: 'OpenID Connect',
+      headline: 'Freigegebene Momentaufnahme lesen',
       sample: {
         language: 'http',
-        code: lines(
-          'GET /api/auth/oauth2/authorize',
-          '  ?response_type=code',
-          '  &client_id=…',
-          '  &redirect_uri=https://a.example/',
-          '  &scope=work:read%20library:write',
-          '  &code_challenge=…',
-          '  &code_challenge_method=S256',
-          '  &state=…',
-        ),
+        code: lines('GET /connect/.well-known/openid-configuration', 'GET /connect/userinfo'),
       },
-      caption: 'Die Autorisierungsanfrage geht an den REZICS-Kontodienst. Die Rücksprungadresse muss genau der registrierten Adresse entsprechen.',
+      caption: 'Nutze Discovery für den Anmeldeablauf. Rufe nach der Autorisierung UserInfo mit dem ausgestellten Zugriffstoken ab. Das ID-Token enthält keine optionalen Profil- oder Lesedaten.',
     },
     consent: {
-      label: 'Zustimmung',
-      headline: 'Was der Zustimmungsdialog zeigt',
+      label: 'Teilen',
+      headline: 'Fehlende Felder einplanen',
       rows: [
-        { text: 'Name und Website der Anwendung', code: 'name · uri' },
-        { text: 'Jede Berechtigung wird in deiner Sprache erklärt. Fehlt eine Übersetzung, erscheint sie auf Englisch.', code: 'scopes[].description' },
-        { text: 'Nicht verifizierte Anwendungen sind klar gekennzeichnet.', code: 'unverified' },
-        { text: 'Die Domain, zu der du nach der Autorisierung zurückkehrst', code: 'redirectHost' },
-        { text: 'Datenschutzerklärung und Nutzungsbedingungen der Anwendung', code: 'policy · terms' },
+        { text: 'Die Anmeldung identifiziert ein Mitglied innerhalb dieser App. Nutze den verifizierten Issuer und das Subject zusammen.', code: 'openid · sub' },
+        { text: 'Frage nur bei Bedarf nach einem Anzeigenamen oder öffentlichen Benutzernamen.', code: 'profile' },
+        { text: 'E-Mail-Adresse und Verifizierungsstatus erfordern eine eigene Zustimmung des Mitglieds.', code: 'email' },
+        { text: 'Sende für diesen Scope die UUID genau eines gespeicherten Buchs oder einer Ausgabe in Kleinbuchstaben mit. Lass die ID bei anderen Anfragen weg.', code: 'reading_status · subject_id' },
+        { text: 'Vergleiche die zurückgegebene ID und den Typ mit deiner Anfrage. Interpretiere den Statuswert nicht weiter. Fortschritt, Notizen und Verlauf bleiben privat.', code: 'subject_id · subject_type · state' },
       ],
-      note: 'Eigene REZICS-Produkte zeigen keinen Zustimmungsdialog. Sie werden auf der Kontoseite als Produktsitzungen aufgeführt.',
+      note: 'Ein Mitglied kann alle optionalen Anfragen ablehnen und sich trotzdem anmelden. Fehlt der Status, liegt der App keine Antwort vor.',
     },
     revoke: {
-      label: 'Widerruf',
-      headline: 'Jederzeit widerrufen',
+      label: 'Nach der Anmeldung',
+      headline: 'Was geschieht, wenn der Zugriff endet',
       rows: [
-        { title: 'Übersicht', body: 'Auf der Kontoseite „Verknüpfte Anwendungen“ siehst du für jede Anwendung ihre Berechtigungen, den Zeitpunkt der Autorisierung und die letzte Verwendung.' },
-        { title: 'Bestätigung', body: 'Vor dem Entfernen wird deine Identität erneut geprüft.' },
-        { title: 'Ungültigkeit', body: 'Nach dem Entfernen sind die Tokens der Anwendung ungültig, auch die zur Verlängerung.' },
-        { title: 'Deaktivierung', body: 'Von REZICS deaktivierte Anwendungen sind gekennzeichnet. Ihre Autorisierung kannst du weiterhin entfernen.' },
+        { title: 'Fünf Minuten', body: 'Die App kann freigegebene Felder bis zu fünf Minuten lang abrufen. Eine Momentaufnahme erfasst keine späteren Änderungen des Lesers.' },
+        { title: 'Freigaben verwalten', body: 'Ein Leser kann die Freigabe einer Kategorie früher beenden. Der Dienst kann noch eine Kopie bereits erhaltener Daten besitzen.' },
+        { title: 'Sicherheit', body: 'Ein Leser kann eine App im Konto trennen. Die Kontodaten der App bleiben davon getrennt.' },
+        { title: 'Verzeichnis', body: 'Das Entfernen eines Eintrags ändert, wo Nutzer den Client finden. Bestehende Verbindungen bleiben erhalten.' },
       ],
     },
   },
 
   wiki: {
     hero: {
-      headline: 'REZICS erhält Vorschläge, nicht den vollständigen Text.',
-      lede: 'Wer den Text besitzt, extrahiert mit dem eigenen KI-Agenten und Modell Kapitel für Kapitel Figuren, Aliase, Beziehungen, Ereignisse und Orte. Jeder Eintrag enthält eine Position und ein kurzes Zitat. Menschen prüfen die Vorschläge auf REZICS. Das Toolkit verbindet sich nicht mit dem Internet und sendet keine Nutzungsdaten.',
+      headline: 'Prüfe, wer die Übersetzung angefertigt hat.',
+      lede: 'Zwei Ausgaben können denselben Titel, dasselbe Cover und denselben Verlag haben. Ordne die Übersetzung der genauen Ausgabe und einer prüfbaren Quelle zu, bevor dein Assistent eine Korrektur vorschlägt.',
     },
     boundary: {
-      label: 'Grenzen',
-      headline: 'Was lokal bleibt und was gesendet wird',
+      label: 'Belege',
+      headline: 'Beginne mit dem Titelblatt',
       body: [
-        'Die Originaldateien und vollständigen Kapiteltexte bleiben auf deinem Rechner. Das Toolkit verarbeitet sie offline und ermittelt die Positionen. An REZICS gehen Figuren, Aliase, Beziehungen, Ereignisse und Orte mit Positionen und kurzen Zitaten. Dazu kommen der verwendete Agent und das Modell sowie die Angabe, ob die Verarbeitung lokal oder in der Cloud lief.',
-        'Bei einem Cloud-Modell wird der Text, den der Agent liest, an dessen Anbieter gesendet. Das entscheidest du. Für eine vollständig lokale Verarbeitung verwendest du ein lokales Modell und deaktivierst Cloud-Werkzeuge mit Dateizugriff.',
+        'Angenommen, der Verlag nennt für das Taschenbuch eine neue Übersetzung, während die gebundene Ausgabe noch den ursprünglichen Übersetzer nennt. Suche beide Katalogeinträge und vergleiche Daten, Formate und Kennungen.',
+        'Frage nach der ID des Taschenbuchs, den Belegen für die aktuelle Angabe und möglichen Zweifeln an der Zuordnung. Lass die gebundene Ausgabe unverändert.',
       ],
     },
     steps: {
-      label: 'Ablauf',
-      headline: 'Von einer Datei zum Vorschlag',
+      label: 'Subjects und Wiki',
+      headline: 'Lies die Anleitung und prüfe dann die Belege',
       sample: {
         language: 'sh',
-        code: lines('rezics-wiki units novel.epub', 'rezics-wiki verify novel.epub \\', '  - < locator.json'),
+        code: lines('echo \'{"topic":"subjects"}\' |', '  bun examples/agents/cli.ts rezics_guide'),
       },
-      caption: 'units gibt pro Zeile einen Absatz mit Position aus. verify liest eine Position ein und prüft das Zitat anhand derselben Datei.',
+      caption: 'Dieser Befehl liest in einem vertrauenswürdigen Checkout mit installierten Abhängigkeiten die lokale Subjects-Anleitung. Die folgenden Werkzeuge brauchen eine konfigurierte Verbindung.',
       rows: [
-        { code: 'rezics-wiki units', title: 'In Absätze teilen', body: 'TXT, EPUB 2/3 und reine Skripte visueller Romane (.rpy) werden in Absätze aufgeteilt. Jeder Absatz erhält eine Position nach rezics-locator-v1 und den SHA-256-Hash der gesamten Datei.' },
-        { code: 'skill/SKILL.md', title: 'Deinem Agenten geben', body: 'Das Toolkit enthält einen Skill, der den Agenten anleitet, Kapitel auszuwerten und Erzählung, Figurenrede, Gerüchte und Annahmen zu unterscheiden.' },
-        { code: 'wiki_candidates · wiki_validate', title: 'Abgleichen und vorab prüfen', body: 'Zuerst werden vorhandene Namen und Aliase abgeglichen. Das Ergebnis lautet passend, neu, unklar oder nicht verfügbar. Danach werden das Zitatlimit und fehlende Kapitelzuordnungen geprüft.' },
-        { code: 'wiki-extraction-v1', title: 'Zur Prüfung senden', body: 'Vorschläge werden erst nach menschlicher Prüfung veröffentlicht. Mit derselben Version können Prüfende jedes Zitat auf dem eigenen Rechner kontrollieren.' },
-        { code: 'wiki-delta-v1', title: 'Neue Kapitel ergänzen', body: 'Weitere Kapitel werden als Änderungsvorschläge eingereicht. Vorhandene Inhalte, die nicht erwähnt werden, bleiben bestehen und werden nicht stillschweigend gelöscht.' },
+        { code: 'subject_search', title: 'Ausgabe finden', body: 'Probiere Originaltitel, Übersetzung und alternative Namen aus. Folge dem nächsten Cursor, wenn es nach der ersten Seite weitere Ergebnisse gibt.' },
+        { code: 'subject_inspect', title: 'Treffer vergleichen', body: 'Gleiche jede genaue ID mit den Verlagsangaben ab. Prüfe die genannte Person separat, um Personen mit ähnlichen Namen zu unterscheiden.' },
+        { code: 'subject_describe', title: 'Eigenschaft nachschlagen', body: 'Prüfe verfügbare Felder und Zieltypen. Nutze für eine Mitwirkung mit zusätzlichen Qualifikatoren den Katalogeditor.' },
+        { code: 'subject_propose', title: 'Vor dem Absenden nachfragen', body: 'Prüfe die genaue Ausgabe, Eigenschaft, den Wert und die öffentliche Quelle. Ein Vorschlag braucht Zustimmung, Zugriff mit publish und einen neuen Schlüssel.' },
+        { code: 'subject_proposal_status', title: 'Bestätigung aufbewahren', body: 'Prüfe anhand der ursprünglichen Bestätigung die Entscheidung zum Vorschlag, die Auswahl des Werts und die für Leser sichtbaren Belege.' },
       ],
     },
     limits: {
-      label: 'Grenzen',
-      headline: 'Unterstützung und Grenzen',
+      label: 'Rezension',
+      headline: 'Drei Gründe zum Innehalten',
       rows: [
-        { title: 'TXT, EPUB, .rpy', body: 'Unterstützte Dateiformate.' },
-        { title: '200', body: 'Maximale Zeichenzahl pro Zitat.' },
-        { title: '128 MiB', body: 'Maximale Größe einer Datei.' },
+        { title: 'Zwei Titel stimmen überein', body: 'Behalte beide Namen und erkläre die Mehrdeutigkeit. Frage vor der Wahl einer ID nach Erscheinungsdatum oder ISBN.' },
+        { title: 'Die Quelle ist privat', body: 'Teile keine privaten URLs oder Dateien. Suche einen öffentlichen Beleg für genau diese Mitwirkung.' },
+        { title: 'Die Antwort fehlt', body: 'Bewahre die ursprüngliche Anfrage und den Schlüssel auf. Prüfe das Ergebnis, bevor du dieselbe Anfrage wiederholst.' },
       ],
     },
     statement: {
-      text: 'Keine Entschlüsselung und keine Umgehung.',
-      sub: 'Geschützte Dateien lassen sich nicht einlesen.',
-      licence: 'Das Toolkit kann weder entschlüsseln noch Schlüssel wiederherstellen oder Schutzmaßnahmen umgehen. Solche Erweiterungen werden auch nicht empfohlen. Toolkit und Protokoll stehen unter Apache-2.0 und verwenden keinen AGPL-Code von REZICS. Du brauchst kein REZICS-Konto. Das Toolkit funktioniert mit jedem kompatiblen Server. Die Beispiele verwenden nur gemeinfreie Werke oder Werke, die du nutzen darfst.',
+      text: 'Ein Vorschlag kann angenommen sein,',
+      sub: 'bevor Leser die Mitwirkung sehen.',
+      licence: 'Prüfe die aktuelle Entscheidung, die Auswahl eines Werts und die für diesen Leser sichtbaren Belege getrennt. Ein fehlender Suchtreffer allein klärt keine dieser Fragen.',
     },
   },
 
   zones: {
     hero: {
-      headline: 'Das Layout gehört zur Zone, Daten und Regeln zur Plattform.',
-      lede: 'Eine Zone ist die eigene Website einer Community und kann eigenen Darstellungscode mitbringen. Der Code gestaltet nur das Layout. Die Plattform lädt die Daten und übergibt sie, Berechtigungen und Prüfungen bleiben bei der Plattform.',
+      headline: 'Gib einem Buchclub ein Zuhause.',
+      lede: 'Eine Zone kann den Club vorstellen und die Lesereihenfolge erklären. Für die erste öffentliche Version sind redaktionell erstellte Seiten vorgesehen. Live-Listen und Katalogquellen erfordern eigenen Zugriff.',
     },
     theme: {
-      label: 'Design',
-      headline: 'Erst konfigurieren, dann programmieren',
-      body: ['Jede Zone beginnt mit einem Standardlayout. Passe Regaldichte, Seitenfläche und Coverformat an. Bei Bedarf kannst du eine eigene Akzentfarbe wählen und Module wie Highlights, Neueste Werke, Ranglisten und Empfehlungen der Redaktion anordnen. Code ist erst nötig, wenn sich ein Layout nicht mit den Einstellungen umsetzen lässt.'],
+      label: 'Website gestalten',
+      headline: 'Beginne mit zwei Seiten',
+      body: ['Wähle in „Meine Zones“ die Option „Einfache Seite“. Begrüße die Besucher auf der Startseite und erläutere die Lesereihenfolge auf einer zweiten Seite. Verlinke beide in der Navigation. Auch wer die Lesereihenfolge direkt öffnet, sollte den Club erkennen.'],
     },
     settings: {
-      label: 'Einstellungen',
-      headline: 'Ein Satz Designeinstellungen',
+      label: 'Startseite',
+      headline: 'Gespeicherte Zone-ID verwenden',
       tokens: {
         language: 'ts',
-        code: lines(
-          'const tokens: ZoneTokens = {',
-          "  colorScheme: 'system',",
-          "  accent: '#3b4a5a',",
-          "  density: 'comfortable',",
-          "  cardRadius: 'md',",
-          "  headingFontScale: 'md',",
-          "  surfaceTint: 'subtle',",
-          "  fontPairing: 'serif',",
-          "  pageSurface: 'flat',",
-          "  coverStyle: 'portrait',",
-          '};',
-        ),
+        code: lines('const home = (id: string) =>', '  `/en/zones/${id}`;'),
       },
-      caption: 'Alle Pflichtfelder der Designeinstellungen. Die Typen stammen aus @rezics/zone-sdk.',
+      caption: 'Der Startseitenpfad enthält die Oberflächensprache und die Zone-ID. Gib die ID einer gespeicherten Zone an.',
     },
     slots: {
-      label: 'Slots',
-      headline: 'Code für benannte Slots',
-      lead: 'Der Darstellungscode ist ein Paket. Es ersetzt Plattformkomponenten in benannten Slots für Kopfzeile, Titelbild, Suchleiste, Datenbereich, Werkkarte, Module und Fußzeile. Jeder Slot erhält eine Plattformversion. Das Paket kann sie umschließen oder ersetzen.',
+      label: 'Seitenlinks',
+      headline: 'Lesereihenfolge direkt teilen',
+      lead: 'Speichere die Seite mit einer Route wie reading-order. Kopiere den Link aus der gespeicherten Vorschau und vergleiche ihn mit dem erwarteten Pfad.',
       pkg: {
         language: 'ts',
-        code: lines(
-          'export default defineZonePackage({',
-          "  slug: 'anime',",
-          '  css,',
-          "  catalogue: { count: 'episodes',",
-          '    formatNames: animeFormatNames',
-          '  },',
-          '  slots: {',
-          '    browseHeader:',
-          '      AnimeBrowseHeader,',
-          '    workCard: AnimeCard,',
-          '    cataloguePanel:',
-          '      AnimeCataloguePanel,',
-          '    footer: AnimeFooter,',
-          '  },',
-          '});',
-        ),
+        code: lines('const readingOrder = (id: string) =>', '  `${home(id)}/reading-order`;'),
       },
-      caption: 'Unveränderter Auszug aus dem Paketeinstieg der Anime-Zone von REZICS.',
+      caption: 'Beispielfunktion für Pfade der englischen Website. Nutze bei Abweichungen die tatsächlich gespeicherte Route.',
     },
     rules: {
-      label: 'Grenzen',
-      headline: 'Grenzen für Pakete',
+      label: 'Zuständigkeit',
+      headline: 'Worauf der Leseführer verweisen kann',
       rows: [
-        { title: 'Daten nicht selbst abrufen', body: 'Die Plattform lädt Daten und übergibt sie an die Slots. Das Paket sendet keine Anfragen.' },
-        { title: 'Keine Zugangsdaten', body: 'Es liest weder Cookies noch den Browser-Speicher oder andere Zugangsdaten.' },
-        { title: 'Plattformfunktionen bleiben sichtbar', body: 'Kontomenü, Zonenmenü, Meldungen und Altersabfragen liegen außerhalb der Slots. Auch der Hinweis „Warum es hier steht“ bleibt bei jedem Werk sichtbar.' },
-        { title: 'Stile bleiben auf die Zone beschränkt', body: 'Stile gelten nur innerhalb dieser Zone. Farben und Schriftarten verwenden ausschließlich die Variablen der Plattform.' },
-        { title: 'Feste Größenlimits', body: 'Nach gzip-Komprimierung darf CSS höchstens 40 KiB und JavaScript höchstens 50 KiB umfassen.' },
+        { title: 'Ein Buch', body: 'Verlinke ein Subject für Ausgabe, Publikationsangaben und Mitwirkende. Leser können dieselbe Seite auch aus einem anderen Club nutzen.' },
+        { title: 'Eine Sammlung', body: 'Wer die Sammlung kuratiert, bestimmt Reihenfolge und Sichtbarkeit. Eine öffentliche Adresse des Leseführers ändert daran nichts.' },
+        { title: 'Ein Realm', body: 'Ein Link führt Besucher zur Diskussion. Die Community entscheidet, wer beitreten und schreiben darf.' },
+        { title: 'Eine Lesestelle', body: 'Jeder Leser merkt sich seine eigene Stelle. Ein Club kann das nächste Kapitel empfehlen, ohne zu wissen, wer es zu Ende gelesen hat.' },
+        { title: 'Eine Live-Liste', body: 'Eine Installation braucht ausdrücklichen Zugriff auf dynamische Quellen. Auch ein statischer Leseführer kann die Lesereihenfolge erklären.' },
       ],
     },
     review: {
       label: 'Veröffentlichung',
-      headline: 'Von der Prüfung zur Veröffentlichung',
+      headline: 'Ersten Besuch als Gast testen',
       rows: [
-        { title: 'Hash berechnen', body: 'Alle Paketdateien ergeben zusammen einen Hash. Ändert sich ein Byte, ändert sich auch der Hash.' },
-        { title: 'Von einer anderen Person prüfen lassen', body: 'Ein anderes Konto prüft Quellcode, erstellte Dateien, Barrierefreiheit und das Verhalten bei Fehlern. Entscheidung und Beleg-Hash werden festgehalten.' },
-        { title: 'Aktivieren und Ablaufdatum festlegen', body: 'Nur geprüfte Versionen lassen sich aktivieren und erhalten ein Ablaufdatum. Eine Rückkehr zu einer älteren Version macht eine frühere Freigabe nicht wieder gültig.' },
-        { title: 'Jederzeit zum Standardlayout wechseln', body: 'Bei einem abweichenden Hash erscheint das Standardlayout. Du kannst das Paket ausschalten und mit ?safe im Link den sicheren Modus öffnen. Die Plattform hat außerdem einen zentralen Schalter.' },
+        { title: 'Gespeicherte Seite in der Vorschau ansehen', body: 'Öffne beide Seiten über die Navigation und kopiere den zweiten Link. Eine Entwurfsroute hat noch kein öffentliches Ziel.' },
+        { title: 'Publikum wählen', body: 'Private Websites erfordern Zugriff. Nicht gelistete Websites erlauben berechtigten Besuchern den Zugang über einen direkten Link. Öffentliche Websites können auch im Verzeichnis erscheinen.' },
+        { title: 'Beide Links prüfen', body: 'Öffne den Leseführer als Gast über die Startseite und seine eigene Adresse. Prüfe, ob private Ziele privat bleiben.' },
+        { title: 'Nächste Änderung prüfen', body: 'Speicherst du Änderungen an einer nicht gelisteten oder öffentlichen Zone, sind sie sofort sichtbar. Wechsle vor vertraulichen Entwürfen zu „Privat“.' },
       ],
     },
     statement: {
-      text: 'Ein Backend für alle, freie Hand beim Frontend.',
-      sub: 'Auch dein KI-Agent liest dieselben Daten.',
-      note: 'Eine neue Community-Website braucht kein eigenes Backend. Darstellungscode liest nur die öffentliche API und enthält keine Geschäftslogik. Alles, was die Zone anzeigt, lässt sich auch über die API lesen.',
+      text: 'Ein Link kann einen Club vorstellen.',
+      sub: 'Der Beitritt ist eine eigene Entscheidung.',
+      note: '„Folgen“ gilt für die ganze Zone. Die Mitgliedschaft für Diskussionen bleibt beim Realm und das eigene Exemplar in der Bibliothek.',
     },
   },
 
   open: {
     hero: {
-      headline: 'Quellcode offen, eigenständige Pakete frei nutzbar.',
-      lede: 'Dienste, Website, Kontoseiten, Designdokumente und API-Definitionen liegen in einem öffentlichen Repository. Die Plattform steht unter AGPL-3.0. Das Wiki-Toolkit und das Dokumentformatpaket stehen unter Apache-2.0 und benötigen keine REZICS-Dienste.',
-      link: 'Zum Quellcode',
+      headline: 'Lies den Code hinter der Anleitung.',
+      lede: 'Das REZICS-Repository enthält Website, Dienste, typisierten Client und lauffähige Beispiele. Probiere ohne Konto eine lokale Agentenanleitung aus und verfolge dann eine Anfrage durch den Code.',
+      link: 'Repository durchsuchen',
       href: shared.footer.sourceUrl,
     },
     licences: {
-      label: 'Autorisierung',
-      headline: 'Zwei Lizenzen',
+      label: 'Quelle',
+      headline: 'Projekt und Bedingungen prüfen',
       rows: [
-        { code: { name: 'AGPL-3.0', paths: 'services/ · apps/ · generated/ · docs/' }, line: 'Die Plattform: Dienste, Website, Kontoseiten und Dokumentation.' },
-        { code: { name: 'Apache-2.0', paths: 'packages/wiki-toolkit/ · packages/document/' }, line: 'Eigenständige Pakete: @rezics/wiki-toolkit und @rezics/document. Ein REZICS-Konto ist nicht erforderlich.' },
+        { code: { name: 'AGPL-3.0', paths: 'LICENSE' }, line: 'Im Stammverzeichnis des Projekts gilt die GNU Affero General Public License, Version 3.' },
+        { code: { name: 'Examples', paths: 'examples/agents/README.md' }, line: 'Lies vor dem Verbinden eines Dienstes die Einrichtungs- und Zugriffsanforderungen beim jeweiligen Beispiel.' },
       ],
     },
     map: {
       label: 'Repository',
-      headline: 'Was im Repository liegt',
+      headline: 'Eine Anfrage durch den Workspace verfolgen',
       rows: [
-        { code: 'services/', licence: 'AGPL-3.0', body: 'Backend-Dienste. Main stellt API und MCP-Server bereit, Account kümmert sich um Anmeldung und OAuth-Autorisierung.' },
-        { code: 'apps/web/', licence: 'AGPL-3.0', body: 'Die REZICS-Website. Wie dein Programm greift sie nur über die API auf Daten zu.' },
-        { code: 'apps/web/zones/official/', licence: 'AGPL-3.0', body: 'Darstellungscode der offiziellen Zonen, ein Paket pro Ordner.' },
-        { code: 'apps/accounts/', licence: 'AGPL-3.0', body: 'Kontoseiten: Anmeldung, Sicherheit und verknüpfte Anwendungen.' },
-        { code: 'packages/wiki-toolkit/', licence: 'Apache-2.0', body: 'Lokales Wiki-Toolkit mit Protokoll und Skill.' },
-        { code: 'packages/document/', licence: 'Apache-2.0', body: 'Das REZICS-Dokumentformat. Ein JSON-Schema definiert Text und Blöcke.' },
-        { code: 'generated/openapi/', licence: 'AGPL-3.0', body: 'OpenAPI-Dokumentation aus den Routendeklarationen.' },
-        { code: 'docs/', licence: 'AGPL-3.0', body: 'Designentscheidungen, Vereinbarungen und Betriebsabläufe werden samt Begründung dokumentiert.' },
+        { code: 'services/kernel/', licence: 'AGPL-3.0', body: 'Finde die Operation, die ein Subject liest und seine Sichtbarkeit prüft.' },
+        { code: 'apps/web/', licence: 'AGPL-3.0', body: 'Sieh, wie eine Ausgabenseite die Prüfung vor dem Speichern öffnet.' },
+        { code: 'apps/web/public/agents/', licence: 'AGPL-3.0', body: 'Finde den Skill-Index und lies die Anleitung zur Prüfung einer Ausgabe.' },
+        { code: 'apps/auth/', licence: 'AGPL-3.0', body: 'Prüfe Clientregistrierung und optionale Freigaben in der Entwicklerkonsole.' },
+        { code: 'packages/client/', licence: 'AGPL-3.0', body: 'Verfolge eine typisierte Anfrage oder die Werkzeugverteilung des Agenten.' },
+        { code: 'examples/agents/', licence: 'AGPL-3.0', body: 'Starte die lokale CLI oder den MCP-Host im Stammverzeichnis des Repositorys.' },
+        { code: 'examples/connect/', licence: 'AGPL-3.0', body: 'Teste eine lokale Anmeldung oder öffne das Offline-Beispiel zum Lesestatus.' },
+        { code: 'docs/', licence: 'AGPL-3.0', body: 'Prüfe Produktleitfaden, Umfang der ersten öffentlichen Version und technische Referenz.' },
       ],
     },
     run: {
-      label: 'Ausführen',
-      headline: 'Auf deinem Rechner ausführen',
-      lead: 'Installiere die festgelegte Toolchain und die Containerlaufzeit. Mit drei Befehlen startest du API, Kontodienst, Website und Kontoseiten und lässt ihre Adressen anzeigen.',
+      label: 'Lokales Beispiel',
+      headline: 'Eine Anleitung ohne Anmeldung lesen',
+      lead: 'Nutze einen vertrauenswürdigen Checkout mit der festgelegten Bun-Version und installierten Workspace-Abhängigkeiten. Lass Origin und Konto für die lokale Arbeit ungesetzt.',
       blocks: [
-        { sample: { language: 'sh', code: lines('task toolchain:install', 'task dev', 'task urls') }, caption: 'Aus der Dokumentation des Repositorys.' },
+        { sample: { language: 'sh', code: lines('bun examples/agents/cli.ts tools', 'echo \'{}\' | bun examples/agents/cli.ts rezics_capabilities') }, caption: 'Der erste Befehl gibt Eingabeschemas aus. Der zweite meldet die Anleitungen und Zugriffsstufen dieser Sitzung.' },
         {
           sample: {
             language: 'ts',
-            code: lines(
-              'import {',
-              '  fromPlainText, parseDocument,',
-              '  serializeDocument,',
-              "} from '@rezics/document';",
-              '',
-              'const snapshot = fromPlainText(',
-              "  'Chinesische Schrift\\nSecond paragraph',",
-              ');',
-              'parseDocument(snapshot);',
-              'const stored =',
-              '  serializeDocument(snapshot);',
-            ),
+            code: lines("import { rezicsAgent } from '@rezics/client/agent';", "import { guides } from './cli.ts';", '', 'const host = rezicsAgent({ guides });', "const guide = await host.call('rezics_guide', {", "  topic: 'subjects',", '});', 'console.log(guide);'),
           },
-          caption: '@rezics/document benötigt kein REZICS-Konto, keinen Dienst und keine Datenbank. Der Auszug stammt aus der Dokumentation.',
+          caption: 'Für ein TypeScript-Beispiel im Verzeichnis examples/agents übergib dieselben Lesefunktionen für Anleitungen an den Dispatcher und prüfe das Ergebnis.',
         },
       ],
     },
     statement: {
-      text: 'Regeln gehören in den Code,',
-      sub: 'ihre Gründe in die Dokumentation.',
-      note: 'Regeln, die sich mit Typen, Tests und Prüfungen ausdrücken lassen, werden als Code festgehalten. Die Gründe für Entscheidungen kommen mit Datum in die Dokumentation.',
+      text: 'Der Code zeigt, wie ein Werkzeug funktioniert.',
+      sub: 'Der Host entscheidet, wann es erscheint.',
+      note: 'Ein verbundener Dienst prüft weiterhin den Leser und die angeforderte Aktion. Prüfe den Umfang der ersten öffentlichen Version, bevor du davon ausgehst, dass eine Installation sie anbietet.',
     },
   },
 };
@@ -673,56 +473,56 @@ export default {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'REZICS für Entwickler: eine API',
-        description: 'Hinter jeder Schaltfläche auf der REZICS-Website steht ein API-Vorgang. Dein Programm ruft ihn über HTTP auf, ein KI-Agent über den MCP-Server. Identitätsprüfung, Belege und Fehlercodes sind dieselben wie beim Klick auf der Website.',
+        title: 'Einen Link zum Speichern in REZICS erstellen',
+        description: 'Hilf Lesern, eine bestimmte Ausgabe zu speichern, vergleiche zwei Sprachoptionen und entscheide, ob deine Integration einen registrierten Anmeldeclient braucht.',
       },
     },
     {
       slug: 'api',
       label: 'API und SDK',
       meta: {
-        title: 'API und SDK: Jeder Vorgang hat einen Vertrag',
-        description: 'Für jeden API-Vorgang von REZICS sind Pfad, Berechtigungen, Idempotenzschlüssel und Fehlercodes festgelegt. OpenAPI-Dokumentation und TypeScript-Typen entstehen aus denselben Routendeklarationen. Website und Programm verwenden dieselben Angaben.',
+        title: 'Ein Subject mit der REZICS-API und dem SDK lesen',
+        description: 'Finde subject.get im OpenAPI-Index einer Entwicklungsinstallation, prüfe die Anforderungen und lies die gewählte Ausgabe mit dem typisierten Client.',
       },
     },
     {
       slug: 'mcp-server',
       label: 'MCP-Server',
       meta: {
-        title: 'Der MCP-Server von REZICS',
-        description: 'Ein KI-Agent verbindet sich per OAuth mit dem entfernten MCP-Server von REZICS und verwendet Werkzeuge aus den API-Deklarationen. Jeder Aufruf wird einmal an den zugehörigen HTTP-Vorgang weitergeleitet, der Identität, Berechtigungen und Budget bestimmt.',
+        title: 'Den lokalen REZICS-MCP-Host ausführen',
+        description: 'Starte den lokalen Host mit Bun, prüfe die verfügbaren Werkzeuge eines Assistenten und wähle den Zugriff für eine Aufgabe.',
       },
     },
     {
       slug: 'apps',
       label: 'Verknüpfte Anwendungen',
       meta: {
-        title: 'Verknüpfte Anwendungen: Autorisierung per OAuth',
-        description: 'Drittanbieteranwendungen erhalten Tokens mit OAuth Authorization Code und PKCE. Der Zustimmungsdialog zeigt Berechtigungen in der Sprache der Person oder auf Englisch, wenn keine Übersetzung vorliegt. Auf der Kontoseite kann sie Autorisierungen ansehen und entfernen. Die zugehörigen Tokens werden ungültig.',
+        title: 'Mit REZICS anmelden und den Status eines Buchs teilen',
+        description: 'Registriere einen Client, teste die Anmeldung und berücksichtige die Entscheidung des Lesers, einen einzelnen Lesestatus zu teilen oder zurückzuhalten.',
       },
     },
     {
       slug: 'wiki-toolkit',
-      label: 'Wiki-Toolkit',
+      label: 'Mitwirkende im Wiki',
       meta: {
-        title: 'Lokales Wiki-Toolkit: REZICS erhält keine Volltexte',
-        description: 'Das Open-Source-Wiki-Toolkit teilt TXT- und EPUB-Dateien auf deinem Rechner in überprüfbare Absätze. Dein KI-Agent extrahiert Figuren und Ereignisse. REZICS erhält nur Vorschläge mit Positionen und kurzen Zitaten, niemals den Volltext.',
+        title: 'Eine belegte Mitwirkung im Wiki vorschlagen',
+        description: 'Unterscheide mit der Subjects-Anleitung zwei Ausgaben, prüfe die Übersetzerangabe und kontrolliere die Bestätigung eines Vorschlags.',
       },
     },
     {
       slug: 'zones',
-      label: 'Zone-Design',
+      label: 'Zone-Seiten',
       meta: {
-        title: 'Zone-Design und Darstellungscode',
-        description: 'Jede Zone kann mit Designeinstellungen und Modulen eine eigene Website gestalten oder Darstellungscode in benannte Slots einsetzen. Der Code wird erst nach einer unabhängigen Prüfung und mit festgelegtem Hash ausgeführt. Lesende können jederzeit zum Standardlayout zurückkehren.',
+        title: 'Den Leseführer eines Buchclubs teilen',
+        description: 'Erstelle eine Zone mit zwei Seiten, teile die Lesereihenfolge und prüfe, was Besucher ohne Clubbeitritt sehen können.',
       },
     },
     {
       slug: 'open-source',
       label: 'Open Source',
       meta: {
-        title: 'Open Source: AGPL und Apache',
-        description: 'Der Quellcode der REZICS-Plattform steht unter AGPL-3.0 und lässt sich lokal ausführen. Eigenständige Pakete wie das Wiki-Toolkit und das Dokumentformat stehen unter Apache-2.0. Ein REZICS-Konto ist nicht erforderlich.',
+        title: 'REZICS-Quellcode erkunden',
+        description: 'Finde Website, Dienste, typisierten Client und lokale Agentenbeispiele im REZICS-Repository.',
       },
     },
   ],

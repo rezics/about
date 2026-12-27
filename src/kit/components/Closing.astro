@@ -1,35 +1,61 @@
 ---
-/**
- * The closing (v3): a final statement in the large serif on paper, one optional sentence under it
- * and the ink pill 「前往 REZICS」 (or the page's own action through `label` and `href`). Every page
- * ends on it, before the footer. `bg` (v2's coloured block) is accepted and ignored.
- */
-import { site } from '../content';
-import ProductCall from './ProductCall.astro';
+import { guide } from '../../content/product-guide';
+import { chapterFor } from '../handbook';
 import { idFor } from '../ids';
 
 interface Props {
   title?: string;
   body?: string;
-  label?: string;
-  href?: string;
-  /** Deprecated (v2): the closing is on paper in v3. */
-  bg?: string;
 }
-const { title = site.product.headline, body = site.product.body, label, href } = Astro.props;
+const { title = guide.start, body } = Astro.props;
+const next = chapterFor(Astro.url.pathname);
 const id = idFor('close', title);
 ---
-<section class="close" aria-labelledby={id}>
-  <div class="grid">
+<section class="close grid" aria-labelledby={id}>
+  <div class="close__copy">
     <h2 id={id} class="close__title t-statement">{title}</h2>
     {body && <p class="close__body">{body}</p>}
-    <div class="close__cta"><ProductCall label={label} href={href} /></div>
   </div>
+  <a class="close__read" href={next.href}>
+    <span class="close__book">
+      <svg viewBox="0 0 24 20" width="24" height="20" aria-hidden="true">
+        <path d="M12 4Q7 1 1 2.5v14Q7 15 12 18Q17 15 23 16.5v-14Q17 1 12 4V18" fill="none" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+      {guide.handbook}
+    </span>
+    <span class="close__target">
+      {next.label}
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </svg>
+    </span>
+  </a>
 </section>
 <style>
-  .close { padding-block: var(--space-section) clamp(120px, 12vw, 200px); }
-  .close__title { grid-column: 2 / 11; font-weight: var(--w-head); }
-  .close__body { grid-column: 2 / 8; margin-top: 28px; font-size: 17px; line-height: 1.9; color: var(--c-text); }
-  .close__cta { grid-column: 2 / 8; margin-top: 40px; }
-  @media (max-width: 767px) { .close { padding-bottom: 104px; } .close__body { font-size: 16px; margin-top: 20px; } .close__cta { margin-top: 32px; } }
+  .close { align-items: center; row-gap: 32px; padding-block: clamp(72px, 8vw, 136px); }
+  .close__copy { grid-column: 1 / 8; }
+  .close__title { font-size: clamp(1.875rem, 3.45vw, 4.75rem); line-height: 1.22; font-weight: var(--w-head); }
+  .close__body { margin-top: 20px; max-width: 56ch; font-size: 1rem; line-height: 1.7; color: var(--c-text); }
+  .close__read {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: 16px;
+    padding-block: 18px;
+    border-block: 1px solid var(--c-line-strong);
+    overflow-wrap: anywhere;
+  }
+  .close__book { display: flex; align-items: center; gap: 10px; color: var(--c-muted); font-size: 13px; line-height: 1.5; font-weight: 600; }
+  .close__target { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: clamp(18px, 1.45vw, 25px); line-height: 1.4; font-weight: 600; }
+  .close__read svg { flex: none; }
+  .close__read:is(:hover,:focus-visible) { color: var(--c-link); border-color: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .close__target svg { transition: translate var(--d-m) var(--ease-snap); }
+    .close__read:is(:hover,:focus-visible) .close__target svg { translate: 3px -3px; }
+  }
+  @media (max-width: 1023px) {
+    .close__read { grid-column: 8 / 13; }
+  }
+  @media (max-width: 767px) {
+    .close__read { gap: 12px; max-width: 32rem; }
+  }
 </style>

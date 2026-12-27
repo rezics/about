@@ -1,121 +1,5 @@
-// The 動畫 site: every visible string of /anime/ and its six inner pages, in the v3 parts (hero,
-// sections, tile masonry, photo rows, statements, facts lists, closing). The plan is in
-// src/sites/anime/SITE.md under "v3"; claims and sources in src/sites/anime/facts.md. Example
-// data is generic and marked 示意; the one real work named is 《魔法禁書目錄》, text only
-// (.temp/sites/EXAMPLE-WORK.md).
-import type { KindId, MiniSite, PartId } from '../schema';
-import { kinds } from '../kinds';
-
-const kind = kinds.find((k) => k.id === 'anime')!;
-
-/** A title and its line: facts rows, tiles. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A still-life from the site's paper series (public/images/sites/anime/<src>-<w>.avif|webp). */
-export interface Photo {
-  src: 'hero' | 'weeks' | 'covered' | 'threads' | 'sources';
-  alt: string;
-}
-/** An inner page's opening: the h1 and its line. */
-export interface Head {
-  headline: string;
-  lede: string;
-}
-/** A section: eyebrow in columns 1 to 3, the h2, a lead. */
-export interface Section {
-  eyebrow: string;
-  headline: string;
-  lead?: string;
-}
-/** Large serif: `text`, then `muted` in muted ink, and an optional note under it. */
-export interface Statement {
-  text: string;
-  muted: string;
-  note?: string;
-}
-/** The final invitation, specific to the subject of each page. */
-export interface ClosingCopy {
-  headline: string;
-  body: string;
-}
-
-export type AnimeStrings = {
-  common: {
-    /** Eyebrow of the section that leads to the next pages. */
-    onward: string;
-    /** Caption under generic example data. */
-    example: string;
-  };
-  landing: {
-    closing: ClosingCopy;
-    hero: Head & { photo: Photo };
-    pages: Section & { lines: { slug: string; line: string }[] };
-    schedule: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    next: Statement;
-    spoilers: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    parts: Section & { notes: Partial<Record<PartId, string>> };
-    neighbours: Section & { tiles: { to: KindId; label: string }[] };
-  };
-  seasons: {
-    closing: ClosingCopy;
-    head: Head;
-    marks: Section & { rows: Row[] };
-    zones: { eyebrow: string; headline: string; body: string[]; photo: Photo };
-    known: Section & { rows: Row[] };
-    years: Section;
-    /** One line that previews the next page. */
-    next: string;
-  };
-  tracking: {
-    closing: ClosingCopy;
-    head: Head;
-    statuses: Section & { rows: Row[] };
-    seasons: Section & { tiles: Row[] };
-    rewatch: Section;
-    lists: Statement;
-    next: string;
-  };
-  discussion: {
-    closing: ClosingCopy;
-    head: Head;
-    spoiler: { eyebrow: string; headline: string; body: string; photo: Photo };
-    position: Section & { rows: Row[] };
-    conversations: Section & { rows: Row[] };
-    spaces: Section & { tiles: Row[] };
-    unseen: Statement;
-    next: string;
-  };
-  ratings: {
-    closing: ClosingCopy;
-    head: Head;
-    anatomy: Section & { rows: Row[] };
-    episodes: Statement;
-    targets: Section & { rows: Row[] };
-    lists: Section & { tiles: string[] };
-    next: string;
-  };
-  credits: {
-    closing: ClosingCopy;
-    head: Head;
-    record: Section & { rows: Row[] };
-    voice: { eyebrow: string; headline: string; body: string; photo: Photo };
-    studio: Section;
-    next: string;
-  };
-  adaptations: {
-    closing: ClosingCopy;
-    head: Head;
-    example: { eyebrow: string; headline: string; body: string; photo: Photo };
-    /** Generic family: each tile in the colour of its kind (null: a relation still to confirm). */
-    family: Section & { tiles: { kind: KindId | null; relation: string; name: string }[] };
-    scoped: Section;
-    relations: Section & { rows: Row[] };
-    orders: Statement;
-    next: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { AnimeStrings } from './anime';
 
 const site: MiniSite<AnimeStrings> = {
   id: 'anime',
@@ -127,170 +11,170 @@ const site: MiniSite<AnimeStrings> = {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'Anime: Sendeplan, Fortschritt, Diskussion und Vorlage',
+        title: 'Anime und die Musik einer Szene',
         description:
-          'Verfolge Anime auf REZICS. Sendezeiten stehen im Plan, und gesehene Folgen werden festgehalten. Jede Folge hat eine eigene Diskussion und Bewertung. Sprecher, Produktionsstudios und Vorlagen sind mit demselben Werk verknüpft.',
+          'Verfolge eine Melodie durch eine fiktive Folge. Vergleiche zwei Musikeinsätze, prüfe die Schnittfassung und finde von der Aufnahme zurück zur Szene.',
       },
     },
     {
       slug: 'seasons',
-      label: 'Staffeln und Ausstrahlung',
+      label: 'Folgen',
       meta: {
-        title: 'Anime-Staffeln und Sendeplan',
+        title: 'Finde die richtige Schnittfassung einer Folge',
         description:
-          'Anime starten in vier Staffeln pro Jahr. REZICS zeigt Neuerscheinungen und Sendezeiten jeder Folge in einer Tabelle, angepasst an deine Zeitzone. Ist nur das Datum bekannt, wird nur das Datum angegeben. Erinnerungen lassen sich in den Kalender exportieren.',
+          'Ordne die Musikangaben anhand von Staffel, Folgentitel, Special und Schnittfassung ein.',
       },
     },
     {
       slug: 'tracking',
-      label: 'Fortschritt verfolgen',
+      label: 'Noch mal ansehen',
       meta: {
-        title: 'Anime-Fortschritt: Folge für Folge',
+        title: 'Finde eine Szene in einer anderen Fassung wieder',
         description:
-          'Erfasse deinen Anime-Fortschritt auf REZICS mit fünf Status: Möchte ich sehen, Sehe ich gerade, Gesehen, Pausiert und Abgebrochen. Halte jede Folge fest und finde die nächste in der Reihenfolge. Erneutes Ansehen wird separat erfasst. Listen lassen sich importieren und vollständig exportieren.',
+          'Notiere beim Hören Folge und Zeitmarke, damit andere die Szene überprüfen können.',
       },
     },
     {
       slug: 'discussion',
-      label: 'Diskussion zu jeder Folge',
+      label: 'Diskussion',
       meta: {
-        title: 'Anime-Diskussionen: ein Thread pro Folge',
+        title: 'Besprich eine Szene, ohne das Ende zu verraten',
         description:
-          'Auf REZICS hat jede Anime-Folge eine eigene Diskussion. Spoiler bleiben verborgen, bis du sie selbst öffnest. Wiki+ richtet sich nach den Folgen, die du gesehen hast. Communities können mit einer Zone eine eigene Anime-Website einrichten.',
+          'Beginne das Gespräch mit Folge und Zeitmarke. Trenne deine Theorie zum Lied von einem Korrekturvorschlag zu den Musikangaben.',
       },
     },
     {
       slug: 'ratings',
-      label: 'Bewertungen und Listen',
+      label: 'Rezensionen',
       meta: {
-        title: 'Anime-Bewertungen, Rezensionen und Listen',
+        title: 'Besprich die Folge, die du gesehen hast',
         description:
-          'Jede Bewertung auf REZICS nennt ihren Gegenstand, die Skala, die Anzahl und die bewertende Gruppe. Gesamtwerk und einzelne Folgen werden getrennt bewertet. Rezensionen brauchen keine Bewertung. Listen lassen sich sortieren, kommentieren und exportieren.',
+          'Vergleiche Reaktionen auf eine Szene, eine Synchronfassung und eine ganze Staffel. Prüfe, welche Frage hinter jeder Bewertung steht.',
       },
     },
     {
       slug: 'credits',
-      label: 'Produktion und Besetzung',
+      label: 'Mitwirkende',
       meta: {
-        title: 'Anime-Credits und Sprecher',
+        title: 'Finde über den Abspann zur Aufnahme',
         description:
-          'Auf REZICS haben Regisseure, Drehbuchautoren, Produktionsstudios und Sprecher jeweils eine Identität. Jeder Credit nennt Rolle und Werk. Sprecher sind auch mit ihren Figuren verknüpft. Folge einer Person oder einem Studio und erfahre von neuen Werken.',
+          'Unterscheide Aufnahme und Komposition anhand der angegebenen Rolle, der Mitwirkenden und der Folgenfassung.',
       },
     },
     {
       slug: 'adaptations',
-      label: 'Vorlage und Adaptionen',
+      label: 'Adaptionen',
       meta: {
-        title: 'Vorlagen und Adaptionen von Anime',
+        title: 'Finde die Vorlage eines Anime',
         description:
-          'Auf REZICS haben Anime, ihre Roman- und Manga-Vorlagen, Fortsetzungen und Spieladaptionen jeweils eine eigene Identität. Beziehungen verknüpfen sie. Fortschritt wird getrennt erfasst und unterschiedliche Angaben nennen ihre jeweilige Quelle.',
+          'Sieh nach, welchen Roman oder Manga der Abspann nennt. Finde dann heraus, was die Adaption verschoben oder ausgelassen hat.',
       },
     },
   ],
   strings: {
     common: {
       onward: 'Weiterlesen',
-      example: 'Beispiel.',
+      example: 'Ein Beispiel aus der fiktiven Serie The Tide Ledger.',
     },
     landing: {
       closing: {
-        headline: 'Alle Anime dieser Staffel in deinem Sendeplan.',
-        body: 'Organisiere Anime, die du sehen möchtest, halte deinen Fortschritt fest und diskutiere jede Folge auf REZICS.',
+        headline: 'Beginne mit einer Szene, an die du dich erinnerst.',
+        body: 'Das Handbuch verfolgt einen Musikeinsatz von der Folge bis zur Aufnahme, auch wenn kein Video verfügbar ist.',
       },
       hero: {
-        headline: 'Folge für Folge, vom Start bis zum Ende.',
-        lede: 'Folgen und Sendezeiten jeder Staffel stehen in einem Plan für deine Zeitzone. Halte jede gesehene Folge fest. Sprecher, Studios und Vorlage sind mit dem Anime verknüpft.',
+        headline: 'Das Lied erklingt zweimal.',
+        lede: 'Ist es dieselbe Aufnahme? Verfolge zwei Szenen aus einem fiktiven Anime im REZICS-Katalog, der noch in Entwicklung ist.',
         photo: {
           src: 'hero',
           alt: 'Ein langer rosafarbener Papierstreifen ist zu zwölf Flächen gefaltet und steht auf warmweißem Papier. Am Ende liegen ein kohlschwarzes und ein grauviolettes Blatt.',
         },
       },
       pages: {
-        eyebrow: 'Sechs Seiten',
-        headline: 'Vom Sendeplan bis zur Vorlage: sechs Seiten über Anime.',
+        eyebrow: 'Serie erkunden',
+        headline: 'Sieh dir die Folge genauer an.',
         lines: [
-          { slug: 'seasons', line: 'Der Sendeplan jeder Staffel in deiner Zeitzone' },
-          { slug: 'tracking', line: 'Finde die nächste Folge in der Reihenfolge' },
-          { slug: 'discussion', line: 'Ungesehene Handlung bleibt verborgen' },
-          { slug: 'ratings', line: 'Folgen und Gesamtwerk getrennt bewerten' },
-          { slug: 'credits', line: 'Jeder Name hat eine Identität' },
-          { slug: 'adaptations', line: 'Vorlage, Fortsetzungen und Ableger verknüpft' },
+          { slug: 'seasons', line: 'Bestimme die Fassung, die du gesehen hast' },
+          { slug: 'tracking', line: 'Zurück zur Überfahrt' },
+          { slug: 'discussion', line: 'Frag nach einer Szene, ohne das Ende zu verraten' },
+          { slug: 'ratings', line: 'Besprich die Synchronfassung oder die ganze Staffel' },
+          { slug: 'credits', line: 'Folge dem Namen des Interpreten' },
+          { slug: 'adaptations', line: 'Finde das Kapitel, das die Verfilmung übersprungen hat' },
         ],
       },
       schedule: {
-        eyebrow: 'Sendeplan',
-        headline: 'Die Premiere um ein Uhr nachts nach deiner Uhrzeit.',
-        body: 'Japanische Sendepläne geben eine späte Ausstrahlung als „Dienstag, 25:00 Uhr“ an, also Mittwoch um ein Uhr morgens. REZICS rechnet die Zeit in deine Zeitzone um. Wenn die Quelle nur ein Datum nennt, wird nur das Datum angegeben.',
-        link: 'Staffeln und Sendeplan',
+        eyebrow: 'Folgenführer',
+        headline: 'Ein Special kann die Nummerierung verschieben.',
+        body: 'Ein Freund erinnert sich an Folge acht. Bei dir ist es Folge neun. Vergleicht erst Titel und Fassung, dann die Zeitmarken.',
+        link: 'Folge bestimmen',
         photo: {
           src: 'weeks',
           alt: 'Schmale rosafarbene Papierstreifen liegen in vier Reihen wie ein Wochenplan. Einer ist grauviolett, eine Stelle bleibt frei.',
         },
       },
-      next: { text: 'Welche Folge kommt als Nächstes?', muted: 'Finde sie in der bestätigten Reihenfolge.' },
+      next: { text: 'Beginne beim nächsten Mal mit der Aufnahme.', muted: 'Sie kann andere beim Hören zurück zum Hafen führen.' },
       spoilers: {
-        eyebrow: 'Diskussion pro Folge',
-        headline: 'Ungesehene Handlung bleibt verborgen.',
-        body: 'Diskussionen gehören zu jeder Folge. Handlung nach deinem Fortschritt bleibt verborgen, bis du sie selbst öffnest. Wiki+ zeigt standardmäßig nur Inhalte bis zur zuletzt gesehenen Folge.',
-        link: 'So funktionieren Spoilergrenzen',
+        eyebrow: 'Diskussion',
+        headline: 'Frag nach dem Lied, ohne die Szene zu verraten.',
+        body: 'Teile Folge, Fassung und Zeitmarke. So lässt sich prüfen, wer spielt, ohne zu erfahren, wer den Brief öffnet.',
+        link: 'Szenennotiz schreiben',
         photo: {
           src: 'covered',
           alt: 'Ein rosafarbener Papierstreifen ist in mehrere Flächen gefaltet. Der hintere Abschnitt wird von einem kohlschwarzen Blatt mit leicht angehobener Ecke verdeckt.',
         },
       },
       parts: {
-        eyebrow: 'Acht Teile',
-        headline: 'Acht Teile für Anime.',
-        lead: 'Bücher, Manga und Spiele nutzen dieselben Teile. Anime verwendet acht davon und ergänzt den Sendeplan zur Identität.',
+        eyebrow: 'Belege',
+        headline: 'Checkliste für eine Szenennotiz.',
+        lead: 'Auch ohne Video kann ein genauer Verweis anderen helfen, die Musik zu erkennen.',
         notes: {
-          identity: 'Chinesische, japanische und englische Titel gehören zum selben Anime. Fortsetzungen und Filme haben jeweils eine eigene Identität.',
-          schedule: 'Startdatum, Sendezeiten der Folgen, Verschiebungen und Absetzungen stehen in einem Plan.',
-          credits: 'Regie, Drehbuch und Studio werden mit ihrer Rolle erfasst. Sprecherangaben verknüpfen Sprecher und Figur.',
-          relations: 'Vorlage, Fortsetzung, Ableger und Neuverfilmung sind als Beziehungen gekennzeichnet. Von der Vorlagenseite findest du zurück.',
-          progress: 'Gesehene Folge, aktueller Stand und nächste Folge werden getrennt erfasst.',
-          ratings: 'Gesamtwerk und einzelne Folgen werden separat bewertet. Anzahl und bewertende Gruppe stehen dabei.',
-          discussion: 'Jede Folge hat eine eigene Diskussion. Handlung nach deinem Fortschritt öffnest du selbst.',
-          wiki: 'Jeder Fakt in Wiki+ nennt seine Folge. Du siehst nur Inhalte bis zu deinem Fortschritt.',
+          identity: 'Prüfe den Folgentitel und die Fassung, die du gesehen hast.',
+          schedule: 'Notiere, wann das Lied in dieser Fassung beginnt.',
+          credits: 'Unterscheide Komponist, Interpret und Aufnahme.',
+          relations: 'Suche das Album und die genaue Titelnummer.',
+          progress: 'Halte für das nächste Ansehen fest, was du gehört hast.',
+          ratings: 'Nenne in einer Rezension der Synchronfassung Sprache und Version.',
+          discussion: 'Frag nach dem Musikeinsatz, ohne das Ende zu verraten.',
+          wiki: 'Belege deinen Änderungsvorschlag mit dem Begleitheft oder dem Abspann.',
         },
       },
       neighbours: {
-        eyebrow: 'Verbundene Arten',
-        headline: 'Original und Adaption haben jeweils einen eigenen Platz.',
-        lead: 'Die Vorlage kann ein Roman, Manga oder eine Visual Novel sein. Aus einem Anime kann wiederum ein Spiel werden. Jede Version hat eine eigene Seite. Verknüpfungen verbinden sie, und derselbe Sprecher bleibt dieselbe Person.',
+        eyebrow: 'Über die Folge hinaus',
+        headline: 'Das Boot taucht wieder auf.',
+        lead: 'Im Buch erscheint der Brief an einer anderen Stelle. Im Spiel kannst du ihn verschlossen lassen.',
         tiles: [
-          { to: 'books', label: 'Roman als Vorlage' },
-          { to: 'manga', label: 'Manga als Vorlage oder Adaption' },
-          { to: 'visual-novels', label: 'Adaptiert aus einer Visual Novel' },
-          { to: 'games', label: 'Spieladaption und gemeinsame Sprecher' },
+          { to: 'books', label: 'Fortsetzungsroman und Taschenbuch vergleichen' },
+          { to: 'manga', label: 'Das ausgelassene Kapitel lesen' },
+          { to: 'visual-novels', label: 'Eine übersetzte Route prüfen' },
+          { to: 'games', label: 'Spielausgaben vergleichen' },
         ],
       },
     },
     seasons: {
       closing: {
-        headline: 'Sieh dir an, was in dieser Staffel läuft.',
-        body: 'Beginne mit den neuen Anime der Staffel, prüfe die Sendezeiten und lass dich an die nächste Folge erinnern.',
+        headline: 'Finde die Musik in deiner Fassung.',
+        body: 'Wähle im Handbuchbeispiel für deine Fassung unter „Werke und Teile“ den Eintrag „Verwendete Musik“.',
       },
       head: {
-        headline: 'Vier Staffeln, ein Plan pro Jahr.',
-        lede: 'Anime starten meist im Januar, April, Juli und Oktober. Der Plan zeigt für jeden Anime den Start und die Sendezeiten aller Folgen.',
+        headline: 'Die Folgennummer kann sich ändern.',
+        lede: 'In einer Ausgabe von The Tide Ledger liegt ein Special zwischen zwei Folgen. In einer anderen steht es am Schluss. Beginne mit dem Titel.',
       },
       marks: {
-        eyebrow: 'Fünf Status',
-        headline: 'Angekündigt, geplant, verfügbar, verschoben und abgesagt bedeuten Verschiedenes.',
+        eyebrow: 'Die Folge',
+        headline: 'Suche „Crossing“ in deiner Ausgabe.',
         rows: [
-          { title: 'Angekündigt', body: 'Die Ankündigung liegt vor, aber noch kein Termin.' },
-          { title: 'Geplant', body: 'Das Ausstrahlungsdatum steht fest. Eine bekannte Uhrzeit wird ebenfalls angegeben.' },
-          { title: 'Verfügbar', body: 'Verfügbarkeit nach Region, Plattform und Sprache ist bestätigt.' },
-          { title: 'Verschoben', body: 'Der geplante Termin wurde geändert. Die Änderung bleibt nachvollziehbar.' },
-          { title: 'Abgesagt', body: 'Die Ausstrahlung findet nicht statt und wird entsprechend gekennzeichnet.' },
+          { title: 'Serie', body: 'Prüfe Serie und Jahr. Eine Neuverfilmung kann denselben Titel tragen.' },
+          { title: 'Staffel', body: 'Beginne mit der Staffel, die im Hafen spielt.' },
+          { title: 'Folge', body: 'Suche nach „Crossing“ und der Szene, in der ein Boot ablegt.' },
+          { title: 'Special', body: 'Prüfe, ob der Vertrieb das Special als reguläre Folge gezählt hat.' },
+          { title: 'Schnittfassung', body: 'Nimm für die Zeitangabe die Fassung, die du tatsächlich gesehen hast.' },
         ],
       },
       zones: {
-        eyebrow: 'Deine Zeitzone',
-        headline: 'Sendezeiten derselben Folge in deiner Zeitzone.',
+        eyebrow: 'Verschiedene Schnittfassungen',
+        headline: 'Die Schnittfassung bestimmt die Zeitmarke.',
         body: [
-          'Sendezeiten werden in deiner Zeitzone angezeigt. Dieselbe Folge kann an verschiedenen Orten an unterschiedlichen Tagen und Uhrzeiten laufen.',
-          '„Dienstag, 25:00 Uhr“ im japanischen Sendeplan bedeutet Mittwoch um ein Uhr morgens. In Taipeh ist es Mitternacht am Mittwoch, in Los Angeles Dienstagvormittag.',
+          'Eine Fassung beginnt am belebten Kai, eine andere mit einem Rückblick. Dieselbe Zeitmarke kann zu einer anderen Szene führen.',
+          'Wer die längere Fassung sieht, findet die Szene leichter, wenn du neben der Zeitmarke auch die Hafenglocken erwähnst.',
         ],
         photo: {
           src: 'weeks',
@@ -298,257 +182,257 @@ const site: MiniSite<AnimeStrings> = {
         },
       },
       known: {
-        eyebrow: 'Nur bekannte Angaben',
-        headline: 'Datum, Uhrzeit und Verfügbarkeit werden getrennt angegeben.',
+        eyebrow: 'Die Quelle',
+        headline: 'Prüfe, was der Abspann nennt.',
         rows: [
           {
-            title: 'Unbekannte Uhrzeit bleibt offen',
-            body: 'Wenn die Quelle nur ein Datum nennt, zeigt der Plan nur das Datum und kennzeichnet die Uhrzeit als offen. Es wird keine Uhrzeit erfunden.',
+            title: 'Verwendete Musik',
+            body: 'Sieh bei der Folge oder Szene unter „Werke und Teile“ nach.',
           },
           {
-            title: 'Ausstrahlung bedeutet nicht Verfügbarkeit',
-            body: 'Ein Ausstrahlungstermin bedeutet nicht, dass du die Folge sehen kannst. Untertitel und Synchronisation werden für jede Region und Plattform getrennt angegeben. Unbekanntes bleibt als unbekannt gekennzeichnet.',
+            title: 'Quellenangaben',
+            body: 'Gleiche Zeitmarke und Fassung mit der Quelle für die Musikangabe ab.',
           },
           {
-            title: 'Erinnerungen und Kalender',
-            body: 'Wenn du einem Anime folgst, kannst du dich zu einer selbst gewählten Zeit erinnern lassen. Der Sendeplan lässt sich als Kalenderdatei exportieren. Ändert die Quelle eine Uhrzeit, wird deine Erinnerung markiert, damit du über die Anpassung entscheidest.',
+            title: 'Interpretation',
+            body: 'Dieselbe Melodie kann in zwei verschiedenen Aufnahmen wiederkehren. Suche nach einer bestimmten Einspielung.',
           },
         ],
       },
       years: {
-        eyebrow: 'Nach Jahr',
-        headline: 'Nach Jahr stöbern, bis zum letzten Eintrag.',
-        lead: 'Wähle ein Jahr, um die darin veröffentlichten Anime der Reihe nach zu durchsuchen. Du kannst bis zum letzten Eintrag blättern. Solange die Gesamtzahl nicht ermittelt ist, wird sie als Mindestzahl angegeben.',
+        eyebrow: 'Eine offene Frage',
+        headline: 'Die Folge steht fest. Wer spielt, bleibt vielleicht ein Rätsel.',
+        lead: 'Nennt der Abspann nur die Komposition, lass offen, wer spielt. Vielleicht hat jemand das Begleitheft zum Soundtrack.',
       },
-      next: 'Auf dem aktuellen Stand zu sein, heißt nicht, fertig zu sein.',
+      next: 'Halte fest, wie du die Szene wiederfindest.',
     },
     tracking: {
       closing: {
-        headline: 'Mach beim nächsten Mal dort weiter, wo du aufgehört hast.',
-        body: 'Füge Anime, die du ansiehst, zu einer Liste hinzu und halte jede Folge sowie erneutes Ansehen fest.',
+        headline: 'Wirf einen zweiten Blick auf den Abspann.',
+        body: 'Das Handbuch zeigt, wie ein genauer Szenenverweis hilft, eine Einspielung zu bestimmen.',
       },
       head: {
-        headline: 'Mit jeder Folge geht dein Fortschritt weiter.',
-        lede: 'Erfasse jede Folge, die du ansiehst. Die neueste verfügbare Folge gesehen zu haben, alle ausgestrahlten Folgen gesehen zu haben und die ganze Reihe abgeschlossen zu haben, sind verschiedene Dinge. REZICS kennzeichnet sie getrennt.',
+        headline: 'Mach dir eine Notiz fürs nächste Mal.',
+        lede: '„Nach acht Minuten“ hilft dir nur bei derselben Folge und Fassung. Notiere ein paar Anhaltspunkte, um die Szene wiederzufinden.',
       },
       statuses: {
-        eyebrow: 'Fünf Status',
-        headline: 'Möchte ich sehen, Sehe ich gerade, Gesehen, Pausiert und Abgebrochen haben jeweils eine eigene Bedeutung.',
-        lead: 'Dein privater Sehverlauf bleibt privat, solange du ihn nicht selbst teilst.',
+        eyebrow: 'Hörnotiz',
+        headline: 'Notiere genug, um die Stelle wiederzufinden.',
+        lead: 'So könnte eine private Notiz fürs nächste Mal aussehen.',
         rows: [
-          { title: 'Möchte ich sehen', body: 'Füge den Anime zu deiner Liste hinzu. Bei Neuigkeiten wirst du benachrichtigt.' },
-          { title: 'Sehe ich gerade', body: 'Halte fest, bei welcher Folge du bist. Bei neuen Folgen erhältst du nach deinen Einstellungen eine Nachricht.' },
-          { title: 'Gesehen', body: 'Das Werk ist abgeschlossen. Wiki+ zeigt standardmäßig die gesamte Handlung desselben Handlungsstrangs.' },
-          { title: 'Pausiert', body: 'Du machst eine Pause und behältst deinen Fortschritt.' },
-          { title: 'Abgebrochen', body: 'Du siehst den Anime nicht weiter. Dein Eintrag bleibt erhalten, falls du später zurückkehren möchtest.' },
+          { title: 'Folge', body: 'Staffel eins, „Crossing“.' },
+          { title: 'Version', body: 'Die Sendefassung ohne Rückblick.' },
+          { title: 'Zeit', body: '02:14, als das Boot ablegt.' },
+          { title: 'Klang', body: 'Klavier über Hafenglocken. Die Musik setzt am anderen Ufer wieder ein.' },
+          { title: 'Frage', body: 'Ist beim zweiten Einsatz die Albumaufnahme des Trios zu hören?' },
         ],
       },
       seasons: {
-        eyebrow: 'Staffelübergreifend',
-        headline: 'Finde die nächste Folge in der Reihenfolge der Reihe.',
+        eyebrow: 'Reihenfolge der Folgen',
+        headline: 'Die Reihenfolge hängt von der Ausgabe ab.',
         tiles: [
-          { title: 'Staffel 1', body: '12 von 12 Folgen gesehen. Weiter mit Staffel 2.' },
-          { title: 'Staffel 2', body: '6 von 6 Folgen gesehen. Auf dem aktuellen Stand.' },
-          { title: 'Special', body: 'Zusatzinhalt, zählt nicht für den Abschluss.' },
+          { title: 'Ausstrahlung', body: '„Crossing“ ist Folge acht.' },
+          { title: 'Sammelbox', body: 'Das Special kommt zuerst. Schau unter Folge neun nach.' },
+          { title: 'Special', body: 'Eine eigene Geschichte am Hafen.' },
         ],
       },
       rewatch: {
-        eyebrow: 'Erneut ansehen',
-        headline: 'Jede Wiederholung wird separat erfasst.',
-        lead: 'Wenn du den Anime ein zweites Mal von vorn ansiehst, wird ein neuer Eintrag angelegt. Das Abschlussdatum des ersten Durchgangs bleibt erhalten. Wenn du dich nur an das Jahr erinnerst, wird nur das Jahr angegeben.',
+        eyebrow: 'Schnittfassungen vergleichen',
+        headline: 'Achte wieder auf die Glocken.',
+        lead: 'Suche in der längeren Fassung den Moment, in dem das Boot ablegt. Notiere die neue Zeit separat, damit ihr beide den Fund prüfen könnt.',
       },
       lists: {
-        text: 'Deine Liste gehört dir und ist jederzeit übertragbar:',
-        muted: 'Importiere Listen von anderen Orten. Status, Fortschritt und Bewertungen kannst du ebenfalls vollständig exportieren.',
+        text: 'Eine persönliche Notiz hilft dir, die Stelle wiederzufinden.',
+        muted: 'Ein Szenenverweis hilft anderen beim Zuhören.',
       },
-      next: 'Nach Folge acht geht es zur Diskussion über diese Folge.',
+      next: 'Gib deine Hinweise an andere weiter.',
     },
     discussion: {
       closing: {
-        headline: 'Halte deine Gedanken zur gerade gesehenen Folge in der Diskussion fest.',
-        body: 'Tausche dich mit anderen Zuschauern derselben Folge aus. Spätere Handlung bleibt verborgen, bis du aufgeschlossen hast.',
+        headline: 'Zeig anderen, wie sie deinen Fund prüfen können.',
+        body: 'In einem Beitrag kannst du auf die Folge verweisen und andere um eine Antwort bitten.',
       },
       head: {
-        headline: 'Diskutiere die Folge, die du gerade gesehen hast.',
-        lede: 'Diskussionen gehören zu den einzelnen Folgen. Du musst nicht in einem langen Thread zum ganzen Werk suchen. Zum Lesen musst du keiner Community beitreten.',
+        headline: 'Frag nach dem Klavier.',
+        lede: '„Welche Aufnahme läuft, als das Boot ablegt?“ So können andere die Szene prüfen, ohne zu erfahren, wie die Reise endet.',
       },
       spoiler: {
-        eyebrow: 'Spoilergrenze',
-        headline: 'Deine Spoilergrenze folgt deinem Fortschritt.',
-        body: 'Markierte Spoiler bleiben verborgen, bis du sie selbst öffnest. Das Öffnen betrifft nur deine Ansicht und zählt nicht als Spoiler-Abstimmung.',
+        eyebrow: 'Spoiler',
+        headline: 'Verrate das Ende nicht im Titel.',
+        body: 'Nenne die letzte Folge, die dein Beitrag behandelt. Warne vor späteren Ereignissen, besonders beim Vergleich mit dem Buch.',
         photo: {
           src: 'covered',
           alt: 'Ein rosafarbener Papierstreifen ist in mehrere Flächen gefaltet. Der hintere Abschnitt wird von einem kohlschwarzen Blatt mit leicht angehobener Ecke verdeckt.',
         },
       },
       position: {
-        eyebrow: 'Dein Fortschritt',
-        headline: 'Du bestimmst deine Spoilergrenze. Sie bleibt beim Seitenwechsel erhalten.',
+        eyebrow: 'Ein Szenenverweis',
+        headline: 'Mach es anderen leicht, zu antworten.',
         rows: [
-          { title: 'Du entscheidest', body: 'Nach der Anmeldung zeigt Wiki+ standardmäßig Inhalte bis zur letzten Folge, die du gesehen hast. Du kannst eine andere Folge auswählen oder alles öffnen.' },
-          { title: 'Spoilerfrei ohne Anmeldung', body: 'Nicht angemeldete Besucher sehen Inhalte nur bis zur ersten Enthüllung.' },
-          { title: 'Bleibt beim Seitenwechsel erhalten', body: 'Beim Wechsel von Diskussionen zu Rezensionen und Wiki+ bleiben deine gewählte Version und Spoilergrenze erhalten.' },
+          { title: 'Titel und Schnittfassung', body: 'Nenne Staffel, Folgentitel und die Fassung, die du gesehen hast.' },
+          { title: 'Zeit und Handlung', body: 'Bei 02:14 legt das Boot vom Kai ab. Eine kurze Beschreibung hilft allen, die eine andere Fassung sehen.' },
+          { title: 'Belege', body: 'Verweise auf Abspann oder Begleitheft. Sag, welche Details du noch prüfen möchtest.' },
         ],
       },
       conversations: {
-        eyebrow: 'Gespräche',
-        headline: 'Drei Arten von Gesprächen, getrennt voneinander.',
-        lead: 'Jeder Beitrag zeigt, zu welcher Art Gespräch er gehört.',
+        eyebrow: 'Drei Gespräche',
+        headline: 'Wähle den passenden Ort für deine Frage.',
+        lead: 'Dieselbe Szene kann drei verschiedene Reaktionen auslösen.',
         rows: [
-          { title: 'Community-Diskussion', body: 'Über die Handlung und Figuren sprechen und über die nächste Folge spekulieren.' },
-          { title: 'Antworten auf Rezensionen', body: 'Antworten auf eine Rezension bleiben bei dieser Rezension.' },
-          { title: 'Datenkorrekturen', body: 'Falsche Sendedaten oder Sprecherangaben werden unter dem Korrekturvorschlag diskutiert, mit Quellenangabe.' },
+          { title: 'Diskussion', body: 'Frag, warum die Melodie wiederkehrt, als sich das Boot dem Land nähert.' },
+          { title: 'Rezension', body: 'Beschreibe, wie die Stille vor dem Musikeinsatz die Szene für dich verändert hat.' },
+          { title: 'Wiki-Korrektur', body: 'Nennt das Begleitheft einen anderen Interpreten, gib die Seite in deinem Vorschlag an.' },
         ],
       },
       spaces: {
-        eyebrow: 'Community',
-        headline: 'Communities tauschen sich aus und können eigene Websites einrichten.',
-        lead: 'Infoboxen in einer Zone verwenden dieselben Fakten wie die Werkseite.',
+        eyebrow: 'Ein Animeclub',
+        headline: 'Gib der Gruppe einen Ort zum Austausch.',
+        lead: 'Vielleicht möchte die Gruppe einen öffentlichen Folgenführer und eine eigene Diskussion für Mitglieder.',
         tiles: [
-          { title: 'Community', body: 'Eine Community mit Mitgliedern, Regeln und Moderation' },
-          { title: 'Zone', body: 'Die Website der Community mit Figurenseiten, Episodenführern, Zeitleisten und Beziehungsdiagrammen. Die Community bestimmt die Adresse.' },
+          { title: 'Community', body: 'Organisiere Gespräche und Regeln für den Club.' },
+          { title: 'Zone', body: 'Veröffentliche eine Einführung und die Reihenfolge der Folgen.' },
         ],
       },
-      unseen: { text: 'Was du noch nicht gesehen hast,', muted: 'musst du nicht vorher wissen.' },
-      next: 'Geschichte und Produktion lassen sich getrennt bewerten.',
+      unseen: { text: 'Teile den Moment.', muted: 'Lass andere selbst entdecken, was folgt.' },
+      next: 'Erkläre, warum dir diese Folge im Gedächtnis geblieben ist.',
     },
     ratings: {
       closing: {
-        headline: 'Bewerte Geschichte und Produktion getrennt.',
-        body: 'Bewerte eine Folge oder den gesamten Anime, schreibe eine Rezension und stelle sehenswerte Werke in einer Liste zusammen.',
+        headline: 'Schreib über die Szene, wie du sie erlebt hast.',
+        body: 'Erfahre, wie Rezensionen und Bewertungen in REZICS funktionieren.',
       },
       head: {
-        headline: 'Die Frage steht neben der Bewertung.',
-        lede: 'Bei demselben Anime kannst du die Geschichte oder die Zeichnungen einer Folge bewerten. REZICS zeigt Frage, Skala, Anzahl und bewertende Gruppe neben der Bewertung. Unterschiedliche Fragen werden getrennt ausgewertet.',
+        headline: 'Staffel und Szene verdienen eigene Rezensionen.',
+        lede: 'Jemand kann eine Darbietung lieben und das Ende enttäuschend finden. Prüfe vor dem Vergleich, was die einzelnen Personen bewertet haben.',
       },
       anatomy: {
-        eyebrow: 'Beispielbewertung',
-        headline: '4,2 von 5 Punkten.',
+        eyebrow: 'Ein Beispiel aus dem Club',
+        headline: 'Die Szene, die den Club spaltete.',
         rows: [
-          { title: 'Frage', body: 'Die Zeichnungen in Folge acht. Bewertungen einzelner Folgen und des gesamten Anime werden getrennt berechnet.' },
-          { title: 'Skala', body: 'Fünferskala, Durchschnitt 4,15, angezeigt als 4,2.' },
-          { title: 'Anzahl', body: '20 Bewertungen. Bei zu wenigen Bewertungen werden nur Anzahl und Verteilung angezeigt, kein Durchschnitt.' },
-          { title: 'Verteilung', body: '10 Bewertungen mit fünf Punkten, sechs mit vier, zwei mit drei, eine mit zwei und eine mit einem Punkt.' },
-          { title: 'Gruppe', body: 'Eine Community. Die ganze Plattform und andere Communities haben jeweils eigene Bewertungen, zwischen denen du wechseln und die du vergleichen kannst.' },
+          { title: 'Frage', body: 'Wie gut wirkt die Musik in „Crossing“?' },
+          { title: 'Skala', body: 'Der Club nutzt eine Skala von eins bis fünf.' },
+          { title: 'Publikum', body: 'So urteilt ein Club nach dem Ansehen der Sendefassung.' },
+          { title: 'Reaktionen', body: 'Einige Mitglieder liebten das wiederkehrende Thema. Andere vermissten die Stille des Buchs.' },
+          { title: 'Kontext', body: 'Eine Bewertung der ganzen Serie würde eine umfassendere Frage beantworten.' },
         ],
       },
       episodes: {
-        text: 'Eine Folge bleibt eine Folge,',
-        muted: 'das Gesamtwerk bleibt das Gesamtwerk.',
-        note: 'Jede Folge hat ihre eigene Bewertung. Die Bewertung des Gesamtwerks stammt nur von Personen, die das Gesamtwerk bewertet haben. Zusammengefasste Bewertungen nennen ihre Methode und die Zahl der berücksichtigten Folgen.',
+        text: 'Dieselbe Szene',
+        muted: 'kann in einer Synchronfassung anders klingen.',
+        note: 'Nenne bei der Besprechung einer Darbietung die Tonspur und die Fassung.',
       },
       targets: {
-        eyebrow: 'Rezensionen',
-        headline: 'Rezensionen nennen den bewerteten Teil.',
-        lead: 'Für eine Rezension brauchst du keine Bewertung.',
+        eyebrow: 'Schwerpunkt der Rezension',
+        headline: 'Sag deinen Lesern, was du gesehen hast.',
+        lead: 'Ein Detail aus der richtigen Fassung kann anderen bei der Auswahl helfen.',
         rows: [
-          { title: 'Geschichte', body: 'Handlung, Figuren und Ende.' },
-          { title: 'Produktion', body: 'Zeichnungen, Musik und Regie.' },
-          { title: 'Übersetzung', body: 'Untertitel einer Sprachfassung, mit Angabe der Version.' },
-          { title: 'Diese Folge', body: 'Eine Rezension zu einer einzelnen Folge bleibt bei dieser Folge.' },
-          { title: 'Eine Figur in einer Folge', body: '„Wie gut war diese Figur in dieser Folge?“ ist eine eigene Frage mit einer separaten Bewertung.' },
+          { title: 'Geschichte', body: 'Der Brief kommt früher als im Buch.' },
+          { title: 'Musik', body: 'Am anderen Ufer kehrt eine einzelne Klavierstimme wieder.' },
+          { title: 'Übersetzung', body: 'Die Untertitel verbergen einen Hinweis, den das Original preisgibt.' },
+          { title: 'Folge', body: 'Die Überfahrt füllt eine Folge.' },
+          { title: 'Besetzung', body: 'In der Synchronfassung hat der Kapitän eine andere Stimme.' },
         ],
       },
       lists: {
-        eyebrow: 'Liste',
-        headline: 'Ordne Listen nach deinen Wünschen.',
-        lead: 'Eine Liste kann Anime, Romanvorlagen, Manga und Spiele enthalten. Du kannst jeden Eintrag kommentieren, die Reihenfolge bestimmen und die Liste exportieren. Folge den Listen anderer und erhalte eine Nachricht, wenn etwas hinzugefügt wird.',
-        tiles: ['Reihenfolge zum Einstieg', 'Diese Staffel sehe ich gerade', 'Am Wochenende am Stück ansehen', 'Vorlage und Anime im Vergleich'],
+        eyebrow: 'Sammlungen',
+        headline: 'Empfiehl einen Einstieg.',
+        lead: 'Stell eine kurze Auswahl zusammen, die zu deiner Empfehlung passt. Nenne auch die gewählte Fassung.',
+        tiles: ['Zum ersten Ansehen', 'Klavierszenen', 'Interviews mit der Besetzung', 'Buch und Verfilmung'],
       },
-      next: 'Regie, Produktionsstudios und Sprecher führen jeweils zu ihren Werken.',
+      next: 'Prüfe, wer mitgewirkt hat.',
     },
     credits: {
       closing: {
-        headline: 'Finde über einen Namen das nächste Werk.',
-        body: 'Lerne die Menschen hinter den Werken über Credits für Regie, Animation und Sprechen kennen.',
+        headline: 'Finde über die Aufnahme zum Album.',
+        body: 'Das Soundtrack-Beispiel im Handbuch zeigt, wie du die Titelnummer deiner Ausgabe prüfst.',
       },
       head: {
-        headline: 'Namen im Abspann führen zu den Werken.',
-        lede: 'Regisseure, Drehbuchautoren, Animationsregisseure, Studios und Sprecher haben auf REZICS jeweils eine Identität. Öffne einen Namen, um alle Werke und jeweiligen Beiträge zu sehen.',
+        headline: 'Eine Melodie kann mehrere Interpreten haben.',
+        lede: 'Der Komponist schrieb „Low Tide“. Das Quay Trio spielte es ein. Welche Aufnahme kam beim Schnitt von „Crossing“ zum Einsatz?',
       },
       record: {
-        eyebrow: 'Ein Credit',
-        headline: 'Ein Credit nennt fünf Angaben.',
+        eyebrow: 'Abspann',
+        headline: 'Lies die Rolle neben jedem Namen.',
         rows: [
-          { title: 'Wer', body: 'Eine Person oder ein Unternehmen mit Verweis auf die eigene Seite.' },
-          { title: 'Rolle', body: 'Regie, Drehbuch, Zeichnungen oder Sprechen. Rollenbezeichnungen sind in mehreren Sprachen verfügbar.' },
-          { title: 'Werk', body: 'Das Werk und ob es sich um das Original oder eine synchronisierte Sprachfassung handelt.' },
-          { title: 'Figur', body: 'Ein Sprecherc­redit verknüpft Sprecher, Figur und Werk in einem Eintrag.' },
-          { title: 'Anzeigename', body: 'Erfasst wird der damalige Name. Auch nach einer Namensänderung bleibt es dieselbe Person.' },
+          { title: 'Komposition', body: 'Verschiedene Darbietungen können dieselbe Musik verwenden.' },
+          { title: 'Aufnahme', body: 'Eine konkrete Aufnahme gibt an, welche Einspielung in der Folge zu hören ist.' },
+          { title: 'Interpret', body: 'Prüfe, welche Musiker bei der Aufnahme genannt sind.' },
+          { title: 'Veröffentlichung', body: 'Verfolge die Einspielung bis zum Album. Dieselbe Aufnahme kann zweimal in der Titelliste stehen.' },
+          { title: 'Belege', body: 'Vergleiche den Abspann der Folge mit dem Begleitheft deiner Albumausgabe.' },
         ],
       },
       voice: {
-        eyebrow: 'Sprecher',
-        headline: 'Ein Sprecher, eine Identität.',
-        body: 'Figuren, denen die Person in Anime, Spielen und Visual Novels ihre Stimme geliehen hat, stehen auf derselben Seite. Folge ihr und erfahre von neuen Werken.',
+        eyebrow: 'Besetzung',
+        headline: 'Der Kapitän hat eine andere Stimme.',
+        body: 'Beginne bei einer gesprochenen Zeile mit der Rolle der Figur in dieser Folge. Prüfe die Sprache der Tonspur, bevor du dem Sprecher zu einem anderen Werk folgst.',
         photo: {
           src: 'threads',
           alt: 'Ein rosafarbenes Blatt hat eine Reihe kleiner Löcher am Rand. Drei Baumwollfäden führen daraus zu kleinen blauen, grauvioletten und rosafarbenen Papierstücken.',
         },
       },
       studio: {
-        eyebrow: 'Produktionsstudio',
-        headline: 'Ein Studio, eine Zeitleiste seiner Werke.',
-        lead: 'Ein Unternehmen hat wie eine Person eine eigene Identität, unabhängig von Konten oder Communities. Seine Anime sind nach Jahr geordnet.',
+        eyebrow: 'Eine weitere Quelle',
+        headline: 'Gleiche die Angaben mit deinem Album ab.',
+        lead: 'Prüfe Label, Katalognummer, Datum und Format. Bei einer Neuauflage kann die Aufnahme eine andere Titelnummer haben.',
       },
-      next: 'Über die Beziehungen findest du heraus, auf welcher Vorlage der Anime beruht.',
+      next: 'Finde über die Quellenangabe zur gedruckten Vorlage.',
     },
     adaptations: {
       closing: {
-        headline: 'Finde nach deinem Lieblingsanime die Vorlage.',
-        body: 'Finde über Adaptionen und Ableger Romane, Manga und Spiele und halte den Fortschritt jeweils separat fest.',
+        headline: 'Geh zurück zum Werk, das der Abspann nennt.',
+        body: 'Der Katalogführer zeigt, wie du einer Beziehung in beide Richtungen folgst.',
       },
       head: {
-        headline: 'Jede Adaption verweist auf ihre Vorlage.',
-        lede: 'Anime, Roman- oder Manga-Vorlage, Fortsetzungen, Ableger und Spieladaptionen sind auf REZICS jeweils eigene Werke. Benannte Beziehungen verknüpfen sie. Von jedem Werk aus findest du die anderen.',
+        headline: 'Finde das Buch hinter der Folge.',
+        lede: 'Roman, Manga und Anime können dieselbe Geschichte erzählen. Prüfe, welches Werk der Abspann tatsächlich nennt.',
       },
       example: {
-        eyebrow: 'Zum Beispiel',
-        headline: 'Eine Geschichte in verschiedenen Formen.',
-        body: 'Zum Beispiel A Certain Magical Index: Die Light Novel von Kazuma Kamachi wurde als Manga, in drei Anime-Staffeln und als Film adaptiert. Der Ableger A Certain Scientific Railgun hat einen eigenen Manga und Anime. Auf REZICS ist jedes Werk eigenständig und seine Beziehung als Adaption, Fortsetzung oder Ableger gekennzeichnet.',
+        eyebrow: 'The Tide Ledger',
+        headline: 'Der Brief kommt an einem anderen Tag an.',
+        body: 'Dieser fiktive Anime basiert auf einem Roman. Die Manga-Adaption widmet dem Maler ein zusätzliches Kapitel. Dieselbe Szene kann in jedem Werk an einer anderen Stelle stehen.',
         photo: {
           src: 'sources',
           alt: 'Ein dunkelgrünes Hochformatblatt, ein kleineres kohlschwarzes Blatt und ein rosafarbenes Querformatblatt liegen versetzt übereinander. Daneben liegt ein kleines blaues Blatt.',
         },
       },
       family: {
-        eyebrow: 'Beziehungsdiagramm',
-        headline: 'Jedes Werk nennt seine Beziehung zur Vorlage.',
-        lead: 'Auch unbestätigte Beziehungen werden angezeigt und als offen gekennzeichnet.',
+        eyebrow: 'Verwandte Werke',
+        headline: 'Am Hafen verzweigt sich die Geschichte.',
+        lead: 'Ein ähnlicher Titel ist ein Hinweis. Den Beleg liefert die Quellenangabe.',
         tiles: [
-          { kind: 'books', relation: 'Vorlage', name: 'Romanvorlage' },
-          { kind: 'manga', relation: 'Adaptiert aus dem Original', name: 'Manga-Adaption' },
-          { kind: 'anime', relation: 'Adaptiert aus dem Original', name: 'Anime, Staffel 1' },
-          { kind: 'anime', relation: 'Fortsetzung von Staffel 1', name: 'Anime, Staffel 2' },
-          { kind: 'books', relation: 'Ableger', name: 'Ablegerroman' },
-          { kind: 'games', relation: 'Adaptiert aus dem Anime', name: 'Spieladaption' },
-          { kind: 'visual-novels', relation: 'Adaptiert aus dem Original', name: 'Visual-Novel-Adaption' },
-          { kind: null, relation: 'Beziehung ungeklärt', name: 'Weitere Adaption' },
+          { kind: 'books', relation: 'Originalgeschichte', name: 'Roman' },
+          { kind: 'manga', relation: 'Nach dem Roman', name: 'Manga' },
+          { kind: 'anime', relation: 'Nach dem Roman', name: 'Staffel eins' },
+          { kind: 'anime', relation: 'Nach Staffel eins', name: 'Staffel zwei' },
+          { kind: 'books', relation: 'Über den Maler', name: 'Nebengeschichte' },
+          { kind: 'games', relation: 'Nach dem Anime', name: 'Adventure' },
+          { kind: 'visual-novels', relation: 'Nach dem Roman', name: 'Visual Novel' },
+          { kind: null, relation: 'Vorlage unbekannt', name: 'Hörspiel' },
         ],
       },
       scoped: {
-        eyebrow: 'Getrennt erfasst',
-        headline: 'Anime und Vorlage werden getrennt erfasst.',
-        lead: 'Wenn du den Anime abschließt, wird der Lesefortschritt der Romanvorlage nicht als abgeschlossen markiert. Eine Figur kann im Original überleben und im Anime sterben. Beide Angaben bleiben erhalten und nennen ihr Werk und die Folge oder das Kapitel, in dem sie enthüllt werden.',
+        eyebrow: 'Szenen vergleichen',
+        headline: 'Auch nach dem Finale kann ein Kapitel ungelesen bleiben.',
+        lead: 'Merk dir das Manga-Kapitel über den Maler. Wenn du direkt zum nächsten Ereignis springst, entgeht dir der Grund für die Reise.',
       },
       relations: {
         eyebrow: 'Beziehung',
-        headline: 'Beziehungen haben Namen und gelten in beide Richtungen.',
-        lead: 'Jede Beziehung hat Namen in verschiedenen Sprachen. Auf einer Seite steht „adaptiert aus“, auf der anderen „adaptiert als“.',
+        headline: 'Lies die Verknüpfung in beide Richtungen.',
+        lead: 'Gehe vom Roman aus, um Adaptionen zu finden. Beginne bei der Folge, um ihre Vorlage zu prüfen.',
         rows: [
-          { title: 'Adaption', body: 'Ein Werk wird in eine andere Form übertragen, zum Beispiel ein Roman als Anime.' },
-          { title: 'Fortsetzung', body: 'Die Geschichte des Vorgängerwerks wird fortgesetzt, zum Beispiel in einer zweiten Staffel.' },
-          { title: 'Reihe', body: 'Werke derselben Reihe behalten eigene Identitäten.' },
-          { title: 'Remake', body: 'Eine neu erzählte Fassung ist ein eigenes Werk und mit dem Original verknüpft.' },
-          { title: 'Ableger', body: 'Eine weitere Geschichte aus demselben Universum.' },
+          { title: 'Adaption', body: 'Die Serie basiert auf dem Roman.' },
+          { title: 'Fortsetzung', body: 'Die zweite Staffel setzt die erste fort.' },
+          { title: 'Reihe', body: 'Die Hafengeschichten haben eine gemeinsame Reihenfolge.' },
+          { title: 'Remake', body: 'Eine Neuverfilmung erzählt die Reise neu.' },
+          { title: 'Ableger', body: 'Eine Nebenfigur übernimmt die Hauptrolle.' },
         ],
       },
       orders: {
-        text: 'Ausstrahlungsreihenfolge und Seh-Reihenfolge',
-        muted: 'können verschieden sein.',
-        note: 'Werke sind nach ihrem Veröffentlichungsdatum geordnet. Für Einsteiger kannst du eine eigene Seh-Reihenfolge mit Begründung erstellen.',
+        text: 'Die Veröffentlichungsreihenfolge zeigt, wann etwas erschien.',
+        muted: 'Ein Leseführer zeigt dir, wo du anfangen kannst.',
+        note: 'Erkläre dem Club, warum du die Geschichte des Malers als Einstieg empfiehlst.',
       },
-      next: 'Viele Anime-Geschichten beginnen als Manga.'
+      next: 'Wähle deinen Weg durch den Manga.',
     },
   },
 };

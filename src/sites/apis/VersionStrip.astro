@@ -1,0 +1,16 @@
+---
+import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
+import Caption from './Caption.astro';
+import { tones } from './art';
+import site from '../../content/sites/apis';
+
+const { sequence } = site.strings.versions;
+const steps = [tones.light, tones.blue, tones.mid, tones.deep];
+const tiles: MasonryItem[] = sequence.tiles.map((t, i) => ({
+  id: t.name, name: t.name, rel: t.rel, line: t.line, ...steps[i]!,
+}));
+---
+<div>
+  <TileMasonry items={tiles} columns={tiles.map((t) => [{ id: t.id, h: 1 }])} height={280} phoneRow={220} label={sequence.headline} />
+  <Caption text={sequence.caption} />
+</div>

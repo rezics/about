@@ -1,55 +1,45 @@
 ---
-/**
- * The ring of the five modules: the closing part every module page shares (the module family,
- * SITE.md "v3"). The eyebrow 「五個模組」, then the five modules as flat tiles in their ink tints in
- * schema order (name and summary); the current module is not a link and carries 「你在這裡」 at the
- * top; under the row, 「回到模組總覽」. Desktop: one row of five. Phones: two per row, the last
- * one across.
- *
- *   current  the module this page is about
- */
-import TileMasonry, { type MasonryItem } from './TileMasonry.astro';
-import Arrow from './Arrow.astro';
-import { modules, moduleHref } from '../content';
-import { moduleFields } from '../theme';
-import type { ModuleId } from '../../content/schema';
 import { moduleRing } from '../../content/modules';
+import { guide } from '../../content/product-guide';
+import type { ModuleId } from '../../content/schema';
+import { moduleHref } from '../content';
+import { navigation } from '../handbook';
+import { moduleFields } from '../theme';
+import Arrow from './Arrow.astro';
+import TileRow from './TileRow.astro';
 
 interface Props {
   current: ModuleId;
 }
 const { current } = Astro.props;
-const ring = moduleRing;
-const items: MasonryItem[] = modules.map((m) => ({
-  id: m.id,
-  name: m.name,
-  line: m.summary,
-  bg: moduleFields[m.id].field,
-  on: moduleFields[m.id].on,
-  href: m.id === current ? undefined : moduleHref(m.id),
-  rel: m.id === current ? ring.current : undefined,
+const { modules } = navigation(Astro.url.pathname);
+const items = modules.map(({ id, name, summary }) => ({
+  id,
+  name,
+  line: summary,
+  bg: moduleFields[id].field,
+  on: moduleFields[id].on,
+  href: id === current ? undefined : moduleHref(id),
+  rel: id === current ? moduleRing.current : undefined,
 }));
-const columns = items.map((i) => [{ id: i.id, h: 1 }]);
-const phone = [items.slice(0, 2), items.slice(2, 4), items.slice(4)].map((row) => row.map((i) => ({ id: i.id })));
 ---
-<nav class="ring" aria-labelledby="ring-label">
-  <div class="grid">
-    <p id="ring-label" class="eyebrow ring__label">{ring.label}</p>
-    <div class="ring__tiles">
-      <TileMasonry items={items} columns={columns} phone={phone} height={220} phoneRow={180} label={ring.label} />
-    </div>
-    <p class="ring__back"><a class="link-draw" href="/engine/">{ring.overview}<Arrow /></a></p>
+<nav class="ring wrap" aria-labelledby="ring-label">
+  <div class="ring__head">
+    <h2 id="ring-label">{guide.work}</h2>
+    <a class="link-draw" href="/engine/">{guide.workIntro.all}<Arrow /></a>
   </div>
+  <TileRow items={items} current={current} />
 </nav>
 <style>
   .ring { padding-top: var(--space-section); }
-  .ring__label { grid-column: 1 / 13; }
-  .ring__tiles { grid-column: 1 / 13; margin-top: 28px; min-width: 0; }
-  .ring__back { grid-column: 1 / 13; margin-top: 28px; }
-  .ring :global(.tile__rel) { font-size: 13px; }
-  @media (max-width: 359px) { .ring :global(.tile) { --tile-name: 20px; } }
-  @media (max-width: 767px) {
-    .ring__tiles { margin-top: 16px; }
-    .ring :global(.tile__top) { position: static; margin-bottom: 12px; }
+  .ring__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: clamp(20px, 2.5vw, 36px);
   }
+  .ring__head h2 { font-size: clamp(1.625rem, 2.4vw, 2.5rem); line-height: 1.3; }
+  .ring__head a { overflow-wrap: anywhere; }
 </style>

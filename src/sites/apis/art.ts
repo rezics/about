@@ -1,4 +1,4 @@
-// API Hub's pictures and flat colours (SITE.md "v3"). The five paper still-lifes live in
+// API pictures and flat colours. The five paper still-lifes live in
 // public/images/sites/apis/ as `<name>-<width>.avif|webp`; the tile colours are the pale blue
 // of the API paper, its lighter and deeper shades, and its two neighbours in the pictures:
 // slate (the request strip) and ink blue (the sheet under the punched sheets).

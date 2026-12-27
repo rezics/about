@@ -1,121 +1,5 @@
-// The 動畫 site: every visible string of /anime/ and its six inner pages, in the v3 parts (hero,
-// sections, tile masonry, photo rows, statements, facts lists, closing). The plan is in
-// src/sites/anime/SITE.md under "v3"; claims and sources in src/sites/anime/facts.md. Example
-// data is generic and marked 示意; the one real work named is 《魔法禁書目錄》, text only
-// (.temp/sites/EXAMPLE-WORK.md).
-import type { KindId, MiniSite, PartId } from '../schema';
-import { kinds } from '../kinds';
-
-const kind = kinds.find((k) => k.id === 'anime')!;
-
-/** A title and its line: facts rows, tiles. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A still-life from the site's paper series (public/images/sites/anime/<src>-<w>.avif|webp). */
-export interface Photo {
-  src: 'hero' | 'weeks' | 'covered' | 'threads' | 'sources';
-  alt: string;
-}
-/** An inner page's opening: the h1 and its line. */
-export interface Head {
-  headline: string;
-  lede: string;
-}
-/** A section: eyebrow in columns 1 to 3, the h2, a lead. */
-export interface Section {
-  eyebrow: string;
-  headline: string;
-  lead?: string;
-}
-/** Large serif: `text`, then `muted` in muted ink, and an optional note under it. */
-export interface Statement {
-  text: string;
-  muted: string;
-  note?: string;
-}
-/** The final invitation, specific to the subject of each page. */
-export interface ClosingCopy {
-  headline: string;
-  body: string;
-}
-
-export type AnimeStrings = {
-  common: {
-    /** Eyebrow of the section that leads to the next pages. */
-    onward: string;
-    /** Caption under generic example data. */
-    example: string;
-  };
-  landing: {
-    closing: ClosingCopy;
-    hero: Head & { photo: Photo };
-    pages: Section & { lines: { slug: string; line: string }[] };
-    schedule: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    next: Statement;
-    spoilers: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    parts: Section & { notes: Partial<Record<PartId, string>> };
-    neighbours: Section & { tiles: { to: KindId; label: string }[] };
-  };
-  seasons: {
-    closing: ClosingCopy;
-    head: Head;
-    marks: Section & { rows: Row[] };
-    zones: { eyebrow: string; headline: string; body: string[]; photo: Photo };
-    known: Section & { rows: Row[] };
-    years: Section;
-    /** One line that previews the next page. */
-    next: string;
-  };
-  tracking: {
-    closing: ClosingCopy;
-    head: Head;
-    statuses: Section & { rows: Row[] };
-    seasons: Section & { tiles: Row[] };
-    rewatch: Section;
-    lists: Statement;
-    next: string;
-  };
-  discussion: {
-    closing: ClosingCopy;
-    head: Head;
-    spoiler: { eyebrow: string; headline: string; body: string; photo: Photo };
-    position: Section & { rows: Row[] };
-    conversations: Section & { rows: Row[] };
-    spaces: Section & { tiles: Row[] };
-    unseen: Statement;
-    next: string;
-  };
-  ratings: {
-    closing: ClosingCopy;
-    head: Head;
-    anatomy: Section & { rows: Row[] };
-    episodes: Statement;
-    targets: Section & { rows: Row[] };
-    lists: Section & { tiles: string[] };
-    next: string;
-  };
-  credits: {
-    closing: ClosingCopy;
-    head: Head;
-    record: Section & { rows: Row[] };
-    voice: { eyebrow: string; headline: string; body: string; photo: Photo };
-    studio: Section;
-    next: string;
-  };
-  adaptations: {
-    closing: ClosingCopy;
-    head: Head;
-    example: { eyebrow: string; headline: string; body: string; photo: Photo };
-    /** Generic family: each tile in the colour of its kind (null: a relation still to confirm). */
-    family: Section & { tiles: { kind: KindId | null; relation: string; name: string }[] };
-    scoped: Section;
-    relations: Section & { rows: Row[] };
-    orders: Statement;
-    next: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { AnimeStrings } from './anime';
 
 const site: MiniSite<AnimeStrings> = {
   id: 'anime',
@@ -127,170 +11,170 @@ const site: MiniSite<AnimeStrings> = {
       slug: '',
       label: '总览',
       meta: {
-        title: '动画：日程、进度、讨论与原作',
+        title: '动画场景中的音乐',
         description:
-          '在 REZICS 追动画，每集的播出时间都会排进日程，看完一集就记一笔。每集都有讨论和评分，配音演员、制作公司和原作也都关联到同一部作品。',
+          '在虚构的动画单集中追踪一段旋律。比较两段配乐，核对剪辑版，再从录音找回场景。',
       },
     },
     {
       slug: 'seasons',
-      label: '季度与播出',
+      label: '剧集',
       meta: {
-        title: '动画季度与播出日程',
+        title: '找到对应的单集剪辑版',
         description:
-          '动画一年分四季开播。REZICS 把每季的新番和每集播出时间排成一张表，按你的时区显示；只知道日期就只写日期，提醒也能导出到日历。',
+          '结合季、单集标题、特别篇和剪辑版，了解配乐署名的具体出处。',
       },
     },
     {
       slug: 'tracking',
-      label: '追踪进度',
+      label: '重看',
       meta: {
-        title: '动画进度：一集一集记',
+        title: '在另一个剪辑版里重温场景',
         description:
-          '在 REZICS 记录动画进度：想看、在看、看完、暂停、弃番五种状态，看完一集记一集，按系列顺序找下一集。重看单独记录，列表可以导入，也能整体导出。',
+          '在聆听笔记中记下集名和时间点，方便其他观众核对。',
       },
     },
     {
       slug: 'discussion',
-      label: '每集讨论',
+      label: '讨论',
       meta: {
-        title: '动画讨论：每集一串',
+        title: '讨论一幕戏，不剧透结局',
         description:
-          '在 REZICS，每集动画都有自己的讨论串。标记剧透的内容会先遮住，想看时再自己点开；Wiki+ 按你看到的集数显示，社区也能用 Zone 搭建自己的动画网站。',
+          '从单集和时间点聊起。对歌曲的猜想和对署名的纠错建议可以分开谈。',
       },
     },
     {
       slug: 'ratings',
-      label: '评分与列表',
+      label: '评论',
       meta: {
-        title: '动画评分、评论与列表',
+        title: '点评你看过的那一集',
         description:
-          'REZICS 的每个分数都会写明评价对象、评分标准、评分人数和评分群体。整部作品与单集分别计分，评论不一定要打分，列表可以排序、添加注释并导出。',
+          '比较大家对场景、配音版和整季的看法。先看清每个分数评的是什么。',
       },
     },
     {
       slug: 'credits',
-      label: '制作与演出',
+      label: '署名',
       meta: {
-        title: '动画制作人员与配音演员',
+        title: '从演职员表追查录音',
         description:
-          '在 REZICS，导演、编剧、制作公司和配音演员各有自己的身份。每条署名都会写明职务和作品，配音信息也关联到角色；关注某个人或公司，就能及时了解新作品。',
+          '核对署名分工、表演者和单集版本，区分曲作和录音。',
       },
     },
     {
       slug: 'adaptations',
-      label: '原作与改编',
+      label: '改编',
       meta: {
-        title: '动画的原作与改编',
+        title: '追溯动画原作',
         description:
-          '在 REZICS，动画、原作小说、漫画、续季和改编游戏各有自己的身份，再通过关系关联起来。动画和原作的进度分别记录，两边不同的设定也会注明出处。',
+          '查看演职员表列出了哪部小说或漫画，再找出改编时调整顺序或略去的内容。',
       },
     },
   ],
   strings: {
     common: {
       onward: '继续阅读',
-      example: '示例。',
+      example: '以虚构剧集《The Tide Ledger》为例。',
     },
     landing: {
       closing: {
-        headline: '这一季追的动画，都排进自己的日程。',
-        body: '在 REZICS 整理想看的动画，记录进度，再加入每集的讨论。',
+        headline: '从记忆中的一幕开始。',
+        body: '手册演示如何从单集配乐找到录音，即使没有可播放的视频也能追查。',
       },
       hero: {
-        headline: '一集一集，从开播追到完结。',
-        lede: '每季的集数和播出时间都会排进日程，按你的时区显示。看完一集就记一集；配音演员、制作公司和原作都关联到这部动画。',
+        headline: '这首歌出现了两次。',
+        lede: '用的是同一版录音吗？沿着虚构动画里的两幕戏，探索开发中的 REZICS 目录。',
         photo: {
           src: 'hero',
           alt: '一条玫瑰色的长纸带折成十二面，立在暖白色的纸上，末端压着一张炭黑色和一张灰紫色的纸。',
         },
       },
       pages: {
-        eyebrow: '六页',
-        headline: '从播出表到原作，动画的六个方面各有一页。',
+        eyebrow: '探索系列',
+        headline: '细看这一集。',
         lines: [
-          { slug: 'seasons', line: '每季的播出表，按你的时区显示' },
-          { slug: 'tracking', line: '按系列顺序找下一集' },
-          { slug: 'discussion', line: '没看过的剧情先遮住' },
-          { slug: 'ratings', line: '单集和整部作品分别计分' },
-          { slug: 'credits', line: '每个名字都有一个身份' },
-          { slug: 'adaptations', line: '原作、续季和外传关联成图' },
+          { slug: 'seasons', line: '确认你看的是哪个剪辑版' },
+          { slug: 'tracking', line: '再看渡船离岸的一幕' },
+          { slug: 'discussion', line: '提问时避开结局' },
+          { slug: 'ratings', line: '点评配音版或整季' },
+          { slug: 'credits', line: '按表演者姓名查找' },
+          { slug: 'adaptations', line: '找到动画跳过的章节' },
         ],
       },
       schedule: {
-        eyebrow: '播出安排',
-        headline: '凌晨一点首播，按你所在时区显示。',
-        body: '日本的播出表会把深夜写成“周二 25:00”，指的是周三凌晨一点。REZICS 会换算成你所在时区的时间；来源只提供日期，就只写日期。',
-        link: '季度与播出日程',
+        eyebrow: '分集指南',
+        headline: '特别篇可能改变集数。',
+        body: '朋友记得是第八集，你手里的版本却标为第九集。对时间点之前，先核对标题和剪辑版。',
+        link: '确认是哪一集',
         photo: {
           src: 'weeks',
           alt: '玫瑰色的窄纸条排成四行，像一周一周的日程；其中一条是灰紫色，留出了一处空白。',
         },
       },
-      next: { text: '下一集该看哪一集，', muted: '按已确认的顺序继续查找。' },
+      next: { text: '下次从录音查起。', muted: '它能带另一位听众回到港口。' },
       spoilers: {
-        eyebrow: '每集讨论',
-        headline: '每集都有讨论串，没看过的剧情先遮住。',
-        body: '讨论串关联到每一集。比你的进度靠后的剧情会先遮住，想看时再自己点开；Wiki+ 默认也只显示到你看过的那一集。',
-        link: '剧透线如何设置',
+        eyebrow: '讨论',
+        headline: '问歌也能避开剧透。',
+        body: '分享集名、剪辑版和时间点。听众可以核对表演者，又不会提前知道谁拆开了信。',
+        link: '写场景笔记',
         photo: {
           src: 'covered',
           alt: '一条折成数面的玫瑰色纸带平放着，后半段被一张边角微微翘起的炭黑色纸盖住。',
         },
       },
       parts: {
-        eyebrow: '八个模块',
-        headline: '动画用到的八个模块。',
-        lead: '书库、漫画和游戏使用同一套模块。动画选用了其中八个，把日程放在身份旁边。',
+        eyebrow: '查证依据',
+        headline: '场景笔记核对清单。',
+        lead: '即使没有可播放的视频，具体的场景出处也能帮其他听众辨认音乐。',
         notes: {
-          identity: '中文、日文和英文片名都属于同一部动画；续季和电影各有自己的身份。',
-          schedule: '开播日期、每集播出时间、延期和停播都排在同一份日程里。',
-          credits: '导演、编剧和制作公司分别记录职务，配音信息关联到配音演员和角色。',
-          relations: '原作、续季、外传和重制分别注明关系，从原作页面也能找到关联作品。',
-          progress: '看到第几集、是否追上播出、下一集是哪集，分别记录。',
-          ratings: '整部作品和每集分别评分，同时标明人数和评分群体。',
-          discussion: '每集都有讨论串；比你的进度靠后的剧情需要你自己点开。',
-          wiki: 'Wiki+ 的每条事实都注明出自哪一集。你看到哪一集，就能读到对应内容。',
+          identity: '确认单集标题和看过的剪辑版。',
+          schedule: '记下歌曲在这个版本中的起始时间。',
+          credits: '区分作曲者、表演者和录音。',
+          relations: '找到专辑和准确的曲序。',
+          progress: '记下聆听感受，留待重看。',
+          ratings: '点评配音时可注明语言和版本。',
+          discussion: '询问配乐时避开结局。',
+          wiki: '建议修改时请引用专辑内页或片尾字幕。',
         },
       },
       neighbours: {
-        eyebrow: '相关作品',
-        headline: '原作与改编，各有自己的页面。',
-        lead: '原作可以是小说、漫画或视觉小说，动画也可以改编成游戏。每部作品都有自己的页面，再通过关系关联起来；同一位配音演员在不同作品中也有同一个身份。',
+        eyebrow: '这一集之外',
+        headline: '那条船又出现了。',
+        lead: '书中那封信出现的时机不同。到了游戏里，读者可以选择不拆信。',
         tiles: [
-          { to: 'books', label: '小说原作' },
-          { to: 'manga', label: '漫画原作与漫画版' },
-          { to: 'visual-novels', label: '改编自视觉小说' },
-          { to: 'games', label: '改编游戏与共同的配音演员' },
+          { to: 'books', label: '比较连载版和平装版' },
+          { to: 'manga', label: '读读这一季跳过的章节' },
+          { to: 'visual-novels', label: '核对译版路线' },
+          { to: 'games', label: '比较游戏版本' },
         ],
       },
     },
     seasons: {
       closing: {
-        headline: '想追的动画，按你的时间安排。',
-        body: '从当季新番开始，查看播出日程，为下一集设置提醒。',
+        headline: '查找你所看版本中的音乐。',
+        body: '确认版本后，按照手册示例，从“作品与组成部分”进入“使用的音乐”。',
       },
       head: {
-        headline: '一年四季，每季一张播出表。',
-        lede: '动画通常在一月、四月、七月和十月开播。你追的作品从开播日期到每集的时间，都排在同一张表上。',
+        headline: '同一集的集数可能不同。',
+        lede: '《The Tide Ledger》的一个发行版把特别篇放在两集之间，另一个放在最后。先看标题。',
       },
       marks: {
-        eyebrow: '五种标记',
-        headline: '公布、定档、可观看、延期和取消，各有不同含义。',
+        eyebrow: '单集',
+        headline: '在你的版本里找找《Crossing》。',
         rows: [
-          { title: '公布', body: '消息已经发布，日期还没有确定。' },
-          { title: '定档', body: '已经确定播出日期；知道具体时间时也会一并注明。' },
-          { title: '可观看', body: '确认在哪个地区、哪个平台以及用哪种语言可以观看。' },
-          { title: '延期', body: '原定日期已经更改，变更记录会保留以供查询。' },
-          { title: '取消', body: '不再播出，也会如实标明。' },
+          { title: '系列', body: '核对剧名和年份。重制版可能沿用原名。' },
+          { title: '季', body: '从故事发生在港口的那一季开始。' },
+          { title: '集', body: '找找《Crossing》和船离岸的场景。' },
+          { title: '特别篇', body: '查看发行方是否把特别篇计入正片集数。' },
+          { title: '剪辑版', body: '按实际观看的版本记录时间点。' },
         ],
       },
       zones: {
-        eyebrow: '你的时区',
-        headline: '同一集的播出时间，按你的时区显示。',
+        eyebrow: '不同剪辑版',
+        headline: '计时要看剪辑版。',
         body: [
-          '播出时间按你所在的时区显示，同一集在不同地方会对应不同的日期和时刻。',
-          '日本播出表上的“周二 25:00”是周三凌晨一点；换算到台北是周三零点，换算到洛杉矶是周二上午。',
+          '一版开场是人头攒动的码头，另一版先回顾前情。同一时间点可能对应不同场景。',
+          '如果朋友看的是加长版，除了给出时间点，也描述一下港口的钟声。',
         ],
         photo: {
           src: 'weeks',
@@ -298,257 +182,257 @@ const site: MiniSite<AnimeStrings> = {
         },
       },
       known: {
-        eyebrow: '只记录已知信息',
-        headline: '日期、时间和能否观看，分别注明。',
+        eyebrow: '来源',
+        headline: '核对署名具体写了什么。',
         rows: [
           {
-            title: '时间不明，就不写时间',
-            body: '来源只提供日期，表上就只显示日期，并标明“时间未定”，不会编造时间。',
+            title: '使用的音乐',
+            body: '在单集或场景的“作品与组成部分”下查找。',
           },
           {
-            title: '播出不等于能观看',
-            body: '知道哪天播出，不代表你所在地区可以观看。每个地区和平台是否提供字幕或配音都会分别注明；未知的信息也会标明未知。',
+            title: '引用',
+            body: '对照署名来源核实时间点和剪辑版。',
           },
           {
-            title: '提醒与日历',
-            body: '关注一部动画后，可以在你选择的时间收到提醒，也可以将播出表导出为日历文件。来源更改时间后，提醒会先标出变更，等你决定是否同步调整。',
+            title: '演奏',
+            body: '两段录音可能有相同的旋律。找找有没有标明具体录音版本。',
           },
         ],
       },
       years: {
-        eyebrow: '按年份',
-        headline: '按年份浏览，直到最后一部。',
-        lead: '选择年份后，目录会按资料列出当年发布的动画，可以继续向下浏览。总数统计完成前，会标明“至少”有多少部。',
+        eyebrow: '待解的问题',
+        headline: '知道是哪一集，仍可能不知道是谁演奏的。',
+        lead: '如果字幕只列了曲作，演奏信息可以暂留空白。其他听众或许有原声专辑的内页。',
       },
-      next: '追上进度和看完，是两回事。',
+      next: '留下线索，重看时更容易找到这一幕。',
     },
     tracking: {
       closing: {
-        headline: '看到哪里，下次就从哪里继续。',
-        body: '把正在看的动画加入列表，记录每一集，也留下每次重看的记录。',
+        headline: '再看一遍演职员表。',
+        body: '手册演示如何凭准确的场景出处辨认演奏版本。',
       },
       head: {
-        headline: '每看完一集，进度就前进一步。',
-        lede: '正在看的动画，可以一集一集记录。追上已播出的集数、看完所有已播出的集数、整部作品完结，是三件不同的事，REZICS 会分别标明。',
+        headline: '给下次重看留个笔记。',
+        lede: '只有找对单集和剪辑版，“第八分钟”才有用。想重温场景，可以一起记下几条线索。',
       },
       statuses: {
-        eyebrow: '五种状态',
-        headline: '想看、在看、看完、暂停和弃番，各有用途。',
-        lead: '观看记录默认为私人，只有你主动选择分享时才会公开。',
+        eyebrow: '聆听笔记',
+        headline: '记下能帮你找回这一幕的细节。',
+        lead: '给自己重看时用的笔记可以这样写。',
         rows: [
-          { title: '想看', body: '先加入列表。之后有新消息时会通知你。' },
-          { title: '在看', body: '记录看到第几集；有新集数发布时，会按通知设置提醒你。' },
-          { title: '看完', body: '整部作品已看完。同一故事脉络的 Wiki+ 默认显示全部剧情。' },
-          { title: '暂停', body: '暂时停下，进度会保留。' },
-          { title: '弃番', body: '不再继续观看。记录会保留，以后也可以回来接着看。' },
+          { title: '集', body: '第一季，《Crossing》。' },
+          { title: '版本', body: '播出版，无前情回顾。' },
+          { title: '时间', body: '02:14，船刚离岸。' },
+          { title: '声音', body: '港口钟声中响起钢琴声。下一段配乐从对岸开始。' },
+          { title: '问题', body: '第二段配乐用的是三重奏组合的专辑录音吗？' },
         ],
       },
       seasons: {
-        eyebrow: '跨季追踪',
-        headline: '按系列顺序找到下一集。',
+        eyebrow: '观看顺序',
+        headline: '发行版不同，顺序也会变。',
         tiles: [
-          { title: '第一季', body: '已看完 12／12 集，接着看第二季' },
-          { title: '第二季', body: '已看完 6／6 集，追上当前播出' },
-          { title: '特别篇', body: '额外内容，不影响完结状态' },
+          { title: '播出版', body: '《Crossing》是第八集。' },
+          { title: '套装版', body: '特别篇排在前面。请看第九集。' },
+          { title: '特别篇', body: '一个独立的港口故事。' },
         ],
       },
       rewatch: {
-        eyebrow: '重看',
-        headline: '每次重看，都是新的记录。',
-        lead: '第二次从头看时会单独记录，不会覆盖第一次的完结日期。只记得观看年份时，就只写年份。',
+        eyebrow: '比较剪辑版',
+        headline: '再听听钟声。',
+        lead: '在加长版中，从船离岸的那一刻找起。另记一个时间点，方便看两个版本的观众分别核对。',
       },
       lists: {
-        text: '列表属于你，随时可以带走：',
-        muted: '可以导入在其他地方整理的列表，也能整体导出这里的状态、进度和评分。',
+        text: '私人笔记方便自己重看。',
+        muted: '场景出处方便别人试听。',
       },
-      next: '看完第八集，再去看这一集的讨论。',
+      next: '把找到的线索分享给其他观众。',
     },
     discussion: {
       closing: {
-        headline: '把刚看完的那一集，留在讨论里。',
-        body: '找到看过同一集的观众，交流看法，等你追上进度再读后面的剧情。',
+        headline: '让下一位观众也能核对。',
+        body: '发帖时可以附上单集出处，邀请其他听众回答。',
       },
       head: {
-        headline: '看完这一集，就讨论这一集。',
-        lede: '讨论串关联到每一集，不必在整部作品的长讨论中翻找。阅读他人的讨论，不需要先加入社区。',
+        headline: '问问那段钢琴曲。',
+        lede: '“船离岸时放的是哪版录音？”这样问，其他观众能找到场景，也不会提前知道航程的结局。',
       },
       spoiler: {
-        eyebrow: '剧透线',
-        headline: '你看到哪一集，剧透线就到哪里。',
-        body: '标记为剧透的内容会先遮住，只有你主动点开才会显示。点开只代表你自己选择查看，不代表你认为它是剧透。',
+        eyebrow: '剧透',
+        headline: '标题里别写结局。',
+        body: '注明帖子讨论到第几集。后续情节放在剧透提醒之后，尤其是在对比动画和原著时。',
         photo: {
           src: 'covered',
           alt: '一条折成数面的玫瑰色纸带平放着，后半段被一张边角微微翘起的炭黑色纸盖住。',
         },
       },
       position: {
-        eyebrow: '你的进度',
-        headline: '剧透位置由你决定，切换页面也会同步。',
+        eyebrow: '场景出处',
+        headline: '让别人更容易回答。',
         rows: [
-          { title: '位置由你决定', body: '登录后，Wiki+ 默认显示到你看完的最后一集。你也可以自己选择一集，或者显示全部内容。' },
-          { title: '未登录也不会剧透', body: '未登录的访客只能看到第一个剧情揭示之前的内容。' },
-          { title: '切换页面也会同步', body: '从讨论切换到评论，再切换到 Wiki+，你选择的版本和剧透位置都会同步。' },
+          { title: '标题和剪辑版', body: '注明季数、单集标题和看过的剪辑版。' },
+          { title: '时间和动作', body: '02:14，船驶离码头。简短的描述能帮到看其他剪辑版的观众。' },
+          { title: '依据', body: '引用演职员表或专辑内页。说明哪些细节还有待核实。' },
         ],
       },
       conversations: {
-        eyebrow: '讨论',
-        headline: '三种讨论，分别呈现。',
-        lead: '每条发言都能看出属于哪种讨论。',
+        eyebrow: '三种讨论',
+        headline: '选个合适的地方提问。',
+        lead: '同一幕戏可以引出三种不同的回应。',
         rows: [
-          { title: '爱好者讨论', body: '聊剧情、聊角色，也可以猜下一集的发展。' },
-          { title: '评论回复', body: '针对某篇评论的交流会留在那篇评论下方。' },
-          { title: '资料修正', body: '播出日期或配音演员标错时，可以在修正提案下讨论并附上出处。' },
+          { title: '讨论', body: '问问船快靠岸时为什么又响起那段旋律。' },
+          { title: '评论', body: '写写配乐响起前的寂静如何改变了你对这一幕的感受。' },
+          { title: 'Wiki 纠错', body: '如果内页列出的是另一位表演者，请在提案中引用那一页。' },
         ],
       },
       spaces: {
-        eyebrow: '社区',
-        headline: '社区可以聚在一起，也能拥有自己的网站。',
-        lead: 'Zone 上的信息框，读取的就是作品页面上的同一条事实。',
+        eyebrow: '观影社',
+        headline: '给社员一个交流的地方。',
+        lead: '社团可以公开分集指南，另设仅供成员交流的讨论区。',
         tiles: [
-          { title: '社区', body: '社区本身，设有成员、规则和管理机制' },
-          { title: 'Zone', body: '社区的网站：角色页面、集数指南、时间线和关系图，网址由社区安排' },
+          { title: '社区', body: '管理社团讨论和规则。' },
+          { title: 'Zone', body: '发布简介和观看顺序。' },
         ],
       },
-      unseen: { text: '没看过的内容，', muted: '不必提前知道。' },
-      next: '故事和制作可以分别评分。',
+      unseen: { text: '分享这一刻。', muted: '把后续留给读者自己发现。' },
+      next: '说说这一集为什么令你难忘。',
     },
     ratings: {
       closing: {
-        headline: '留下你的看法，也记录作品。',
-        body: '为单集或整部动画评分，写下评论，再把值得重看的作品整理成列表。',
+        headline: '单独谈谈这场戏。',
+        body: '了解 REZICS 的评论和评分方式。',
       },
       head: {
-        headline: '评分对象与分数一并注明。',
-        lede: '同一部动画，可以评价故事，也可以评价某一集的作画。REZICS 会在分数旁标明问题、标准、人数和评分群体，不同问题的评分不会混在一起计算。',
+        headline: '整季和一场戏值得分开点评。',
+        lede: '观众或许喜欢某段表演，却不喜欢结局。比较分数前，先看看每个人评的是什么。',
       },
       anatomy: {
-        eyebrow: '评分示例',
-        headline: '五分制，4.2 分。',
+        eyebrow: '社团示例',
+        headline: '让社员意见不一的一幕。',
         rows: [
-          { title: '问题', body: '第八集的作画。单集和整部动画分别计算评分。' },
-          { title: '标准', body: '五分制，平均分为 4.15，以 4.2 显示。' },
-          { title: '人数', body: '20 人。人数不足时，只列出人数和分布，暂不显示平均分。' },
-          { title: '分布', body: '5 分 10 人、4 分 6 人、3 分 2 人、2 分 1 人、1 分 1 人。' },
-          { title: '群体', body: '一个爱好者社区。全站和其他社区分别显示自己的评分，可以切换比较。' },
+          { title: '问题', body: '《Crossing》的配乐效果如何？' },
+          { title: '标准', body: '社团采用一到五分制。' },
+          { title: '观众', body: '这些意见来自同一个社团看完播出版后的讨论。' },
+          { title: '反馈', body: '有的社员喜欢主题旋律再次响起，有的则怀念书中的寂静。' },
+          { title: '背景', body: '给整部剧评分，考虑的范围更广。' },
         ],
       },
       episodes: {
-        text: '单集有单集的评分，',
-        muted: '整部有整部的评分。',
-        note: '每集的分数分别计算；整部作品的分数只来自评价整部作品的人。如果需要合计，会另外标明算法和涵盖的集数。',
+        text: '同一幕戏',
+        muted: '换个配音版，听起来可能就不同了。',
+        note: '点评表演时请注明音轨语言和版本。',
       },
       targets: {
-        eyebrow: '评论',
-        headline: '评论会注明评价的内容。',
-        lead: '写评论不一定要打分。',
+        eyebrow: '评论重点',
+        headline: '告诉读者你看了什么。',
+        lead: '指出具体版本里的一个细节，就能帮别人决定看哪一版。',
         rows: [
-          { title: '故事', body: '剧情、角色和结局。' },
-          { title: '制作', body: '作画、音乐和演出。' },
-          { title: '翻译', body: '某种语言版本的字幕译文，并注明具体版本。' },
-          { title: '单集', body: '只讨论某一集时，评论就会留在那一集。' },
-          { title: '单集中的角色', body: '“这个角色在这一集表现如何”是另一个问题，也有自己的评分。' },
+          { title: '故事', body: '信比书中更早送到。' },
+          { title: '音乐', body: '到了对岸，那一段钢琴独奏再次响起。' },
+          { title: '翻译', body: '字幕藏起了原文透露的线索。' },
+          { title: '集', body: '渡海占了整整一集。' },
+          { title: '演员阵容', body: '配音版里，船长换了个声音。' },
         ],
       },
       lists: {
-        eyebrow: '列表',
-        headline: '按你的顺序整理列表。',
-        lead: '列表可以收录动画，也可以收录原作小说、漫画和游戏。每项都能添加注释，顺序由你决定，也能整体导出。关注他人的列表后，有新条目时会通知你。',
-        tiles: ['入坑顺序', '本季在看', '周末一次看完', '原作与动画对照'],
+        eyebrow: '合集',
+        headline: '给朋友推荐一个起点。',
+        lead: '围绕推荐理由挑出几段，排好顺序。附上选择这个剪辑版的原因。',
+        tiles: ['初次观看', '钢琴配乐场景', '演员访谈', '原著与改编'],
       },
-      next: '导演、制作公司和配音演员，都关联着各自参与的作品。',
+      next: '核对表演者姓名。',
     },
     credits: {
       closing: {
-        headline: '从一个名字，找到下一部作品。',
-        body: '沿着导演、作画和配音演员的署名，认识每部作品背后的人。',
+        headline: '从录音查到专辑。',
+        body: '手册中的原声专辑案例演示了如何核对你手中版本的曲序。',
       },
       head: {
-        headline: '片尾名单上的名字，关联到每部作品。',
-        lede: '导演、编剧、作画监督、制作公司和配音演员在 REZICS 各有自己的身份。点开一个名字，就能看到他参与过的每部作品，以及在每部作品中的职务。',
+        headline: '同一首曲子可以有多位演奏者。',
+        lede: '作曲者写下《Low Tide》，The Quay Trio 录制了这首曲子。剪辑师在《Crossing》里用了哪版录音？',
       },
       record: {
-        eyebrow: '一条署名',
-        headline: '一条署名，写明五项信息。',
+        eyebrow: '片尾字幕',
+        headline: '看看每个名字旁边的分工。',
         rows: [
-          { title: '人物', body: '个人或公司，会关联到自己的页面。' },
-          { title: '职务', body: '导演、编剧、作画或配音等职务名称，会提供各语言的译名。' },
-          { title: '作品', body: '注明参与的作品，以及是原版还是某种语言的配音版。' },
-          { title: '角色', body: '配音署名会在同一条记录中关联配音演员、角色和作品。' },
-          { title: '署名', body: '记录当时使用的署名；更改过名字，仍然关联到同一个人。' },
+          { title: '曲作', body: '不同演奏版本可以出自同一曲作。' },
+          { title: '录音', body: '标明具体录音，就能确定这一集用的是哪一版。' },
+          { title: '表演者', body: '核对录音中署名的乐手。' },
+          { title: '发行版', body: '从录音找到专辑。同一版录音可能在曲目表中出现两次。' },
+          { title: '依据', body: '将单集演职员表和你手中这版专辑的内页对照。' },
         ],
       },
       voice: {
-        eyebrow: '配音演员',
-        headline: '每位配音演员都有独立身份。',
-        body: '他在动画中配过的角色，以及在游戏和视觉小说中的配音作品，都会列在同一页面。关注他后，有新作品发布时会通知你。',
+        eyebrow: '演员阵容',
+        headline: '船长还有另一个声音。',
+        body: '要查一句台词，先看角色在这一集里的戏份。核对音轨语言，再去找配音演员的其他作品。',
         photo: {
           src: 'threads',
           alt: '一张玫瑰色的纸沿边打了一排小孔，三条棉线从孔中穿出，分别系着蓝色、灰紫色和玫瑰色的小纸片。',
         },
       },
       studio: {
-        eyebrow: '制作公司',
-        headline: '一家制作公司，一份作品年表。',
-        lead: '公司和个人一样，都是独立身份，不属于任何账号或社区。它历年制作的动画会按年份排列。',
+        eyebrow: '另一处来源',
+        headline: '核对手中的专辑版本。',
+        lead: '查看厂牌、目录编号、日期和载体格式。再版时，这段录音的曲序可能会变。',
       },
-      next: '顺着关系，找到这部动画的原作。',
+      next: '从原作署名找到纸质版。',
     },
     adaptations: {
       closing: {
-        headline: '从喜欢的动画，接着读它的原作。',
-        body: '沿着改编和外传关系找到小说、漫画和游戏，分别记录进度。',
+        headline: '回到演职员表中列出的原作。',
+        body: '目录指南演示了如何从关系的两端查找。',
       },
       head: {
-        headline: '每部改编作品，都能关联到原作。',
-        lede: '动画、原作小说或漫画、续季、外传和改编游戏在 REZICS 都是独立作品，再通过注明类型的关系关联起来。从任意一部作品出发，都能找到其他关联作品。',
+        headline: '找到这一集的原著。',
+        lede: '小说、漫画和动画可能讲的是同一个故事。看看动画字幕实际列出了哪部原作。',
       },
       example: {
-        eyebrow: '示例',
-        headline: '一个故事，可以有多种形式。',
-        body: '例如《魔法禁书目录》：原作是镰池和马的轻小说，改编成漫画，也改编成三季动画和一部电影；外传《某科学的超电磁炮》也有自己的漫画和动画。在 REZICS 中，它们各自都是一部作品，关系会注明是改编、续作还是外传。',
+        eyebrow: 'The Tide Ledger',
+        headline: '信在另一天送到。',
+        body: '这部虚构动画改编自小说。漫画版多用了一章来讲画家的故事。同一场戏在各部作品中可能位于不同的部分。',
         photo: {
           src: 'sources',
           alt: '一张竖放的深绿色纸、一张较小的炭黑色纸和一张横放的玫瑰色纸层层错开叠放，旁边还有一张蓝色小纸。',
         },
       },
       family: {
-        eyebrow: '关系图',
-        headline: '每部作品都会注明与原作的关系。',
-        lead: '尚未确认的关系也会列出，并标明待确认，不会隐藏。',
+        eyebrow: '相关作品',
+        headline: '一个故事在港口分出多条支线。',
+        lead: '标题相似是线索，原作署名才是依据。',
         tiles: [
-          { kind: 'books', relation: '原作', name: '原作小说' },
-          { kind: 'manga', relation: '改编自原作', name: '漫画版' },
-          { kind: 'anime', relation: '改编自原作', name: '动画第一季' },
-          { kind: 'anime', relation: '第一季的续作', name: '动画第二季' },
-          { kind: 'books', relation: '外传', name: '外传小说' },
-          { kind: 'games', relation: '改编自动画', name: '改编游戏' },
-          { kind: 'visual-novels', relation: '改编自原作', name: '改编视觉小说' },
-          { kind: null, relation: '关系待确认', name: '另一部改编作品' },
+          { kind: 'books', relation: '原创故事', name: '小说' },
+          { kind: 'manga', relation: '改编自小说', name: '漫画' },
+          { kind: 'anime', relation: '改编自小说', name: '第一季' },
+          { kind: 'anime', relation: '第一季之后', name: '第二季' },
+          { kind: 'books', relation: '关于画家', name: '外传' },
+          { kind: 'games', relation: '改编自动画', name: '冒险游戏' },
+          { kind: 'visual-novels', relation: '改编自小说', name: '视觉小说' },
+          { kind: null, relation: '来源不详', name: '广播剧' },
         ],
       },
       scoped: {
-        eyebrow: '分别记录',
-        headline: '动画和原作，分别记录。',
-        lead: '看完动画，不会把原作小说的进度也标记为读完。同一个角色在原作中幸存，在动画中却没有：两种设定可以并存，并分别注明出自哪部作品，以及在哪一集或哪一章揭晓。',
+        eyebrow: '比较场景',
+        headline: '看完大结局，可能还有一章没读。',
+        lead: '记下漫画里讲画家的那一章。直接跳到下一件事，就会错过出航的缘由。',
       },
       relations: {
         eyebrow: '关系',
-        headline: '关系有名称，两端各有表述。',
-        lead: '每种关系都有各语言的名称：这一页写“改编自”，另一页就写“改编成”。',
+        headline: '双向查看关联。',
+        lead: '从小说查找改编作品，从单集核对原作。',
         rows: [
-          { title: '改编', body: '将一部作品改成另一种形式，例如把小说改编成动画。' },
-          { title: '续作', body: '延续前一部作品的故事，例如第二季。' },
-          { title: '系列', body: '同一系列中的作品，各自保留独立身份。' },
-          { title: '重制', body: '从头重新制作，是另一部作品，并与旧作关联。' },
-          { title: '外传', body: '从同一个故事延伸出的另一段内容。' },
+          { title: '改编', body: '动画改编自小说。' },
+          { title: '续作', body: '第二季延续第一季的故事。' },
+          { title: '系列', body: '港口系列故事有先后顺序。' },
+          { title: '重制', body: '新版作品重述了这趟航程。' },
+          { title: '外传', body: '配角成了主角。' },
         ],
       },
       orders: {
-        text: '播出顺序和观看顺序，',
-        muted: '可以是两条路线。',
-        note: '作品会按公布时间排列；如果想告诉新观众从哪里开始看，可以另建一个观看顺序列表，并附上理由。',
+        text: '发行顺序告诉你作品何时面世。',
+        muted: '阅读指南告诉你从哪儿开始。',
+        note: '给社团推荐阅读顺序时，说说为什么把画家的故事放在最前面。',
       },
-      next: '许多动画的故事，始于漫画。',
+      next: '选择漫画阅读顺序。',
     },
   },
 };

@@ -1,98 +1,5 @@
-// The software site (軟體): every visible string of /software/ and its six inner pages, in the
-// v3 language (.temp/sites/V3-SPEC.md). Design record and sources: src/sites/software/SITE.md and
-// facts.md. All sample data (the program 範例編輯器, 甲／乙／丙系統, version numbers, dates, sizes,
-// the hash, package names) is fictional and is labelled 示意 wherever it appears.
-import type { Item, KindId, MiniSite } from '../schema';
-
-export type StateId = 'compatible' | 'incompatible' | 'unknown' | 'stale' | 'unavailable';
-/** One compatibility observation: a state, and the date of the adopted measurement where there is one. */
-export type Cell = readonly [StateId, string?];
-/** A section's opening: the eyebrow, the serif heading and its lead text. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-/** A still-life picture in public/images/sites/software/ (`<name>-<width>.avif|webp`). */
-export interface Picture {
-  name: string;
-  alt: string;
-}
-
-export interface SoftwareStrings {
-  common: { nextPage: string; nextSite: string; sample: string; go: string };
-  pictures: Record<'hero' | 'versions' | 'holes' | 'slit' | 'tabs', Picture>;
-  states: Record<StateId, string>;
-  channels: { stable: string; beta: string };
-  sample: {
-    program: string;
-    /** Newest first. */
-    releases: { version: string; channel: 'stable' | 'beta'; date: string; platforms: string; note?: string }[];
-    environments: { name: string; short: string }[];
-    /** Rows follow `environments`, columns follow `releases`. */
-    cells: Cell[][];
-  };
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    pages: Head & { lines: Record<string, string> };
-    compatibility: Head & { link: string };
-    statement: { text: string; sub: string };
-    program: Head & { items: Item[] };
-    neighbours: Head & { link: string; tiles: { kind: KindId; line: string }[] };
-    closing: string;
-  };
-  catalogue: {
-    hero: { headline: string; lede: string };
-    releases: Head;
-    list: { caption: string; columns: [string, string, string, string]; points: Item[] };
-    statement: { text: string; sub: string };
-    identity: Head & { rows: Item[] };
-    browse: Head & { points: Item[] };
-    closing: string;
-  };
-  compatibility: {
-    hero: { headline: string; lede: string };
-    anatomy: Head & { rows: Item[] };
-    states: Head & { body: Record<StateId, string>; caption: string; corner: string };
-    conditions: Head & { example: string; candidates: Item[]; result: string };
-    statement: { text: string; sub: string; note: string };
-    closing: string;
-  };
-  reviews: {
-    hero: { headline: string; lede: string };
-    rules: Head & { facts: Item[] };
-    anatomy: Head & { points: Item[] };
-    statement: { text: string; sub: string };
-    picks: Head & { rows: Item[] };
-    closing: string;
-  };
-  updates: {
-    hero: { headline: string; lede: string };
-    levels: Head & { rows: Item[] };
-    targets: Head & { rows: Item[] };
-    changelog: Head & { more: string; caption: string; start: string };
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-  publishing: {
-    hero: { headline: string; lede: string };
-    record: Head & { caption: string; fields: Item[] };
-    steps: Head & { steps: Item[]; note: string };
-    licence: Head & { points: Item[] };
-    lock: Head & { points: Item[] };
-    statement: { text: string; sub: string; note: string };
-    maintenance: Head & { rows: Item[] };
-    closing: string;
-  };
-  connections: {
-    hero: { headline: string; lede: string };
-    relations: Head & { rows: Item[] };
-    kinds: Head & { rows: { kind: KindId; line: string; body: string }[] };
-    people: Head;
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SoftwareStrings } from './software';
 
 const site = {
   id: 'software',
@@ -105,68 +12,68 @@ const site = {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'Software: Versionen, Plattformen und Kompatibilitätsnachweise',
+        title: 'Softwareversionen vergleichen',
         description:
-          'Jedes Programm hat auf REZICS einen eigenen Eintrag mit allen Veröffentlichungen für jede Plattform. Kompatibilität beruht auf datierten Tests mit dokumentierter Methode. Lizenzen, Bezugsquellen, Bewertungen und Aktualisierungshinweise gehören zum selben Eintrag.',
+          'Prüfe eine Version für deine Geräte, lies die Belege zu einer Funktion und unterscheide eine Anwendung vom Exemplar auf deinem Computer.',
       },
     },
     {
       slug: 'catalogue',
-      label: 'Verzeichnis und Versionen',
+      label: 'Ausgaben',
       meta: {
-        title: 'Verzeichnis und Versionen: ein Eintrag pro Programm',
+        title: 'Die richtige Softwareversion wählen',
         description:
-          'Das Softwareverzeichnis von REZICS führt jedes Programm unter einem eigenen Eintrag. Veröffentlichungen jeder Plattform werden einzeln archiviert, Versionen nach den Regeln ihres Ökosystems geordnet und Forks mit einem eigenen Eintrag auf das ursprüngliche Projekt zurückgeführt. Suchergebnisse nennen die genaue oder geschätzte Anzahl.',
+          'Vergleiche Versionshinweise, Daten und Plattformen für fünf fiktive Versionen eines Editors. Erfahre, welche Angaben zur Anwendung gehören.',
       },
     },
     {
       slug: 'compatibility',
       label: 'Kompatibilität',
       meta: {
-        title: 'Kompatibilität: datierte Tests',
+        title: 'Kompatibilität auf deinem Gerät prüfen',
         description:
-          'Kompatibilität auf REZICS beruht auf einzelnen Tests mit Kennzahl, Methode, Bedingungen und Datum. Sie nennen auch die passende Version und Datei. Kompatibel, inkompatibel, unbekannt, veraltet und nicht verfügbar werden getrennt angezeigt. Ohne Test lautet der Status unbekannt.',
+          'Sieh an einem Beispiel, warum ein erfolgreicher Betatest die stabile Version ungeprüft lassen kann.',
       },
     },
     {
       slug: 'reviews',
       label: 'Bewertungen',
       meta: {
-        title: 'Bewertungen: Jede gilt für eine Veröffentlichung',
+        title: 'Eine Rezension mit Angabe der Softwareversion schreiben',
         description:
-          'Auf REZICS kann eine Softwarebewertung für eine einzelne Veröffentlichung gelten. Sie nennt die Anzahl, die Verteilung und die Community, in der sie abgegeben wurde. Versionsübergreifende Gesamtwerte werden getrennt berechnet und erläutert. Community-Empfehlungen verweisen auf die Diskussion zur Entscheidung.',
+          'Beschreibe eine Veröffentlichungsaufgabe, die getestete Version, ihre Umgebung und den Teil, den andere nachvollziehen können.',
       },
     },
     {
       slug: 'updates',
-      label: 'Aktualisierungen verfolgen',
+      label: 'Änderungen',
       meta: {
-        title: 'Aktualisierungen verfolgen: Veröffentlichungen und Änderungsprotokolle',
+        title: 'Vor dem Update die Versionshinweise lesen',
         description:
-          'Folge auf REZICS einem Programm, einem Entwickler oder einem gespeicherten Filter. Neue Veröffentlichungen und Änderungsprotokolle erhältst du in der gewünschten Häufigkeit. Du kannst sie nur im Posteingang ansehen oder Push-Mitteilungen und E-Mail-Zusammenfassungen einschalten.',
+          'Verfolge die Änderungen zwischen einem installierten Editor und dem geplanten Upgrade. Prüfe vor dem Wechsel, ob ein Plugin fehlt.',
       },
     },
     {
       slug: 'publishing',
-      label: 'Veröffentlichung und Lizenz',
+      label: 'Pakete',
       meta: {
-        title: 'Veröffentlichung und Lizenz: für Softwareentwickler',
+        title: 'Ein Paketupdate planen',
         description:
-          'Entwickler pflegen ihre Programmseiten auf REZICS und veröffentlichen Versionen für verschiedene Plattformen. Dazu gehören Dateigröße, Hash, Änderungsprotokoll und Screenshots sowie die genaue Lizenz mit Version und Angaben zum Bezug.',
+          'Prüfe Abhängigkeiten und Lizenzbelege, sichere die Auswahl in einem Projektstand und vergleiche die nächste Version.',
       },
     },
     {
       slug: 'connections',
-      label: 'Verknüpfungen',
+      label: 'Verbindungen',
       meta: {
-        title: 'Verknüpfungen: Abhängigkeiten und Erweiterungen',
+        title: 'Softwareabhängigkeiten verfolgen',
         description:
-          'Auf REZICS ist ein Programm mit Spielmods verknüpft, die davon abhängen, mit MCP-Servern, die es für KI-Agenten bedienbar machen, mit Skills, die es benötigen, und mit zugehörigen APIs. Jede Verknüpfung nennt Richtung und Quelle und lässt sich von beiden Seiten aufrufen.',
+          'Verfolge ein Übersetzungspaket bis zur benötigten Version und unterscheide mitgelieferte Inhalte, erforderliche Software und optionale Werkzeuge.',
       },
     },
   ],
   strings: {
-    common: { nextPage: 'Nächste Seite', nextSite: 'Nächste Website', sample: 'Beispieldaten: Programm, Systeme, Versionen und Daten sind erfunden.', go: 'Öffnen' },
+    common: { nextPage: 'Nächste Seite', nextSite: 'Nächste Website', sample: 'Proofroom ist fiktiv. Wähle jedes System aus, um dieselben drei Versionen zu vergleichen. Die Daten zeigen, wann eine Testperson ein Beispielkapitel geöffnet hat.', go: 'Versionen vergleichen' },
     pictures: {
       hero: { name: 'hero', alt: 'Dunkeltürkise Blätter liegen versetzt wie ein Fächer übereinander. Das oberste ist hellblau.' },
       versions: { name: 'versions', alt: 'Drei dunkel-türkise Papierumschläge liegen nebeneinander, jeweils mit einem graublauen Streifen gebunden.' },
@@ -177,18 +84,18 @@ const site = {
     states: { compatible: 'Kompatibel', incompatible: 'Inkompatibel', unknown: 'Unbekannt', stale: 'Veraltet', unavailable: 'Nicht verfügbar' },
     channels: { stable: 'Stabile Version', beta: 'Beta-Version' },
     sample: {
-      program: 'Beispiel-Editor',
+      program: 'Proofroom',
       releases: [
-        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: 'A · B · C', note: 'Geteilte Fenster hinzugefügt. Langsames Öffnen großer Dateien behoben.' },
-        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: 'A · B · C', note: 'Arbeitsbereiche hinzugefügt. Ein altes Erweiterungsformat entfernt.' },
-        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: 'A · B · C', note: 'Mobile Version hinzugefügt. Suche beschleunigt.' },
+        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: 'A · B · C', note: 'Ergänzt eine geteilte Ansicht für den Vergleich einer Übersetzung mit dem Original.' },
+        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: 'A · B · C', note: 'Führt Projektarbeitsbereiche ein und unterstützt das alte Format für Anmerkungsplugins nicht mehr.' },
+        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: 'A · B · C', note: 'Ergänzt eine mobile Ausgabe und verbessert die Suche in langen Kapiteln.' },
         { version: '3.1', channel: 'stable', date: '2025-11-04', platforms: 'A · B' },
         { version: '3.0', channel: 'stable', date: '2025-06-10', platforms: 'A · B' },
       ],
       environments: [
-        { name: 'A-System · 64 Bit', short: 'A 64' },
-        { name: 'A-System · 32 Bit', short: 'A 32' },
-        { name: 'B-System · 64 Bit', short: 'B 64' },
+        { name: 'System A · 64 Bit', short: 'A 64' },
+        { name: 'System A · 32 Bit', short: 'A 32' },
+        { name: 'System B · 64 Bit', short: 'B 64' },
         { name: 'C-System · Mobil', short: 'C Mobil' },
       ],
       // Columns follow `releases` (4.1, 4.0, 3.2, 3.1, 3.0).
@@ -203,362 +110,362 @@ const site = {
     landing: {
       hero: {
         label: 'Software',
-        headline: 'Für jede Version zeigen datierte Tests, wo sie läuft.',
-        lede: 'REZICS führt jedes Programm unter einem eigenen Eintrag mit allen Veröffentlichungen auf jeder Plattform. Ungetestete Umgebungen sind als unbekannt markiert. Lizenzen, Bezugsquellen, Bewertungen und Diskussionen bleiben mit demselben Eintrag verknüpft.',
+        headline: 'Wähle eine Version für dein Projekt.',
+        lede: 'Dein Übersetzungsteam braucht einen stabilen Editor für die 64-Bit-Systeme A und B. Nur für eine der drei neuesten Versionen gibt es Testergebnisse für beide. Erkunde einen Softwarevergleich in Entwicklung.',
       },
       pages: {
-        label: 'Sechs Seiten',
-        headline: 'Vom Finden eines Programms bis zur eigenen Veröffentlichung.',
+        label: 'Versionsleitfaden',
+        headline: 'Prüfe, was ein Upgrade ändern würde',
         lines: {
-          catalogue: 'Ein Eintrag für alle Veröffentlichungen',
-          compatibility: 'Datierten Tests zeigen, ob es läuft',
-          reviews: 'Neben der Bewertung steht die Version',
-          updates: 'Programmen, Entwicklern und Filtern folgen',
-          publishing: 'Für Entwickler: Veröffentlichung, Lizenz und Bezug',
-          connections: 'Module, MCP-Server, Skills und APIs',
+          catalogue: 'Anwendung oder bestimmte Version wählen',
+          compatibility: 'Datierte Testergebnisse lesen',
+          reviews: 'Eine getestete Aufgabe beschreiben',
+          updates: 'Änderungen nach 3.2 prüfen',
+          publishing: 'Abhängigkeitsplan prüfen',
+          connections: 'Ein Paket bis zur benötigten Software verfolgen',
         },
       },
       compatibility: {
         label: 'Kompatibilität',
-        headline: 'Kompatibilitätsangaben brauchen einen Test.',
-        lead: 'Die von Entwicklern genannten Plattformen sind zunächst Angaben. Ein Test dokumentiert ein Ergebnis mit Methode, Bedingungen, Datum und Umgebung. Auf REZICS beantworten nur Tests die Frage, ob etwas läuft.',
-        link: 'So werden Kompatibilitätsnachweise erfasst',
+        headline: 'Ein Test klärt nur einen Teil der Frage',
+        lead: 'Von diesen drei Versionen ist nur 3.2 stabil und auf beiden 64-Bit-Systemen erfolgreich getestet. Das Team kann sie weiter nutzen, während jemand 4.0 auf System B prüft. Das Anmerkungsplugin braucht noch einen eigenen Test.',
+        link: 'Testprotokolle lesen',
       },
       statement: {
-        text: 'Ohne Test lautet der Status unbekannt.',
-        sub: 'Er wird weder als kompatibel noch als inkompatibel ausgegeben.',
+        text: 'Ein fehlendes Ergebnis lässt eine Frage offen.',
+        sub: 'Um sie zu beantworten, braucht es einen weiteren Test.',
       },
       program: {
-        label: 'Ein Programm',
-        headline: 'Was zu einem Eintrag gehört.',
+        label: 'Einträge vergleichen',
+        headline: 'Belege nebeneinander prüfen',
         items: [
-          { title: 'Veröffentlichung', body: 'Jede Veröffentlichung jeder Plattform wird einzeln archiviert. Stabile und Beta-Versionen sind getrennt gekennzeichnet.' },
-          { title: 'Kompatibilität', body: 'Betriebssystem, Systemversion und Prozessorarchitektur werden für dieselbe Veröffentlichung geprüft.' },
-          { title: 'Lizenz', body: 'Die Lizenzversion wird zusammen mit Person und Datum der Angabe erfasst.' },
-          { title: 'Bezugsquelle', body: 'Offizielle Downloads, Stores und Paketquellen werden aufgeführt. Externe Links sind als solche gekennzeichnet.' },
-          { title: 'Bewertungen', body: 'Bewertungen können für eine einzelne Version gelten. Anzahl und Verteilung stehen dabei.' },
-          { title: 'Folgen', body: 'Folge einem Programm oder seinen Maintainer. Neue Versionen und Ankündigungen werden dir angezeigt.' },
+          { title: 'Mit zwei Einträgen beginnen', body: 'Gib unter „Vergleichen“ auf jeder Seite einen Namen, einen öffentlichen Eintragslink oder eine ID ein. Prüfe vor der Auswahl Herausgeber und Version.' },
+          { title: 'Passende Ebene wählen', body: 'Vergleiche Anwendungen hinsichtlich Lizenzen und Diensten. Wähle für Versionsnummern, Komponenten und Versionshinweise konkrete Veröffentlichungen.' },
+          { title: 'Anforderungen festlegen', body: 'Wähle für ein relevantes Feld „Werte vergleichen“ oder einen bestimmten benötigten Wert. Belasse andere Felder auf „Überspringen“.' },
+          { title: 'Quelle lesen', body: 'Wähle „Quellen anzeigen“ und dann „Warum dieser Wert?“. Ein Shopangebot kann die Plattform nennen. Suche die Funktion in der Dokumentation der genauen Version.' },
+          { title: 'Frage teilen', body: '„Link kopieren“ bewahrt Reihenfolge, Ansicht und Anforderungen. Bei jedem Besuch werden die aktuellen öffentlichen Einträge geprüft. Kollegen sehen daher vielleicht eine neuere Antwort.' },
+          { title: 'Gelesenen Stand sichern', body: 'Exportiere den Text, um die geprüften Werte zu behalten. Ein Quellenlink in der Datei kann sich weiterhin ändern oder wegfallen.' },
         ],
       },
       neighbours: {
-        label: 'Verknüpfungen',
-        headline: 'Programme stehen selten für sich allein.',
-        lead: 'Spielmodule hängen davon ab, MCP-Server machen es für KI-Agenten bedienbar und Skills benötigen es. Jede Verknüpfung nennt Richtung und Quelle und lässt sich von beiden Seiten aufrufen.',
-        link: 'Alle Verknüpfungen ansehen',
+        label: 'Verbundene Werkzeuge',
+        headline: 'Verfolge eine Abhängigkeit in beide Richtungen',
+        lead: 'Beginne mit einer Erweiterung und prüfe das benötigte Programm. Beginne beim Programm, um zu sehen, welche Erweiterungen nach einem Upgrade ausfallen könnten.',
+        link: 'Abhängigkeiten verfolgen',
         tiles: [
-          { kind: 'games', line: 'Programme, von denen Mods und Loader abhängen' },
-          { kind: 'mcp', line: 'Server, über die Agenten es bedienen' },
-          { kind: 'skills', line: 'Skills, die davon abhängen' },
-          { kind: 'apis', line: 'APIs, die es bereitstellt oder aufruft' },
+          { kind: 'games', line: 'Eine Mod einer Spielversion zuordnen' },
+          { kind: 'mcp', line: 'Werkzeuge eines Assistenten prüfen' },
+          { kind: 'skills', line: 'Aufgabenanleitung lesen' },
+          { kind: 'apis', line: 'API-Versionen vergleichen' },
         ],
       },
-      closing: 'Ein Programm, ein Eintrag, jede Version auffindbar.',
+      closing: 'Übertrage den Vergleich auf dein Projekt.',
     },
 
     catalogue: {
       hero: {
-        headline: 'Versionsnummern ändern sich, der Eintrag bleibt.',
-        lede: 'Ändert ein Programm seinen Namen, wechselt die Paketquelle oder erscheint auf einer neuen Plattform, bleibt es auf REZICS derselbe Eintrag. Jede Veröffentlichung wird gesondert mit ihrem damaligen Inhalt erfasst.',
+        headline: 'Wähle eine Version nach ihrem Inhalt.',
+        lede: 'Ein Übersetzungsteam braucht sein Anmerkungsplugin und mobilen Zugriff. Eine Versionsnummer allein verrät nicht, ob beides verfügbar ist.',
       },
       releases: {
-        label: 'Veröffentlichung',
-        headline: 'Jede Veröffentlichung wird einzeln archiviert.',
-        lead: 'Ein Eintrag zur Veröffentlichung nennt Versionsnummer, Kanal, Datum, Plattform und die tatsächlich enthaltenen Dateien. Falsche Angaben lassen sich mit Belegen korrigieren. Spätere Korrekturen werden als neuer Eintrag erfasst.',
+        label: 'Versionsverlauf',
+        headline: 'Fünf Versionen eines Editors',
+        lead: 'Der fiktive Editor Proofroom unterstützt Mobilgeräte ab 3.2. Version 4.0 hat einen neueren Arbeitsbereich, unterstützt aber das Pluginformat des Teams nicht mehr. Lies erst eine ganze Zeile, bevor du Angaben kombinierst.',
       },
       list: {
-        caption: 'Veröffentlichungen des Beispiel-Editors, neueste zuerst',
-        columns: ['Version', 'Kanal', 'Datum', 'Plattform'],
+        caption: 'Proofroom ist fiktiv. Die Tabelle zeigt die in den jeweiligen Versionsankündigungen genannten Plattformen.',
+        columns: ['Version', 'Kanal', 'Datum', 'Plattformen'],
         points: [
-          { title: 'Kanal', body: 'Stabile und Beta-Versionen sind getrennt gekennzeichnet. Die neueste Veröffentlichung ist nicht immer die richtige für dich.' },
-          { title: 'Reihenfolge der Versionen', body: 'Die Reihenfolge richtet sich nach den Regeln des jeweiligen Ökosystems. Versionsnummern werden nicht als Text verglichen.' },
-          { title: 'Plattform', body: 'Veröffentlichungen derselben Version auf verschiedenen Plattformen haben jeweils einen eigenen Eintrag.' },
+          { title: 'Kanal', body: 'Das Team braucht eine stabile Version. Die Beta 4.1 kann eine Funktion zeigen, die einem stabilen Build noch fehlt.' },
+          { title: 'Version', body: 'Das Team nutzte 3.2. Lies die Änderungshinweise ab dieser Version bis heute, einschließlich weggefallener Unterstützung.' },
+          { title: 'Plattform', body: 'System A steht in jeder Zeile. Prüfe Prozessorarchitektur und getestete Aufgabe, bevor du einen bestimmten Build wählst.' },
         ],
       },
       statement: {
-        text: 'REZICS zählt keine Downloads',
-        sub: 'und verwendet sie nicht zur Sortierung. Jede Liste nennt ihre Sortierung.',
+        text: 'Der Herausgeber nennt eine Plattform.',
+        sub: 'Das Team muss sein Plugin noch ausprobieren.',
       },
       identity: {
-        label: 'Name und Identität',
-        headline: 'Gleiche Namen bedeuten nicht dasselbe Programm.',
+        label: 'Identität',
+        headline: 'Finde heraus, welchen Eintrag du öffnen solltest',
         rows: [
-          { title: 'Mehrsprachige Namen', body: 'Chinesische Namen, Originalnamen und gängige Kurzformen sind erfasst und durchsuchbar.' },
+          { title: 'Anwendung', body: 'Beginne bei Proofroom für Projektname, Entwickler und Lizenz. Ein ähnlicher Name in einem anderen Verzeichnis braucht eigene Belege.' },
           {
-            title: 'Kennungen',
-            body: 'Namen, URLs und Kennungen aus Paketquellen sind jeweils mit ihrer Quelle erfasst. Derselbe Text in zwei Paketquellen gilt nicht automatisch als dasselbe Programm.',
+            title: 'Veröffentlichung',
+            body: 'Öffne 3.2, um die erste mobile Ausgabe und ihre verfügbaren Dateien zu prüfen. Ein anderer Build kann andere Komponenten enthalten.',
           },
-          { title: 'Forks', body: 'Abgezweigte Projekte erhalten einen eigenen Eintrag mit eigenen Maintainers und Veröffentlichungen. Die Verknüpfung „Fork von“ führt zum ursprünglichen Projekt.' },
-          { title: 'Zusammenführen und trennen', body: 'Doppelte Einträge werden mit Belegen zusammengeführt, alte URLs bleiben gültig. Fehlerhafte Zusammenführungen lassen sich rückgängig machen, ohne Sammlungen oder Bewertungen doppelt zu zählen.' },
+          { title: 'Eigenes Exemplar', body: 'Halte in der Bibliothek fest, welche Version du hast oder möchtest. Ein gespeicherter Eintrag verrät nichts über die heute installierten Dateien.' },
+          { title: 'Installation', body: 'Bei unterstützter Software verwaltet der Launcher die Installation auf diesem Computer. Zwei Arbeitsordner können auf denselben Katalogeintrag verweisen.' },
         ],
       },
       browse: {
-        label: 'Filter',
-        headline: 'Alle Filter müssen für dieselbe Veröffentlichung gelten.',
-        lead: 'Suchst du eine stabile Version für B-System 64 Bit mit Open-Source-Lizenz, zeigt REZICS nur Programme, deren eine Veröffentlichung alle Bedingungen erfüllt. Anforderungen aus verschiedenen Veröffentlichungen werden nicht zusammengerechnet.',
+        label: 'Anforderungen',
+        headline: 'Beide unter „Vergleichen“ prüfen',
+        lead: 'Nutze die genauen Versionslinks für 3.2 und 4.0. Wähle „Anforderungen“ und dann die Felder, die die Arbeit des Teams beeinflussen könnten.',
         points: [
-          { title: 'Anzahl', body: 'Ergebnisse nennen die Anzahl. Solange noch gezählt wird, steht dort „mindestens“.' },
-          { title: 'Bis zum Ende blättern', body: 'Du kannst bis zum letzten Eintrag blättern. Die Liste endet nicht auf einer festen Seite.' },
-          { title: 'Als Ansicht speichern', body: 'Häufige Filter kannst du als Ansicht speichern und ihr folgen.' },
+          { title: 'Komponenten vergleichen', body: 'Prüfe Komponentenlisten und Versionsbezeichnungen nebeneinander. Bei einem separat vertriebenen Plugin prüfe dessen eigene Anforderungen.' },
+          { title: 'Beide Hinweise lesen', body: 'Wähle „Beide Einträge“ für gemeinsame Details und „Unterschiedliche Werte“ für Änderungen. Ein auf einer Seite sichtbares Feld kann im anderen Eintrag fehlen.' },
+          { title: 'Entscheidung bestätigen', body: 'Lies die Versionshinweise zu jeder Aussage. Teste das Plugin separat, bevor du die Arbeit des Teams umstellst.' },
         ],
       },
-      closing: 'Versionsnummern ändern sich, die Einträge bleiben auffindbar.',
+      closing: 'Finde die Belege für die genaue Version.',
     },
 
     compatibility: {
       hero: {
-        headline: 'Kompatibilität beruht auf einzelnen Tests.',
-        lede: 'Von Entwicklern genannte Plattformen sind Angaben. Tests dokumentieren, was jemand an einem bestimmten Tag in einer bestimmten Umgebung geprüft hat. REZICS erfasst beides getrennt. Nur Tests belegen Kompatibilität.',
+        headline: 'Prüfe das System, das du tatsächlich nutzt.',
+        lede: 'Eine Versionsseite nennt System A. Ein Kollege meldet einen erfolgreichen Start. Prüfe, ob er denselben Build auf demselben Prozessor getestet hat, bevor du dich darauf verlässt.',
       },
       anatomy: {
         label: 'Ein Test',
-        headline: 'Was ein Test festhält.',
-        lead: 'Diese Angaben machen Tests wiederholbar und zeigen, worauf das Ergebnis zutrifft.',
+        headline: 'Beschreibe ein Ergebnis, das andere reproduzieren können',
+        lead: 'In diesem Beispiel startet eine Testperson den fiktiven Editor Proofroom und öffnet ein Beispielkapitel auf System A. Alle folgenden Ergebnisse gelten nur für diese Aufgabe.',
         rows: [
-          { title: 'Messgröße', body: 'Was geprüft wird: ob das Programm startet, eine Aufgabe abschließt oder einen Messwert erreicht. Bei Messwerten wird auch die Einheit festgehalten.' },
-          { title: 'Methode', body: 'Die Schritte sind so beschrieben, dass andere den Test wiederholen können.' },
-          { title: 'Bedingungen', body: 'Betriebssystemversion, Prozessorarchitektur und relevante Einstellungen gehören zu einem Testergebnis. Ändern sich die Bedingungen, ist es ein anderer Test.' },
-          { title: 'Datei', body: 'Ein Test nennt die Version und Datei, für die er gilt, sowie einen geprüften Hash. Der Hash bestätigt nur diese Bytes und keine anderen Dateien.' },
-          { title: 'Datum und eingereichte Person', body: 'Jeder Test nennt Datum und einreichende Person. Menschen und KI-Agenten können Tests einreichen. Automatisierte Konten kennzeichnen sich als automatisiert.' },
-          { title: 'Annahme', body: 'Tests werden als Vorschlag eingereicht und erst nach der Annahme berücksichtigt. Einwände werden gesondert markiert, frühere Entscheidungen bleiben erhalten.' },
+          { title: 'Aufgabe', body: 'Öffne das bereitgestellte Kapitel und prüfe, ob der erste Absatz im Editor erscheint.' },
+          { title: 'Methode', body: 'Beginne mit einem frischen Profil. Öffne dasselbe Dokument und notiere vor einem erneuten Versuch alle Warnungen.' },
+          { title: 'Umgebung', body: 'Notiere Systemversion, Prozessor und relevante Einstellungen. Ein Erfolg mit 64 Bit lässt den 32-Bit-Build ungeprüft.' },
+          { title: 'Datei', body: 'Notiere Version und Herkunft des Installationsprogramms. Eine mitgelieferte Prüfsumme ermöglicht anderen den Abgleich der verwendeten Daten.' },
+          { title: 'Datum', body: 'Ein Betriebssystemupdate kann das Ergebnis ändern. Nenne neben dem Veröffentlichungsdatum das Testdatum.' },
+          { title: 'Grenze', body: 'Die Testperson öffnete das Anmerkungsplugin nie. Teste es separat, bevor du versprichst, dass es funktioniert.' },
         ],
       },
       states: {
-        label: 'Fünf Statusangaben',
-        headline: 'Fünf Statusangaben, klar unterschieden.',
-        lead: 'Neben kompatibel und inkompatibel gibt es drei weitere Fälle, die oft vermischt werden. REZICS führt sie getrennt auf.',
+        label: 'Testprotokoll',
+        headline: 'Achte auf Lücken in der Tabelle',
+        lead: 'Beginne mit der Zeile für System B. Für die neueste Version liegt ein erfolgreiches Ergebnis vor. Für die stabile Version daneben fehlt in diesem Beispiel ein Ergebnis.',
         body: {
-          compatible: 'Mindestens ein angenommener Test wurde in dieser Umgebung erfolgreich abgeschlossen. Das Datum ist angegeben.',
-          incompatible: 'Ein angenommener Test zeigt, dass das Programm nicht läuft. Beleg und Datum sind angegeben.',
-          unknown: 'Es gibt keinen Test. Angaben aus Kennzeichnungen, Kategorien oder Werbung werden nicht als Beleg verwendet.',
-          stale: 'Der Test ist abgelaufen. Das Ergebnis bleibt sichtbar, gilt aber nicht mehr als aktuell.',
-          unavailable: 'Für diese Umgebung ist keine Veröffentlichung verfügbar. Daher lässt sich Kompatibilität nicht bestimmen.',
+          compatible: 'Der Editor öffnete das Beispielkapitel in dieser Umgebung am angegebenen Datum.',
+          incompatible: 'Die Testperson konnte einen Fehler mit dieser Version und Konfiguration reproduzieren.',
+          unknown: 'Für diese Kombination gibt es im Beispiel kein Ergebnis.',
+          stale: 'Das System hat sich nach diesem Test geändert. Prüfe es erneut, bevor du dich auf das alte Ergebnis verlässt.',
+          unavailable: 'Das Beispiel bietet keinen Build für diese Kombination.',
         },
-        caption: 'Kompatibilität der Beispiel-Editor-Versionen in vier Umgebungen',
+        caption: 'Proofroom ist fiktiv. Die Daten beziehen sich auf Tests des Beispielkapitels und geben keine Veröffentlichungstermine an.',
         corner: 'Umgebung',
       },
       conditions: {
-        label: 'Bedingungen',
-        headline: 'Alle Bedingungen müssen zum selben Test gehören.',
-        lead: 'Für einen Kompatibilitätsfilter muss dieselbe Veröffentlichung in einem Test alle Bedingungen erfüllen. Ergebnisse verschiedener Versionen zu kombinieren, kann so aussehen, als würde ein Programm laufen, obwohl es nach der Installation nicht funktioniert.',
-        example: 'Beispiel für die Filter B-System, 64 Bit, stabile Version, kompatibel, ab 4.0. Für den Beispiel-Editor gibt es zwei mögliche Veröffentlichungen:',
+        label: 'Versionswahl',
+        headline: 'Prüfe alle Anforderungen an derselben Version',
+        lead: 'Das Team möchte eine stabile Version ab 4.0 mit erfolgreichem Test auf System B mit 64 Bit.',
+        example: 'Zwei Kandidaten erreichen die letzte Prüfung.',
         candidates: [
-          { title: '4.1 Beta', body: 'Kompatibel. Der Test war erfolgreich, aber es ist keine stabile Version.' },
-          { title: '4.0 stabile Version', body: 'Unbekannt. Es ist eine stabile Version, aber noch niemand hat sie getestet.' },
+          { title: '4.1 Beta', body: 'Das Kapitel öffnete sich auf System B. Diese Version ist noch eine Beta.' },
+          { title: '4.0 stabile Version', body: 'Die Version ist stabil. Ein erfolgreicher Test auf System A beantwortet die Frage für System B nicht.' },
         ],
-        result: 'Die Bedingungen verteilen sich auf zwei Veröffentlichungen, daher gibt es kein passendes Ergebnis. REZICS meldet das klar und lockert die Filter nicht stillschweigend.',
+        result: 'Keiner der Kandidaten erfüllt alle drei Anforderungen. Teste 4.0 auf System B oder bleibe bei 3.2, wenn das Team das Upgrade verschieben kann.',
       },
       statement: {
-        text: 'Jede Angabe nennt Beleg und Geltungsbereich.',
-        sub: 'Ein externer Link allein beweist nichts.',
-        note: 'Auch ein Scanergebnis gilt nur für eine bestimmte Datei und einen bestimmten Scan.',
+        text: 'Eine Lücke kann deine Wahl ändern,',
+        sub: 'ohne einen Softwarefehler zu belegen.',
+        note: 'Bewahre die Belege für die Entscheidung auf. Testet das Team später 4.0, vergleiche das Ergebnis mit den ursprünglichen Anforderungen.',
       },
-      closing: 'Ob etwas läuft, zeigen Tests.',
+      closing: 'Vergleiche Versionsangaben und folge ihren Quellen.',
     },
 
     reviews: {
       hero: {
-        headline: 'Erst die Version, dann die Bewertung.',
-        lede: 'Dasselbe Programm kann sich nach einer Aktualisierung stark verändern. Bewertungen können für das gesamte Programm oder eine einzelne Veröffentlichung abgegeben werden. Eine Bewertung für eine Version bleibt bei dieser Version.',
+        headline: 'Besprich die Version, die du genutzt hast.',
+        lede: 'Wer für eine lange Übersetzung einen Editor wählt, muss wissen, welche Version dein Manuskript geöffnet hat und ob deine Anmerkungen erhalten blieben.',
       },
       rules: {
-        label: 'Regeln für Bewertungen',
-        headline: 'Ein Durchschnitt erscheint erst bei genug Bewertungen.',
+        label: 'Ziel',
+        headline: 'Platziere die Rezension dort, wo sie hilft',
         facts: [
-          { title: '5', body: 'Standardmäßig werden mindestens fünf Bewertungen für einen Durchschnitt benötigt. Bis dahin werden nur Anzahl und Verteilung angezeigt und wie viele noch fehlen.' },
-          { title: '50', body: 'Ranglisten verwenden gewichtete Werte und erfordern standardmäßig mindestens 50 Bewertungen. Der gewichtete Durchschnitt und die Gewichtung sind öffentlich.' },
-          { title: '1', body: 'Eine Person hat für denselben Gegenstand und dieselbe Frage eine gültige Bewertung. Bei einer Änderung wird sie aktualisiert.' },
+          { title: 'Die Anwendung', body: 'Besprich den Editor als Ganzes, wenn du das Projekt seit Jahren verfolgst. Nenne die Versionen, die du tatsächlich ausprobiert hast.' },
+          { title: 'Eine Version', body: 'Wähle 3.2, wenn du über die mobile Ausgabe berichtest. Eine Bewertung dieser Version kann auch nach Erscheinen von 4.0 noch helfen.' },
+          { title: 'Ein Publikum', body: 'Ein Club bewertet ein Werkzeug vielleicht nach den Bedürfnissen seiner Übersetzer. Prüfe Frage und Publikum, bevor du das Ergebnis mit einer breiteren Bewertung vergleichst.' },
         ],
       },
       anatomy: {
-        label: 'Frage und Gegenstand',
-        headline: 'Jede Bewertung beantwortet eine bestimmte Frage.',
-        lead: 'Frage, Skala und Gegenstand einer Bewertung sind gemeinsam festgelegt. Bewertungen zu verschiedenen Fragen werden nicht zusammengerechnet. Eine Bewertung für eine einzelne Veröffentlichung zählt nicht automatisch für das gesamte Programm.',
+        label: 'Beispiel',
+        headline: 'Eine hilfreiche Rezension für andere Übersetzer',
+        lead: 'Stell dir vor, jemand testet den fiktiven Editor Proofroom mit einem Übungskapitel.',
         points: [
-          { title: 'Nebeneinander', body: 'Bewertungen der gesamten Plattform und jeder Community werden nebeneinander gezeigt, nicht zu einem Wert vermischt.' },
-          { title: 'Über Versionen hinweg', body: 'Ein versionsübergreifender Gesamtwert ist eine eigene Kennzahl. Berechnung und Zahl der enthaltenen Veröffentlichungen werden genannt.' },
-          { title: 'Keine erfundenen Angaben', body: 'REZICS erfindet keine Rezensionen, Stimmen oder Beteiligung. Automatisierte Konten sind gekennzeichnet.' },
+          { title: 'Einrichtung', body: '„Ich habe Proofroom 3.2 auf einem Rechner mit System A und 64 Bit gestartet. Das alte Anmerkungsplugin war aktiviert.“' },
+          { title: 'Aufgabe', body: '„Ich habe zwei Absätze kommentiert, das Kapitel geschlossen und wieder geöffnet. Beide Kommentare standen noch an den richtigen Zeilen.“' },
+          { title: 'Urteil', body: '„Für unsere Prüfung am Desktop reichte das. Die mobile Ausgabe würde ich vor einer Zugfahrt trotzdem erst ausprobieren.“' },
         ],
       },
       statement: {
-        text: 'Ohne Bewertungen wird nichts angezeigt.',
-        sub: 'Es erscheinen weder eine Null noch ein leeres Balkendiagramm.',
+        text: 'Das Ergebnis betrifft zwei Kommentare am Desktop.',
+        sub: 'Die Frage zur mobilen Nutzung bleibt offen.',
       },
       picks: {
-        label: 'Empfehlungen und Alternativen',
-        headline: 'Empfehlungen haben Verantwortliche und Alternativen einen Grund.',
+        label: 'Eine Rezension lesen',
+        headline: 'Entscheide, ob sie für deine Arbeit gilt',
         rows: [
-          { title: 'Community-Empfehlung', body: 'Jede Empfehlung der Community verweist auf die Diskussion zu dieser Entscheidung.' },
-          { title: 'Alternative', body: '„Kann für eine bestimmte Aufgabe verwendet werden“ ist eine Verknüpfung mit Begründung und Urheber. Sie kann angefochten werden.' },
-          { title: 'Liste', body: 'Eine Liste nennt die Zielumgebung und ob die Kompatibilität geprüft wurde.' },
-          { title: 'Empfehlung', body: 'Jede Empfehlung nennt einen Grund, etwa deine gespeicherten Filter oder eine Community-Entscheidung. Du kannst Empfehlungen ganz ausschalten.' },
-          { title: 'Problem melden', body: 'Diskussionen über ein Problem werden unter der betroffenen Version geführt, damit klar ist, worauf sie sich beziehen.' },
+          { title: 'Welche Ausgabe', body: 'Achte auf die genaue Version, den Kanal und die Plattform.' },
+          { title: 'Welche Aufgabe', body: 'Ein erfolgreicher Start verrät nichts über das Speichern von Anmerkungen.' },
+          { title: 'Welcher Vergleich', body: 'Eine Rezension von 4.0 beschreibt vielleicht eine Änderung gegenüber 3.2. Prüfe, welchen Teil die Person zweimal getestet hat.' },
+          { title: 'Welche Frage', body: 'Eine Bewertung der Bedienbarkeit und eine Zeitmessung beantworten unterschiedliche Fragen.' },
+          { title: 'Welche Leser', body: 'Achte, soweit verfügbar, auf die Gruppe und die Anzahl der Bewertungen. Ein verborgener Durchschnitt bedeutet nicht, dass niemand abgestimmt hat.' },
         ],
       },
-      closing: 'Neben der Bewertung stehen Version und Anzahl.',
+      closing: 'Wähle eine Version, bevor du die Rezensionen abwägst.',
     },
 
     updates: {
       hero: {
-        headline: 'Neue Veröffentlichungen in deiner gewünschten Häufigkeit.',
-        lede: 'Wenn du einem Programm folgst, erhältst du seine neuen Veröffentlichungen und Änderungsprotokolle. Du entscheidest, ob du alles, nur Wichtiges oder gar nichts erhalten möchtest.',
+        headline: 'Lies ab deiner installierten Version weiter.',
+        lede: 'Eine neue Version kann im selben Update eine Funktion hinzufügen und eine andere entfernen. Verfolge, was mit dem Anmerkungsplugin deines Teams geschieht.',
       },
       levels: {
-        label: 'Benachrichtigungsstufen',
-        headline: 'Drei Stufen, für jedes Abo einzeln.',
-        lead: 'Du kannst die Einstellung jederzeit ändern. Für einzelne wichtige Veröffentlichungen lassen sich eigene Hinweise einstellen.',
+        label: 'Upgradeplan',
+        headline: '3.2 mit 4.0 vergleichen',
+        lead: 'Übe am fiktiven Editor Proofroom. Das Team möchte Projektarbeitsbereiche, ist aber auf ein für 3.2 entwickeltes Plugin angewiesen.',
         rows: [
-          { title: 'Alle', body: 'Hinweise zu jeder Veröffentlichung, Ankündigung und jedem Beitrag.' },
-          { title: 'Ausgewählte', body: 'Hinweise nur zu neuen Veröffentlichungen, Ankündigungen und Community-Entscheidungen.' },
-          { title: 'Aus', body: 'Antworten und Erwähnungen, die dich direkt betreffen, bleiben aktiv.' },
-          { title: 'Zustellweg', body: 'REZICS-Posteingang, Push-Mitteilungen oder E-Mail-Zusammenfassungen. E-Mails kannst du mit einem Klick abbestellen.' },
+          { title: 'Installation bestimmen', body: 'Prüfe die in der Anwendung angezeigte Version. Die Shopseite beschreibt vielleicht schon die nächste.' },
+          { title: 'Änderung finden', body: 'Lies die Hinweise zu 4.0 zum Pluginformat. Ein neuer Arbeitsbereich klingt nützlich, bis du erfährst, was die Version entfernt.' },
+          { title: 'Abhängigkeit prüfen', body: 'Suche die Versionshinweise des Plugins. Finde eine Version, die das neue Format unterstützt und vorhandene Kommentare bewahrt.' },
+          { title: 'Test wählen', body: 'Öffne eine Kopie eines Beispielkapitels mit der geplanten Kombination. Prüfe vor dem Umzug des Projekts die Kommentare und ihre Positionen.' },
         ],
       },
       targets: {
-        label: 'Wem oder was du folgen kannst',
-        headline: 'Du kannst mehr als Programme verfolgen.',
+        label: 'Belege',
+        headline: 'Halte diese Daten auseinander',
         rows: [
-          { title: 'Programm', body: 'Neue Veröffentlichungen und Änderungsprotokolle.' },
-          { title: 'Entwickler oder Organisation', body: 'Neue Einträge und Ankündigungen.' },
-          { title: 'Filter', body: 'Speichere die Suche nach einem Open-Source-Texteditor für B-System als Ansicht. Neue passende Programme erscheinen in einem Tab auf deiner Startseite. Du kannst auch Zusammenfassungen erhalten.' },
-          { title: 'Realm', body: 'Ankündigungen und Entscheidungen der Community, etwa neue Empfehlungen.' },
+          { title: 'Ankündigung', body: 'Ein geplantes Update zeigt dem Team, wann es mit der Prüfung beginnen sollte.' },
+          { title: 'Veröffentlichung', body: 'Der Herausgeber nennt die ausgelieferten Inhalte je Plattform.' },
+          { title: 'Test', body: 'Ein Teammitglied kann bestätigen, dass ein bestimmtes Plugin auf dem getesteten Rechner geladen wurde.' },
+          { title: 'Installation', body: 'Jedes Teammitglied entscheidet selbst, wann es wechselt. Zwei Personen können mit unterschiedlichen Versionen arbeiten.' },
         ],
       },
       changelog: {
         label: 'Änderungsprotokoll',
-        headline: 'Änderungsprotokolle gehören zur Veröffentlichung.',
-        lead: 'Änderungsprotokolle stehen bei jeder Veröffentlichung. Wenn du von 3.2 auf die Beta-Version 4.1 wechselst, kannst du alle Änderungen der Zwischenversionen der Reihe nach lesen.',
-        more: 'Der Bereich „Weiter“ auf der Startseite zeigt passende Paketaktualisierungen zusammen mit dem nächsten ungelesenen Kapitel. Aktualisierungen und Rückkehr zu einer älteren Version beziehen sich auf genaue Dateien. Beim Zurücksetzen erhältst du wieder dieselbe Datei.',
-        caption: 'Änderungsprotokolle des Beispiel-Editors, neueste zuerst',
-        start: 'Hier beginnt der Eintrag',
+        headline: 'Lies den Versionsverlauf des Editors',
+        lead: 'Beginne bei 3.2 und lies nach oben. Die Hinweise zu 4.0 erklären, warum das Team das Plugin separat prüfen muss.',
+        more: 'Die Beta ergänzt die geteilte Ansicht. Eine Rückkehr des Pluginformats wird hier nicht erwähnt.',
+        caption: 'Beispielhafte Versionshinweise für den fiktiven Editor Proofroom.',
+        start: 'Installierte Version',
       },
       statement: {
-        text: 'Deine Skripte und KI-Agenten',
-        sub: 'lesen dieselben Aktualisierungsereignisse und setzen nach einer Unterbrechung an der letzten Stelle fort.',
+        text: 'Die geteilte Ansicht kann warten.',
+        sub: 'Das Team muss seine Anmerkungen behalten.',
       },
-      closing: 'Du entscheidest, welche Hinweise du erhältst.',
+      closing: 'Prüfe die nächste Version anhand derselben Anforderungen.',
     },
 
     publishing: {
       hero: {
-        headline: 'Veröffentliche deine Releases als auffindbare Einträge.',
-        lede: 'Entwickler pflegen ihre Programme auf REZICS. Sie dokumentieren Versionsnummer, Plattform, Dateien, Änderungsprotokoll, Lizenzbedingungen und Bezugsquelle jeder Veröffentlichung. Follower, Filter und KI-Agenten lesen dieselben Angaben.',
+        headline: 'Plane ein Paketupdate.',
+        lede: 'Ein Übersetzungsteam möchte sein Anmerkungsplugin ersetzen. Ein Abhängigkeitsplan kann schon vor Änderungen an einer Installation zeigen, welche Editorversion das neue Paket braucht.',
       },
       record: {
-        label: 'Eine Veröffentlichung',
-        headline: 'Felder eines Veröffentlichungseintrags.',
-        lead: 'Ohne alle Pflichtfelder lässt sich eine Veröffentlichung nicht einreichen. Danach wird der Eintrag archiviert.',
-        caption: 'Beispiel für einen Eintrag zu Version 4.0 des Beispiel-Editors',
+        label: 'Beispielpaket',
+        headline: 'Prüfe den vorgeschlagenen Ersatz',
+        lead: 'Angenommen, Proofroom 4.0 verlangt ein neues Pluginformat. Ein Entwickler bietet einen Ersatz namens Margins an. Lies die Anforderungen zusammen mit den Dateiangaben des Herausgebers.',
+        caption: 'Software, Paket, Dateien und Bedingungen in diesem Beispiel sind fiktiv.',
         fields: [
-          { title: 'Versionsnummer', body: '4.0' },
-          { title: 'Kanal', body: 'Stabile Version' },
-          { title: 'Datum', body: '2026-08-25' },
-          { title: 'Plattform', body: 'A-System, 64 Bit; B-System, 64 Bit; C-System, Mobil' },
-          { title: 'Dateigröße', body: '48.2 MB' },
-          { title: 'Hash (Auszug)', body: 'sha256 9f2c41d7e41a' },
-          { title: 'Lizenz', body: 'Beispiel einer Open-Source-Lizenz, Version 2.0' },
-          { title: 'Bezugsquelle', body: 'Website des Entwicklers (externer Link)' },
-          { title: 'Änderungsprotokoll', body: 'Arbeitsbereiche hinzugefügt und ein altes Erweiterungsformat entfernt.' },
+          { title: 'Paket', body: 'Margins' },
+          { title: 'Veröffentlichung', body: '2.1' },
+          { title: 'Zweck', body: 'Absatzkommentare in einer Übersetzung ergänzen' },
+          { title: 'Anforderung an den Host', body: 'Proofroom 4.0' },
+          { title: 'Enthalten', body: 'Anmerkungsbereich und Beispielkapitel' },
+          { title: 'Optional', body: 'Ein zweites Wörterbuch' },
+          { title: 'Belege des Herausgebers', body: 'Versionshinweise und Dateiliste für 2.1' },
+          { title: 'Fehlende Belege', body: 'Eine Prüfsumme für das Wörterbuch' },
+          { title: 'Offene Frage', body: 'Kann das Plugin Notizen im alten Format wieder öffnen?' },
         ],
       },
       steps: {
-        label: 'Ablauf der Veröffentlichung',
-        headline: 'Fünf Schritte für eine Veröffentlichung.',
+        label: 'Abhängigkeitsplan',
+        headline: 'Prüfe die Auswahl vor dem Download',
         steps: [
-          { title: 'Zugriffsrechte bestätigen', body: 'Bestätige zuerst, dass du das Projekt verwalten darfst. Danach kannst du seine Seite und Veröffentlichungen pflegen.' },
-          { title: 'Veröffentlichungsdaten eintragen', body: 'Versionsnummer, Kanal, Datum und Dateien für jede Plattform.' },
-          { title: 'Lizenz angeben', body: 'Wähle Lizenzbedingungen und Version. Die Angabe hält fest, wer sie wann und für welchen Geltungsbereich gemacht hat.' },
+          { title: 'Paket öffnen', body: 'Sieh dir im Katalog die gewählte Version an. Unterscheide mitgelieferte Inhalte von dem, was du noch beschaffen musst.' },
+          { title: 'Abhängigkeiten auflösen', body: 'Vergleiche im „Abhängigkeitsplan“ die verfügbaren Versionen mit deiner Software. Bestätige die installierten Versionen selbst.' },
+          { title: 'Extras wählen', body: 'Wähle optionale Komponenten. Lege bei Bedarf eine genaue Version fest. Erlaube Alternativen nur, wenn du Ersatz in Betracht ziehen möchtest.' },
           {
-            title: 'Bezugsquelle angeben',
-            body: 'Gib an, wer die Dateien bereitstellt, wo sie heruntergeladen werden oder auf welcher externen Seite die Installation erfolgt. Verlinkt REZICS nur auf eine externe Seite, wird nicht behauptet, dass die Installation über REZICS läuft.',
+            title: 'Erneut auflösen',
+            body: 'Prüfe Konflikte, fehlende Abhängigkeiten und übersprungene Komponenten. „Versionsbindung speichern“ bewahrt die gewählten Paket- und Versions-IDs.',
           },
-          { title: 'Veröffentlichen', body: 'Die Veröffentlichung wird archiviert. Follower erhalten je nach ihrer Benachrichtigungseinstellung einen Hinweis.' },
+          { title: 'Projektstand sichern', body: 'Prüfe, sofern verfügbar, „Dateien und Lizenzen“. Lade einen Projektstand herunter, um Auswahl, Dateibelege und Lizenznachweise zusammen aufzubewahren.' },
         ],
-        note: 'Alle Schritte lassen sich über API und MCP ausführen, sodass dein Veröffentlichungsprozess Releases automatisch einreichen kann.',
+        note: 'Die Planungsfunktion ist in Entwicklung. Sie lässt die Installation unverändert. Kostenpflichtiger Vertrieb ist für die erste öffentliche Version nicht vorgesehen.',
       },
       licence: {
-        label: 'Lizenz',
-        headline: 'Lizenzen mit genauer Versionsangabe.',
-        lead: 'Eine Lizenzangabe erfasst die genauen Bedingungen und die Version, die erklärende Person, den Zeitpunkt, den Geltungsbereich und die Quelle. Importierte Lizenztexte aus externen Quellen sind gekennzeichnet und gelten nicht als deine eigene Angabe.',
+        label: 'Dateien und Lizenzen',
+        headline: 'Bewahre die Bedingungen bei jeder Komponente auf',
+        lead: 'Ein Wörterbuch kann einen eigenen Herausgeber und eigene Bedingungen haben, auch wenn das Plugin darauf verlinkt.',
         points: [
-          { title: 'Keine Zertifizierung', body: 'Eine Angabe ist keine rechtliche Zertifizierung und ändert keine Bearbeitungsrechte.' },
-          { title: 'Unbekanntes als unbekannt angeben', body: 'Ist unbekannt, wer die Lizenz wann erteilt hat, wird das als unbekannt angegeben.' },
-          { title: 'Filterbar', body: 'Lizenzen lassen sich als Filter verwenden, um Programme mit passenden Bedingungen zu finden.' },
+          { title: 'Jede Lizenz lesen', body: 'Prüfe genaue Version, Geltungsbereich und Quelle. Notiere Lücken, bevor du über den Vertrieb des Projekts entscheidest.' },
+          { title: 'Mitwirkende prüfen', body: 'Wähle bei einem Projekt mit aufgelösten Abhängigkeiten „Mitwirkende prüfen“. Gleiche jede Nennung mit der Originalquelle ab und übernimm nur geprüfte Angaben.' },
+          { title: 'Dateien zusammenhalten', body: 'Speichere die Liste der Mitwirkenden beim zugehörigen Projektstand. Geänderte Bedingungen können auch bei identischen Dateien eine neue Prüfung erfordern.' },
         ],
       },
       lock: {
-        label: 'Abhängigkeiten',
-        headline: 'Abhängigkeiten folgen den Regeln ihres Ökosystems.',
-        lead: 'REZICS übernimmt beim Auflösen von Paketabhängigkeiten die Identitäten, Versionsreihenfolgen und Bedeutungen des jeweiligen Ökosystems. Das Ergebnis wird auf genaue Dateien festgelegt.',
+        label: 'Projektverlauf',
+        headline: 'Vergleiche den nächsten Vorschlag',
+        lead: 'Öffne das frühere Projekt beim selben Paket oder einer anderen Version davon im selben Katalogkontext.',
         points: [
-          { title: 'Verbindlich und empfohlen', body: 'Verbindliche Abhängigkeiten und Konflikte werden getrennt von empfohlenen Ergänzungen und Hinweisen erfasst.' },
-          { title: 'Zurückgezogene Versionen', body: 'Zurückgezogene Versionen werden nach den Regeln ihres Ökosystems behandelt. Bestehende Fixierungen behalten die ursprüngliche Dateiauswahl.' },
-          { title: 'Getrennt melden', body: 'Nicht erreichbare Quellen, nicht unterstützte Lizenzen und überschrittene Budgets werden getrennt von unauflösbaren Abhängigkeiten gemeldet.' },
-          { title: 'Nicht auffindbar heißt nicht nicht vorhanden', body: 'Nicht auffindbare Angaben gelten nicht als fehlende Abhängigkeiten.' },
+          { title: 'Früheren Projektstand wählen', body: 'Nutze die ursprüngliche JSON-Datei. Sie bleibt auf deinem Gerät.' },
+          { title: 'Lokale Versionen bestätigen', body: 'Der Projektstand hält den benötigten Versionsbereich der Laufzeitumgebung fest. Prüfe, was jetzt tatsächlich auf dem Computer installiert ist.' },
+          { title: 'Neue Auswahl auflösen', body: 'Bei einem Konflikt zwischen neuer Laufzeitumgebung und Editor behalte den früheren Eintrag und entscheide, was du ändern möchtest.' },
+          { title: 'Geänderte Dateien prüfen', body: 'Vergleiche verfügbare Prüfsummen. Gleiche Dateinamen und Größen allein belegen keine identischen Dateien.' },
         ],
       },
       statement: {
-        text: 'Installation ist keine Ausführungserlaubnis.',
-        sub: 'Skripte in Paketen laufen erst mit deiner ausdrücklichen Zustimmung.',
-        note: 'Der Installationsablauf von REZICS nimmt nur geprüfte Dateien an und legt sie in einem isolierten temporären Verzeichnis ab.',
+        text: 'Ein gespeicherter Plan hält eine Auswahl fest.',
+        sub: 'Auf dem Rechner kann noch der Build von gestern laufen.',
+        note: 'Teste das neue Plugin nach Prüfung des Vorschlags an einer Kapitelkopie, bevor du die Installation des Teams änderst.',
       },
       maintenance: {
-        label: 'Nach der Veröffentlichung',
-        headline: 'Pflege nach der Veröffentlichung.',
+        label: 'Pflege',
+        headline: 'Hinterlasse hilfreiche Belege für das nächste Update',
         rows: [
-          { title: 'Screenshots und Angaben', body: 'Bei Screenshots sowie Datenschutz- und Barrierefreiheitsangaben ist vermerkt, wer sie bereitgestellt hat.' },
-          { title: 'Angaben zurücknehmen', body: 'Ist eine Plattformangabe veraltet, kannst du sie zurücknehmen. Das Programm, seine Veröffentlichungen und Diskussionen bleiben erhalten.' },
-          { title: 'Angebot', body: 'Bei Angeboten sind Preis, Region und Gültigkeitszeitraum tabellarisch aufgeführt. Preisänderungen bleiben nachvollziehbar.' },
-          { title: 'Mitwirkende', body: 'Maintainer und Mitwirkende sind mit ihrer jeweiligen Rolle aufgeführt. Wenn jemand das Projekt wechselt, bleibt die Identität dieselbe.' },
+          { title: 'Versionen', body: 'Veröffentliche getrennte Beschreibungen der Änderungen an Paket und Host.' },
+          { title: 'Abhängigkeiten', body: 'Gib an, welche Komponenten zusammen ausgeliefert werden, welche erforderlich und welche optional sind.' },
+          { title: 'Dateien', body: 'Nenne die genauen Dateien, ergänze nach Möglichkeit Prüfsummen und gib Spiegelserver an.' },
+          { title: 'Mitwirkende', body: 'Halte bei jeder Lizenz Urheber, Version und Quelle fest. Kläre fehlende Angaben vor der Veröffentlichung der Mitwirkenden.' },
         ],
       },
-      closing: 'Einmal veröffentlichen, allen dieselben Angaben zeigen.',
+      closing: 'Prüfe den vollständigen Paketplan.',
     },
 
     connections: {
       hero: {
-        headline: 'Abhängigkeiten und Erweiterungen verweisen auf dasselbe Programm.',
-        lede: 'Spielmodule, MCP-Server, Skills und APIs haben auf REZICS jeweils einen eigenen Eintrag. Gerichtete Verknüpfungen führen zu den benötigten Programmen. Beide Seiten sind auffindbar.',
+        headline: 'Verfolge ein Übersetzungspaket bis zu seinem Host.',
+        lede: 'Ein Paket mit der Nummer 3.1 kann Spielversion 1.0 erfordern. Finde zuerst die genaue Spielversion, um zu entscheiden, ob es passt.',
       },
       relations: {
-        label: 'Namen der Verknüpfungen',
-        headline: 'Jede Verknüpfung hat Name und Richtung.',
-        lead: 'Beide Richtungen einer Verknüpfung haben eine eigene Bezeichnung, die in jeder Sprache verständlich ist.',
+        label: 'Anforderungen',
+        headline: 'Beginne mit Plattform und Sprache',
+        lead: 'Prüfe unter „Ausgaben“ des Spiels, ob eine Übersetzung enthalten ist. Falls keine erscheint, behalte die Plattform bei, zeige alle Sprachen an und prüfe die Pakete deiner Ausgabe.',
         rows: [
-          { title: 'Benötigt / erforderlich für', body: 'Verbindliche Abhängigkeit. Ohne sie läuft das Programm nicht.' },
-          { title: 'Empfohlen zusammen mit / Ergänzung für', body: 'Damit funktioniert es besser, aber es läuft auch ohne.' },
-          { title: 'Konflikt', body: 'Die gemeinsame Installation verursacht Probleme. Von beiden Seiten wird dieselbe Angabe angezeigt.' },
-          { title: 'Fork von / geforkt als', body: 'Ein unabhängig gepflegtes Projekt, das von einer anderen Gruppe übernommen wurde.' },
-          { title: 'Alternative zu / ersetzbar durch', body: 'Ein anderes Programm für dieselbe Aufgabe, mit Begründung.' },
+          { title: 'Erforderliche Software', body: 'Eine Übersetzung kann eine bestimmte Spielversion und ein Ladeprogramm brauchen. Folge den Paketanforderungen zu beiden.' },
+          { title: 'Mitgelieferte Dateien', body: 'Enthält das Paket bereits eine Schriftart, ermittle vor der Weitergabe Urheber und Bedingungen.' },
+          { title: 'Optionale Extras', body: 'Ein Wörterbuch kann beim Lesen helfen, ohne zum Spielstart nötig zu sein.' },
+          { title: 'Konflikte', body: 'Zwei Patches können dieselbe Datei ersetzen. Prüfe die Belege für diese Kombination und Version.' },
+          { title: 'Alternativen', body: 'Eine neuere Spielversion kann die Sprache bereits enthalten. Prüfe den Inhalt, bevor du eine separate Übersetzung hinzufügst.' },
         ],
       },
       kinds: {
-        label: 'Weitere Arten',
-        headline: 'Verknüpfungen zu anderen Arten.',
+        label: 'Über das Spiel hinaus',
+        headline: 'Frag, was jedes Werkzeug beiträgt',
         rows: [
           {
             kind: 'games',
-            line: 'Module und Loader',
-            body: 'Spielmodule hängen vom Spiel und oft auch von einem Loader ab. Verbindliche und empfohlene Abhängigkeiten werden getrennt erfasst. Der Loader ist selbst Software und hat eigene Veröffentlichungen und Kompatibilitätsnachweise.',
+            line: 'Passendes Spiel finden',
+            body: 'Prüfe Ausgabe, Plattform und enthaltene Sprachen. Ein Patch kann eine eigene Versionsnummer haben.',
           },
           {
             kind: 'mcp',
-            line: 'Für Agenten bedienbar machen',
-            body: 'Der MCP-Server, über den ein KI-Agent dieses Programm bedient, hat einen eigenen Eintrag. Projekt, Paketveröffentlichung, bereitgestellter Endpunkt und beobachtete Fähigkeiten werden getrennt erfasst.',
+            line: 'Verfügbare Werkzeuge prüfen',
+            body: 'Ein Assistent kann über einen Host einen Katalogeintrag prüfen, wenn der Host dieses Werkzeug bereitstellt.',
           },
-          { kind: 'skills', line: 'Als Abhängigkeit aufgeführt', body: 'Ein Skill kann angeben, welche Programme er benötigt. Prüfe Fähigkeiten und Umgebung, bevor du sie zusammenstellst.' },
-          { kind: 'apis', line: 'Bietet oder verwendet', body: 'Öffentliche APIs, die ein Programm bereitstellt oder aufruft, haben eigene Versionen und Nachweise im API Hub und sind mit dem Programm verknüpft.' },
+          { kind: 'skills', line: 'Aufgabenanleitung lesen', body: 'Anweisungen können erklären, welche Version nachzuschlagen ist und wann du bei fehlenden Belegen anhalten solltest.' },
+          { kind: 'apis', line: 'Vertrag prüfen', body: 'Ein Client und die aufgerufene API können unterschiedliche Versionsverläufe haben. Prüfe vor einem Wechsel beide.' },
         ],
       },
       people: {
         label: 'Mitwirkende',
-        headline: 'Auch Entwickler haben nur eine Identität.',
-        lead: 'Auf REZICS kann dieselbe Person Software pflegen, einen Roman schreiben und ein Spiel rezensieren. Alles gehört zu derselben Identität. Die Mitwirkendenangaben verknüpfen diese Einträge. Wenn du der Person folgst, erfährst du von neuen Werken jeder Art.',
+        headline: 'Die Menschen hinter der Übersetzung finden',
+        lead: 'Ein Übersetzer kann an mehreren Spielen und einem Roman arbeiten. Folge der Angabe und prüfe die Quelle, bevor du zwei Namen derselben Person zuordnest.',
       },
       statement: {
-        text: 'Gleiche Namen reichen nicht, Verknüpfungen brauchen Quellen.',
-        sub: 'KI-Agenten können Vorschläge machen, aber nicht stillschweigend zwei Einträge gleichsetzen.',
+        text: 'Derselbe Übersetzer kann zwei Werke verbinden.',
+        sub: 'Ein Patch gehört weiterhin zu einer bestimmten Version.',
       },
-      closing: 'Beide Seiten bleiben auffindbar.',
+      closing: 'Beginne deine nächste Prüfung mit der genauen Ausgabe.',
     },
   },
 } satisfies MiniSite<SoftwareStrings>;

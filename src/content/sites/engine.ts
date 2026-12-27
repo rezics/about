@@ -1,9 +1,4 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
 import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site';
 
 export interface EngineStrings {
   hero: { headline: string; lede: string; alt: string };
@@ -28,84 +23,83 @@ export interface EngineStrings {
 export default {
   id: 'engine',
   base: '/engine/',
-  name: shared.nav.engine,
+  name: '使用方式',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: '總覽',
       meta: {
-        title: 'REZICS 模組：十五個部件，五個模組',
-        description:
-          '書庫、動畫、遊戲到 MCP Hub，九種東西都由同一套十五個部件組成。選一種東西，看它用哪八個部件，再看部件歸進的五個模組。',
+        title: 'REZICS 的運作方式',
+        description: '從平裝書追查缺漏的章節，一路找到讀書會。探索目錄、比較來源，為自己的寫作選擇工作區。',
       },
     },
   ],
   strings: {
     hero: {
-      headline: '九種東西，同一套部件。',
-      lede: '書、動畫、遊戲、軟體，連 MCP 伺服器也一樣：每一種都從十五個共用部件裡取八個組成。',
-      alt: '五張深淺不同的灰紙疊成階梯，最上面一張排著五小張彩色紙片',
-    },
-    picker: {
-      label: '九種東西',
-      headline: '選一種東西，看它用哪八個部件。',
-      lead: '部件的名字到處都一樣，做的事依這一種東西而定：書庫的版本是譯本與合訂本，遊戲的版本是平台與地區。',
-      legend: '選一種東西',
-      listTitle: '{kind}用到的八個部件',
-      link: '前往{kind}',
-      note: '各種東西依需求接上共用部件；這裡列的，是最能說明這一種的八個。',
-    },
-    statement: ['部件只做一次，', '換一種東西，換的只是排法。'],
-    parts: {
-      label: '十五個部件',
-      headline: '十五個部件，各做一件事。',
-      lead: '同一個部件依種類做不同的事。完整目錄列出各自的用途，並附上示意情境。',
-      toggle: '查看部件目錄與示意',
-      example: '示意',
-      examples: {
-        identity: '同一位作者寫小說也做遊戲，兩邊的製作人員欄連到同一個人。',
-        names: '一部視覺小說的日文原名、中文譯名與羅馬拼音並列，用哪一個搜尋都找得到。',
-        editions: '一套三冊的合訂本記成一筆發行，三冊照樣是三部作品。',
-        credits: '聲優、角色與作品寫在同一筆紀錄裡，不靠事後拼湊。',
-        relations: '動畫那頁寫「改編自」，原著那頁就出現「改編作品」，兩行出自同一筆紀錄。',
-        facets: '「主角是女性、改編自小說的動畫」可以存成檢視，取個名字，之後直接追蹤。',
-        ratings: '同一本有聲書，故事、譯文與朗讀可以分開評分。',
-        discussion: '討論依閱讀位置進行，還沒讀到的人不會先看到結局。',
-        wiki: '人物頁的資訊框讀的是圖上的事實，修正一次，每個用到它的頁面都跟著改。',
-        lists: '一份入門清單依序排好小說、漫畫與動畫，每一項附上一句理由。',
-        progress: '日文版讀完第一到十冊，改讀中文版時，從第十一冊接著算。',
-        follow: '追蹤一個存好的檢視，有新項目符合條件時，你會收到通知。',
-        offers: '沒有資料的供應狀況標示為未知，不會顯示成有貨。',
-        specs: '一筆相容紀錄寫明用戶端、版本與觀察日期。',
-        schedule: '宣布、預定、確認與延期是四種狀態，各自記錄。',
-      },
-    },
-    modules: {
-      label: '五個模組',
-      headline: '部件依用途，歸進五個模組。',
-      lead: '每個模組回答一個問題，各自用上幾個部件。信任是例外：它不挑部件，每一個部件底下都有它，管出處、權利與隱私。',
-      roles: {
-        'universal-index': '這樣東西是什麼',
-        community: '人怎麼對待它',
-        zones: '怎麼排成一個網站',
-        create: '怎麼寫出來、送出去',
-        trust: '憑什麼相信它',
-      },
+      headline: '兩位朋友，兩種結局。',
+      lede: '你讀完小說時，月台上空無一人。朋友卻記得有人下車。你們讀的是同一本書。',
+      alt: '五張色紙樣本放在一疊交錯的紙上。',
     },
     config: {
-      label: '新的一種',
-      headline: '多一種東西，是設定的工作。',
-      lead: '加進一種新的東西，不必替它另寫一套後端。部件已經在那裡，要準備的是五樣設定。',
+      label: 'The Last Train',
+      headline: '翻開兩個版本。',
+      lead: '在 REZICS 查找這本書。到「版本」比較線上連載和朋友手上平裝版的章節。',
       items: [
-        { title: '詞彙', body: '這一種東西有哪些類型與屬性，盡量沿用現成的語彙。' },
-        { title: '對應', body: '外部資料的每個欄位，對到圖上的哪一個屬性。' },
-        { title: '種子資料', body: '第一批項目，以及它們之間的連結。' },
-        { title: '存好的檢視', body: '幾組常用的篩選條件，成為索引與分頁。' },
-        { title: 'Zone', body: '一個網站，把這些頁面排成這一種東西的家。' },
+        { title: '線上連載', body: '午夜，站長鎖上閘門。時刻表一片空白。' },
+        { title: '平裝版', body: '剛過午夜，一列火車進站。一名乘客下了車。' },
+        { title: '核對順序', body: '平裝版有相同的十二章，接著是名為〈The Passenger〉的尾聲。' },
+        { title: '核對來源', body: '朋友在第 217 頁找到尾聲。目錄頁證實了標題和位置。' },
+        { title: '帶回討論', body: '回覆時引用平裝版與頁碼。其他讀者就能拿自己的書核對結局。' },
       ],
-      note: '需要新的行為時，它只做一次，成為新的部件，有需要的種類都能接上。',
+      note: '目錄有缺漏，也可能只是還沒有人加入該章。下結論前先核對書本。',
     },
-    closing: '從你在乎的那一種開始，其他八種已經接在同一個帳號上。',
+    statement: ['章節可以在 REZICS 擁有自己的頁面，', '即使它只收錄在紙本書裡。'],
+    modules: {
+      label: '使用方式',
+      headline: '跟著乘客走。',
+      lead: '尾聲給了讀書會一個值得討論的新結局，也給了作者另一個故事的靈感。',
+      roles: {
+        'universal-index': '尋找收錄尾聲的版本',
+        community: '問問誰看見了乘客',
+        zones: '為讀書會製作指南',
+        create: '寫下另一個結局',
+        trust: '核對證據',
+      },
+    },
+    picker: {
+      label: '工作區',
+      headline: '帶著自己的問題來。',
+      lead: '選擇任務，開啟對應指南。REZICS 仍在開發中，首版優先支援書籍與站內連載小說。',
+      legend: '工作區指南',
+      listTitle: '探索{kind}',
+      link: '了解{kind}',
+      note: '把工作區加入書籤，下次就能直接從這裡開始。分享作品時，請使用成品連結。',
+    },
+    parts: {
+      label: '書籍之外',
+      headline: '一條線索能跨越不同領域。',
+      lead: '想像一下，在電影裡再次見到那座車站，或在遊戲裡聽到它的發車音樂。涵蓋更廣的索引能幫你回答以下問題。',
+      toggle: '探索更多關聯',
+      example: '舉例來說',
+      examples: {
+        identity: '小說家也寫了遊戲劇本。哪些署名屬於這位作者？',
+        names: '譯者把車站名稱譯成什麼？',
+        editions: '哪一刷的蝴蝶頁上有地圖？',
+        credits: '旋律由誰創作，又由誰演奏？',
+        relations: '哪部改編作品的最後一幕取自平裝版？',
+        facets: '哪些翻譯推理小說以夜車為背景？',
+        ratings: '讀書會評的是故事還是譯文？',
+        discussion: '哪些讀者注意到第二位乘客？',
+        wiki: '哪一段提到車站的名字？',
+        lists: '你會在看電影之前還是之後讀尾聲？',
+        progress: '改讀紙本之前，連載讀到哪裡了？',
+        follow: '想看作者更新，還是這本書的相關討論？',
+        offers: '某家書店賣的是哪個版本？',
+        specs: '互動改編版能在你的裝置上執行嗎？',
+        schedule: '讀書會何時聚會討論最後一章？',
+      },
+    },
+    closing: '找個起點。',
   },
 } satisfies MiniSite<EngineStrings>;

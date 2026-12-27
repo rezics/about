@@ -5,7 +5,7 @@
  * software together.
  */
 import { kindFields } from '../../kit/theme';
-import { kindById } from '../../kit/content';
+import { siteById } from '../../kit/sites';
 import type { KindId } from '../../content/schema';
 
 interface Props {
@@ -21,7 +21,7 @@ const { title, items } = Astro.props;
       <li class="mkinds__row">
         <span class="mkinds__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <span class="mkinds__item">
-          <span class="mkinds__kind"><span class="mkinds__mark" style={`background:${kindFields[it.kind].field}`} aria-hidden="true"></span>{kindById(it.kind).name}</span>
+          <span class="mkinds__kind"><span class="mkinds__mark" style={`background:${kindFields[it.kind].field}`} aria-hidden="true"></span>{siteById(it.kind)!.name}</span>
           <span class="mkinds__name serif">{it.name}</span>
         </span>
         <span class="mkinds__note">{it.note}</span>

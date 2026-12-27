@@ -101,10 +101,14 @@ describe.skipIf(!built)('build output', () => {
     expect(readFileSync(join(dist, 'robots.txt'), 'utf8')).toContain(`Sitemap: ${ORIGIN}/sitemap-index.xml`);
   });
 
-  test('no page asks to sign up: every primary action leads into the product', () => {
+  test('every inner page offers a Handbook chapter alongside the product link', () => {
     for (const p of pages) {
       expect(p.html, p.route).not.toMatch(/\/api\/notify|id="notify"|開放時通知我/);
       expect(p.html, p.route).toContain(`href="https://rezics.com/${p.locale}/"`);
+      if (p.route === `/${p.locale}/`) continue;
+      const chapter = attr(p.html, /<a\b[^>]*class="close__read"[^>]*href="([^"]+)"/);
+      expect(chapter, p.route).toMatch(/^https:\/\/docs\.rezics\.com\/[a-z0-9-]+\//);
+      expect(chapter, p.route).not.toContain('undefined');
     }
   });
 

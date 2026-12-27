@@ -1,144 +1,98 @@
-// 通用索引 (/engine/universal-index/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The page follows one work, 《魔法禁書目錄》, as a plain-text example of how REZICS records a work
-// (.temp/sites/EXAMPLE-WORK.md: no cover or likeness, no publishers or studios, no counts).
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'universal-index')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface IndexStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  names: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** `lang` is a BCP 47 tag; the Japanese title is set in a Japanese face (Noto Sans TC lacks 録). */
-    names: { name: string; lang: string; label: string }[];
-    caption: string;
-  };
-  people: { label: string; headline: string; lead: string; rows: Item[]; characters: string };
-  layers: { label: string; headline: string; lead: string; alt: string; items: Item[]; aside: string };
-  relations: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** Related works, with each sequel's source made explicit; `kind` colours its tile. */
-    items: { id: string; rel: string; name: string; line: string; kind: 'books' | 'manga' | 'anime' | 'visual-novels' }[];
-    note: string;
-  };
-  values: { label: string; headline: string; lead: string; items: Item[] };
-  merge: { label: string; headline: string; lead: string; items: Item[] };
-  closing: string;
-}
+import type { IndexStrings } from './universal-index';
 
 export default {
   id: 'universal-index',
   base: '/engine/universal-index/',
-  name: mod.name,
+  name: '目录',
   theme: { module: 'universal-index' },
   pages: [
     {
       slug: '',
       label: '总览',
       meta: {
-        title: '通用索引：一部作品，一个身份',
-        description:
-          '以《魔法禁书目录》为例，了解 REZICS 如何为一部作品设定唯一身份：各语言名称、署名、作品与发行、续作与改编、筛选与视图，以及合并与拆分。',
+        title: 'REZICS 目录',
+        description: '从不同的书名、译本和版本追查一本书。比较两份目录，引用手中书本的段落。',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: '模块',
-      headline: '一部作品，一个身份。',
-      lede: '例如《魔法禁书目录》：日文原名、中文名和英文名都指向同一部作品。系统会优先显示符合你阅读语言的名称。',
-      alt: '一张深灰色底纸上，许多大小相同的灰色和彩色纸片排成整齐的网格，其中一片翘起一角',
+      eyebrow: '运作方式',
+      headline: '从书名找到那本书。',
+      lede: '朋友用日文名推荐了一部小说，译本早已摆在你的书架上。目录将两者联系起来。',
+      alt: '许多方形纸片排在一张深色纸上，其中一张翘起一角。',
     },
     names: {
-      label: '名称',
-      headline: '名称可以有很多个，身份只有一个。',
-      lead: '每个名称都会记录语言和用途：原名、译名、别名或读音。搜索可以识别每个名称，用哪个都能找到同一部作品。',
+      label: '标题',
+      headline: '三张封面，一部小说。',
+      lead: '朋友记得的书名只出现在一张封面上。从这个名字开始，再核对作者、浏览各版。',
       names: [
-        { name: '魔法禁书目录', lang: 'zh-Hant', label: '繁体中文书名' },
-        { name: 'とある魔術の禁書目録', lang: 'ja', label: '日文原名' },
-        { name: 'A Certain Magical Index', lang: 'en', label: '英文书名' },
+        { name: '00:01', lang: 'zh-Hant', label: '台湾版书名' },
+        { name: '午前零時の駅', lang: 'ja', label: '日文原名' },
+        { name: 'The Last Train', lang: 'en', label: '英文书名' },
       ],
-      caption: '以《魔法禁书目录》为例，说明 REZICS 如何记录一部作品。',
+      caption: '虚构示例。只看相同的书名，也可能找到完全不同的书。',
     },
     people: {
       label: '署名',
-      headline: '每个人只有一个身份，署名注明职责。',
-      lead: '镰池和马是小说作者，也是改编漫画、动画和游戏的原作作者，点击后都会进入同一页面。每个名字都关联到一个人或组织，并注明职责和负责部分；说法不同时，会并列显示各自的说法和来源。',
+      headline: '细看小字。',
+      lead: '扉页上有三个名字。书中哪部分吸引了你，就顺着那部分的署名找下去。',
       rows: [
-        { title: '镰池和马', body: '作者：小说。原作：改编漫画、动画和游戏。' },
-        { title: '灰村清孝', body: '插画：小说。' },
-        { title: '近木野中哉', body: '作画：漫画。' },
+        { title: '作者', body: '打开小说家的条目，查找这本书的前作。' },
+        { title: '译者', body: '英语版署的是笔名。署名可以保留这种写法，同时关联译者的其他作品。' },
+        { title: '插画师', body: '环衬上的地图是这一印次的内容。归到作者名下前，先查明是谁画的。' },
       ],
-      characters: '角色也一样。同一个角色出现在小说、漫画和动画中，仍然只有一个身份，各部作品分别记录其出场。',
+      characters: '故事里的人名通向别处。从图书页打开“角色”，找到站长。',
     },
     layers: {
-      label: '三个层级',
-      headline: '作品、文本、发行，分三个层级记录。',
-      lead: '作品是故事本身。同一个故事可以有不同文本：日文原文、中文译本、英文译本。每次实际出版都作为一条发行记录。',
-      alt: '深灰色、暖灰色和绿色的三张纸依次交叠，暖灰色纸的一角轻轻卷起',
+      label: '书库',
+      headline: '选择你读的那一本。',
+      lead: '评论结局、引用第 217 页和记下姐妹借走了平装本，分别有各自的去处。',
+      alt: '炭灰色、灰色和绿色的纸张交叠，一角向上卷起。',
       items: [
-        { title: '作品', body: '故事本身。评论、关注和关系都关联到这一层。' },
-        { title: '文本', body: '原文和各语言译本。译本是同一部作品的另一种文本，有自己的译者和权利。' },
-        { title: '发行', body: '平装本、电子书、合订本，每次出版都单独记录，只包含当时实际出版的内容。' },
+        { title: '作品', body: '打开小说，关注故事讨论或撰写评论。' },
+        { title: '版本', body: '选择语言、出版社和装帧形式。引用第 217 页时就用这个条目。' },
+        { title: '你的藏本', body: '在书库分别记录平装本和电子书。藏本详情仅自己可见。' },
       ],
-      aside: '修正错字和重新印刷仍属于同一部作品；改写情节的版本则单独建立作品，并通过“改写”关系关联回来。',
+      aside: '即使 REZICS 没有可提供的正文，目录也能介绍章节。请在想要的版本中查找阅读链接。',
     },
     relations: {
-      label: '关系',
-      headline: '关系只记录一次，两端各有表述。',
-      lead: '正篇、《新约》和《创约》分别记录，再通过续作关系连接。正篇页面写“续作”，《新约》页面写“前作”，读取的是同一条关系。漫画、动画和外传也分别关联到来源。',
+      label: '相关作品',
+      headline: '回到车站的另一条路。',
+      lead: '想象一位读者最先在屏幕上见到乘客。随着目录扩展到图书之外，这些示例展示了关联还能把读者带向哪里。',
       items: [
-        { id: 'shinyaku', rel: '正篇的续作', name: '《新约》', line: '第二个系列，2011 至 2019 年', kind: 'books' },
-        { id: 'souyaku', rel: '《新约》的续作', name: '《创约》', line: '第三个系列，2020 年开始，仍在出版', kind: 'books' },
-        { id: 'manga', rel: '改编作品', name: '漫画', line: '近木野中哉作画，2007 年开始连载', kind: 'manga' },
-        { id: 'anime', rel: '改编作品', name: '动画', line: '三季（2008、2010、2018 年）和一部电影（2013 年）', kind: 'anime' },
-        { id: 'railgun', rel: '外传', name: '《科学超电磁炮》', line: '和《科学一方通行》一样是外传，与正篇共用角色', kind: 'manga' },
-        { id: 'vn', rel: '改编作品', name: '视觉小说', line: '2013 年推出，也收录在视觉小说目录中', kind: 'visual-novels' },
+        { id: 'shinyaku', rel: '续作', name: 'First Light', line: '乘客在黎明归来。', kind: 'books' },
+        { id: 'souyaku', rel: '前传', name: 'Before Midnight', line: '站长第一次值班。', kind: 'books' },
+        { id: 'manga', rel: '改编作品', name: '漫画', line: '新画师从另一侧画下车站。', kind: 'manga' },
+        { id: 'anime', rel: '改编作品', name: '动画', line: '尾声成了第一集的开场。', kind: 'anime' },
+        { id: 'railgun', rel: '外传', name: 'The Ticket Office', line: '售票员听见火车，却始终看不见它。', kind: 'manga' },
+        { id: 'vn', rel: '改编作品', name: '视觉小说', line: '玩家可以登车。', kind: 'visual-novels' },
       ],
-      note: '每种关系都有名称、方向和来源。两个名称相似不算证据；没有证据的关系宁可不建立。',
+      note: '这些作品均为虚构。首个公开版本重点支持发现图书、系列和版本。',
     },
     values: {
-      label: '筛选',
-      headline: '每个取值，都有自己的页面。',
-      lead: '人物、类型、语言和改编来源都可以单独打开查看；组合多个取值，就是一次筛选。',
+      label: '比较',
+      headline: '寻找额外章节。',
+      lead: '平装版以名为《乘客》的尾声收尾，网络连载则止于第十二章。在作品页打开“版本”，比较章节列表。',
       items: [
-        { title: '绑定到同一次出场', body: '“主角”和某个角色绑定在同一次出场记录中，不会误把其他角色作为主角的作品算进来。' },
-        { title: '保存为视图', body: '保存条件并命名，就能创建一个视图：可以关注、固定在首页作为标签页，也可以作为 Zone 的目录。' },
-        { title: '查看所有结果', body: '每份书单都可以翻到最后一条。页面会说明条目数是准确值还是下限。' },
+        { title: '换个顺序试试', body: '检查“目录顺序”。有的版本可能把尾声用作序章。' },
+        { title: '核对两处位置', body: '同一章可以在一个版本中出现两次。打开你记得的那一处。' },
+        { title: '别只看第一页', body: '判断是否缺少尾声前，先加载更多章节，再核对书中的目录。' },
       ],
     },
     merge: {
-      label: '合并与拆分',
-      headline: '合并可以撤回，拆分会记录去向。',
-      lead: '有人用英文书名为同一部作品多建了一条记录。合并之前，REZICS 会先列出所有受影响的数据，每项冲突都需要作出决定。',
+      label: '引用',
+      headline: '告诉朋友去哪里找。',
+      lead: '有同版平装本的读者不用电子版也能查第 217 页。把所需的细节告诉他们。',
       items: [
-        {
-          title: '先搜索，再创建',
-          body: '创建新条目之前，先用原文书名、别名、读音、作者和标识符搜索。找到后就添加别名或版本；书名或 ISBN 相同都只是线索，不是证明。',
-        },
-        {
-          title: '合并',
-          body: '评分、书单、书库记录和 Wiki 事实都会归入保留的那条记录。同一个人的两次评分不会变成两票，两本藏书也不会合并成一本；旧网址仍可打开，并会跳转到保留的记录。',
-        },
-        { title: '撤回', body: '撤回是一项新的决定，不是倒回过去。合并后新增的编辑会逐条归回原处；无法确定的部分会列入待审核。' },
-        { title: '拆分', body: '两本同名书被记成一条记录时，拆分后，旧记录会说明拆成了哪些记录，并列出每条记录的去向。' },
-        {
-          title: '由人决定',
-          body: '任何人都可以提出合并，AI 代理也可以；最终由审核者决定。已经有人使用或存在争议的合并，需要两位彼此独立的人批准，机器人和操作者只算一人。',
-        },
+        { title: '查找版本', body: '在“引用”中输入 ISBN 或粘贴公开条目链接。核对出版社和日期。' },
+        { title: '添加位置', body: '在版本旁输入“《乘客》，第 217 页”，添加引用。' },
+        { title: '添加第二段', body: '再次使用“引用”，指向同一站台上更早的那一幕。为它另注页码。' },
+        { title: '检查列表', body: '导出前，对照手里的书核对有变动的记录。' },
+        { title: '分享结果', body: '复制文内引用和对应的参考书目。两段文字可以指向同一来源。' },
       ],
     },
-    closing: '在 REZICS 找一部熟悉的作品，看看它有哪些名称。',
+    closing: '看看两个版本有哪些共同之处。',
   },
 } satisfies MiniSite<IndexStrings>;

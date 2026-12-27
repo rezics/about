@@ -1,31 +1,78 @@
 ---
-/**
- * A Zone's routes as a table of contents (站點, section 2): the kit's hairline list with the
- * route's title in the serif on the left and its path on the right; a child route is indented
- * under its parent. A caption names the example as illustrative (示意).
- */
-interface Props {
-  entries: { title: string; path: string; depth?: 1; note?: string }[];
-  caption: string;
-}
-const { entries, caption } = Astro.props;
+import Arrow from '../../kit/components/Arrow.astro';
+import { fieldStyle, kindFields } from '../../kit/theme';
+import { paperback } from '../engine/editions';
+import site from '../../content/sites/zones';
+
+const { routes, wiki } = site.strings;
+// Match the two example meetings by position. The displayed paths can be translated.
+const meetings = new Map([
+  [routes.entries[2], wiki.items[0]],
+  [routes.entries[4], wiki.items[1]],
+]);
 ---
-<p class="routes__caption">{caption}</p>
-<ul class="routes" role="list">
-  {entries.map((e) => (
-    <li class:list={['routes__row', e.depth && 'routes__row--child']}>
-      <p class="routes__title serif">{e.title}{e.note && <span class="routes__note">{e.note}</span>}</p>
-      <p class="routes__path" translate="no">{e.path}</p>
-    </li>
-  ))}
-</ul>
+<figure style={fieldStyle(kindFields.books)}>
+  <figcaption class="eyebrow">{routes.caption}</figcaption>
+  <ul role="list">
+    {routes.entries.map((entry) => {
+      const { title, path, note, depth } = entry;
+      const meeting = meetings.get(entry);
+      const Container = meeting ? 'details' : 'div';
+      const Row = meeting ? 'summary' : 'div';
+      return (
+        <li>
+          <Container open={meeting === wiki.items[0] || undefined}>
+            <Row class:list={['route', { child: depth }]}>
+              <span class="serif">{title}{note && <span class="warning sans">{note}</span>}</span>
+              <span class="path" translate="no">{path}</span>
+              {meeting && <Arrow dir="down" />}
+            </Row>
+            {meeting && (
+              <div class="prompt">
+                <h3>{meeting.title}</h3>
+                <p>{meeting.body}</p>
+                {note && <blockquote class="serif">{paperback.body}</blockquote>}
+              </div>
+            )}
+          </Container>
+        </li>
+      );
+    })}
+  </ul>
+</figure>
 <style>
-  .routes__caption { margin-bottom: 20px; font-size: 13px; line-height: 1.6; color: var(--c-muted); }
-  .routes { border-top: 1px solid var(--c-line); }
-  .routes__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 4px var(--gutter); align-items: baseline; padding: 20px 0 22px; border-bottom: 1px solid var(--c-line); }
-  .routes__row--child .routes__title { padding-left: 1.5em; }
-  .routes__title { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); font-weight: 600; line-height: 1.55; }
-  .routes__note { margin-left: 0.8em; font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--c-muted); }
-  .routes__path { font-size: 15px; line-height: 1.7; color: var(--c-text); overflow-wrap: anywhere; }
-  @media (max-width: 767px) { .routes__row { grid-template-columns: minmax(0, 1fr); padding: 18px 0 20px; } }
+  figcaption { margin-bottom: 18px; }
+  ul { border-top: 1px solid var(--c-line); }
+  li { border-bottom: 1px solid var(--c-line); }
+  .route {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 1.2em;
+    align-items: center;
+    gap: 4px 16px;
+    padding: 16px 20px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .route .serif { font-size: var(--t-h3); }
+  .child .serif { padding-left: 1em; }
+  .warning { display: inline-block; font-size: var(--t-xs); margin-left: 12px; border-bottom: 1px solid; }
+  .path { font-size: var(--t-s); color: var(--c-text); }
+  summary { cursor: pointer; list-style: none; background: var(--c-soft); }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+  summary:is(:hover, :focus-visible) .serif { text-decoration: underline; text-underline-offset: 4px; }
+  details[open] summary { color: var(--on-field); background: var(--field); }
+  details[open] .path { color: inherit; }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  .prompt { padding: clamp(20px, 3vw, 36px); background: var(--c-surface); }
+  h3 { font-size: var(--t-h3); }
+  .prompt p { margin-top: 8px; max-width: 36em; color: var(--c-text); line-height: 1.7; }
+  blockquote { margin-top: 18px; max-width: 28em; font-size: var(--t-h3); line-height: 1.55; }
+  @media (max-width: 680px) {
+    .route { grid-template-columns: minmax(0, 1fr) 1.2em; padding: 12px 14px; }
+    .route :global(svg) { grid-area: 1 / 2 / 3 / 3; }
+    .child .serif { padding-left: 0; }
+    .path { grid-column: 1; font-size: 14px; }
+    .warning { display: block; width: fit-content; margin: 4px 0 0; }
+  }
 </style>

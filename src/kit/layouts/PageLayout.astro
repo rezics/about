@@ -10,11 +10,9 @@ interface Props {
   home?: boolean;
   field?: Field;
   noindex?: boolean;
-  /** End on the footer's action square (default true). */
-  action?: boolean;
 }
-const { meta, home = false, field, noindex, action } = Astro.props;
+const { meta, home = false, field, noindex } = Astro.props;
 ---
-<BaseLayout title={home ? undefined : meta.title} description={meta.description} field={field} noindex={noindex} action={action}>
+<BaseLayout title={home ? undefined : meta.title} description={meta.description} field={field} noindex={noindex}>
   <slot />
 </BaseLayout>

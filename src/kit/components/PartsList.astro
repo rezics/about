@@ -1,15 +1,11 @@
 ---
-/**
- * A kind's parts as a compact list, one line each: the part's name with a dot in the site's
- * accent, its id as a small label, and what it gives (the kind's own note when given, else what
- * the part gives any kind). Soft cards in v2; one column on a phone. Prefer it to PartsGrid.
- */
+// The page supplies a concrete example for each shared label.
 import type { PartId } from '../../content/schema';
 import { partById } from '../content';
 
 interface Props {
   parts: PartId[];
-  notes?: Partial<Record<PartId, string>>;
+  notes: Record<string, string>;
   /** Heading level for the part names; omit for plain text. */
   level?: 'h3' | 'h4';
   class?: string;
@@ -27,7 +23,7 @@ const Name = level ?? 'span';
           <Name class="chip__name">{part.name}</Name>
           <span class="chip__id label">{id}</span>
         </span>
-        <span class="chip__note">{notes?.[id] ?? part.gives}</span>
+        <span class="chip__note">{notes[id]}</span>
       </li>
     );
   })}

@@ -1,0 +1,60 @@
+---
+import site from '../../content/sites/developers';
+import { kindFields } from '../../kit/theme';
+
+const { person, calls, shared } = site.strings.landing.ways;
+// Compare the URL segments, quoted attributes and link text of the same anchor.
+// Keep the separators so selecting the sample yields the original HTML verbatim.
+const samples = calls.map(({ sample }) => sample.code.split(/(["/]|\n *)/));
+---
+<fieldset class="save-link" style={{ '--highlight': kindFields.apis.field }}>
+  <legend class="eyebrow">{person.label}</legend>
+  <p class="intro">{person.body}</p>
+  {calls.map((call, index) => (
+    <Fragment>
+      <label>
+        <input type="radio" name="save-language" checked={index === 0} aria-controls={`anchor-${index}`} />
+        {call.label}
+      </label>
+      <pre id={`anchor-${index}`}><code>{samples[index]!.map((part, i) => {
+        if (part === '/') return <Fragment>/<wbr /></Fragment>;
+        return samples.some((other) => other[i] !== part) ? <mark>{part}</mark> : part;
+      })}</code></pre>
+    </Fragment>
+  ))}
+  <div class="key">
+    <p class="eyebrow">{shared.label}</p>
+    <code>{shared.sample.code}</code>
+  </div>
+  <p class="caption">{calls[1]?.caption}</p>
+</fieldset>
+<style>
+  .save-link {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend { padding: 0; }
+  .intro, pre, .key, .caption { grid-column: 1 / -1; }
+  .intro { margin: 12px 0 24px; color: var(--c-text); line-height: 1.75; max-width: 36em; }
+  label {
+    grid-row: 2; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 14px clamp(12px, 3vw, 24px); font-size: 15px; font-weight: 600; background: var(--tint);
+    overflow-wrap: anywhere;
+  }
+  input { cursor: pointer; accent-color: var(--field); flex: none; }
+  label:has(:checked), pre { background: var(--field); color: var(--on-field); }
+  label:has(:focus-visible) input { outline: none; }
+  label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; z-index: 1; }
+  pre, .key { padding: clamp(16px, 2.5vw, 36px); min-width: 0; }
+  pre { grid-row: 3; display: none; white-space: pre-wrap; }
+  label:has(:checked) + pre { display: block; }
+  code { font: 400 clamp(12px, 1.06vw, 15px)/1.95 var(--f-mono); overflow-wrap: anywhere; }
+  mark { color: var(--c-ink); background: var(--highlight); font-weight: 600; }
+  .key { background: var(--tint); display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; }
+  .key .eyebrow { color: var(--c-text); }
+  .key code { user-select: all; }
+  .caption { margin-top: 14px; color: var(--c-muted); font-size: 14px; line-height: 1.75; }
+</style>

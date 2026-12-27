@@ -107,149 +107,18 @@ export const site: Site = {
       body: 'Erstelle ein Konto. Deine Bibliothek, Listen und Bewertungen liegen dann im selben Graphen.',
     },
   },
-  engine: {
-    meta: {
-      title: 'REZICS-Engine: Module und Teile',
-      description:
-        'Alle neun Arten in REZICS bestehen aus denselben Teilen aus fünf Modulen. Sieh dir an, welche acht Teile jede Art nutzt und wofür die einzelnen Module zuständig sind.',
-    },
-    hero: {
-      headline: 'Eine Engine für neun Arten.',
-      lede: 'Für eine neue Art brauchst du Begriffe, Zuordnungen, Anfangsdaten und eine Zone, keine neue Anwendung. Jedes Teil wird einmal umgesetzt. Die zehnte Art nutzt dieselben Teile wie die erste.',
-    },
-    parts: {
-      headline: '15 Komponenten, acht pro Art.',
-      body: 'Jede Art nutzt acht Komponenten. Identität steht immer an erster Stelle. Wechselt die Art, bleiben gemeinsame Komponenten erhalten. Nur die abweichenden werden ersetzt.',
-      pick: 'Art auswählen',
-    },
-    modules: {
-      headline: 'Die Teile stammen aus fünf Modulen.',
-      body: 'Der universelle Index verwaltet Identitäten, Community den Austausch, Zones die Websites, Erstellen und Veröffentlichen die Entstehung und Verbreitung von Werken, Vertrauen Quellen, Rechte und Datenschutz.',
-    },
-  },
-  kindPage: {
-    featuresHeading: 'Was du hier tun kannst',
-    partsHeading: 'Aus diesen acht Teilen',
-    partsCaption: 'Jede Art wählt aus denselben Teilen.',
-    connectionsHeading: 'Verwandte Arten',
-    next: 'Nächste Art',
-  },
-  modulePage: { usedByHeading: 'Am häufigsten verwendet von', next: 'Nächstes Modul' },
-  developers: {
-    meta: {
-      title: 'REZICS für Entwickler: API und MCP',
-      description:
-        'Jede Funktion in REZICS ist zuerst eine API-Operation. Hier findest du die OpenAPI-Dokumentation, den MCP-Server, OAuth-Anwendungen, das lokale Wiki-Werkzeug und den offenen Quellcode.',
-    },
-    hero: {
-      headline: 'Was die Website kann, kann auch die API.',
-      lede: 'Jede Funktion ist zuerst eine API-Operation, die Website nur einer von mehreren Clients. Deine App, Skripte und KI-Agenten nutzen dieselben Operationen und Berechtigungen und erhalten dieselben Ergebnisse.',
-    },
-    facts: [
-      {
-        title: 'HTTP API',
-        body: 'Pfade, Parameter und alle Antworttypen sind in der öffentlichen OpenAPI-Dokumentation definiert. Fehler folgen dem Format Problem Details mit festen Codes, die Programme direkt auswerten können.',
-      },
-      {
-        title: 'MCP-Server',
-        body: 'Der entfernte MCP-Server stellt API-Operationen als Werkzeuge bereit. Jeder Aufruf durchläuft denselben HTTP-Prozess mit Berechtigungen, Belegen und Ratenlimits. KI-Agenten können sich selbst als Client registrieren. Die Registrierung gewährt keinen Zugriff auf Ressourcen.',
-      },
-      {
-        title: 'TypeScript SDK',
-        body: 'Die Client-Typen stammen direkt aus der API-Definition. Felder, Ergebnisse und Fehler entsprechen dem Server.',
-      },
-      {
-        title: 'OAuth-Anwendung',
-        body: 'Externe Anwendungen erhalten über den Authorization-Code-Flow mit PKCE Zugriff. Berechtigungsbereiche sind einzeln aufgeführt und lassen sich jederzeit widerrufen.',
-      },
-      {
-        title: 'Lokales Wiki-Toolkit',
-        body: 'Wer einen Text besitzt, kann TXT-, EPUB- und Visual-Novel-Skripte lokal mit einem KI-Agenten seiner Wahl lesen und Figuren, Orte und Ereignisse kapitelweise mit Quellenangaben als Vorschläge einreichen. Das Werkzeug steht unter Apache-2.0, benötigt kein REZICS-Konto und sendet keine Telemetriedaten.',
-      },
-      {
-        title: 'Open Source',
-        body: 'Der Quellcode des Plattformkerns steht unter AGPL-3.0. Du kannst ihn untersuchen, selbst betreiben und Änderungen vorschlagen.',
-      },
-    ],
-    sample: {
-      caption: 'Die öffentliche Suche benötigt kein Token. Bei „Light Novel“ als Suchbegriff enthält die Antwort die sortierten Treffer, die Genauigkeit der Anzahl und den Cursor für die nächste Seite.',
-      language: 'sh',
-      code: [
-        'curl -G "$REZICS_API/v1/search/catalogue" \\',
-        '  --data-urlencode "q=Light Novel" \\',
-        '  -d language=de \\',
-        '  -d limit=5',
-      ].join('\n'),
-    },
-    statement: 'Ein Klick und ein API-Aufruf führen dieselbe Operation aus.',
-  },
-  roadmap: {
-    meta: {
-      title: 'REZICS-Roadmap',
-      description:
-        'REZICS öffnet eine Community nach der anderen. Die Engine bleibt dieselbe. Der Anfang sind Light Novels und Visual Novels, danach folgen Wiki+ für jedes Werk, Fortsetzungsromane, weitere Arten, Veranstaltungen und Orte sowie der Direktvertrieb.',
-    },
-    hero: {
-      headline: 'Von Light Novels zu jeder Art von Werk.',
-      lede: 'REZICS öffnet eine Community nach der anderen. Jede baut auf demselben Graphen und denselben Teilen auf. Identitäten und Beziehungen aus dem vorherigen Schritt werden weiterverwendet.',
-    },
-    steps: [
-      {
-        title: 'Ein Graph, eine Engine',
-        body: 'Jedes Werk, jede Person und jede Organisation hat eine Identität im gemeinsamen Graphen. Jede Funktion wird einmal umgesetzt und von den passenden Arten genutzt.',
-      },
-      {
-        title: 'Light Novels und Visual Novels',
-        body: 'Zuerst für Leser, die Reihen über Sprachgrenzen hinweg verfolgen, und Spieler, die eine spielbare Ausgabe suchen. Beide nutzen denselben Katalog und dieselbe Bibliothek mit unterschiedlichen Ansichten. Jedes Werk hat ein Wiki. Die Oberfläche ist in acht Sprachen verfügbar und funktioniert auf Smartphone und Computer.',
-      },
-      {
-        title: 'Wiki+ für jedes Werk',
-        body: 'Derselbe Erstellungsablauf lässt sich auf jedes Werk anwenden. Textbesitzer reichen mit ihrem KI-Agenten kapitelweise Vorschläge ein. Geprüfte Fakten erscheinen in der Wiki-Zone des Werks. Leser sehen die Inhalte passend zu ihrem Fortschritt.',
-      },
-      {
-        title: 'Fortsetzungsromane und Kreative',
-        body: 'Kleine Communities für Fortsetzungsromane und Visual-Novel-Kreative bringen ihre Werke und Veröffentlichungstermine mit. Autoren pflegen die Welt ihres Werks neben dem Manuskript. Leser diskutieren direkt bei den Kapiteln.',
-      },
-      {
-        title: 'Eine Art nach der anderen',
-        body: 'Kataloge für Science-Fiction und Fantasy, interaktive Romane, MCP-Server und Agent-Skills sowie Modelle und Bewertungen kommen hinzu. Für jede Art braucht es Begriffe, Zuordnungen, Anfangsdaten und eine Zone. Das Backend erhält dafür keinen eigenen Code.',
-      },
-      {
-        title: 'Begegnungen vor Ort',
-        body: 'Messen, Signierstunden und Veröffentlichungstermine werden mit den Werken verknüpft. Öffentliche Drehorte lassen sich passend zu deinem Fortschritt anzeigen, damit nichts vorweggenommen wird.',
-      },
-      {
-        title: 'Direktvertrieb',
-        body: 'REZICS vertreibt für vertraglich gebundene Kreative DRM-freie E-Books und kleine Spiele. Leser zahlen einmal und können sie gemäß den Kaufbedingungen erneut herunterladen. Kreative sehen jeden Abzug.',
-      },
-      {
-        title: 'Websites für Communities',
-        body: 'Community-Betreiber und kleine Verlage führen mit einer Zone vollständige Websites, importieren Daten und verwalten Veröffentlichungen. Entwickler nutzen die API und den Update-Stream.',
-      },
-    ],
-    statement: 'Mit jeder neuen Community entstehen weitere Verbindungen, die die nächste direkt nutzen kann.',
-  },
-  product: {
-    headline: 'Neun Arten von Werken auf REZICS.',
-    body: 'Verfolge Bücher und Anime, halte deinen Spielfortschritt fest, schreibe Bewertungen und stelle Listen zusammen. Mit einer Zone baust du auch eine Website für deine Community.',
-  },
   notFound: {
     meta: {
       title: 'Diese Seite wurde nicht gefunden',
       description:
-        'Zu dieser Adresse gibt es keine Seite. Vielleicht ist sie falsch geschrieben oder wurde verschoben. Kehre zur REZICS-Startseite zurück und suche über die neun Arten und fünf Module weiter.',
+        'Unter dieser Adresse gibt es keine Seite bei REZICS. Kehre zur Startseite zurück, erkunde einen Katalog oder wähle einen Leitfaden, um ein Werk, eine Veröffentlichung oder ein Entwicklerwerkzeug zu finden.',
     },
     eyebrow: '404',
     headline: 'Diese Seite ist nicht hier.',
-    body: 'Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Kehre zur Startseite zurück oder suche über die neun Arten weiter.',
+    body: 'Vielleicht hat sich der Link geändert. Kehre zur Startseite zurück oder wähle unten ein Thema.',
     back: 'Zur Startseite',
     imageAlt: 'In die Mitte eines hellblauen Blatts ist ein Loch geschnitten, durch das das Papier darunter zu sehen ist.',
-    restart: 'Über die neun Arten suchen',
-  },
-  ui: {
-    pause: 'Animation anhalten',
-    play: 'Animation abspielen',
-    pick: 'Art wechseln',
+    restart: 'Suche fortsetzen',
   },
   footer: {
     tagline: 'Offener universeller Index und Community',

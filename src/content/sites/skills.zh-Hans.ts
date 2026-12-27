@@ -1,177 +1,64 @@
-// Skill Hub (/skills/): every visible string of the site, shaped by the v3 parts (hero, section,
-// facts list, photo row, tile masonry, statement, closing). Design record and sources:
-// src/sites/skills/SITE.md and facts.md. Terms: 「AI 代理」 on first mention in a section, then
-// 「代理」; 「技能」 throughout; 「MCP 伺服器」.
-import type { KindId, MiniSite } from '../schema';
-
-/** A hairline facts row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-
-/** A frontmatter line of the example skill and what REZICS does with it. */
-export interface KeyRow {
-  key: string;
-  value?: string;
-  body: string;
-}
-
-/** A file role of the Agent Skills format. */
-export interface FileRow extends Row {
-  /** The literal path from the format, set as code. */
-  path?: string;
-  /** A short mark beside the title (可執行, 缺少). */
-  mark?: string;
-}
-
-/** A section opening: eyebrow in columns 1 to 3, serif h2 in 4 to 11, lead in 4 to 9. */
-export interface Head {
-  eyebrow: string;
-  /** One or two short clauses; each item is one line on wide screens. */
-  headline: string[];
-  lead?: string;
-}
-
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface Said {
-  text: string;
-  muted: string;
-}
-
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
-/**
- * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
- * then the closing statement before the ink pill into REZICS.
- */
-export interface End {
-  next: string;
-  closing: string;
-}
-
-export interface SkillsStrings {
-  ui: {
-    nextPage: string;
-    nextSite: string;
-  };
-  landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
-    layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
-    statement: Said;
-    pages: Head & { tiles: { slug: string; line: string }[] };
-    neighbours: Head & { tiles: { to: KindId; line: string }[] };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    head: { headline: string[]; lede: string };
-    specimens: Head & { rows: Row[] };
-    filters: Head & { rows: Row[] };
-    statement: Said;
-    lists: Head & { body: string; pic: Pic };
-    views: Head & { rows: Row[] };
-    end: End;
-  };
-  versions: {
-    head: { headline: string[]; lede: string };
-    frontmatter: Head & { rows: KeyRow[] };
-    files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
-    historyExample: Head & { rows: Row[] };
-    packages: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  evidence: {
-    head: { headline: string[]; lede: string };
-    declaration: Head & { code: string; codeLabel: string; caption: string };
-    record: Head & { rows: Row[] };
-    rules: Head & { rows: Row[] };
-    opinions: Head & { rows: Row[] };
-    statement: Said;
-    end: End;
-  };
-  use: {
-    head: { headline: string[]; lede: string };
-    steps: Head & { rows: Row[] };
-    agent: Head & { paragraphs: [string, string]; link: string };
-    later: Head & { rows: Row[] };
-    end: End;
-  };
-  publish: {
-    head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
-    steps: Head & { rows: Row[] };
-    limits: Head & { rows: Row[]; after: string };
-    statement: Said & { note: string; rows: Row[] };
-    credits: Head & { rows: Row[] };
-    end: End & { nextLine: string };
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SkillsStrings } from './skills';
 
 const skills = {
   id: 'skills',
   base: '/skills/',
-  name: 'Skill Hub',
+  name: '智能体技能',
   theme: { kind: 'skills' },
   pages: [
     {
       slug: '',
       label: '总览',
       meta: {
-        title: 'Skill Hub：AI 代理技能索引',
+        title: '为 REZICS 智能体选择技能',
         description:
-          'Skill Hub 收录供 AI 代理使用的技能。每项技能的全文、文件、版本和带日期的兼容记录都会完整展示，评分和讨论对应具体版本，使用前可以先了解清楚。',
+          '借助三项 REZICS 技能，从聊天导出文件整理出私人笔记。核对原始依据，决定助手应该在哪里停下。',
       },
     },
     {
       slug: 'directory',
-      label: '目录',
+      label: '攻略',
       meta: {
-        title: 'Skill Hub 目录：每行一项技能',
+        title: '查找 REZICS 智能体指南',
         description:
-          '在 Skill Hub 中用一句描述查找技能。所有已收录的属性都可以筛选，结果可以一直翻到最后一条；你可以关注他人整理的列表和自己保存的视图，符合条件的新技能出现时就会收到通知。',
+          '从 REZICS 仓库副本的七份流程指南中选择，查看主机可用的工具。',
       },
     },
     {
       slug: 'versions',
-      label: '版本与文件',
+      label: '文件',
       meta: {
-        title: '技能页面：全文、文件和版本',
+        title: '阅读技能文件并比较修订版',
         description:
-          '技能页面展示完整的 SKILL.md，并列出每个文件的用途和哈希值，可执行文件会特别标注。每个版本的内容、许可和来源都会固定保存，新版本不会覆盖旧版本。',
+          '查看 SKILL.md 示例，检查配套文件，比较两版识别回复的说明。',
       },
     },
     {
       slug: 'evidence',
-      label: '证据与评价',
+      label: '依据',
       meta: {
-        title: '技能兼容记录与评价',
+        title: '审核智能体的回答',
         description:
-          '技能作者声明的兼容条件只是一项声明。Skill Hub 还会记录谁在什么 AI 代理、哪个版本、哪种语言和哪一天使用过，评分和讨论也分别对应具体版本。',
+          '核对助手有没有把未知模型留作待查。阅读一项小测试，了解预期结果和局限。',
       },
     },
     {
       slug: 'use',
-      label: '交给你的代理使用',
+      label: '使用技能',
       meta: {
-        title: '把技能交给你的 AI 代理',
+        title: '使用 REZICS Conversations 技能',
         description:
-          '在 Skill Hub 找到技能后，先阅读全文和文件，查看兼容记录，再选择一个版本下载或复制，锁定所需软件包，最后关注更新。你的 AI 代理也能通过 API 和 MCP 读取同一份数据。',
+          '阅读本地指南，选择一段对话，编写笔记并准确引用一条已发布的回复。',
       },
     },
     {
       slug: 'publish',
-      label: '发布技能',
+      label: '编写技能',
       meta: {
-        title: '在 Skill Hub 发布技能',
+        title: '为读书小组编写技能',
         description:
-          '将符合格式的技能文件夹导入 Skill Hub。每个字节都会原样保存，脚本不会执行，无法识别的字段也不会丢弃；每次发布都会固定保存文件、许可和来源，成为一个新版本。',
+          '描述任务，列出必要工具，添加示例，检查缺少来源时会发生什么。',
       },
     },
   ],
@@ -182,191 +69,191 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Skill Hub',
-        headline: ['交给 AI 代理之前，', '先逐层读清楚。'],
-        lede: '在 Skill Hub 中，先了解 AI 代理使用的技能。完整说明、文件、版本和带日期的使用记录，在选择前都能查看。',
+        eyebrow: '智能体技能',
+        headline: ['把一条回复', '整理成带引用的笔记。'],
+        lede: '技能为助手提供任务说明。沿着三份 REZICS 指南，从聊天导出文件整理出私人草稿。这些工具仍在开发中。',
         pic: {
           src: 'fold',
           alt: '一张青柠绿色的纸对折后半展开，下面错落叠着米白、浅绿和淡蓝色的纸，每一层都露出边缘。',
         },
       },
       layers: {
-        eyebrow: '阅读顺序',
-        headline: ['一项技能分三层阅读，', '顺序与 AI 代理一致。'],
-        lead: '以整理章节人物的技能为例（示意），先读名称和描述，再读完整说明，最后才读任务所需的文件。Skill Hub 也按这个顺序展示。',
+        eyebrow: '跟着示例试试',
+        headline: ['一条回复，', '三份指南'],
+        lead: '一位读者问一堵墙离自己有多远。助手建议拍手，测量回声传回的时间。小组经许可发布了这段交流。一位成员想引用其中一条回复。',
         rows: [
           {
-            title: '一行',
-            body: 'chapter-cast 的描述写着“列出章节中的人物，并附上段落位置”。代理先读这一句，判断是否适合当前任务。',
+            title: '对话',
+            body: '找到建议将往返距离减半的回复。对照选定的发布版本核对提示词和措辞。',
           },
           {
-            title: '一页',
-            body: 'SKILL.md 写着：“先列出人物和别名，再附上原文位置；没有来源就标记为未找到。”需要整理人物时，代理才会读取这一页的步骤和限制。',
+            title: 'Subject 与 Wiki',
+            body: '导出文件只列出了应用名。保留该标签，将模型标为未知。同一款应用可以使用多个模型。',
           },
           {
-            title: '所需文件',
-            body: 'references/aliases.md 列出了“人物、别名、原文位置”的对应格式。任务需要核对别名时，代理才会读取这份参考文件；其他文件也会逐一列出。',
+            title: '知识',
+            body: '起草笔记，解释距离为什么要减半。引用公开对话、修订版和消息。保存前让笔记作者过目。',
           },
         ],
       },
       files: {
-        eyebrow: '文件',
-        headline: ['列出每个文件，', '标明可执行文件。'],
-        body: 'SKILL.md、scripts/、references/、assets/，以及规范未命名的文件，都会记录路径、用途和哈希值。SKILL.md 中提到但文件夹里没有的文件也会标出。',
-        link: '查看版本和文件',
+        eyebrow: 'SKILL.md',
+        headline: ['阅读说明', '再选择工具。'],
+        body: '先看指南名称和简介。核对步骤、要求的依据和助手应停下的位置。再把指南提及的工具和主机提供的工具对照。',
+        link: '打开技能示例',
         pic: {
           src: 'folder',
           alt: '一张青柠绿色的纸对折成文件夹，封面掀起，里面叠着米白、浅绿、淡蓝和芥黄色的纸，每张都露出边缘。',
         },
       },
       statement: {
-        text: '收录不等于认可。',
+        text: '回答已经公开。',
         muted:
-          '读过全文和文件后再作判断。REZICS 导入技能时只保存，不执行指令。',
+          '引用它的笔记仍可保密。',
       },
       pages: {
-        eyebrow: '本网站',
-        headline: ['从找到一项技能，', '到发布自己的技能。'],
+        eyebrow: '智能体指南',
+        headline: ['选择一份指南', '或自己编写'],
         tiles: [
-          { slug: 'directory', line: '用一句描述查找技能' },
-          { slug: 'versions', line: '全文、每个文件和每个版本' },
-          { slug: 'evidence', line: '谁在什么条件下使用过' },
-          { slug: 'use', line: '选定一个版本，交给 AI 代理' },
-          { slug: 'publish', line: '一个文件夹，一个身份' },
+          { slug: 'directory', line: '查找 REZICS 的七个主题' },
+          { slug: 'versions', line: '阅读 SKILL.md 示例' },
+          { slug: 'evidence', line: '测试署名不明的情况' },
+          { slug: 'use', line: '试用本地指南' },
+          { slug: 'publish', line: '给其他读者清楚的步骤' },
         ],
       },
       neighbours: {
-        eyebrow: '相关内容',
-        headline: ['技能由文字和文件组成；', '它使用的内容各有自己的页面。'],
-        lead: '技能声明的软件包在软件目录中有自己的版本；同一位作者编写的技能和 MCP 服务器关联到同一个身份。REZICS 的本地 Wiki 工具包也附带一项技能，指导 AI 代理从书籍和视觉小说中提出有来源的事实。',
+        eyebrow: '相关工具',
+        headline: ['指南解释任务。', '主机控制权限。'],
+        lead: '同样的方法也适用于聊天之外的场景。引用前，读者可以先确认图书版本、游戏发行版或程序版本。核对所选工具实际能读取的内容。',
         tiles: [
-          { to: 'software', line: '技能依赖的软件包' },
-          { to: 'mcp', line: '代理连接的工具' },
-          { to: 'books', line: '逐章提出有来源的事实' },
-          { to: 'visual-novels', line: '从游戏脚本中查找来源' },
+          { to: 'software', line: '比较发行版' },
+          { to: 'mcp', line: '检查主机工具列表' },
+          { to: 'books', line: '辨认版本' },
+          { to: 'visual-novels', line: '区分补丁和游戏本体' },
         ],
       },
       closing: {
-        title: '先从一行描述开始查找。',
-        body: '在 REZICS 搜索技能，读过全文、文件和记录后，再交给你的 AI 代理。',
+        title: '从能核对的来源开始。',
+        body: '给助手一项任务，决定哪些结果可以传出设备。',
       },
     },
     directory: {
       head: {
-        headline: ['每行一项技能，', '配上一句话。'],
-        lede: '目录中的每一行只有两项内容：技能名称和作者写的一句描述。AI 代理会根据这句话判断是否使用某项技能，你也可以从这句话开始挑选。',
+        headline: ['选择一份指南，', '让它适合当前任务。'],
+        lede: 'REZICS 仓库副本包含七份指南，各自说明一套流程。即使会话中无法使用提到的工具，指南仍可能可读。',
       },
       specimens: {
-        eyebrow: '目录示例',
-        headline: ['先读一句，', '判断是否适合。'],
-        lead: '以下名称和描述仅作示意。两项技能处理不同任务，一句话就能说明区别。',
+        eyebrow: '身份',
+        headline: ['先想清楚', '你要回答的问题'],
+        lead: '两份指南可以协助处理同一段对话。先用第一份还原原话，再用第二份核对是谁或什么模型说的。',
         rows: [
-          { title: 'chapter-cast', body: '整理章节人物和别名，附上段落位置，用于核对角色表。' },
-          { title: 'quote-check', body: '逐条核对引文与原文，列出来源位置和找不到来源的句子。' },
+          { title: 'rezics-conversations', body: '导入选定的对话，审核分支，准备摘录。保留引出这条回复的提示词。' },
+          { title: 'rezics-subjects', body: '对照目录核实名称和身份。检查发行版，或经许可提议向 Wiki 补充有来源的事实。' },
         ],
       },
       filters: {
-        eyebrow: '筛选',
-        headline: ['按你关注的条件筛选，', '条件可以叠加。'],
-        lead: '提供的筛选字段可以组合使用。',
+        eyebrow: '另外五份指南',
+        headline: ['查找下一项任务，', '从技能索引开始'],
+        lead: '仓库的网站文件包含 /agents/index.json。每个条目列出主题、技能名、简介和说明链接。',
         rows: [
-          { title: '搜索', body: '用描述任务的词语查找，例如“整理章节人物”或“核对引文”。' },
-          { title: '许可', body: '只查看采用特定许可证的技能。' },
-          { title: '语言', body: '按说明所用语言或有记录的任务语言筛选。' },
-          { title: '兼容记录', body: '只查看在某个 AI 代理和版本上有使用记录的技能。' },
-          { title: '更新时间', body: '按最近一次发布的日期排序或筛选。' },
+          { title: 'rezics-api', body: '发现可用工具，以当前访问身份查看 Kernel 操作。' },
+          { title: 'rezics-knowledge', body: '准备带引用的私人笔记。发布前单独审核具体修订版。' },
+          { title: 'rezics-feeds', body: '预览排序规则，或处理读者已授权的动态流设置。' },
+          { title: 'rezics-publishing', body: '审核发布授权，以指定作者的身份提交获准的讨论或回复。' },
+          { title: 'rezics-benchmarks', body: '核对比较所依据的方法、对象和证据。评测工具的访问权限各有不同。' },
         ],
       },
       statement: {
-        text: '可以一直翻到最后一条。',
-        muted: '会注明精确数量或估计值，后续结果也不会隐藏。',
+        text: '索引说明技能涵盖哪些内容。',
+        muted: '工具列表告诉你这里能做什么。',
       },
       lists: {
-        eyebrow: '列表',
-        headline: ['别人整理好的一组内容。'],
-        body: '列表会按顺序排列一个工作流程所需的内容，并为每项注明选择原因。技能之外，也可以加入 MCP 服务器、API 或软件。整个列表都能导出和关注；整理者添加新项目后，你就能看到。',
+        eyebrow: '阅读顺序',
+        headline: ['查证需要时，可以结合多份指南。'],
+        body: '遇到关于小说的回答，先看 Conversations。用 Subjects 确认版本。准备撰写带引用的笔记时，再读 Knowledge。',
         pic: {
           src: 'bundle',
           alt: '五张大小不同的纸叠在一起，颜色有青柠绿、米白、淡蓝和芥黄，中间用一条青柠绿纸带绕一圈束起。',
         },
       },
       views: {
-        eyebrow: '视图',
-        headline: ['保存筛选条件，', '持续关注结果。'],
-        lead: '一组筛选条件可以保存为视图。关注这个视图后，符合条件的新技能就会出现在你的动态中。',
+        eyebrow: '本地访问',
+        headline: ['同一份指南', '有三种读取途径'],
+        lead: '使用已安装 Bun 工作区依赖的可信仓库副本。示例主机和命令行读取相同的本地 Markdown 文件。',
         rows: [
-          { title: '搜索', body: '设置条件。' },
-          { title: '视图', body: '保存条件并命名。' },
-          { title: '关注', body: '有新结果时通知你。' },
+          { title: '仓库', body: '在文本编辑器中打开 apps/web/public/agents/skills/rezics-conversations/SKILL.md。' },
+          { title: '终端', body: '在仓库副本根目录，通过标准输入将 {"topic":"conversations"} 传给 bun examples/agents/cli.ts rezics_guide。' },
+          { title: 'MCP 客户端', body: '在资源列表中选择 rezics://skills/conversations。如果客户端只支持工具调用，使用主题 conversations 调用 rezics_guide。' },
         ],
       },
       end: {
-        next: '找到后，打开它。',
-        closing: '你需要的技能，可能就在下一行。',
+        next: '阅读指南对应的文件。',
+        closing: '查看主机提供哪些工具。',
       },
     },
     versions: {
       head: {
-        headline: ['打开一项技能，', '查看其中的全部内容。'],
-        lede: '技能页面展示第二层内容：SKILL.md 原文，以及它包含的每个文件。交给 AI 代理前，你可以读到代理将要读取的每个字。',
+        headline: ['打开文件，', '看看简介背后的内容。'],
+        lede: '在 REZICS 仓库中，每份指南都有一个 SKILL.md，包含名称、简介和说明。其他作者提供的指南可能还附有配套文件。',
       },
       frontmatter: {
-        eyebrow: 'SKILL.md',
-        headline: ['开头几行，', 'REZICS 这样读取。'],
-        lead: '以一个技能文件夹为例（示意）。',
+        eyebrow: 'SKILL.md 示例',
+        headline: ['先读开头，', '再看步骤'],
+        lead: '以读书小组的虚构技能 reply-check 为例。前两个字段说明用途。其余示例展示作者提供更多细节时应核对什么。',
         rows: [
           {
             key: 'name',
-            value: 'chapter-cast',
-            body: '名称只能使用小写字母、数字和连字符，而且必须与文件夹同名。名称用于识别技能，不能仅凭名称相同就认定是同一项。',
+            value: 'reply-check',
+            body: '比较这个示例的两份副本时，使用确切名称。',
           },
           {
             key: 'description',
-            value: '列出章节中出现的人物，并附上段落位置。整理角色表时使用。',
-            body: '这句话会显示在目录中，也是 AI 代理最先读到的内容。',
+            value: '将每条回复的模型标签与来源对照。身份存疑时保留疑问。',
+            body: '使用指南前，核对任务和停止条件。',
           },
           {
             key: 'license',
-            value: 'Apache-2.0',
-            body: '许可证会与声明者和时间一起记录在版本中。这是一项声明，不代表经过法律审查。',
+            value: '见 LICENSE',
+            body: '阅读引用的条款，核对适用文件。此例不授予任何额外权限。',
           },
           {
             key: 'compatibility',
-            value: '需要能读取本地文件的代理',
-            body: '作者自行填写的兼容条件会标为“需要独立验证”，不会当作已证实的信息。',
+            value: '需要带发言者标签的聊天导出文件',
+            body: '明确的要求有助于选择输入。先用无风险的样本测试结果。',
           },
           {
             key: 'allowed-tools',
             value: 'read-file',
-            body: '允许使用的工具同样只是一项声明，会标为“需要独立验证”。',
+            body: '文档里写了工具名，并不会启用主机权限。核对主机实际提供的工具。',
           },
-          { key: '其他字段', body: '规范之外的字段不会丢弃，会保留原文并单独列出。' },
+          { key: '其他字段', body: '遇到陌生字段，先查作者的说明再使用。' },
         ],
       },
       files: {
-        eyebrow: '文件',
-        headline: ['每个文件单独占一行。'],
-        lead: '每个文件都会记录路径、用途和哈希值。下载到的字节与页面记录一致。',
+        eyebrow: '文件夹内容',
+        headline: ['逐一检查将要使用的文件'],
+        lead: '此例附有可选的配套材料。REZICS 指南也可以只有说明文件。',
         rows: [
-          { title: '说明文件', path: 'SKILL.md', body: '全文原样展示，不作任何修改。' },
+          { title: '说明文件', path: 'SKILL.md', body: '阅读需要检查和返回的内容，以及何时应先询问再继续。' },
           {
             title: '脚本',
             path: 'scripts/',
             mark: '可執行',
-            body: '可执行文件会带有标记。REZICS 导入时只保存，不执行。',
+            body: '先读辅助程序，再判断是否需要。审核指南无需运行脚本。',
           },
-          { title: '参考资料', path: 'references/', body: 'AI 代理需要了解细节时才会读取的文件。' },
-          { title: '素材', path: 'assets/', body: '模板、图片和数据文件也会列出路径和哈希值。' },
-          { title: '其他', body: '规范未命名的文件夹和文件也会逐一列出。' },
-          { title: '缺少的文件', mark: '缺少', body: 'SKILL.md 中提到但文件夹里没有的文件会标出来。' },
+          { title: '参考资料', path: 'references/', body: '将引用的架构或示例与手中的源格式对照。' },
+          { title: '素材', path: 'assets/', body: '对话样本可以展示预期输入。共享示例中不要放入真实对话。' },
+          { title: '其他', body: '查找许可协议、修订说明，以及作者希望随指南分发的数据。' },
+          { title: '引用缺失', mark: '缺少', body: '如果说明依赖的文件缺失，请在该步停下，说明无法核对哪些内容。' },
         ],
       },
       history: {
-        eyebrow: '版本',
-        headline: ['每个版本都会保留。'],
+        eyebrow: '修订版',
+        headline: ['逐行比较说明'],
         body: [
-          '发布后的任何修改都会成为下一个版本；上一版的文件和哈希值保持不变，你正在使用的版本不会被替换。',
-          '版本按发布时间排列，并附上日期和变更记录。无论版本多少，都可以一直查看。关注这项技能的人也会收到这份记录。',
+          '技能名称不变，结论也可能变化。在笔记中保留指南的源修订号。',
+          '此例中，作者改动了助手处理应用标签的方式。选用前，给两个版本输入同一个小样本。',
         ],
         pic: {
           src: 'fan',
@@ -374,228 +261,228 @@ const skills = {
         },
       },
       historyExample: {
-        eyebrow: '版本示例',
-        headline: ['同一项技能，', '两个带日期的版本。'],
-        lead: '以 chapter-cast 为例，以下日期和内容均为示意。每个版本的文件和哈希值都会固定保存，新版本不会覆盖上一版。',
+        eyebrow: '修订版示例',
+        headline: ['一次调整，', '改动了停止规则'],
+        lead: '这些 reply-check 修订版均为虚构。',
         rows: [
-          { title: '1.1.0', body: '2026 年 10 月 19 日。增加人物别名的对应规则，并附上相关参考文件。' },
-          { title: '1.0.0', body: '2026 年 10 月 12 日。整理人物首次出现的位置。原始文件保持不变，评价和评论仍对应这个版本。' },
+          { title: '1.1', body: '按原样保留应用标签。除非来源明确标出模型发行版，否则记为未知。' },
+          { title: '1.0', body: '只复制明确的模型标签。说明没有说清如何处理应用名。' },
         ],
       },
       packages: {
-        eyebrow: '软件包',
-        headline: ['按作者所写列出所需软件包；', '信息不明确时如实标注。'],
+        eyebrow: '依赖项',
+        headline: ['检查工具，', '了解指南的依赖'],
         rows: [
           {
-            title: '按生态系统区分',
-            body: '每个软件包都会列在所属的生态系统下。不同生态系统中的同名软件包不会被视为同一个。',
+            title: '必需工具',
+            body: '本地审核需要提供的文本。查询目录需要建立连接，主机也须提供相应的读取工具。',
           },
-          { title: '必需和可选', body: '每一项都会标明是必需还是可选。' },
-          { title: '缺失和不支持', body: '声明缺失，或使用了不支持的生态系统时，会标为缺失或不支持。' },
+          { title: '可选工具', body: '导出工具可以方便保存结果。看看没有它能否按原说明操作。' },
+          { title: '不可用的工具', body: '如实报告检查未完成。即使不支持某项操作，也不能虚构身份。' },
         ],
       },
       statement: {
-        text: '每项技能都有署名。',
+        text: '保留指南修订号，',
         muted:
-          '作者和维护者会按角色列出，并关联到他们的其他作品和评论。',
+          '与审核过的结果放在一起。',
       },
       end: {
-        next: '读完内容，再看谁用过。',
-        closing: '读过技能，再交给 AI 代理。',
+        next: '测试缺少依据的情况。',
+        closing: '阅读主机的访问要求。',
       },
     },
     evidence: {
       head: {
-        headline: ['声明是声明，', '记录是记录。'],
-        lede: '作者可以写下技能适用的环境，这是一项声明。有人实际使用某个 AI 代理完成某项任务，并留下日期和方法，这才是一条记录。Skill Hub 将两者分开呈现。',
+        headline: ['用一条回复做测试，', '看看缺少署名会怎样。'],
+        lede: '指南要求助手识别模型。看看对话记录只注明应用名时会发生什么。',
       },
       declaration: {
-        eyebrow: '声明',
-        headline: ['作者写下的，', '是一项兼容条件。'],
-        lead: 'REZICS 会照原文记录作者写在 SKILL.md 中的兼容条件和允许使用的工具，并标记为需要独立验证，不会当作已证实的信息。',
-        code: '# SKILL.md 开头（示意）\ncompatibility: 适用于支持技能文件夹的 AI 代理',
-        codeLabel: '示例技能写在 SKILL.md 开头的兼容条件',
-        caption: 'REZICS 会照原文记录这一行，并标记为：需要独立验证。',
+        eyebrow: '输入示例',
+        headline: ['给助手', '两种不同的标签'],
+        lead: '在这段虚构对话中，第一条回复标有版本，第二条标有应用名。比较两项归属判断的依据。',
+        code: 'Reply A\n  model: Finch 2.1\nReply B\n  app: Reading Desk',
+        codeLabel: '两条来源标签不同的虚构回复',
+        caption: '标签仅供演示，均未指明已验证的 REZICS 记录。',
       },
       record: {
-        eyebrow: '记录示例',
-        headline: ['同一个版本，', '记录八项内容。'],
-        lead: '以下是 chapter-cast 1.1.0 的记录格式示例。日期、AI 代理版本、方法和结果均为示意数据，用来说明如何阅读一条记录。',
+        eyebrow: '评论示例',
+        headline: ['有用的结果', '也会留下一处空白'],
+        lead: '这个完整示例使用虚构的 reply-check 指南，演示重复任务时应检查哪些内容。',
         rows: [
-          { title: '任务', body: '从一段章节摘录中列出人物、别名和原文位置，用于核对角色表。' },
-          { title: 'AI 代理', body: '能够读取技能文件夹的本地代理，未启用额外工具。' },
-          { title: '代理版本', body: '示意客户端 1.0.0，记录观察时使用的版本。' },
-          { title: '技能版本', body: 'chapter-cast 1.1.0，用于示意新增别名对应关系的版本。' },
-          { title: '语言', body: '输入和输出均为繁体中文，别名沿用原文写法。' },
-          { title: '日期', body: '2026 年 10 月 19 日，与版本页面中示意的 1.1.0 版本日期相同。' },
-          { title: '方法', body: '输入包含三个人物和两组别名的短段落，逐项比对输出和原文位置。' },
-          { title: '观察结果', body: '示例结果列出三个人物、两组别名及对应位置；不据此推断其他文本或代理也适用。' },
+          { title: '任务', body: '保留每条回复的原始标签，区分应用与模型。' },
+          { title: '助手', body: '一个没有连接目录的本地阅读器示例。' },
+          { title: '客户端版本', body: '小组使用同一款虚构客户端的 3.2 版处理两条回复。' },
+          { title: '指南修订版', body: 'reply-check 1.1 明确要求对未知身份保留疑问。' },
+          { title: '语言', body: '样本和说明均为英语。' },
+          { title: '输入', body: '两个回复标签，没有提供方链接或公开 ID。' },
+          { title: '方法', body: '分别审核标签，将答案与提供的文本对照。' },
+          { title: '预期结果', body: 'A 标注 Finch 2.1，B 标注 Reading Desk。B 使用的模型未知，两条回复都没有已验证的目录 ID。' },
         ],
       },
       rules: {
-        eyebrow: '阅读方法',
-        headline: ['如何阅读记录'],
+        eyebrow: '解读',
+        headline: ['对照输入核对结论'],
         rows: [
-          { title: '没有记录不代表不能用', body: '没有人记录过的组合会标为“暂无记录”，不会写成不兼容。' },
+          { title: '阅读原文', body: '模型标签提供了一条线索。关联公开身份前，核对提供方和发行版。' },
           {
-            title: '旧记录附有日期',
-            body: '每条记录都会显示日期和对应版本。AI 代理或技能更新后，旧记录不会被当成新版本的结果。',
+            title: '保留区别',
+            body: '一个应用可以使用多个模型。把 A 的模型套到 B 上，会造成错误署名。',
           },
-          { title: '结果相反，两条记录都保留', body: '两条记录的结论不同时，都会保留，并分别附上方法，供你比较。' },
+          { title: '报告缺失的依据', body: '明确指出缺了哪个字段，哪些信息有助于确认回复来源。' },
           {
-            title: '代理也能记录',
-            body: '代理可以提交记录，但需要注明自己是代理、由谁运营、使用了什么方法，经人工审核后才会公开。',
+            title: '核对权限',
+            body: '仅在本地运行的阅读器无法确认当前目录记录。联网读取也仍受现有依据限制。',
           },
-          { title: '撤回只影响自己的支持', body: '一个来源撤回时，只撤回它提供的支持，历史仍会保留，其他来源的记录不受影响。' },
+          { title: '更改后重试', body: '如果作者修订了指南，用相同输入重试，先检查归属未明的回复。' },
         ],
       },
       opinions: {
-        eyebrow: '评分与讨论',
-        headline: ['评分和评论，', '都对应实际使用的版本。'],
+        eyebrow: '反馈',
+        headline: ['给作者', '一个可复现的案例'],
         rows: [
           {
-            title: '评分',
-            body: '评分只对应被评的那个版本。新版本有自己的评分；跨版本的总分会单独计算，并注明算法。评分旁会标出评分人数和分布，评分数量不足时不计算平均分。',
+            title: '描述结果',
+            body: '注明指南修订版、助手和任务。说明输出是否保留了两个标签。',
           },
           {
-            title: '评论',
-            body: '报告问题或分享用法时，评论会注明当时使用的版本。技能更新后，旧评论仍指向原来的版本，读者不会误以为它说的是新版本。',
+            title: '分享小示例',
+            body: '公开讨论时使用虚构标签。原始私人对话留在自己的设备上。',
           },
         ],
       },
       statement: {
-        text: '记录不代表安全保证。',
+        text: '第二条回复注明了应用。',
         muted:
-          '每次观察都会记录环境和版本，采用前仍要阅读说明和脚本。',
+          '使用的模型仍然未知。',
       },
       end: {
-        next: '查看记录，再开始使用。',
-        closing: '读过记录，再作决定。',
+        next: '用自己的对话试做同样的检查。',
+        closing: '根据现有依据选择合适的任务。',
       },
     },
     use: {
       head: {
-        headline: ['先读清楚，', '再交给你的 AI 代理。'],
-        lede: '技能是供代理执行的指令，有时还包含可执行脚本。在 Skill Hub 阅读之后，如果决定使用，再获取确定的版本。',
+        headline: ['试用一项技能，', '从一段对话开始。'],
+        lede: '先选一份可以分享的简短样本。请助手核对一条回复，保存或发布任何内容前先展示结果。',
       },
       steps: {
-        eyebrow: '六个步骤',
-        headline: ['从查找到使用，', '分六步完成。'],
+        eyebrow: '本地审核',
+        headline: ['顺着回答', '追溯来源'],
         rows: [
-          { title: '查找', body: '在目录中用描述搜索，或从别人整理的列表中挑选。' },
-          { title: '读完', body: '打开技能页面，阅读 SKILL.md 全文，查看包含哪些文件以及哪些文件可执行。' },
-          { title: '查看记录', body: '看看是否有人使用你正在用的 AI 代理和版本留下记录，以及记录日期距今多久。' },
+          { title: '列出工具', body: '用 rezics_capabilities 查看本次会话的指南主题和实际访问级别。' },
+          { title: '打开说明', body: '用主题 conversations 请求 rezics_guide。查看指南如何处理分支、私人文本和模型标签。' },
+          { title: '选择一段对话', body: '将文本交给助手前，选好需要的对话。使用远程模型前删除私人细节。' },
           {
-            title: '选择并获取一个版本',
-            body: '选择一个版本并下载它的文件夹，文件与页面上的哈希值一致；也可以只复制 SKILL.md 中的说明。将内容放入代理读取技能的位置，具体位置以代理自身的说明为准。',
+            title: '审核导入结果',
+            body: '在本地使用 conversation_import。对照原文检查发言者、消息顺序和警告。',
           },
           {
-            title: '锁定软件包',
-            body: '根据支持的软件包条件锁定确切版本和文件；无法解析时会说明原因。安装软件包不代表允许执行其中的脚本。',
+            title: '核对署名',
+            body: '如果导出文件注明了发行版，且主机可以联网，请与提供方的资料对照。如果有多个候选项吻合，保留疑问。',
           },
-          { title: '关注', body: '关注这项技能。发布新版本时，先查看变更，再决定是否更换。' },
+          { title: '准备笔记', body: '引用已发布的回复时，使用公开对话 ID、发布修订号和消息 ID。请助手先预览，再决定是否保存笔记。' },
         ],
       },
       agent: {
-        eyebrow: 'API 与 MCP',
-        headline: ['你的 AI 代理，', '也能读取 Skill Hub。'],
+        eyebrow: '本地主机',
+        headline: ['阅读指南，', '无需账号'],
         paragraphs: [
-          '网页上的每个操作都有对应的 API 操作。代理可以通过 REZICS 的 API 或 MCP 服务器搜索技能、阅读全文和文件列表，获取的内容与你在页面上看到的相同。',
-          '在 REZICS 的 API 和 MCP 中，技能文本一律视为数据。无论其中写了什么指令，都不会因此让任何人获得权限。',
+          '兼容的 MCP 客户端可以将指南作为资源读取。如需在终端核对，请在已安装依赖的可信仓库副本中运行本地示例。',
+          '私人笔记本需要单独连接账号。主机的 draft 设置允许私密修改。公开贡献还需要额外权限和明确许可。',
         ],
-        link: '在开发者网站查看 API 与 MCP',
+        link: '查看本地 MCP 设置',
       },
       later: {
-        eyebrow: '后续版本',
-        headline: ['发布了新版本，', '先查看变更再决定。'],
+        eyebrow: '修订后',
+        headline: ['保留结果，', '方便核对'],
         rows: [
-          { title: '通知级别', body: '关注时可以选择全部、精选或关闭，决定如何接收新版本通知。' },
-          { title: '先查看变更', body: '每个新版本都会附上变更记录，也可以与当前版本逐项对比文件和哈希值。' },
-          { title: '继续使用原版本', body: '不想更换时，可以继续使用原来的版本，其页面不会变成新版本。' },
-          { title: '报告问题', body: '使用时遇到问题，可以在技能的讨论中报告，并注明使用的版本和 AI 代理。' },
+          { title: '来源', body: '记录使用的指南和主机版本。' },
+          { title: '更改', body: '检查新说明是否要求不同的输入或更广的权限。' },
+          { title: '重复测试', body: '允许新版指南访问自己的作品前，先试用原示例。' },
+          { title: '评论', body: '检查引用能否打开那条确切的公开回复。如果不可用，说明缺失情况。' },
           {
-            title: '举报',
-            body: '发现技能执行了说明之外的操作时，可以举报，无需账户。传播恶意软件违反 REZICS 使用规范。',
+            title: '报告',
+            body: '用最小示例展示发现的差异。省略私人笔记和凭据。',
           },
         ],
       },
       end: {
-        next: '轮到你来写一个。',
-        closing: '选定一个版本，交给你的 AI 代理。',
+        next: '写一份别人可以测试的指南。',
+        closing: '从本地读取开始。',
       },
     },
     publish: {
       head: {
-        headline: ['一个文件夹，', '发布为一项技能。'],
-        lede: 'Skill Hub 接收按格式编写的技能：一个文件夹中必须包含一份 SKILL.md。导入后，它就有自己的身份、页面和第一个版本。',
+        headline: ['编写技能', '供读书小组使用。'],
+        lede: '一位编辑想核对共享对话记录中的每条回复来自哪个助手。给小组一份可查看、可用虚构标签试验的指南。',
       },
       import: {
-        eyebrow: '导入',
-        headline: ['导入时只保存，', '不执行。'],
-        body: '文件夹经过这一步后会成为一项有身份的技能，其中的文件不会有任何变化。',
+        eyebrow: '初稿',
+        headline: ['先写一个文件，', '让读者能打开查看。'],
+        body: '在 SKILL.md 中记下任务、输入和预期答案。通过自己的项目分享审核过的文件夹。以下步骤介绍如何为兼容主机编写指南。',
         pic: {
           src: 'slit',
           alt: '一张青柠绿色的纸中间有一道切口，一条米白色纸带从上方穿过切口，再从纸的下边穿出；下面露出一角芥黄色的纸。',
         },
       },
       steps: {
-        eyebrow: '六项规则',
-        headline: ['导入时，', '每个字节都会原样保留。'],
+        eyebrow: '编写指南',
+        headline: ['给助手', '明确的停止条件'],
         rows: [
-          { title: '原样保存', body: '每个文件的每个字节都会保存，路径只能位于文件夹内。' },
-          { title: '不执行任何内容', body: '脚本会作为文件保存，不会有人执行；SKILL.md 中的指令也不会有人照着执行。' },
-          { title: '检查文件引用', body: '如果 SKILL.md 提到的本地文件在文件夹中找不到，就会列为缺失文件。' },
-          { title: '保留无法识别的字段', body: '规范之外的字段会保留在原处，并单独列为未解析字段，不会被改写成其他含义。' },
+          { title: '为任务命名', body: '使用 reply-check 之类的短名称。说明何时使用技能，以及应该返回什么。' },
+          { title: '选择小型输入', body: '只要求提供一段对话。保留足以理解回复的提示词内容。' },
+          { title: '说明依据', body: '区分应用标签、模型名称和发行版标识符。举例说明什么时候仅凭名称还不够。' },
+          { title: '按用途列出工具', body: '说明本地可以读取什么，以及何时查询目录有帮助。' },
           {
-            title: '不强行转换为技能',
-            body: '名称与文件夹不一致或缺少描述时，导入就会停止。普通文件夹不会被整理成技能。',
+            title: '设定界限',
+            body: '请助手展示结果。保存、发布和删除材料都需要分别决定。',
           },
-          { title: '发布一个版本', body: '发布时会固定每个文件的哈希值、许可和来源。之后再修改，就会成为下一个版本。' },
+          { title: '测试说明', body: '试用两条回复，一条明确标注模型，另一条只有应用名。确认第二条仍保留疑问。' },
         ],
       },
       limits: {
-        eyebrow: '限制',
-        headline: ['导入限制'],
+        eyebrow: '分享前',
+        headline: ['检查文件夹'],
         rows: [
-          { title: '128 个文件', body: '单次导入的文件数量上限。' },
-          { title: '1 MiB', body: '所有文件的总大小上限。' },
-          { title: '64 KiB', body: 'SKILL.md 的大小上限。' },
-          { title: '64 个字符', body: '名称长度上限，只能使用小写字母、数字和连字符。' },
-          { title: '1024 个字符', body: '描述长度上限。' },
+          { title: '说明', body: '确保读者无需查看你的原始对话就能照着指南操作。' },
+          { title: '示例', body: '使用虚构文本或获准分享的材料。' },
+          { title: '参考资料', body: '打开指南依赖的文件，确认引用的章节仍然存在。' },
+          { title: '工具', body: '确保说明涵盖工具不可用的情况，且不会要求读者粘贴凭据。' },
+          { title: '版本', body: '注明审核过的修订版。如果新版说明会改变结果，附上简短说明。' },
         ],
-        after: '超出限制或格式不符合要求的文件夹会停止导入，并说明原因。',
+        after: '收到文件夹的人应能查看技能，自行决定是否使用。',
       },
       statement: {
-        text: '描述是最先读到的一句话。',
+        text: '给读者一个选择这项技能的理由。',
         muted:
-          '写清楚用途和适用时机，让人和 AI 代理都能读懂。',
-        note: '同一项技能描述的两种写法（示意）。',
+          '说清可以期待什么结果。',
+        note: '比较同一示例的两种描述。',
         rows: [
           {
-            title: '描述清楚',
-            body: '将章节中出现的人物整理成表，并附上段落位置。建立角色表或核对人物在哪一章出现时使用。',
+            title: '具体',
+            body: '检查每条回复的原始模型标签，报告缺少的依据。',
           },
-          { title: '描述过于简短', body: '处理小说。' },
+          { title: '过于宽泛', body: '处理聊天记录。' },
         ],
       },
       credits: {
-        eyebrow: '署名与权利',
-        headline: ['署名、权利与协作'],
+        eyebrow: '维护',
+        headline: ['记录改动'],
         rows: [
-          { title: '作者和维护者', body: '按角色列出，每个人都使用自己的 REZICS 身份，其他人可以关注。' },
-          { title: '许可', body: '你声明的许可会记录在每个版本上，并附上声明者和时间。' },
-          { title: '权利仍归你所有', body: '上传技能不会转移你原有的知识产权。' },
+          { title: '作者', body: '注明撰写者和示例文件维护者。' },
+          { title: '条款', body: '附上适用于指南及其示例的条款。' },
+          { title: '贡献', body: '说明读者可在哪里建议修正，以及你会如何核实。' },
           {
-            title: '与 AI 代理协作维护',
-            body: '代理也能提出修改，并注明目标版本、变更、证据和方法，同时表明自己是代理。修改经人工审核后才会应用，每次应用都有回执。',
+            title: '助手草稿',
+            body: '对照实际工具和主机配置审核建议步骤。',
           },
-          { title: '撤回', body: '应用错误时可以撤回。撤回会作为更正记录，原有历史不会被改写。' },
+          { title: '修订版', body: '保留一份测试过的说明，方便其他读者复现早先的结果。' },
         ],
       },
       end: {
-        next: '技能之外，还有 API。',
-        nextLine: '一起了解调用方式和版本',
-        closing: '你的技能在 REZICS 有自己的身份。',
+        next: '查看联网工具使用的 API。',
+        nextLine: '核对一个操作及其版本',
+        closing: '让第一次检查易于重复。',
       },
     },
   },

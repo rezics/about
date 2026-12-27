@@ -1,6 +1,4 @@
 ---
-// 追蹤進度 (v3): a concrete season-progress example first, five statuses, a rewatch as a new
-// session, and the list is yours to take. All example numbers are captioned 示意.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -14,7 +12,6 @@ import { pageTile, tone } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
 const s = site.strings.tracking;
-// Season one deep (finished), season two in the accent (caught up), the specials light (optional).
 const stops = [2, 0, 3];
 const seasons: MasonryItem[] = s.seasons.tiles.map((t, i) => ({ id: `s${i}`, name: t.title, line: t.body, ...tone(stops[i]!) }));
 ---

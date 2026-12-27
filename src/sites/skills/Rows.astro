@@ -1,11 +1,13 @@
 ---
 /**
- * Skill Hub's annotated rows: the kit's FactList (hairlines, the left column 3 fr, the text
+ * Agent skills annotated rows: the kit's FactList (hairlines, the left column 3 fr, the text
  * 5 fr) with a literal from the Agent Skills format on the left. Used for the example skill's
  * frontmatter (key as code, the example value under it) and for the file roles (name in the
  * serif, the path as code, a mark such as 可執行 or 缺少). Phones: the left column above the text.
  */
 interface Row {
+  id?: string;
+  href?: string;
   /** The serif name (a file role); omit for a frontmatter line. */
   title?: string;
   /** The literal: a frontmatter key or a path. */
@@ -26,7 +28,7 @@ const { items, label, class: className } = Astro.props;
 ---
 <ul class:list={['sk-rows', className]} role="list" aria-label={label}>
   {items.map((r) => (
-    <li class="sk-rows__row">
+    <li class="sk-rows__row" id={r.id} tabindex={r.id ? -1 : undefined}>
       <div class="sk-rows__key">
         {r.title && (
           <h3 class="sk-rows__title serif">
@@ -34,7 +36,14 @@ const { items, label, class: className } = Astro.props;
             {r.mark && <span class="sk-rows__mark sans">{r.mark}</span>}
           </h3>
         )}
-        {r.code && (r.title ? <p class="sk-rows__path"><code>{r.code}</code></p> : <h3 class="sk-rows__code"><code>{r.code}{r.value !== undefined && ':'}</code></h3>)}
+        {r.title && r.code && <p class="sk-rows__path"><code>{r.code}</code></p>}
+        {!r.title && r.code && (
+          <h3 class="sk-rows__code">
+            {r.href
+              ? <a class="link-draw" href={r.href}><code>{r.code}</code></a>
+              : <code>{r.code}{r.value !== undefined && ':'}</code>}
+          </h3>
+        )}
         {r.value && <p class="sk-rows__value">{r.value}</p>}
       </div>
       <p class="sk-rows__body">{r.body}</p>
@@ -49,6 +58,12 @@ const { items, label, class: className } = Astro.props;
     gap: 8px var(--gutter);
     padding: 30px 0 32px;
     border-bottom: 1px solid var(--c-line);
+  }
+  .sk-rows__row:target {
+    background: var(--tint-strong);
+    border-inline-start: 4px solid var(--field);
+    padding-inline: min(4vw, 24px);
+    scroll-margin-top: 12px;
   }
   .sk-rows__title { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.55; }
   .sk-rows__mark {
@@ -65,7 +80,8 @@ const { items, label, class: className } = Astro.props;
   .sk-rows code { font-family: var(--f-mono); font-size: 13.5px; color: var(--c-fg); overflow-wrap: anywhere; }
   .sk-rows__path code { color: var(--c-muted); }
   .sk-rows__code { font-weight: 400; line-height: 1.55; }
-  .sk-rows__code code { font-size: 14.5px; }
+  .sk-rows__code code { font-size: 14.5px; color: inherit; hyphens: none; }
+  .sk-rows__code a { max-width: 100%; }
   .sk-rows__value { margin-top: 6px; font-size: 15px; line-height: 1.8; color: var(--c-muted); max-width: 22em; }
   .sk-rows__body { font-size: 16px; line-height: 1.9; color: var(--c-text); max-width: 34em; }
   @media (max-width: 767px) {

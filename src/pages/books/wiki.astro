@@ -1,8 +1,4 @@
 ---
-// Wiki+ (v3, SITE.md "Pages"): the heading and lede beside the cut-out photograph; the way from
-// a file to a wiki in four steps; the reading-position figure and its rules; the statement
-// that REZICS never receives the text, with four facts; a wiki's pages as tiles (示意); agents
-// propose and people review; the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
@@ -20,7 +16,6 @@ import { tones } from '../../sites/books/tones';
 import '../../sites/books/books.css';
 
 const s = site.strings.wiki;
-// The Work page in the accent, the wiki's own pages in the other greens (示意, not links).
 const zoneTones = [tones.accent, tones.deep, tones.green, tones.olive, tones.sage, tones.deepest];
 const zoneTiles = s.zone.tiles.map((t, i) => ({ id: `z${i}`, name: t.name, line: t.line, ...zoneTones[i]! }));
 ---

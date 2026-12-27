@@ -1,6 +1,7 @@
-// Copy rules (DESIGN.md "Content model and voice") over every string in src/content, including
-// every mini-site's content file.
 import { describe, expect, test } from 'vitest';
+import { guide as engine } from '../../src/content/engine-guide';
+import * as examples from '../../src/content/media-examples';
+import { guide as products } from '../../src/content/product-guide';
 import { kinds } from '../../src/content/kinds';
 import { modules } from '../../src/content/modules';
 import { parts } from '../../src/content/parts';
@@ -19,6 +20,9 @@ function strings(value: unknown, where: string, out: [string, string][] = []): [
 }
 
 const all = [
+  ...strings(engine, 'engine'),
+  ...strings(examples, 'examples'),
+  ...strings(products, 'products'),
   ...strings(site, 'site'),
   ...strings(kinds, 'kinds'),
   ...strings(modules, 'modules'),
@@ -35,7 +39,8 @@ const rules: [RegExp, string][] = [
   [/即將|敬請期待|coming soon/i, 'status label'],
   [/lorem ipsum|TODO/i, 'placeholder text'],
   [/\.\.\.|……/, 'ellipsis filler'],
-  [/方塊|一格|九宮格/, 'square-metaphor wording (V3-SPEC content rules)'],
+  // A first or last panel is literal in a comic.
+  [/方塊|(?<!最後|第|那)一格|九宮格/, 'square-metaphor wording'],
 ];
 
 describe('copy', () => {

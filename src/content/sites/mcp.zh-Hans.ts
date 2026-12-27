@@ -1,103 +1,5 @@
-// MCP Hub (`mcp`): every visible string of /mcp/ and its five inner pages. Design record and
-// sources: src/sites/mcp/SITE.md and src/sites/mcp/facts.md. Illustrative data (the notes
-// server, versions, dates, client categories, tasks, tools, views, lists) is labelled 示意 on
-// the page.
-import type { Item, MiniSite } from '../schema';
-
-/** The site's paper still-life series (public/images/sites/mcp/). */
-export type McpPicture = 'hero' | 'records' | 'identity' | 'versions' | 'zone';
-/** A combination's state on the evidence page. */
-export type McpState = 'ok' | 'fail' | 'disputed' | 'none';
-/** A site page linked from the landing's tiles. */
-export type McpPage = 'directory' | 'evidence' | 'versions' | 'community' | 'maintainers';
-
-/** A section's eyebrow, heading and lead. */
-type Head = { label: string; headline: string; body: string };
-/** A statement: the first half in ink, the continuation muted. */
-type Statement = { text: string; sub: string; note?: string };
-type RecordField = { label: string; value: string; note: string };
-
-export type McpStrings = {
-  next: { page: string; site: string };
-  /** Alt text of each picture. */
-  pictures: Record<McpPicture, string>;
-  /** A line for each page: its tile on the landing and its lead-in on the previous page. */
-  pageLines: Record<McpPage, string>;
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    record: Head & { fields: Item[]; link: string };
-    statement: Statement;
-    pages: { label: string; headline: string };
-    neighbours: Head & {
-      tiles: { kind: 'software' | 'apis' | 'skills'; line: string }[];
-      developers: { name: string; line: string; href: string };
-    };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    hero: { headline: string; lede: string };
-    records: Head & { items: Item[] };
-    filters: Head & { rows: Item[]; caption: string; note: string };
-    traversal: { label: string; headline: string; facts: Item[] };
-    parts: Head & { notes: Record<string, string> };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  evidence: {
-    hero: { headline: string; lede: string };
-    specimen: {
-      label: string;
-      headline: string;
-      fields: Record<'server' | 'client' | 'task' | 'language' | 'result' | 'date' | 'submitter' | 'review', RecordField>;
-      caption: string;
-    };
-    compare: { label: string; headline: string; says: { heading: string; items: string[] }; not: { heading: string; items: string[] } };
-    states: Head & { names: Record<McpState, string>; items: Record<McpState, string> };
-    statement: Statement;
-    layers: { label: string; headline: string; chapters: Item[] };
-    client: { label: string; headline: string; body: string[] };
-    next: string;
-    closing: string;
-  };
-  versions: {
-    hero: { headline: string; lede: string };
-    start: Head & { note: string };
-    diff: Head & {
-      columns: [string, string, string];
-      rows: { tool: string; before: string; after: string }[];
-      consequence: string;
-      caption: string;
-    };
-    ledger: Head & { rows: Item[] };
-    follow: Head & { levels: Item[]; channels: string };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  community: {
-    hero: { headline: string; lede: string };
-    score: { label: string; headline: string; items: Item[]; note: string };
-    discussion: Head & { agents: string };
-    list: Head & {
-      title: string;
-      items: { kind: 'mcp' | 'skills' | 'apis' | 'software'; name: string; note: string }[];
-      caption: string;
-    };
-    zone: Head & { routes: string };
-    next: string;
-    closing: string;
-  };
-  maintainers: {
-    hero: { headline: string; lede: string };
-    steps: { label: string; headline: string; items: Item[] };
-    rules: { label: string; headline: string; can: { heading: string; items: string[] }; cannot: { heading: string; items: string[] } };
-    licence: Head & { rows: Item[] };
-    agent: Statement & { link: string; href: string };
-    next: { headline: string; lines: Record<'skills' | 'apis' | 'software', string> };
-    closing: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { McpStrings } from './mcp';
 
 const strings: McpStrings = {
   next: { page: '下一页', site: '下一个站点' },
@@ -111,367 +13,367 @@ const strings: McpStrings = {
   },
 
   pageLines: {
-    directory: '一台服务器，一个身份',
-    evidence: '一条记录说明了什么，没有说明什么',
-    versions: '每个版本单独记录',
-    community: '评分、讨论、列表和社区目录',
-    maintainers: '登记、认领、声明和回应',
+    directory: '查找当前会话中的工具',
+    evidence: '阅读任务报告示例',
+    versions: '比较两种主机配置',
+    community: '分享可复现的示例',
+    maintainers: '记录访问权限变更',
   },
 
   landing: {
     hero: {
-      label: 'MCP 服务器索引',
-      headline: '哪些服务器可用，查看带日期的记录。',
-      lede: 'MCP Hub 为每台 MCP 服务器分配一个身份，并分别记录每个版本：日期、客户端及其版本、使用的语言，以及完成的任务。',
+      label: '模型上下文协议',
+      headline: '检查助手的工具。',
+      lede: '本地助手能读取聊天导出文件。连接 REZICS 后，还能查询模型的开发者。看看开发版在各配置下提供哪些工具。',
     },
     record: {
-      label: '一条记录',
-      headline: '说明可用之前，先写清楚测试组合。',
-      body: '服务器版本、客户端、任务和语言，缺少任何一项都无法准确判断。每条记录都会补全这些信息，并注明结果和日期；其中任何一项变化，都需要重新测试。',
+      label: '比较权限',
+      headline: '从本地聊天记录到模型署名',
+      body: '假设同一个问题有两个回答。导出文件为其中一条注明了模型版本，另一条只写了应用名。请助手核对两条回答，不保存任何内容。',
       fields: [
-        { title: '服务器版本', body: '记录到具体版本号，新版本另行记录。' },
-        { title: '客户端', body: '记录客户端类型及其版本。' },
-        { title: '任务', body: '请求服务器完成的事项。' },
-        { title: '语言', body: '同一项任务使用不同语言，结果可能不同。' },
-        { title: '结果和日期', body: '记录任务是否完成，以及测试日期。' },
+        { title: '读取导出文件', body: '用 conversation_import 导入选定的一段对话。保留发言者姓名和已有的模型标签。本地工具的输出仍可能经客户端传给模型。' },
+        { title: '查看当前会话', body: '调用 rezics_capabilities 查看主机提供的指南、工具和访问级别。' },
+        { title: '查询发行版', body: '在已连接的主机上，使用 subject_search 和 subject_inspect 对照目录核实记录中的版本和开发者。' },
+        { title: '保留空缺', body: '如果第二条回复只注明应用名，保留该名称，将模型标为未知。' },
+        { title: '保存前停下', body: '向读者展示结果。保存笔记需要私密保存位置和 draft 权限。发布需要单独批准。' },
       ],
-      link: '如何记录一次测试',
+      link: '阅读任务报告示例',
     },
     statement: {
-      text: '一条记录只说明这一天、这组配置的测试结果。',
-      sub: '它不代表服务器安全，不授予任何使用权，也不代表 REZICS 为其背书。',
+      text: '同一应用可以使用多个模型。',
+      sub: '这里仅有一条回复带有版本信息。',
     },
     pages: {
-      label: '本网站',
-      headline: '从查找服务器到维护它，每页讲一件事。',
+      label: 'MCP 指南',
+      headline: '先查主机，再看结果',
     },
     neighbours: {
-      label: '关联索引',
-      headline: '服务器不是孤立的条目。',
-      body: '开发者、它封装的 API 和所属项目都在同一个索引中，可以从任一条目找到其他关联内容。',
+      label: '工具背后',
+      headline: '追踪请求',
+      body: '主机决定提供哪些工具，指南介绍用法，已连接的服务检查请求。',
       tiles: [
-        { kind: 'software', line: '项目、软件包和客户端都是软件条目' },
-        { kind: 'apis', line: '它封装的 API，双方互相关联' },
-        { kind: 'skills', line: '同一位维护者编写的技能' },
+        { kind: 'software', line: '比较客户端发行版' },
+        { kind: 'apis', line: '查看 Kernel 操作' },
+        { kind: 'skills', line: '阅读 Conversations 指南' },
       ],
-      developers: { name: '开发者', line: 'REZICS 自己的 MCP 服务器', href: '/developers/mcp-server/' },
+      developers: { name: '开发者', line: '用 Bun 设置本地主机', href: '/developers/mcp-server/' },
     },
     closing: {
-      title: '先查看记录，再决定使用哪台服务器。',
-      body: '服务器、技能和 API 与你在 REZICS 关注的书籍和游戏共用同一个账号。',
+      title: '只给助手所需权限。',
+      body: '先做一项本地任务，审核结果后再连接笔记本或授权发布。',
     },
   },
 
   directory: {
     hero: {
-      headline: '一台服务器，一个身份。',
-      lede: '同一台 MCP 服务器可能出现在多个来源。经过审核并合并后，它在 REZICS 中只有一个条目，名称、维护者、版本、记录、评分和讨论都关联到这个条目。',
+      headline: '查找当前会话中的工具。',
+      lede: '两个人运行相同的代码，看到的工具可能不同。判断工具缺失是否属于软件故障前，先检查主机设置和当前会话。',
     },
     records: {
-      label: '四个组成部分',
-      headline: '一台服务器，其实包含四个部分。',
-      body: '项目、软件包、部署端点和工具列表会在不同时间发生变化，因此 REZICS 分别记录。',
+      label: '设置',
+      headline: '确认客户端启动了什么',
+      body: 'REZICS 示例使用本地进程。它可以从仓库副本提供指南，也能按操作人员的配置连接另一套部署。',
       items: [
-        { title: '项目', body: '名称、说明和维护者。版本或端点发生变化，项目仍然是同一个；从其他项目分出的项目会单独记录，并关联回原项目。' },
-        { title: '软件包', body: '记录某个版本的软件包所属的生态系统、原生名称和版本号。版本顺序按该生态系统自己的规则排列。' },
-        { title: '部署端点', body: '服务器在网络上的地址。能够连接，不代表它属于谁、与客户端兼容，或你有权调用它。' },
-        { title: '工具列表', body: '记录服务器在某个时间点提供了哪些工具，以及每种工具需要什么参数。列表发生变化时，会新增一条观察记录。' },
+        { title: '来源', body: '从可信的 REZICS 仓库副本及其 Bun 工作区依赖开始。记录修订号，方便同事查看同一份代码。' },
+        { title: '命令', body: '使用 bun，参数为 ["examples/agents/cli.ts","mcp"]，工作目录为仓库副本的根目录。' },
+        { title: '连接', body: '没有 Kernel 源地址时，进程可以在本地工作。操作人员可以提供 REZICS_ORIGIN 来启用联网读取。' },
+        { title: '工具列表', body: '请客户端列出本次会话的工具。列出的工具有输入架构。指南中还可能提到其他工具。' },
       ],
     },
     filters: {
-      label: '筛选',
-      headline: '筛选条件来自同一条记录。',
-      body: '查找“在命令行工具中使用简体中文并成功导出文件”的服务器时，三个条件必须来自同一条记录，不会由三条互不相关的记录拼在一起。',
+      label: '查找',
+      headline: '选择合适的帮助方式',
+      body: '兼容的客户端可以将说明作为资源读取，也可以通过工具请求。查看你的客户端支持哪一种。',
       rows: [
-        { title: '在程序编辑器中用日语整理待办事项成功的服务器', body: '客户端、语言、任务和结果四个条件都来自同一条记录。' },
-        { title: '最新版本在近 90 天内有成功记录的服务器', body: '版本、日期和结果都关联到同一条记录。' },
-        { title: '由同一位维护者维护的所有服务器', body: '按维护者查找。' },
-        { title: '封装了某个 API 的服务器', body: '按关联查找，也可以从 API 条目查看。' },
+        { title: 'tools/list', body: '查看主机提供的名称和输入架构。' },
+        { title: 'rezics_capabilities', body: '用空对象调用，查看访问级别和指南主题。' },
+        { title: 'resources/list', body: '查找可用的指南 URI，选择一个用于 resources/read。' },
+        { title: 'rezics_guide', body: '如果客户端只支持工具调用，请用主题 conversations 获取聊天导入指南。' },
       ],
-      caption: '筛选条件可以保存为命名视图，下次直接打开，也可以关注该视图。',
-      note: '视图示例。',
+      caption: '即使主机未提供对应工具，仍能阅读本地指南。',
+      note: '操作前再次检查工具列表。',
     },
     traversal: {
-      label: '列表',
-      headline: '列表可以一直翻到底，也会说明数据到哪里为止。',
+      label: '访问权限',
+      headline: '按需选择最小连接范围',
       facts: [
-        { title: '一直翻到最后一条', body: '结果不会只显示前几页。可以继续浏览，直到最后一条。' },
-        { title: '如实说明数量', body: '会标明数量是精确值还是估算值，也会注明数据更新到什么时间。' },
-        { title: '无法执行时明确说明', body: '不支持的条件组合会明确告知，不会返回一个看起来像“没有结果”的空白页面。' },
+        { title: '仅本地', body: '无需配置账号或服务，即可准备摘录或阅读指南。' },
+        { title: '联网读取', body: '通过部署的 Kernel 源地址查看公开 Subject。读取私密内容需要在主机上配置所选账号及其令牌。' },
+        { title: '更改', body: '仅在任务需要时启用 draft 或 publish 权限。发送前核对目标位置和具体改动。' },
       ],
     },
     parts: {
-      label: '模块',
-      headline: '八个模块，各类内容共用。',
-      body: 'MCP Hub 并不是另写的一套程序。它的条目使用与书库、游戏和软件相同的模块，只是排列方式不同。',
+      label: '项目笔记',
+      headline: '留下方便他人追查的记录',
+      body: '比较两份服务器报告时，从这些问题开始。它们能帮你判断差别来自不同项目，还是同一份代码的不同配置。',
       notes: {
-        identity: '不同来源中的同一台服务器，都会关联到这个身份。',
-        editions: '每个版本单独记录，并有自己的软件包、工具列表和记录。',
-        specs: '兼容记录：日期、客户端及其版本、任务、语言和结果。',
-        credits: '维护者可以是个人或组织，并关联到他们参与的其他项目。',
-        ratings: '评分关联到某个版本，并注明评价的问题。',
-        discussion: '讨论串关联到服务器，也可以关联到某个版本。',
-        lists: '服务器、技能和 API 可以放进同一个列表，并分别添加注释。',
-        follow: '关注服务器、维护者或视图，有新版本时就会收到通知。',
+        identity: '确认源仓库和主机命令。',
+        editions: '比较每次运行使用的确切修订版。',
+        specs: '阅读受测工具的输入架构。',
+        credits: '确认谁维护主机，谁配置了当前会话。',
+        ratings: '了解评测者想完成什么。',
+        discussion: '找到原始报告和后续更正。',
+        lists: '在项目笔记中一并记录客户端、主机和指南。',
+        follow: '工具发生变化时，回看维护者的发布说明。',
       },
     },
     statement: {
-      text: '名称相同，不代表是同一台服务器。',
-      sub: '合并需要证据，也需要经过审核。',
-      note: '合并后，原有身份和历史仍会保留，随时可以查询。',
+      text: '指南会提到有用的工具。',
+      sub: '当前会话能告诉你能否调用它。',
+      note: '主机可能按主题限制工具列表。已连接的服务也可能拒绝访问特定记录。',
     },
-    next: '一条记录写了什么，又刻意没写什么。',
-    closing: '查找服务器之前，先确认要找的是哪一台。',
+    next: '阅读一次本地会话的示例报告。',
+    closing: '查看自己的会话提供了什么。',
   },
 
   evidence: {
     hero: {
-      headline: '一条记录，注明日期和测试组合。',
-      lede: '一个人或 AI 代理使用某个版本的客户端，以某种语言请求某个版本的服务器完成一项任务。记录结果和日期，就形成一条记录。MCP Hub 的证据由这些记录组成。',
+      headline: '说明成功完成的任务。',
+      lede: '助手导入了两个回答，保留了发言者标签。其他读者据此能得出哪些可靠结论？',
     },
     specimen: {
-      label: '记录示例',
-      headline: '查看一条记录的详细信息。',
+      label: '示例报告',
+      headline: '本地读取一段对话',
       fields: {
-        server: { label: '服务器', value: '笔记服务器 1.4.0', note: '精确到版本号。' },
-        client: { label: '客户端', value: '程序编辑器 3.2', note: '客户端也会记录版本。' },
-        task: { label: '任务', value: '把会议记录整理成待办列表', note: '用一句话说明完成了什么任务。' },
-        language: { label: '语言', value: '简体中文', note: '任务使用哪种语言发送。' },
-        result: { label: '结果', value: '成功', note: '无论任务是否完成，都会记录。' },
-        date: { label: '日期', value: '2026/10/12', note: '这条记录只代表这一天。' },
-        submitter: { label: '提交者', value: '一位用户', note: '个人或 AI 代理都可以提交；代理会注明由谁操作。' },
-        review: { label: '审核', value: '已审核', note: '经过人工审核后，记录才会公开。' },
+        server: { label: '服务器', value: 'REZICS 示例主机', note: '测试者运行本地仓库副本，启用了 Conversations 工具。' },
+        client: { label: '客户端', value: '示例编辑器 3.2', note: '这款虚构客户端通过标准输入和标准输出通信。' },
+        task: { label: '任务', value: '导入含两条回复的聊天记录', note: '测试者提供了一段带有两个发言者标签的简短样本。' },
+        language: { label: '语言', value: '英语', note: '测试只覆盖样本中的标签。' },
+        result: { label: '结果', value: '已导入', note: '读者可以区分两条回复。' },
+        date: { label: '日期', value: '2026/10/12', note: '后续版本需要重新检查。' },
+        submitter: { label: '测试者', value: '一位读书会成员', note: '该成员对照样本核对了导入的消息顺序。' },
+        review: { label: '审核', value: '仅本地', note: '该成员在保存任何内容前就停止了操作。' },
       },
-      caption: '记录示例。字段和内容用于说明兼容性证据；经过人工审核的记录才会公开。',
+      caption: '虚构测试报告。日期和客户端仅用于说明一种配置，不构成兼容性保证。',
     },
     compare: {
       label: '范围',
-      headline: '这条记录说明了什么，又没有说明什么。',
+      headline: '分清实际结果和待解问题',
       says: {
-        heading: '说明了',
+        heading: '本例观察结果',
         items: [
-          '在这一天，这组配置完成了或未能完成这项任务。',
-          '使用的服务器和客户端版本。',
-          '执行任务时使用的语言。',
-          '提交者是谁，以及记录是否经过人工审核。',
+          '客户端启动了本地主机。',
+          '会话提供了 conversation_import。',
+          '导入保留了两个发言者标签。',
+          '读者对照样本核对了顺序。',
         ],
       },
       not: {
-        heading: '没有说明',
+        heading: '仍然未知',
         items: [
-          '服务器是否安全。这条记录不构成安全认证。',
-          '你可以如何使用它的程序代码。这要看维护者的授权声明和条款原文。',
-          '换用其他版本、客户端或语言时会有什么结果。',
-          'REZICS 推荐或担保这台服务器。',
+          '其他导出格式能否使用。',
+          '两条回复各由哪个模型生成。',
+          '联网服务是否会接受草稿。',
+          '另一个客户端会如何显示结果。',
         ],
       },
     },
     states: {
-      label: '结果与状态',
-      headline: '结果、争议和缺少记录，分别标明。',
-      body: '有人测试过，就会有结果；结果受到质疑，就会重新审核。状态始终以文字标明，不会只靠颜色区分。',
-      names: { ok: '成功', fail: '未通过', disputed: '有争议', none: '暂无记录' },
+      label: '结果',
+      headline: '解读第二份报告',
+      body: '第二位测试者可能得出不同答案。比较依据时，同时列出两种配置。',
+      names: { ok: '已完成', fail: '未通过', disputed: '有争议', none: '未测试' },
       items: {
-        ok: '这组配置在这一天完成了任务。',
-        fail: '测试过但未能完成任务，也会留下记录。',
-        disputed: '已公开的记录受到质疑，正在重新审核。',
-        none: '还没有人测试，或测试者尚未记录结果。',
+        ok: '测试者看到了预期的发言者，顺序也正确。',
+        fail: '同样的检查返回了错误或不同的结果。保留原始步骤以便再试。',
+        disputed: '两份描述不一致。下结论前先比较导出文件、客户端、主机修订版和工具。',
+        none: '没有人提供该配置的结果。指南中的说法无法填补这一空白。',
       },
     },
     statement: {
-      text: '没有记录，不等于失败。',
-      sub: '尚未有人测试的组合会保持空白，不会被算作无法使用。',
+      text: '导入聊天记录能保留对话内容。',
+      sub: '确认回答来自谁还需要更多依据。',
     },
     layers: {
-      label: '声明与记录',
-      headline: '维护者的声明、服务器列出的内容和用户的测试，分别呈现。',
+      label: '来源',
+      headline: '为每项说法查找对应来源',
       chapters: [
-        { title: '声明', body: '维护者填写支持哪些客户端和语言。这是声明，会按声明呈现，不会被当作测试记录。' },
-        { title: '观察', body: '记录某个时间点服务器列出的工具和参数。能够列出工具，不代表任务可以完成。' },
-        { title: '记录', body: '有人使用一组配置实际完成一项任务，写下结果和日期，经人工审核后公开。到这一步才算一条记录。' },
-        { title: '审核与争议', body: '审核通过的记录仍可能受到质疑。已审核和有争议可以同时成立，之前的判定会保留在历史记录中。' },
+        { title: '指南', body: 'Conversations 技能介绍可接受的输入和审核导入结果的方法。' },
+        { title: '工具列表', body: '客户端显示这台主机是否提供导入工具。' },
+        { title: '结果', body: '返回的对话、发言者和警告表明工具从样本中读到了什么。' },
+        { title: '评论', body: '采信发言者或模型标签前，将返回文本与原文对照。' },
       ],
     },
     client: {
-      label: '从客户端查找',
-      headline: '从你的客户端开始查找。',
+      label: '重复检查',
+      headline: '从小样本开始',
       body: [
-        '先选择你使用的客户端和版本，再选择任务语言。目录只会显示这组配置有记录的服务器，结果和日期也会一并列出。',
-        '将筛选结果保存为视图并关注它，符合条件的新记录出现时，你就会看到。',
+        '选择相同的客户端和主机修订版。使用可以分享的简短对话，交给远程模型前删除个人信息。',
+        '如果结果不同，记下哪一步发生变化，以及哪份输入产生了这个结果。任何报告中都不要放入凭据和私人对话记录。',
       ],
     },
-    next: '每个版本各有一条记录，工具列表的增减也能看出来。',
-    closing: '记录写得越清楚，你越能自己判断。',
+    next: '看看连接主机后有什么变化。',
+    closing: '把来源与结论记在一起。',
   },
 
   versions: {
     hero: {
-    headline: '每个版本，都有自己的记录。',
-    lede: '版本按所属生态系统的规则排序。每个版本都有自己的软件包、工具列表、变更记录、兼容记录和评分，不会沿用上一版本的数据。',
+      headline: '比较两份工具列表。',
+      lede: '缺少工具可能是因为客户端启动了另一版本，也可能有人改了主机权限。每次只测试一个改动。',
     },
     start: {
-      label: '新版本',
-      headline: '新版本需要自己的记录。',
-      body: '2.0.0 的兼容记录必须来自对这个版本的实际测试。1.4.1 的成功记录不会沿用；只有测试过 2.0.0，才会有它自己的记录。旧记录都注明日期和版本，是否仍然适用一目了然。',
-      note: '版本号示例。',
+      label: '配置',
+      headline: '保持软件版本不变',
+      body: '从同一份 REZICS 仓库副本启动两次。第一台主机只在本地工作。第二台配置 Kernel 源地址和读取权限，不设账号。两次会话均保留默认主题。',
+      note: '下方比较展示了开发示例中的部分工具名，不会发出网络请求。',
     },
     diff: {
-      label: '工具列表',
-      headline: '对比即可看出工具列表的变化。',
-      body: '每次观察都会记录服务器当时列出的工具和参数格式。对比两次观察，就能分别看到新增、移除和参数发生变化的工具。',
-      columns: ['工具', '1.4.0 的观察', '2.0.0 的观察'],
+      label: '工具',
+      headline: '连接后有什么变化',
+      body: '两台主机都能导入本地聊天记录。只有已连接的主机提供公开 Subject 查询。',
+      columns: ['工具', '本地', '已连接'],
       rows: [
-        { tool: '搜索笔记', before: '有', after: '参数已更改' },
-        { tool: '创建笔记', before: '有', after: '未更改' },
-        { tool: '删除笔记', before: '有', after: '已移除' },
-        { tool: '列出标签', before: '有', after: '未更改' },
-        { tool: '导出笔记', before: '没有', after: '新增' },
+        { tool: 'rezics_guide', before: '有', after: '已列出' },
+        { tool: 'conversation_import', before: '有', after: '已列出' },
+        { tool: 'subject_search', before: '未提供', after: '已列出' },
+        { tool: 'subject_inspect', before: '未提供', after: '已列出' },
+        { tool: 'knowledge_create', before: '未提供', after: '未提供' },
       ],
-      consequence: '“搜索笔记”仍然存在，但参数格式发生了变化。使用它的配置值得重新测试。',
-      caption: '示例：两次观察的工具列表对比，并非真实测试结果。',
+      consequence: '两种配置都无法保存私人笔记。保存需要连接账号，并单独授予草稿修改权限。',
+      caption: 'REZICS 示例中的部分工具。两台主机使用同一仓库副本和默认主题，均未配置账号。只有第二台连接了 Kernel。',
     },
     ledger: {
-      label: '软件包',
-      headline: '名称和版本号相同，不代表文件相同。',
-      body: '软件包会按所属生态系统记录原生名称和版本号。名称或版本号相同，并不能证明内容或权利相同，因此每个版本的文件都会通过哈希值校验。',
+      label: '修订版',
+      headline: '现在比较两个软件版本',
+      body: '两边恢复为相同配置。如果工具不同，调整工作流程前先检查以下细节。',
       rows: [
-        { title: '生态系统', body: '记录软件包所属的生态系统。' },
-        { title: '原生名称', body: '按原样保存，不转换成其他格式。' },
-        { title: '版本号', body: '版本顺序按该生态系统的规则排列。' },
-        { title: '文件哈希', body: '校验这个版本的实际文件。' },
-        { title: '授权声明', body: '记录声明人、时间和授权条款。' },
-        { title: '来源', body: '记录这条资料的来源和获取时间。' },
+        { title: '仓库副本', body: '记录每台机器上的源仓库和安装的确切修订版。' },
+        { title: '客户端', body: '记下应用、构建版本和选定的工作目录。' },
+        { title: '主机设置', body: '记录主题和访问级别。共享报告中不要包含账号详情、私有源地址和令牌。' },
+        { title: '传输', body: '示例主机通过标准输入和标准输出使用 JSON-RPC 通信。确认客户端能启动它。' },
+        { title: '指南', body: '核对说明和正在运行的工具是否来自同一份仓库副本。' },
+        { title: '输入架构', body: '重读必填字段。工具名称可以不变，接受的输入却可能变化。' },
       ],
     },
     follow: {
-      label: '关注',
-      headline: '关注服务器，自己决定接收哪些通知。',
-      body: '每项关注都有自己的通知级别，可以随时调整。关注的服务器发生变化时，也会显示在你的关注动态中。',
+      label: '复测',
+      headline: '重复执行一项任务',
+      body: '用一段简短的模拟对话，保留每个版本返回的结果。',
       levels: [
-        { title: '全部', body: '新版本、公告和每篇新帖子。' },
-        { title: '重要事项', body: '新版本、公告和决定。' },
-        { title: '关闭', body: '只有他人回复你或提到你时才会通知。' },
-        { title: '关注对象', body: '只关注某个版本或某个讨论串。' },
+        { title: '导入', body: '比较消息数量、顺序和警告。' },
+        { title: '选择范围', body: '核对所选摘录保留了哪些回复，输出又如何标识这些回复。' },
+        { title: '署名', body: '查找原始模型标签。无法确认的身份如实标明，不要猜测。' },
+        { title: '导出', body: '打开生成的本地文件，核对想保留的文字是否在内。' },
       ],
-      channels: '通知会发送到收件箱，也可以开启推送或电子邮件摘要；点击一次即可取消订阅电子邮件。',
+      channels: '本地导出成功，无法说明是否有权上传草稿。',
     },
     statement: {
-      text: '评分也关联到具体版本。',
-      sub: '1.4 版的评分不会计入 2.0 版。',
-      note: '跨版本的数据会作为单独指标计算，并注明算法和涵盖的版本。',
+      text: '比较版本时保持权限不变。',
+      sub: '比较权限时保持版本不变。',
+      note: '在报告中写明这两项，方便其他读者重复检查。',
     },
-    next: '评分、讨论和列表都注明了对象。',
-    closing: '换了版本，就从记录重新看起。',
+    next: '分享其他读者能复现的案例。',
+    closing: '更改权限前先阅读智能体设置说明。',
   },
 
   community: {
     hero: {
-      headline: '先注明评价的版本，再给出评分。',
-      lede: '每个分数都对应一个问题、一种量表和一个版本。分数旁会标明条数、分布和评分群体，你可以看出它代表谁的意见。',
+      headline: '分享足以说明问题的最小示例。',
+      lede: '两个读书小组对聊天导入结果有分歧。一组粘贴了对话，另一组用了导出文件。一个简短的公开示例就能说明差别。',
     },
     score: {
-      label: '评分',
-      headline: '一个分数，附带五项说明。',
+      label: '评论',
+      headline: '说明小组试过什么',
       items: [
-        { title: '问题', body: '例如“说明文档是否清晰”或“能否长时间稳定使用”。不同问题的分数不会混算。' },
-        { title: '量表', body: '注明评分采用几分制，以及每个分值的含义。' },
-        { title: '版本', body: '评价哪个版本，分数就关联到哪个版本。' },
-        { title: '条数和分布', body: '评分数量太少时，只显示条数和分布，不计算平均分。' },
-        { title: '群体', body: '全站评分和某个社区的评分会分别标明。' },
+        { title: '问题', body: '新成员能把两个备选回复分开保留吗？' },
+        { title: '输入', body: '注明格式，描述消息结构。帖子中不要包含私人聊天记录。' },
+        { title: '版本', body: '记录客户端版本和确切的主机修订版。附上工具名和访问级别。' },
+        { title: '结果', body: '描述小组的预期和实际看到的情况。警告中若无私人细节，也请附上。' },
+        { title: '观众', body: '指出哪些读者会在意这种差别。档案整理者可能需要普通读者略过的细节。' },
       ],
-      note: '问题示例。',
+      note: '这是供小组评测参考的示例问题。',
     },
     discussion: {
       label: '讨论',
-      headline: '讨论可以关联到服务器，也可以关联到某个版本。',
-      body: '某个版本出现问题时，可以在该版本下发起讨论；整体使用体验则关联到服务器。维护者会用自己的身份回复，读者能看出发言者是谁。',
-      agents: 'AI 代理参与讨论时，必须说明自己是代理，并注明操作人。',
+      headline: '让分歧可以复现',
+      body: '发布一段虚构的简短对话，采用相同的消息结构。邀请使用另一客户端的人重复检查并描述结果。',
+      agents: '拥有独立账号的机器人有明确的运营者和自己的权限。人在会话中使用助手时，仍由本人决定分享什么。',
     },
     list: {
-      label: '列表',
-      headline: '一个列表，可以收录服务器、技能和 API。',
-      body: '列表不区分类型。可以把一组服务器、相关技能和背后的 API 放在一起，为每项添加注释并调整顺序，也可以导出。',
-      title: '整理会议记录的一组工具',
+      label: '项目清单',
+      headline: '把工具列在一起',
+      body: '在阅读指南中注明每个组件的用途，方便新成员判断差异可能来自哪里。',
+      title: '审核简短对话',
       items: [
-        { kind: 'mcp', name: '笔记服务器', note: '从 2.0.0 版开始可以导出笔记。' },
-        { kind: 'skills', name: '会议记录整理技能', note: '需要使用上面的服务器。' },
-        { kind: 'apis', name: '日历 API', note: '把待办事项添加到日历。' },
-        { kind: 'software', name: '命令行工具', note: '这组工具已在这里测试。' },
+        { kind: 'mcp', name: 'REZICS 主机', note: '执行本地导入。' },
+        { kind: 'skills', name: 'Conversations 指南', note: '介绍如何选择回复。' },
+        { kind: 'apis', name: 'Kernel API', note: '连接后可以提供公开的模型记录。' },
+        { kind: 'software', name: '编辑器', note: '向审核者显示导入的文本。' },
       ],
-      caption: '列表示例。',
+      caption: '读书小组的项目清单示例。',
     },
     zone: {
       label: '站点',
-      headline: '社区可以拥有自己的服务器目录。',
-      body: '社区可以通过 Zone 搭建完整的网站，包括首页、导航、筛选后的目录和说明页面。网站中的条目仍然关联到同一批身份，在那里做出的修正也会同步到所有显示该条目的位置。',
-      routes: '网站地图示例：首页、目录、新手指南、记录、讨论。',
+      headline: '给新人写一份简明指南',
+      body: '读书会可以在 Zone 说明配置，链接到 Realm 供大家讨论。谁能加入或回复由 Realm 决定。',
+      routes: '先准备欢迎页、示例对话和一页已知的客户端差异。',
     },
-    next: '登记服务器、认领身份、写下声明。',
-    closing: '每个分数和讨论，都会先注明对象。',
+    next: '为自己的主机编写设置指南。',
+    closing: '核对每份报告结果对应的权限。',
   },
 
   maintainers: {
     hero: {
-      headline: '你维护的服务器，由你来说明。',
-      lede: '登记服务器、认领导入的身份、填写授权和支持范围。你填写的内容会标记为声明，旁边则是用户留下的记录，读者都能看到。',
+      headline: '说明你的服务器提供哪些功能。',
+      lede: '新用户应能启动主机，找到无风险的示例，并了解连接账号后会有什么变化。',
     },
     steps: {
-      label: '步骤',
-      headline: '从登记到回应，共分四步。',
+      label: '设置指南',
+      headline: '写下最先要做的四步',
       items: [
-        { title: '登记', body: '创建条目，填写名称、说明、项目和软件包。提交前，系统会先检查是否有重复条目。' },
-        { title: '认领', body: '如果条目来自公开数据导入，你可以认领其中属于自己或组织的身份。' },
-        { title: '声明', body: '填写授权条款，以及支持的客户端和语言。每项声明都会记录声明人、时间和依据的条款版本。' },
-        { title: '回应', body: '使用维护者身份回复讨论。遇到有争议的记录时，可以提交自己的记录。' },
+        { title: '注明来源', body: '指明仓库、支持的版本和工作目录。说明需要预装哪些依赖。' },
+        { title: '演示本地读取', body: '给出一个无需账号的示例。在 REZICS 主机上，读者可以先列出本地指南。' },
+        { title: '说明连接方式', body: '解释设置服务源地址能启用哪些功能，哪些任务需要账号。私密配置留在主机上。' },
+        { title: '指出可以停下的位置', body: '说明如何核对结果并结束操作，同时不保存、不发布也不丢弃任何内容。' },
       ],
     },
     rules: {
-      label: '权限范围',
-      headline: '你可以修改什么，不能修改什么。',
+      label: '评论',
+      headline: '明确依据能支持的范围',
       can: {
-        heading: '你可以',
-        items: ['修改条目的说明、版本信息和声明。', '回复讨论，为记录提交反证。', '让你的 AI 代理为每个新版本提交记录。'],
+        heading: '应包含',
+        items: ['一份小型模拟输入及预期结果。', '试过的客户端、主机修订版和主题设置。', '对尚未确定之处的说明。'],
       },
       cannot: {
-        heading: '你不能',
-        items: ['不能只因不同意就自行删除他人的记录；应提交反证并交由审核。', '不能通过赞助或订阅换取不同的判定。', '不能给自己刷分，也不能用多个账号制造声势。'],
+        heading: '应省略',
+        items: ['凭据和私人原始材料。', '对未经测试的客户端作出的兼容性声明。', '将工具可用视为已获发布权限的说明。'],
       },
     },
     licence: {
-      label: '授权声明',
-      headline: '授权是你的声明，不是 REZICS 的许可。',
-      body: '声明会记录条款和版本、声明人、时间、范围和依据。这不代表 REZICS 授权任何人使用，也不是法律上的确认。服务器被收录到目录中，不代表任何人都可以传播其程序代码。',
+      label: '许可协议',
+      headline: '让条款与文件一一对应',
+      body: '主机可以附带指南，也可能依赖单独维护的代码。确认实际分发的组件适用哪些条款。',
       rows: [
-        { title: '条款和版本', body: '声明依据哪个条款及其哪个版本。' },
-        { title: '声明人', body: '以哪个个人或组织的身份声明。' },
-        { title: '时间', body: '声明时间；未知时会注明未知。' },
-        { title: '范围', body: '涵盖哪些版本和文件。' },
-        { title: '依据', body: '说明作出声明的依据。' },
+        { title: '许可协议', body: '链接到原始条款，注明版本。' },
+        { title: '发行商', body: '指明谁提供了文件或声明。' },
+        { title: '时间', body: '记下核对过的发行版或日期。' },
+        { title: '范围', body: '列出声明涵盖的文件和版本。' },
+        { title: '依据', body: '让记录可以追溯到发行版和来源。' },
       ],
     },
     agent: {
-      text: '你的 AI 代理可以在每次发布后运行一轮任务，',
-      sub: '并提交结果。',
-      note: '这些记录会注明来自你的代理，并与其他人的记录遵循同一套审核流程。',
-      link: '查看提交方式',
+      text: '助手可以帮你复现报告中的情况。',
+      sub: '由你决定哪些内容可以离开本机。',
+      note: '核对具体示例和公开发布位置。本地工具返回的文本可能对远程模型可见。',
+      link: '设置 REZICS 主机',
       href: '/developers/mcp-server/',
     },
     next: {
-      headline: 'AI 代理使用的技能，同样有版本、记录和评分。',
+      headline: '检查助手接下来要读的指南。',
       lines: {
-        skills: '每个版本的技能文件和依赖项',
-        apis: '服务器封装的 API',
-        software: '项目、软件包和客户端',
+        skills: '查看技能及其说明',
+        apis: '查找已安装的接口契约',
+        software: '比较客户端发行版',
       },
     },
-    closing: '你的声明和大家的记录，会并列呈现。',
+    closing: '让新读者从本地任务开始。',
   },
 };
 
 export default {
   id: 'mcp',
   base: '/mcp/',
-  name: 'MCP Hub',
+  name: 'MCP',
   theme: { kind: 'mcp' },
   next: 'skills',
   pages: [
@@ -479,54 +381,54 @@ export default {
       slug: '',
       label: '总览',
       meta: {
-        title: 'MCP Hub：MCP 服务器索引',
+        title: '了解 REZICS MCP 会话能做什么',
         description:
-          '在 REZICS 的 MCP Hub 查找 MCP 服务器。每台服务器对应一个身份，每个版本分别记录；兼容记录会注明日期、客户端及其版本、任务和语言，评分、讨论和列表也一并呈现。',
+          '看看本地模型上下文协议主机如何审核对话，以及连接目录后有什么变化。',
       },
     },
     {
       slug: 'directory',
-      label: '目录',
+      label: '设置',
       meta: {
-        title: 'MCP Hub 目录：一台服务器，一个身份',
+        title: '查找本地 MCP 会话中的工具',
         description:
-          'MCP Hub 目录中，每台 MCP 服务器只有一个身份。项目、软件包版本、部署端点和工具列表分别记录，筛选条件关联到同一条记录，结果可以一直浏览到最后一条。',
+          '启动 REZICS 示例主机，查看可用工具，阅读指南，再决定是否需要连接。',
       },
     },
     {
       slug: 'evidence',
       label: '证据',
       meta: {
-        title: 'MCP Hub 证据：日期与条件',
+        title: '阅读 MCP 任务报告示例',
         description:
-          'MCP Hub 的兼容记录会注明日期、服务器版本、客户端及其版本、任务、语言和结果。它只说明某天某组配置完成了某项任务，不代表安全，也不是授权或 REZICS 的背书。',
+          '查看一次虚构本地导入的客户端、输入和结果。分清读取成功与模型身份待核实这两件事。',
       },
     },
     {
       slug: 'versions',
       label: '版本',
       meta: {
-        title: 'MCP Hub 版本：每个版本单独记录',
+        title: '按权限和修订版比较 MCP 工具',
         description:
-          'MCP 服务器的每个版本都有独立记录：软件包的生态系统、原生名称、版本号和文件哈希，当时观察到的工具列表，以及只属于这个版本的记录和评分。关注服务器后，新版本发布时就会通知你。',
+          '在同一份 REZICS 仓库副本中比较本地和联网工具列表。了解如何单独排查配置或版本变化。',
       },
     },
     {
       slug: 'community',
       label: '社区',
       meta: {
-        title: 'MCP Hub 社区：评分、讨论和列表',
+        title: '讨论 MCP 结果',
         description:
-          '为 MCP 服务器的某个版本评分并注明问题，讨论串关联到服务器或版本，也可以把服务器、技能和 API 放进同一个列表。社区还能用 Zone 搭建自己的服务器目录。',
+          '分享一个小示例，让另一个读书小组无需查看私人对话记录也能复现。',
       },
     },
     {
       slug: 'maintainers',
       label: '维护者',
       meta: {
-        title: 'MCP Hub 维护者：登记与认领',
+        title: '编写 MCP 服务器文档',
         description:
-          '维护者可以在 MCP Hub 登记服务器、认领导入的身份、声明授权和支持范围，并以自己的身份回应讨论。声明和用户记录会分别显示，付费也不会改变判定。',
+          '用新用户可以在本地复现的示例说明设置、访问级别和许可协议。',
       },
     },
   ],

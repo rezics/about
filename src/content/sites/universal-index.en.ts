@@ -1,144 +1,98 @@
-// 通用索引 (/engine/universal-index/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The page follows one work, 《魔法禁書目錄》, as a plain-text example of how REZICS records a work
-// (.temp/sites/EXAMPLE-WORK.md: no cover or likeness, no publishers or studios, no counts).
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'universal-index')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface IndexStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  names: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** `lang` is a BCP 47 tag; the Japanese title is set in a Japanese face (Noto Sans TC lacks 録). */
-    names: { name: string; lang: string; label: string }[];
-    caption: string;
-  };
-  people: { label: string; headline: string; lead: string; rows: Item[]; characters: string };
-  layers: { label: string; headline: string; lead: string; alt: string; items: Item[]; aside: string };
-  relations: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** Related works, with each sequel's source made explicit; `kind` colours its tile. */
-    items: { id: string; rel: string; name: string; line: string; kind: 'books' | 'manga' | 'anime' | 'visual-novels' }[];
-    note: string;
-  };
-  values: { label: string; headline: string; lead: string; items: Item[] };
-  merge: { label: string; headline: string; lead: string; items: Item[] };
-  closing: string;
-}
+import type { IndexStrings } from './universal-index';
 
 export default {
   id: 'universal-index',
   base: '/engine/universal-index/',
-  name: 'Universal index',
+  name: 'Catalogue',
   theme: { module: 'universal-index' },
   pages: [
     {
       slug: '',
       label: 'Overview',
       meta: {
-        title: 'Universal index: One thing, one identity',
-        description:
-          'Using A Certain Magical Index as an example, see how REZICS gives one work a single identity: names in every language, credits, works and editions, sequels and adaptations, filters and views, and merges and splits.',
+        title: 'The REZICS Catalogue',
+        description: 'Follow a book across titles, translations and editions. Compare two tables of contents and cite the passage from the copy in your hands.',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: 'Modules',
-      headline: 'One work, one identity.',
-      lede: 'For example, A Certain Magical Index: its Japanese original and Chinese and English titles all point to the same work. The title in your reading language appears first.',
-      alt: 'Many same-sized gray and colored sheets form a neat grid on a dark gray base sheet, with one corner lifted',
+      eyebrow: 'How it works',
+      headline: 'Find the book behind a title.',
+      lede: 'A friend recommends a novel by its Japanese name. You already have the translation on your shelf. The Catalogue connects the two.',
+      alt: 'A corner lifts from one of many paper squares arranged on a dark sheet.',
     },
     names: {
-      label: 'Names',
-      headline: 'Many names, one identity.',
-      lead: 'Each name records its language and use: original title, translation, alias, or pronunciation. Search recognizes every name, and each finds the same work.',
+      label: 'Titles',
+      headline: 'Three covers, one novel.',
+      lead: 'The title your friend remembers appears on only one cover. Start with that title, then check the author and look through the editions.',
       names: [
-        { name: 'A Certain Magical Index', lang: 'zh-Hant', label: 'Traditional Chinese title' },
-        { name: 'とある魔術の禁書目録', lang: 'ja', label: 'Original Japanese title' },
-        { name: 'A Certain Magical Index', lang: 'en', label: 'English title' },
+        { name: '00:01', lang: 'zh-Hant', label: 'Title on the Taiwan edition' },
+        { name: '午前零時の駅', lang: 'ja', label: 'Original Japanese title' },
+        { name: 'The Last Train', lang: 'en', label: 'English title' },
       ],
-      caption: 'A look at how REZICS records a work, using A Certain Magical Index as an example.',
+      caption: 'A fictional example. A matching title alone can also lead to an entirely different book.',
     },
     people: {
       label: 'Credits',
-      headline: 'Each person has one identity, with credits by role.',
-      lead: 'Kazuma Kamachi is the author of the novels and the original creator of their manga, anime, and game adaptations. Every credit opens the same page. Each name links to a person or organization and states their role and contribution. Conflicting claims are listed with their sources.',
+      headline: 'Read the small print.',
+      lead: 'There are three names on the title page. Follow the credit for the part of the book that caught your attention.',
       rows: [
-        { title: 'Kazuma Kamachi', body: 'Author of the novels. Original creator of the manga, anime, and game adaptations.' },
-        { title: 'Kiyotaka Haimura', body: 'Illustrator of the novels.' },
-        { title: 'Chuya Kogino', body: 'Manga artist.' },
+        { title: 'The writer', body: 'Open the novelist’s entry to look for the book that came before this one.' },
+        { title: 'The translator', body: 'The English edition credits a pen name. The credit can keep that spelling and link to the translator’s other work.' },
+        { title: 'The illustrator', body: 'The map on the endpapers belongs to this printing. Check who drew it before crediting the author.' },
       ],
-      characters: 'The same applies to characters. A character appearing in a novel, manga, and anime keeps one identity, with each appearance recorded on its work.',
+      characters: 'A name inside the story leads somewhere else. Open Characters from the book to find the stationmaster.',
     },
     layers: {
-      label: 'Three layers',
-      headline: 'Works, texts, and editions are recorded in three layers.',
-      lead: 'A work is the story itself. One story can have different texts: the Japanese original, a Chinese translation, and an English translation. Each actual publication is a separate edition.',
-      alt: 'Three sheets of dark gray, warm gray, and green paper overlap in a row, with one corner of the warm gray sheet slightly curled',
+      label: 'Library',
+      headline: 'Choose the copy you read.',
+      lead: 'A review of the ending, a citation on page 217 and a note that your sister borrowed your paperback belong in different places.',
+      alt: 'Sheets of charcoal, gray and green paper overlap, with one corner curling upward.',
       items: [
-        { title: 'Work', body: 'The story itself. Reviews, follows, and relations attach here.' },
-        { title: 'Text', body: 'The original and translations in each language. A translation is another text of the same work, with its own translator and rights.' },
-        { title: 'Release', body: 'Paperbacks, ebooks, and collections each have a separate edition that records only what was published at the time.' },
+        { title: 'The work', body: 'Open the novel to follow discussions of the story or write a review.' },
+        { title: 'The edition', body: 'Choose the language, publisher and format. This is the entry to cite for page 217.' },
+        { title: 'Your copy', body: 'Keep your paperback and ebook separately in Library. Your copy details stay private.' },
       ],
-      aside: 'A typo correction or new printing is still the same work. A version that rewrites the plot is a separate work linked by a “rewrite” relation.',
+      aside: 'The Catalogue can describe a chapter even if REZICS has no text to offer. Look for a reading link on the edition you want.',
     },
     relations: {
-      label: 'Relations',
-      headline: 'Record each relation once, with a view from each end.',
-      lead: 'The main series, New Testament, and Genesis Testament each have their own records, linked by sequel relations. The main series page says “sequel,” while the New Testament page says “prequel,” both from the same relation. The manga, anime, and side stories also link to their sources.',
+      label: 'Related works',
+      headline: 'Another way back to the station.',
+      lead: 'Imagine a reader first encountering the passenger on screen. These examples show where a connection could take them as the Catalogue grows beyond books.',
       items: [
-        { id: 'shinyaku', rel: 'Sequel to the main series', name: 'New Testament', line: 'Second series, 2011 to 2019', kind: 'books' },
-        { id: 'souyaku', rel: 'Sequel to New Testament', name: 'Genesis Testament', line: 'Third series, began in 2020 and continues', kind: 'books' },
-        { id: 'manga', rel: 'Adaptation', name: 'Manga', line: 'Illustrated by Chuya Kogino, serialized from 2007', kind: 'manga' },
-        { id: 'anime', rel: 'Adaptation', name: 'Anime', line: 'Three seasons (2008, 2010, and 2018) and one film (2013)', kind: 'anime' },
-        { id: 'railgun', rel: 'Side story', name: 'A Certain Scientific Railgun', line: 'A side story like A Certain Scientific Accelerator, sharing characters with the main series', kind: 'manga' },
-        { id: 'vn', rel: 'Adaptation', name: 'Visual novel', line: 'Released in 2013 and listed in the visual novel catalogue', kind: 'visual-novels' },
+        { id: 'shinyaku', rel: 'Sequel', name: 'First Light', line: 'The passenger returns at dawn.', kind: 'books' },
+        { id: 'souyaku', rel: 'Prequel', name: 'Before Midnight', line: 'The stationmaster’s first shift.', kind: 'books' },
+        { id: 'manga', rel: 'Adaptation', name: 'Manga', line: 'A new artist draws the station from the other side.', kind: 'manga' },
+        { id: 'anime', rel: 'Adaptation', name: 'Anime', line: 'The coda opens the first episode.', kind: 'anime' },
+        { id: 'railgun', rel: 'Side story', name: 'The Ticket Office', line: 'A clerk hears the train but never sees it.', kind: 'manga' },
+        { id: 'vn', rel: 'Adaptation', name: 'Visual novel', line: 'The player can board the train.', kind: 'visual-novels' },
       ],
-      note: 'Every relation has a name, direction, and source. Similar names are not evidence. Without evidence, a link is not created.',
+      note: 'These are fictional works. The first public release focuses on discovering books, series and editions.',
     },
     values: {
-      label: 'Filters',
-      headline: 'Every value has its own page.',
-      lead: 'People, kinds, languages, and adaptation sources each open to a page. Combine values to filter.',
+      label: 'Compare',
+      headline: 'Look for the extra chapter.',
+      lead: 'The paperback ends with a coda called “The Passenger”. The online serial stops at chapter twelve. Open Editions on the work and compare the chapter lists.',
       items: [
-        { title: 'Keep values tied to one appearance', body: '“Protagonist” stays tied to a character in a specific appearance, so works with a different protagonist are not included.' },
-        { title: 'Save as a view', body: 'Save and name criteria as a view. Follow it, pin it as a home page tab, or use it as a Zone catalogue.' },
-        { title: 'Browse to the last result', body: 'Every list can be browsed to the last item. The page says whether a count is exact or a minimum.' },
+        { title: 'Try another order', body: 'Check Contents order. One edition might use the coda as a prologue.' },
+        { title: 'Check both positions', body: 'A chapter can appear twice in one edition. Open the occurrence you remember.' },
+        { title: 'Look beyond the first page', body: 'Load more chapters before assuming the coda is missing. Then check the printed contents.' },
       ],
     },
     merge: {
-      label: 'Merges and splits',
-      headline: 'Merges can be reversed, and splits keep a record of where items went.',
-      lead: 'Someone creates a duplicate entry for a work using its English title. Before a merge, REZICS lists every affected record and requires a decision for each conflict.',
+      label: 'Cite',
+      headline: 'Show a friend where to look.',
+      lead: 'A reader who has the same paperback can check page 217 without a digital copy. Give them the details they need.',
       items: [
-        {
-          title: 'Search before creating',
-          body: 'Before creating an entry, search by original title, alias, pronunciation, author, and identifier. If it exists, add an alias or edition. Matching titles or ISBNs are clues, not proof.',
-        },
-        {
-          title: 'Merge',
-          body: 'Ratings, lists, library records, and Wiki facts move to the surviving entry. Two ratings by one person do not become two votes, and two owned copies do not become one. Old URLs still open and lead to the surviving entry.',
-        },
-        { title: 'Reverse', body: 'Reversing a merge is a new decision, not a rewind. Edits made after the merge are returned to the right entries one by one. Unclear cases are flagged for review.' },
-        { title: 'Split', body: 'If two books with the same title were recorded as one, splitting them records which entries were created and where each item went.' },
-        {
-          title: 'Decided by people',
-          body: 'Anyone can propose a merge, including an AI agent, but a reviewer makes the decision. Merges with existing use or disputes need approval from two independent people. A bot and its operator count as one.',
-        },
+        { title: 'Find the edition', body: 'In Cite, enter the ISBN or paste the public entry link. Check the publisher and date.' },
+        { title: 'Add a location', body: 'Type “The Passenger, p. 217” alongside the edition and add the citation.' },
+        { title: 'Add a second passage', body: 'Use Cite again for the earlier scene on the same platform. Give it its own page number.' },
+        { title: 'Check the list', body: 'Before exporting, review any changed records against your book.' },
+        { title: 'Share the result', body: 'Copy an in-text citation and its matching bibliography. Both passages can point to one source.' },
       ],
     },
-    closing: 'Find a work you know on REZICS and see all its names.',
+    closing: 'See what two editions have in common.',
   },
 } satisfies MiniSite<IndexStrings>;

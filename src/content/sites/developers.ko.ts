@@ -1,133 +1,24 @@
-// The developers site (design record in src/sites/developers/SITE.md, sources for every claim and
-// sample in src/sites/developers/facts.md). Values under a `code` key are code, paths, tool names
-// and field names: they are copied from the REZICS source and skipped by the copy rules.
-import type { KindId, MiniSite } from '../schema';
+import type { MiniSite } from '../schema';
 import { site as shared } from '../site';
-
-/** Languages used by the site's real code excerpts; `text` is plain. */
-export type CodeLanguage = 'http' | 'json' | 'ts' | 'sh' | 'text';
-
-export interface CodeSample {
-  language: CodeLanguage;
-  code: string;
-}
-/** A hairline row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A row whose title is a field name, path or command (set in mono). */
-export interface CodeRow {
-  code: string;
-  body: string;
-}
-/** A row with a plain title and the field name, path or command it is about. */
-export interface NamedRow extends Row {
-  code: string;
-}
-/** A section's meta label, heading and optional lead. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-export interface Hero {
-  headline: string;
-  lede: string;
-}
-export interface Said {
-  text: string;
-  sub: string;
-  note?: string;
-}
-export interface Shown {
-  label: string;
-  sample: CodeSample;
-  caption?: string;
-}
-/** A photo row's text: eyebrow, heading and one paragraph or several. */
-export interface Photo {
-  label: string;
-  headline: string;
-  body: string[];
-}
-
-export type DevelopersStrings = {
-  common: { nextSite: string; more: Head; closing: { title: string; body: string } };
-  /** Descriptions of the paper still-lifes (SITE.md "Pictures"). */
-  alts: Record<'hero' | 'mcp' | 'apps' | 'wiki' | 'zones', string>;
-  landing: {
-    hero: Hero;
-    ways: Head & {
-      person: { label: string; body: string };
-      calls: Shown[];
-      shared: Shown;
-    };
-    pages: Head & { lines: Record<string, string> };
-    statement: Said;
-    rules: Head & { rows: NamedRow[] };
-    hubs: Head & { items: { kind: KindId; line: string }[] };
-  };
-  api: {
-    hero: Hero;
-    anatomy: Head & { request: CodeSample; caption: string; rows: NamedRow[] };
-    replay: Head & { responses: Shown[] };
-    sdk: Head & { sample: CodeSample; caption: string; openapi: string; code: { path: string } };
-    reads: Head & { rows: CodeRow[] };
-  };
-  mcp: {
-    hero: Hero;
-    adapter: Photo;
-    connect: Head & { rows: NamedRow[] };
-    same: Head & { calls: Shown[]; shared: Shown; caption: string };
-    tools: Head & {
-      scopes: string;
-      groups: { name: string; tools: { title: string; code: { tool: string; op: string; scopes: string[] } }[] }[];
-    };
-    limits: Head & { rows: Row[] };
-  };
-  apps: {
-    hero: Hero;
-    layers: Photo;
-    each: Head & { rows: Row[] };
-    authorize: Head & { sample: CodeSample; caption: string };
-    consent: Head & { rows: { text: string; code: string }[]; note: string };
-    revoke: Head & { rows: Row[] };
-  };
-  wiki: {
-    hero: Hero;
-    boundary: Photo;
-    steps: Head & { sample: CodeSample; caption: string; rows: NamedRow[] };
-    limits: Head & { rows: Row[] };
-    statement: Said & { licence: string };
-  };
-  zones: {
-    hero: Hero;
-    theme: Photo;
-    settings: Head & { tokens: CodeSample; caption: string };
-    slots: Head & { pkg: CodeSample; caption: string };
-    rules: Head & { rows: Row[] };
-    review: Head & { rows: Row[] };
-    statement: Said;
-  };
-  open: {
-    hero: Hero & { link: string; href: string };
-    licences: Head & { rows: { line: string; code: { name: string; paths: string } }[] };
-    map: Head & { rows: (CodeRow & { licence: string })[] };
-    run: Head & { blocks: { sample: CodeSample; caption: string }[] };
-    statement: Said;
-  };
-};
+import type { DevelopersStrings } from './developers';
 
 const lines = (...l: string[]) => l.join('\n');
+
+const edition = '01a17a3b-0884-721b-91ef-d7ffd7bb58e4';
+const saveLink = (language: string, label: string) => lines(
+  `<a href="https://rezics.com/${language}/subjects/${edition}?slot=save"`,
+  `   lang="${language}" target="_blank" rel="noopener noreferrer">`,
+  `  ${label}`,
+  '</a>',
+);
 
 const strings: DevelopersStrings = {
   common: {
     nextSite: '다음 사이트',
-    more: { label: '개발자', headline: '다른 페이지' },
+    more: { label: '개발자', headline: '다른 연동 선택' },
     closing: {
-      title: '같은 API로 도구를 만드세요.',
-      body: '프로그램으로 작품, 서재, 커뮤니티 데이터를 읽고 쓰세요. 모든 작업에 REZICS의 ID와 권한 규칙이 적용됩니다.',
+      title: '독자의 결정에서 시작하세요.',
+      body: '도구를 연결하기 전에 정확한 필드, 권한, 출시 범위를 확인하세요.',
     },
   },
   alts: {
@@ -140,524 +31,433 @@ const strings: DevelopersStrings = {
 
   landing: {
     hero: {
-      headline: '버튼 하나가 API 작업 하나입니다.',
-      lede: 'REZICS 웹사이트도 이 API를 호출합니다. 프로그램은 HTTP 요청을 보내고, AI 에이전트는 MCP 서버를 통해 도구를 호출합니다. 모두 같은 작업에 도달합니다.',
+      headline: '책에 저장 링크를 추가하세요.',
+      lede: '독자가 화면에 보이는 바로 그 판본을 저장하도록 도우세요. 독자가 REZICS에서 확정하며 상점에는 콜백이 전송되지 않습니다. 이 연동은 개발 중입니다.',
     },
     ways: {
-      label: '세 가지 방식',
-      headline: '세 방식으로 같은 응답을 받습니다.',
-      lead: '서재에서 “서재 다운로드”를 누르면 웹사이트가 이 요청을 보냅니다. 프로그램과 에이전트도 같은 요청을 보내고, 같은 검사를 거쳐 같은 서재 내보내기를 받습니다.',
-      person: { label: '사용자', body: 'REZICS 서재 페이지에서 “서재 다운로드”를 누릅니다.' },
+      label: '저장 링크 비교',
+      headline: '같은 판본, 다른 언어',
+      lead: '두 언어의 독자에게 프랑스어 문고본을 판매한다고 가정해 보세요. 개발자 안내서에서 \'REZICS에 저장 링크 만들기\'를 고르세요. 실제 책과 언어, 출판사, ISBN을 대조하세요.',
+      person: { label: '링크 언어', body: '언어를 바꿔 HTML을 비교하세요. 예시 ID를 생성기에서 확인한 Subject ID로 바꾸세요.' },
       calls: [
         {
-          label: '프로그램',
-          sample: { language: 'http', code: lines('GET /v1/me/library-export', '  ?actingSubject=…&limit=20', 'Authorization: Bearer …') },
+          label: '영어',
+          sample: { language: 'html', code: saveLink('en', 'Save to REZICS') },
         },
         {
-          label: '에이전트',
+          label: '프랑스어',
           sample: {
-            language: 'json',
-            code: lines(
-              '{',
-              '  "name": "library_export",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "actingSubject": "…",',
-              '      "limit": 20',
-              '    }',
-              '  }',
-              '}',
-            ),
+            language: 'html',
+            code: saveLink('fr', 'Enregistrer dans REZICS'),
           },
-          caption: 'tools/call 매개변수입니다. ID는 직접 지정합니다.',
+          caption: '도착 페이지의 언어가 바뀝니다. 책은 프랑스어 그대로입니다.',
         },
       ],
       shared: {
-        label: '같은 작업',
-        sample: { language: 'text', code: lines('operationId', '  getV1MeLibrary-export', 'profile', '  rezics-library-export-v1') },
+        label: '판본 ID 예시',
+        sample: { language: 'text', code: edition },
       },
     },
     pages: {
-      label: '여섯 가지 구성',
-      headline: '개발자가 쓰는 여섯 가지',
-      lead: '각 페이지의 경로, 필드, 명령은 모두 REZICS 소스 코드에서 가져왔습니다.',
+      label: '연동',
+      headline: '필요한 접근 범위 선택',
+      lead: '저장 링크에는 등록이 필요 없습니다. 로그인, 에이전트 도구, 개발 API에는 각각 요건이 있습니다. 범용 파트너 API는 첫 공개 버전에 포함되지 않습니다.',
       lines: {
-        api: '안전하게 다시 보낼 수 있는 쓰기 요청, 실패 시 고정된 코드 반환',
-        'mcp-server': 'AI 에이전트가 /mcp로 연결하고 권한에 따라 도구 표시',
-        apps: 'OAuth로 권한을 받고 언제든 철회',
-        'wiki-toolkit': '내 컴퓨터에서 추출하고 제안만 전송',
-        zones: '커뮤니티 사이트에 맞는 레이아웃 작성',
-        'open-source': '플랫폼은 AGPL-3.0, 독립 패키지는 Apache-2.0',
+        api: '타입 지정 클라이언트로 판본 하나 조회',
+        'mcp-server': '로컬 호스트에 어시스턴트 연결',
+        apps: '독서 상태 하나의 공유 요청',
+        'wiki-toolkit': '출처와 함께 크레딧 제안',
+        zones: '독서 모임 안내 공개',
+        'open-source': '로컬 예시 실행',
       },
     },
     statement: {
-      text: 'REZICS 웹사이트는 데이터베이스에 직접 접근하지 않습니다.',
-      sub: '사이트에서 할 수 있는 모든 작업은 API로도 할 수 있습니다.',
+      text: '클릭으로 누군가 링크를 따라갔다는 것은 알 수 있습니다.',
+      sub: '독자가 책을 저장했는지는 링크를 통해 상점에 알려지지 않습니다.',
     },
     rules: {
-      label: '규칙',
-      headline: '어디서 들어와도 같은 규칙',
+      label: '링크 검토',
+      headline: '버튼을 추가하기 전에',
       rows: [
-        { title: '같은 ID', code: 'actingSubject', body: '쓰기 요청에는 어떤 ID로 작업하는지 명시합니다. 토큰이 ID를 대신 선택하지 않으며 서버가 매번 다시 확인합니다.' },
-        { title: '같은 권한 상한', code: 'scope', body: '앱과 에이전트가 받는 권한은 사용자 본인의 권한보다 적을 수는 있어도 많을 수는 없습니다.' },
-        { title: '같은 처리 기록', code: 'Idempotency-Key', body: '쓰기 요청에 멱등성 키를 포함합니다. 시간이 초과된 뒤 같은 요청을 다시 보내면 원래 결과를 받고, 작업이 중복 실행되지 않습니다.' },
-        { title: '같은 코드', code: 'application/problem+json', body: '실패하면 문제 세부 정보를 반환합니다. code 필드는 고정되어 있어 프로그램이 메시지를 해석하지 않고 코드에 따라 처리할 수 있습니다.' },
+        { title: '정확한 판본 확인', code: 'subjectId', body: '제목을 찾거나 공개 Subject 주소를 붙여 넣으세요. 일치하는 판본의 UUID를 쓰세요. 두 번역본의 표지가 같을 수 있습니다.' },
+        { title: '인터페이스 선택', code: '/en/ · /fr/', body: '독자에게 맞는 언어를 설정하세요. 결과를 미리 보고 여전히 같은 판본인지 확인하세요.' },
+        { title: '검토 화면 열기', code: '?slot=save', body: '페이지를 바로 여는 일반 링크를 쓰세요. 독자는 로그인하고 상태와 공개 범위를 고른 뒤 확정하거나 나갈 수 있습니다.' },
+        { title: '결정은 비공개로 유지', code: 'rel="noopener noreferrer"', body: '저장 과정에서 상점에 콜백을 보내지 않습니다. 독서 모임이 회원의 상태를 알아야 한다면 등록된 클라이언트로 따로 요청하세요.' },
       ],
     },
     hubs: {
-      label: '색인',
-      headline: '다른 사람이 만든 도구도 색인에',
-      lead: 'REZICS는 다른 사람이 만든 MCP 서버, 스킬, API도 색인합니다. 버전, 출처, 측정값이나 사용 기록, 평점과 토론을 함께 제공합니다.',
+      label: '에이전트 도구',
+      headline: '도구의 출처 추적',
+      lead: '동작을 제안하는 안내서와 도구를 제공하는 호스트, 접근을 확인하는 API를 찾으세요. 각각 독립적으로 바뀔 수 있습니다.',
       items: [
-        { kind: 'mcp', line: 'MCP 서버 색인' },
-        { kind: 'skills', line: 'AI 에이전트 스킬 색인' },
-        { kind: 'apis', line: '공개 API 색인' },
+        { kind: 'mcp', line: '호스트의 도구 목록 살펴보기' },
+        { kind: 'skills', line: '작업 지침 읽기' },
+        { kind: 'apis', line: '특정 작업 확인' },
       ],
     },
   },
 
   api: {
     hero: {
-      headline: '책을 읽음으로 표시하는 것도 API 작업입니다.',
-      lede: '서재에서 작품을 “읽음”으로 표시하면 웹사이트는 아래 요청을 보냅니다. 프로그램도 같은 요청을 보내면 같은 결과를 받고 같은 검사를 거칩니다.',
+      headline: '링크에 연결된 판본을 조회하세요.',
+      lede: '판본의 Subject ID부터 시작하세요. 타입 지정 클라이언트로 REZICS 설치 환경에서 해당 항목을 읽을 수 있습니다. 이 개발 계약은 사이트를 지원하는 서비스인 Kernel을 설명합니다. 범용 파트너 API는 추후로 미뤘습니다.',
     },
     anatomy: {
-      label: '쓰기',
-      headline: '쓰기 요청을 한 줄씩 살펴봅니다',
+      label: '탐색',
+      headline: '작업 먼저 찾기',
       request: {
         language: 'http',
-        code: lines(
-          'PUT /v1/works/{id}/reader-status',
-          'Authorization: Bearer …',
-          'Idempotency-Key: 7f3c2a9e-read',
-          'Content-Type: application/json',
-          '',
-          '{',
-          '  "actingSubject":',
-          '    "https://rezics.com/id/…",',
-          '  "expectedVersion": 3,',
-          '  "status": "read",',
-          '  "finishedOn": "2026-10-19"',
-          '}',
-        ),
+        code: lines('GET /v1/openapi.json?view=index', 'GET /v1/openapi.json?operationId=subject.get'),
       },
-      caption: '버전 번호, 날짜, 멱등성 키는 예시 값입니다.',
+      caption: '설치 환경에 설정된 Kernel 오리진으로 보내는 별도 요청 두 개입니다. 둘 다 같은 조회 사용자를 쓰세요.',
       rows: [
-        { code: '{id}', title: '경로가 작품을 가리킵니다', body: 'REZICS의 모든 항목에는 https://rezics.com/id/로 시작하는 고정 식별자가 있습니다. 언어나 사이트가 바뀌어도 같습니다.' },
-        { code: 'actingSubject', title: 'ID 명시', body: '계정은 자신이나 조직을 대표할 수 있습니다. 쓰기 요청마다 어떤 ID로 작업하는지 명시해야 하며, 서버는 실행 전에 해당 ID의 권한을 확인합니다.' },
-        { code: 'Idempotency-Key', title: '안전한 재전송', body: '모든 쓰기 요청에 멱등성 키를 포함합니다. 시간이 초과되거나 연결이 끊긴 뒤 같은 키로 다시 보내도 중복으로 기록되지 않습니다.' },
-        { code: 'expectedVersion', title: '덮어쓰기 방지', body: '3번째 버전을 읽었다면 요청에도 3번째 버전을 명시합니다. 그 사이 다른 사람이 수정했으면 이번 쓰기는 기존 내용을 덮어쓰지 않습니다.' },
-        { code: 'application/problem+json', title: '오류는 문제 세부 정보로', body: '실패하면 고정된 code를 반환합니다. 프로그램은 메시지 문구를 비교하지 않고 코드에 따라 분기할 수 있습니다.' },
+        { code: 'view=index', title: '작업 찾기', body: '색인에서 Subject 하나를 읽는 작업을 검색하세요. 설치 버전과 현재 사용자에 따라 보이는 내용이 달라집니다.' },
+        { code: 'operationId=subject.get', title: '계약 읽기', body: '매개변수와 응답을 확인하세요. 경로가 비어 있으면 알 수 없는 작업이거나 이 사용자가 이용할 수 없는 작업입니다.' },
+        { code: 'subject:read', title: '접근 권한 확인', body: '색인에 있는 작업도 특정 요청을 거부할 수 있습니다. 같은 신원으로 대상을 확인하세요.' },
+        { code: 'GET /v1/subjects/{id}', title: '판본 ID 사용', body: '자리표시자를 확인한 공개 UUID로 바꾸세요. 책과 해당 문고본은 ID가 다릅니다.' },
+        { code: 'application/problem+json', title: '오류 코드 읽기', body: '문제 코드에 따라 대응을 고르세요. 코드가 같아도 번역된 메시지는 바뀔 수 있습니다.' },
       ],
     },
     replay: {
-      label: '재전송',
-      headline: '같은 요청을 다시 보내면 같은 결과를 받습니다.',
-      lead: '같은 키와 같은 내용을 다시 보내면 서버는 첫 요청의 결과를 반환합니다. 버전은 계속 4이고 replayed는 true가 됩니다. 같은 키에 다른 내용을 보내면 409 reader_status_conflict를 반환합니다. 버전이 이미 3이 아니면 409 stale_reader_status를 반환하므로 다시 읽은 뒤 쓰면 됩니다.',
+      label: '에이전트 관점',
+      headline: '어시스턴트에서 같은 계약 확인하기',
+      lead: '연결된 호스트는 두 가지 탐색 도구를 제공할 수 있습니다. rezics_operations로 검색하고 rezics_operation으로 정확한 ID나 한 섹션을 조회하세요. 이 입력은 작업을 실행하지 않고 문서를 읽습니다.',
       responses: [
         {
-          label: '첫 요청',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": false', '}') },
+          label: '검색',
+          sample: { language: 'json', code: lines('{', '  "query": "subject get",', '  "method": "GET"', '}') },
         },
         {
-          label: '재전송',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": true', '}') },
+          label: '살펴보기',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get"', '}') },
         },
         {
-          label: '버전 만료',
-          sample: { language: 'json', code: lines('409', '{', '  "status": 409,', '  "code":', '    "stale_reader_status"', '}') },
+          label: '응답 확인',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get",', '  "section": ["responses"]', '}') },
         },
       ],
     },
     sdk: {
-      label: '타입',
-      headline: 'API와 타입은 같은 정의에서',
-      lead: 'REZICS 웹사이트는 TypeScript로 API를 호출하며 요청과 응답 타입은 서버의 라우트 선언에서 직접 가져옵니다. 필드 이름이 바뀌거나 오류 코드가 추가되면 호출하는 쪽에서 컴파일할 때 알 수 있습니다. TypeScript SDK도 같은 정의에서 생성되므로 웹사이트와 같은 타입을 사용합니다.',
+      label: 'TypeScript',
+      headline: 'Subject 하나 조회',
+      lead: '저장소에 @rezics/client가 포함됩니다. 앱에서 이 함수에 Kernel 오리진과 선택한 UUID를 전달하세요. 반환된 Subject와 독자가 선택한 판본을 비교하세요.',
       sample: {
         language: 'ts',
-        code: lines(
-          'main().v1',
-          '  .works({ id: uuid(work) })',
-          "  ['reader-status'].put({",
-          '    actingSubject,',
-          '    expectedVersion,',
-          "    status: 'read',",
-          '    ...dates,',
-          '  }, headers())',
-        ),
+        code: lines('import {', '  createKernelClient, decodeKernelFailure,', "} from '@rezics/client';", '', 'async function readEdition(origin: string, id: string) {', '  const client = createKernelClient(origin);', '  const result = await client.subjects({ id }).get();', '  if (result.error) throw decodeKernelFailure(result);', '  return result.data.subject;', '}'),
       },
-      caption: 'REZICS 웹사이트 서재 기능에서 발췌했습니다.',
-      openapi: 'OpenAPI 3.1 문서도 같은 라우트 선언에서 생성됩니다. 각 작업의 검증 방식, 요청 형식, 상태 코드별 응답을 명시합니다.',
-      code: { path: 'generated/openapi/main/public.json' },
+      caption: '작업 공간의 클라이언트 예시를 변형했습니다. 디코딩된 실패는 호출자가 처리합니다.',
+      openapi: '생성된 클라이언트와 OpenAPI 문서는 같은 등록 작업을 설명합니다. 두 버전이 다르면 설치 환경의 계약을 확인하세요.',
+      code: { path: 'packages/client/README.md' },
     },
     reads: {
-      label: '읽기',
-      headline: '읽기에도 규칙이 있습니다',
+      label: '복구',
+      headline: '결과에 따라 다음 단계 선택',
       rows: [
-        { code: 'nextCursor · snapshot', body: '긴 목록에는 다음 페이지 커서가 있어 끝까지 차례로 읽을 수 있습니다. 서재 내보내기에는 스냅샷도 포함되어 데이터가 중간에 바뀌면 알려 줍니다. 서로 다른 파일을 임의로 조합하게 두지 않습니다.' },
-        { code: 'count.precision', body: '검색 결과의 전체 개수가 정확한 값인지 “최소 이만큼”인지 명시합니다.' },
-        { code: 'title.language · basis', body: '제목에는 언어 태그와 문자 방향을 표시합니다. 이 언어가 요청한 언어인지, 같은 문자 체계인지, 다른 문자 체계인지, 대체 언어인지도 설명합니다.' },
-        { code: '404 resource_unavailable', body: '볼 권한이 없는 리소스는 존재하지 않는 리소스와 같은 응답을 반환해 존재 여부를 드러내지 않습니다.' },
+        { code: 'problem', body: '검증된 오류에는 코드와 요청 ID가 있습니다. 사용자 메시지에 비공개 세부 정보를 넣지 마세요.' },
+        { code: 'http · malformed · transport', body: '응답 형식이 다르거나 검증에 실패하거나 응답이 오지 않을 수 있습니다. 이유를 추측하지 말고 결과를 받을 수 없다고 알리세요.' },
+        { code: 'effect_status', body: '적용으로 표시된 쓰기는 상태를 다시 읽으세요. 전달 여부가 불확실하면 결과를 확인하는 동안 원래 입력과 키를 보관하세요.' },
+        { code: 'Retry-After', body: '지정된 시간만큼 기다린 뒤 재시도하세요. 오래된 수정본이라면 최신 버전을 읽고 변경을 다시 검토하세요.' },
       ],
     },
   },
 
   mcp: {
     hero: {
-      headline: 'AI 에이전트는 /mcp로 연결합니다.',
-      lede: 'REZICS는 /mcp에서 원격 MCP 서버를 제공합니다. 에이전트는 승인된 토큰으로 연결하고, 현재 권한에 따라 사용할 수 있는 도구를 확인합니다. 각 도구는 하나의 HTTP 작업에 대응합니다.',
+      headline: '어시스턴트에 로컬 안내서를 제공하세요.',
+      lede: '신뢰할 수 있는 체크아웃에서 REZICS Model Context Protocol 호스트를 시작하세요. 서비스 연결이나 로그인 전에도 판본 확인 방법을 설명할 수 있습니다.',
     },
     adapter: {
-      label: '중계',
-      headline: 'MCP는 중계만 담당합니다.',
+      label: '로컬 도구',
+      headline: '책에 관한 질문부터 시작하기',
       body: [
-        '도구 호출은 같은 토큰과 멱등성 키를 담아 해당 HTTP 작업으로 한 번만 전달됩니다. 누가 작업하는지, 무엇을 할 수 있는지, 요청 한도를 얼마나 사용하는지는 해당 작업이 결정합니다.',
-        '도구가 읽은 작품 본문과 웹페이지 텍스트는 모두 데이터로 취급하며 명령으로 사용하지 않습니다.',
+        '두 번역본을 각각 알맞은 판본과 연결하는 안내서를 찾아 달라고 하세요. 연결 없이도 확인 방법과 필요한 필드를 알려 줄 수 있습니다.',
+        '실제 책을 찾으려면 호스트에 Kernel 오리진과 해당 도구 접근 권한이 필요합니다. 근거만으로 판본을 구분할 수 없다면 판단을 보류하세요.',
       ],
     },
     connect: {
-      label: '연결',
-      headline: '네 단계로 연결',
+      label: '설정',
+      headline: '호환 클라이언트 연결',
       rows: [
-        { title: '리소스 메타데이터 읽기', code: 'GET /.well-known/oauth-protected-resource/mcp', body: '토큰이 없는 요청은 401을 받습니다. 헤더는 승인 서버와 지원 범위가 적힌 메타데이터를 가리킵니다.' },
-        { title: '등록하고 토큰 받기', code: 'RFC 7591 · PKCE', body: '에이전트 클라이언트는 직접 등록한 뒤 승인 코드와 PKCE로 토큰을 받을 수 있습니다. 등록만으로 리소스 권한이 부여되지는 않습니다.' },
-        { title: '도구 목록 표시', code: 'tools/list', body: '목록에는 현재 이 ID로 사용할 수 있는 도구만 표시됩니다.' },
-        { title: '도구 호출', code: 'tools/call', body: 'HTTP 상태 코드, 헤더, 본문을 그대로 결과에 담아 반환하며 상태 코드가 400 이상이면 오류로 표시합니다.' },
+        { title: '작업 공간 확인', code: 'bun examples/agents/cli.ts tools', body: 'Bun 의존성을 설치한 저장소 루트에서 활성 도구와 입력 스키마를 살펴보세요.' },
+        { title: '작업 디렉터리 설정', code: 'bun examples/agents/cli.ts mcp', body: '체크아웃 루트를 쓰세요. 클라이언트 명령은 bun, 인수는 ["examples/agents/cli.ts","mcp"]로 설정하세요. 호스트는 표준 입출력으로 읽고 씁니다.' },
+        { title: '세션 살펴보기', code: 'tools/list', body: '클라이언트에 사용 가능한 도구 목록을 요청하세요. 빈 객체로 rezics_capabilities를 호출해 접근 수준과 안내서 목록을 확인하세요.' },
+        { title: '지침 읽기', code: 'resources/read', body: 'resources/list가 반환한 URI를 고르세요. 도구 호출만 지원하는 클라이언트는 같은 주제로 rezics_guide를 쓸 수 있습니다.' },
       ],
     },
     same: {
-      label: '같은 작업',
-      headline: '에이전트 호출도 같은 HTTP 작업으로 전달됩니다.',
+      label: '계약 조회',
+      headline: '연결된 도구와 API 대조',
       calls: [
-        { label: '프로그램', sample: { language: 'http', code: lines('GET /v1/search/catalogue', '  ?q=여행&limit=5') } },
+        { label: 'Kernel 요청', sample: { language: 'http', code: 'GET /v1/openapi.json?operationId=subject.get' } },
         {
-          label: '에이전트',
+          label: 'MCP 도구 호출',
           sample: {
             language: 'json',
-            code: lines(
-              '{',
-              '  "name": "search_catalogue",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "q": "여행",',
-              '      "limit": 5',
-              '    }',
-              '  }',
-              '}',
-            ),
+            code: lines('{', '  "name": "rezics_operation",', '  "arguments": {', '    "operationId": "subject.get"', '  }', '}'),
           },
-      caption: 'tools/call로 이 매개변수를 보냅니다.',
+          caption: 'API 탐색이 활성화된 호스트에서 tools/call에 이 매개변수를 쓰세요.',
         },
       ],
       shared: {
-        label: '같은 응답',
-        sample: { language: 'text', code: lines('operationId', '  getV1SearchCatalogue', 'profile', '  public-catalogue-ranked-v1') },
+        label: '비교할 필드',
+        sample: { language: 'text', code: lines('subject.get', 'GET /v1/subjects/{id}', 'subject:read') },
       },
-      caption: '“여행”으로 목록을 검색합니다(예시). 에이전트도 같은 응답을 받고, 바깥에 HTTP 상태 코드와 헤더가 추가됩니다. 매개변수는 HTTP 작업에 따라 path, query, headers, body로 나뉩니다.',
+      caption: '이 예시는 정의를 읽습니다. 실제 판본은 도구를 제공하는 호스트에서 확인된 Subject ID로 subject_inspect를 사용해 살펴보세요.',
     },
     tools: {
-      label: '도구',
-      headline: '도구 목록',
-      lead: '도구는 API 기능 선언에서 생성됩니다. 선언에는 도구 이름, 용도, 필요한 권한 범위가 적힙니다. 이름이 중복되거나 해당 작업이 없으면 생성에 실패합니다.',
-      scopes: '필요한 범위',
+      label: '도구 참조',
+      headline: '대화 기록에서 출처를 인용한 메모까지',
+      lead: '각 행에 도구의 접근 수준과 일부 입력 필드가 나옵니다. 전체 스키마는 세션의 도구 목록을 보세요. 호스트에 따라 일부 도구만 보일 수 있습니다.',
+      scopes: '접근 수준',
       groups: [
         {
-          name: '목록 읽기',
+          name: 'Subject 확인',
           tools: [
-            { title: '키워드로 목록 검색', code: { tool: 'search_catalogue', op: 'GET /v1/search/catalogue', scopes: ['work:read'] } },
-            { title: '리소스 하나 읽기', code: { tool: 'read_resource', op: 'GET /v1/resources/{resource}', scopes: ['work:read', 'context:read'] } },
-            { title: '여러 리소스 요약을 한 번에 읽기', code: { tool: 'resource_summaries', op: 'POST /v1/resources/summaries', scopes: ['work:read', 'context:read'] } },
-            { title: '리소스 연결 읽기', code: { tool: 'resource_relations', op: 'GET /v1/resources/{resource}/relations', scopes: ['work:read'] } },
-            { title: '작품의 여러 버전 읽기', code: { tool: 'work_editions', op: 'GET /v1/works/{id}/releases', scopes: ['work:read'] } },
+            { title: '여기서 쓸 수 있는 안내서와 접근 수준을 나열합니다.', code: { tool: 'rezics_capabilities', op: 'local', scopes: ['{}'] } },
+            { title: '제목과 언어로 책을 찾습니다.', code: { tool: 'subject_search', op: 'read', scopes: ['text', 'language'] } },
+            { title: '특정 유형의 필드를 조회합니다.', code: { tool: 'subject_describe', op: 'read', scopes: ['typeId', 'propertyId'] } },
+            { title: '판본의 현재 근거를 읽습니다.', code: { tool: 'subject_inspect', op: 'read', scopes: ['subjectId'] } },
+            { title: '저장한 접수증으로 이전 제안의 결정을 확인합니다.', code: { tool: 'subject_proposal_status', op: 'read', scopes: ['candidate'] } },
           ],
         },
         {
-          name: '서재',
+          name: '대화 검토',
           tools: [
-            { title: '서재 전체 내보내기', code: { tool: 'library_export', op: 'GET /v1/me/library-export', scopes: ['work:read', 'rating:read'] } },
-            { title: '서재 파일 업로드', code: { tool: 'library_import_create', op: 'POST /v1/me/library-imports', scopes: ['work:read', 'library:write'] } },
-            { title: '행별 대조 결과 확인', code: { tool: 'library_import_rows', op: 'GET /v1/me/library-imports/{id}/rows', scopes: ['work:read'] } },
-            { title: '행에 작품 지정', code: { tool: 'library_import_resolve', op: 'PUT /v1/me/library-imports/{id}/rows/{row}', scopes: ['work:read', 'library:write'] } },
-            { title: '목록에 없는 후보 작품 추가', code: { tool: 'library_import_adopt', op: 'POST /v1/me/library-imports/{id}/rows/{row}/adoptions', scopes: ['work:read', 'library:write', 'work:create'] } },
-            { title: '검토한 가져오기 적용', code: { tool: 'library_import_apply', op: 'POST /v1/me/library-imports/{id}/apply', scopes: ['work:read', 'library:write', 'collection:edit', 'rating:read', 'rating:submit'] } },
-            { title: '가져오기 진행 상태 확인', code: { tool: 'library_import_status', op: 'GET /v1/me/library-imports/{id}/apply', scopes: ['work:read'] } },
-            { title: '업로드한 파일 삭제', code: { tool: 'library_import_delete', op: 'DELETE /v1/me/library-imports/{id}', scopes: ['work:read', 'library:write'] } },
+            { title: '로컬에서 가져온 메시지 중 선택한 것만 남깁니다.', code: { tool: 'conversation_project', op: 'local', scopes: ['conversation', 'selection'] } },
+            { title: '선택한 형식으로 로컬 사본을 저장합니다.', code: { tool: 'conversation_export', op: 'local', scopes: ['conversation', 'format'] } },
+            { title: '이 기기에서 내보내기 결과와 경고를 확인합니다.', code: { tool: 'conversation_import', op: 'local', scopes: ['source'] } },
+            { title: '인용할 공개 버전 하나를 읽습니다.', code: { tool: 'conversation_get', op: 'read', scopes: ['id', 'revisionId'] } },
+            { title: '비공개 초안에서 정확히 선택한 부분을 검토합니다.', code: { tool: 'conversation_preview', op: 'private', scopes: ['id', 'expectedRevisionId', 'selection'] } },
+            { title: '저자가 허락한 경우에만 검토한 선택 부분을 공개합니다.', code: { tool: 'conversation_publish', op: 'publish', scopes: ['id', 'selection', 'previewSha256', 'permissionConfirmed', 'key'] } },
+            { title: '검토를 위해 비공개 초안을 다시 엽니다.', code: { tool: 'conversation_draft', op: 'private', scopes: ['id'] } },
+            { title: '검토한 대화를 비공개로 저장합니다.', code: { tool: 'conversation_create', op: 'draft', scopes: ['conversation', 'key'] } },
           ],
         },
         {
-          name: 'Wiki+',
+          name: '메모 작성',
           tools: [
-            { title: '추출한 이름 대조', code: { tool: 'wiki_candidates', op: 'POST /v1/wiki/candidates', scopes: ['wiki:propose'] } },
-            { title: '추출 결과 사전 검사', code: { tool: 'wiki_validate', op: 'POST /v1/wiki/validations', scopes: ['wiki:propose'] } },
-            { title: '승인된 Wiki+ 내용 읽기', code: { tool: 'wiki_history', op: 'GET /v1/wiki/{work}/history', scopes: ['work:read'] } },
-            { title: '주장의 출처와 인용문 읽기', code: { tool: 'wiki_evidence', op: 'GET /v1/wiki/evidence/{id}', scopes: ['work:read'] } },
+            { title: '본문과 인용을 로컬에서 렌더링합니다.', code: { tool: 'knowledge_prepare', op: 'local', scopes: ['content'] } },
+            { title: 'Subject의 비공개 노트 목록을 불러옵니다.', code: { tool: 'knowledge_notebooks', op: 'private', scopes: ['subjectId'] } },
+            { title: '선택한 노트에 초안을 저장합니다.', code: { tool: 'knowledge_create', op: 'draft', scopes: ['notebookId'] } },
+            { title: '저자가 공개하면 공개된 수정본을 별도로 다시 읽습니다.', code: { tool: 'knowledge_get', op: 'read', scopes: ['documentId'] } },
           ],
         },
       ],
     },
     limits: {
-      label: '한도',
-      headline: '호출별 한도',
+      label: '권한',
+      headline: '이 세션의 접근 권한 선택',
       rows: [
-        { title: '30초', body: '도구 호출 한 번의 제한 시간입니다.' },
-        { title: '1 MiB', body: '일반 도구 요청의 크기 한도입니다. 서재 파일 업로드는 별도로 계산합니다.' },
-        { title: '무상태', body: '각 요청에서 토큰을 확인하며 서버는 세션을 보관하지 않습니다.' },
+        { title: '로컬', body: '안내서와 가져오기 도구는 오리진 없이 작동합니다. 원격 모델은 전달받은 프롬프트와 도구 결과를 볼 수 있습니다.' },
+        { title: '연결됨', body: 'REZICS_ORIGIN으로 Kernel을 선택합니다. 비공개 조회에는 신뢰하는 호스트에 계정과 토큰도 필요합니다. 메시지와 도구 인수에 인증 정보를 넣지 마세요.' },
+        { title: '변경', body: 'REZICS_AGENT_ACCESS 기본값은 read입니다. 비공개 변경은 draft, 승인된 공개 작업은 publish를 쓰세요. 서비스는 각 동작을 확인합니다.' },
       ],
     },
   },
 
   apps: {
     hero: {
-      headline: '앱은 사용자보다 더 많은 권한을 받지 않습니다.',
-      lede: 'REZICS는 로그인, 대표 ID, 리소스 권한, 앱 승인을 각각 기록합니다. 앱과 AI 에이전트의 토큰 권한은 이 경계 안에서 더 좁혀집니다.',
+      headline: '책 한 권에 관해 물어보세요.',
+      lede: '독서 모임에서 누가 이달의 판본을 다 읽었는지 알고 싶어 합니다. 회원은 REZICS로 로그인하고 상태 공유 여부는 따로 정할 수 있습니다.',
     },
     layers: {
-      label: '네 단계',
-      headline: '안쪽으로 갈수록 좁아집니다',
-      body: ['계정, ID, 설치와 동의, 토큰 범위를 네 단계로 나눠 기록합니다. 안쪽 단계는 항상 바깥 단계 안에 있습니다. 앱은 가장 안쪽 단계의 권한만 받습니다.'],
+      label: '독자 선택',
+      headline: '어느 쪽이든 참여 허용',
+      body: ['한 회원은 스냅샷을 공유합니다. 다른 회원은 로그인하고 모든 선택 필드를 건너뜁니다. 둘 다 토론에 참여할 수 있어야 합니다. 어느 경우에도 모임은 회원의 서재를 볼 수 없습니다.'],
     },
     each: {
-      label: '단계별',
-      headline: '각 단계의 역할',
+      label: '등록',
+      headline: '올바른 게시자로 클라이언트 테스트',
       rows: [
-        { title: '계정', body: '계정 서비스가 사용자를 확인합니다. 로그인만으로 리소스를 조작할 수는 없습니다.' },
-        { title: 'ID', body: '개인이나 조직 ID로 작업하면 서버가 대표 관계와 리소스 권한을 확인합니다.' },
-        { title: '설치와 동의', body: '설치와 동의는 서로 독립된 권한 상한입니다. 앱 등록만으로 리소스 권한을 얻지는 않습니다.' },
-        { title: '토큰 범위', body: '토큰에는 library:write처럼 동의한 범위만 담깁니다. 각 작업은 어떤 ID로 수행되는지 다시 확인합니다.' },
+        { title: '게시자 선택', body: '계정에서 개발자 콘솔을 여세요. 개인 앱이나 조직 앱 관리를 고르세요. 등록은 원래 게시자에게 귀속됩니다.' },
+        { title: '클라이언트 추가', body: '새 앱에서 플랫폼을 고르고 정확한 반환 주소를 등록한 뒤 이 클라이언트에 필요한 선택 필드만 활성화하세요. 다른 권한에는 별도 클라이언트를 추가하세요.' },
+        { title: '로컬 로그인 시험', body: '안내서의 예시를 쓰세요. 소유자나 게시 조직의 현 구성원으로 테스트하세요. 승인과 거부를 모두 확인하세요.' },
+        { title: '심사 요청', body: '공개 사용을 위해 콜백과 동일한 HTTPS 오리진의 홈페이지, 개인정보 처리방침, 지원 페이지를 각 클라이언트와 함께 제출하세요. 목록 등재는 선택 사항입니다.' },
       ],
     },
     authorize: {
-      label: '승인',
-      headline: '승인 코드와 PKCE',
+      label: 'OpenID Connect',
+      headline: '승인된 스냅샷 읽기',
       sample: {
         language: 'http',
-        code: lines(
-          'GET /api/auth/oauth2/authorize',
-          '  ?response_type=code',
-          '  &client_id=…',
-          '  &redirect_uri=https://a.example/',
-          '  &scope=work:read%20library:write',
-          '  &code_challenge=…',
-          '  &code_challenge_method=S256',
-          '  &state=…',
-        ),
+        code: lines('GET /connect/.well-known/openid-configuration', 'GET /connect/userinfo'),
       },
-      caption: '승인 요청은 REZICS 계정 서비스로 전송됩니다. 돌아올 URL은 등록한 주소와 정확히 일치해야 합니다.',
+      caption: '로그인 흐름에 디스커버리를 쓰세요. 승인 후 발급된 액세스 토큰으로 UserInfo를 읽으세요. ID 토큰에는 선택적 프로필이나 독서 정보가 없습니다.',
     },
     consent: {
-      label: '동의',
-      headline: '동의 화면에 표시되는 내용',
+      label: '공유',
+      headline: '누락 필드 대비',
       rows: [
-        { text: '앱 이름과 웹사이트', code: 'name · uri' },
-        { text: '각 권한의 설명은 사용자 언어로 표시하고, 번역이 없으면 영어 사용', code: 'scopes[].description' },
-        { text: '검증되지 않은 앱임을 명확히 표시', code: 'unverified' },
-        { text: '승인 후 돌아갈 도메인', code: 'redirectHost' },
-        { text: '앱의 개인정보 처리방침과 서비스 약관', code: 'policy · terms' },
+        { text: '로그인은 이 앱 안에서 회원을 식별합니다. 검증한 issuer와 subject를 함께 쓰세요.', code: 'openid · sub' },
+        { text: '필요할 때만 표시 이름이나 공개 핸들을 요청하세요.', code: 'profile' },
+        { text: '이메일과 인증 여부에는 회원의 별도 승인이 필요합니다.', code: 'email' },
+        { text: '이 범위에서는 저장된 책이나 판본 하나의 소문자 UUID를 요청에 담으세요. 다른 요청에는 ID를 빼세요.', code: 'reading_status · subject_id' },
+        { text: '반환된 ID와 유형을 요청과 대조하세요. 상태는 내부 구조를 해석하지 않고 그대로 쓰세요. 진도, 메모, 기록은 비공개입니다.', code: 'subject_id · subject_type · state' },
       ],
-      note: 'REZICS 제품은 동의 화면을 표시하지 않습니다. 계정 페이지에 제품 세션으로 표시됩니다.',
+      note: '회원이 모든 선택 요청을 거절해도 로그인할 수 있습니다. 상태가 없으면 앱에 답이 없는 것입니다.',
     },
     revoke: {
-      label: '철회',
-      headline: '언제든 철회',
+      label: '로그인 후',
+      headline: '접근이 종료되면',
       rows: [
-        { title: '확인', body: '계정의 “연결된 앱” 페이지에서 각 앱이 할 수 있는 작업, 승인 시점, 마지막 사용 시점을 볼 수 있습니다.' },
-        { title: '재확인', body: '앱을 삭제하기 전에 사용자 ID를 다시 확인합니다.' },
-        { title: '무효화', body: '삭제하면 앱이 가진 토큰을 더는 사용할 수 없습니다. 토큰 갱신용 토큰도 마찬가지입니다.' },
-        { title: '비활성화', body: 'REZICS에서 비활성화한 앱은 표시되며, 해당 앱에 남은 승인은 계속 삭제할 수 있습니다.' },
+        { title: '5분', body: '앱은 최대 5분 동안 승인된 필드를 가져올 수 있습니다. 스냅샷은 독자의 이후 변경 사항을 추적하지 않습니다.' },
+        { title: '공유 관리', body: '독자는 특정 범주의 공유를 더 일찍 중단할 수 있습니다. 서비스에는 이미 받은 정보의 사본이 남아 있을 수 있습니다.' },
+        { title: '보안', body: '독자는 계정에서 앱 연결을 끊을 수 있습니다. 앱 자체의 계정 기록은 별개입니다.' },
+        { title: '디렉터리', body: '등재를 취소하면 사람들이 클라이언트를 찾는 경로가 바뀝니다. 기존 연결은 유지됩니다.' },
       ],
     },
   },
 
   wiki: {
     hero: {
-      headline: 'REZICS는 전문이 아닌 제안을 받습니다.',
-      lede: '본문을 소유한 사람은 자신의 AI 에이전트와 모델로 장마다 인물, 별칭, 관계, 사건, 장소를 추출합니다. 각 항목에는 위치와 짧은 인용문을 붙여 REZICS에 보내고 사람이 검토합니다. 도구 모음은 인터넷에 연결하지 않으며 사용 기록을 전송하지 않습니다.',
+      headline: '번역자 크레딧을 확인하세요.',
+      lede: '두 판본의 제목, 표지, 출판사가 같을 수 있습니다. 어시스턴트가 수정을 제안하기 전에 정확한 판본과 독자가 확인할 수 있는 출처에서 크레딧을 찾으세요.',
     },
     boundary: {
-      label: '경계',
-      headline: '남는 것과 보내는 것',
+      label: '근거',
+      headline: '속표지부터 시작하기',
       body: [
-        '원본 파일과 전체 장 텍스트는 사용자 컴퓨터에 남고, 변환과 위치 지정은 도구 모음이 오프라인에서 처리합니다. REZICS에는 인물, 별칭, 관계, 사건, 장소를 보냅니다. 각 항목에 위치와 짧은 인용문을 붙이고, 추출에 사용한 에이전트와 모델, 추론이 로컬인지 클라우드인지도 함께 전송합니다.',
-        '클라우드 모델을 사용하면 에이전트가 읽은 텍스트가 해당 모델 제공자에게 전송됩니다. 사용 여부는 직접 선택합니다. 모든 작업을 로컬에 두려면 로컬 모델을 사용하고 파일을 읽는 클라우드 도구를 끄면 됩니다.',
+        '출판사가 문고본에 새 번역을 명시하고 양장본에는 기존 번역자를 그대로 표시한다고 가정하세요. 두 카탈로그 항목을 찾아 날짜와 형식, 식별자를 비교하세요.',
+        '문고본 ID와 현재 크레딧의 근거, 일치 여부가 의심되는 이유를 요청하세요. 양장본은 그대로 두세요.',
       ],
     },
     steps: {
-      label: '단계',
-      headline: '파일에서 제안까지',
+      label: 'Subject와 위키',
+      headline: '안내서를 읽고 근거 확인하기',
       sample: {
         language: 'sh',
-        code: lines('rezics-wiki units novel.epub', 'rezics-wiki verify novel.epub \\', '  - < locator.json'),
+        code: lines('echo \'{"topic":"subjects"}\' |', '  bun examples/agents/cli.ts rezics_guide'),
       },
-      caption: 'units는 각 줄에 문단과 위치를 출력합니다. verify는 위치를 읽고 같은 파일에서 인용문을 확인합니다.',
+      caption: '의존성을 설치한 신뢰할 수 있는 체크아웃에서 로컬 Subjects 안내서를 읽습니다. 다음 도구에는 연결 설정이 필요합니다.',
       rows: [
-        { code: 'rezics-wiki units', title: '문단으로 나누기', body: 'TXT, EPUB 2/3 또는 비주얼 노벨의 일반 텍스트 스크립트(.rpy)를 문단으로 변환합니다. 각 문단에는 rezics-locator-v1 위치와 전체 파일의 SHA-256 해시가 붙습니다.' },
-        { code: 'skill/SKILL.md', title: '에이전트에 전달', body: '도구 모음에는 에이전트가 장마다 추출하도록 안내하는 스킬이 포함됩니다. 서술, 인물의 대사, 소문, 가정을 구분하게 합니다.' },
-        { code: 'wiki_candidates · wiki_validate', title: '대조와 사전 검사', body: '기존 이름과 별칭을 먼저 확인하고 결과를 일치, 신규, 불명확, 찾을 수 없음으로 나눕니다. 그런 다음 인용문 한도와 누락된 장 대응을 사전 검사합니다.' },
-        { code: 'wiki-extraction-v1', title: '검토 요청', body: '제안은 사람이 검토한 뒤에 공개됩니다. 검토자가 같은 버전을 가지고 있으면 자기 컴퓨터에서 각 인용문을 확인할 수 있습니다.' },
-        { code: 'wiki-delta-v1', title: '새 장 이어 쓰기', body: '이후 장은 변경 제안으로 보냅니다. 언급하지 않은 기존 내용은 그대로 유지되며 조용히 삭제되지 않습니다.' },
+        { code: 'subject_search', title: '판본 찾기', body: '원제와 번역 제목, 다른 이름으로 시도하세요. 첫 페이지 뒤에 결과가 남으면 다음 커서를 따라가세요.' },
+        { code: 'subject_inspect', title: '후보 비교', body: '각 ID를 출판사 정보와 정확히 대조하세요. 이름이 비슷한 사람을 구분하려면 크레딧의 인물을 별도로 살펴보세요.' },
+        { code: 'subject_describe', title: '속성 조회', body: '사용 가능한 필드와 대상 유형을 확인하세요. 추가 한정자가 필요한 크레딧에는 카탈로그 편집기를 쓰세요.' },
+        { code: 'subject_propose', title: '제출 전 확인 요청', body: '정확한 판본과 속성, 값, 공개 출처를 검토하세요. 제안에는 허락과 publish 권한, 새 키가 필요합니다.' },
+        { code: 'subject_proposal_status', title: '접수증 보관', body: '원래 접수증으로 제안에 대한 결정, 값 선택 여부, 독자가 볼 수 있는 근거를 확인하세요.' },
       ],
     },
     limits: {
-      label: '한도',
-      headline: '지원 형식과 한도',
+      label: '리뷰',
+      headline: '멈춰야 할 세 가지 이유',
       rows: [
-        { title: 'TXT, EPUB, .rpy', body: '지원하는 파일 형식입니다.' },
-        { title: '200', body: '인용문 한 개의 최대 글자 수입니다.' },
-        { title: '128 MiB', body: '파일 하나의 최대 크기입니다.' },
+        { title: '제목이 두 번 일치', body: '이름을 남기고 모호한 점을 설명하세요. ID를 고르기 전에 출판일이나 ISBN을 요청하세요.' },
+        { title: '비공개 출처', body: '비공개 URL이나 파일을 공유하지 마세요. 해당 크레딧을 정확히 뒷받침하는 공개 자료를 찾으세요.' },
+        { title: '응답 누락', body: '원래 요청과 키를 보관하세요. 같은 요청을 재시도하기 전에 결과를 확인하세요.' },
       ],
     },
     statement: {
-      text: '복호화하거나 보호를 우회하지 않습니다.',
-      sub: '보호된 파일은 읽지 못합니다.',
-      licence: '도구 모음에는 복호화, 키 복구, 보호 우회 기능이 없으며 관련 플러그인도 권장하지 않습니다. 도구 모음과 프로토콜은 Apache-2.0으로 제공되며 REZICS의 AGPL 코드를 사용하지 않습니다. REZICS 계정 없이도 사용할 수 있고 호환되는 모든 서버와 함께 쓸 수 있습니다. 예시에는 퍼블릭 도메인 작품이나 사용 권한이 있는 작품만 사용합니다.',
+      text: '제안이 채택된 뒤에도',
+      sub: '독자에게 크레딧이 보이기까지 시간이 걸릴 수 있습니다.',
+      licence: '현재 결정과 값 선택 여부, 이 독자에게 보이는 근거는 각각 확인해야 합니다. 검색 결과에 없다는 사실만으로는 어느 것도 판단할 수 없습니다.',
     },
   },
 
   zones: {
     hero: {
-      headline: '레이아웃은 Zone에, 데이터와 규칙은 플랫폼에.',
-      lede: 'Zone은 커뮤니티가 직접 운영하는 사이트로, 자체 표시 코드를 사용할 수 있습니다. 코드는 화면 배치만 담당합니다. 플랫폼이 데이터를 읽어 전달하고 권한과 검토도 관리합니다.',
+      headline: '독서 모임을 위한 공간을 마련하세요.',
+      lede: 'Zone에서 모임을 소개하고 읽는 순서를 설명할 수 있습니다. 첫 공개 버전은 편집자가 작성한 페이지를 목표로 합니다. 실시간 목록과 카탈로그 출처에는 별도 접근 권한이 필요합니다.',
     },
     theme: {
-      label: '테마',
-      headline: '설정부터 시작하고 코드는 나중에',
-      body: ['각 Zone은 기본 테마로 시작합니다. 밀도, 페이지 배경색, 표지 비율을 조정하고 필요하면 강조색을 바꾼 다음 대표 작품 캐러셀, 책장, 순위, 편집자 목록 같은 모듈을 배치합니다. 설정으로 만들 수 없는 레이아웃에만 표시 코드를 사용합니다.'],
+      label: '사이트 설계',
+      headline: '두 페이지로 시작하기',
+      body: ['내 Zone에서 간단한 페이지를 고르세요. 홈에는 환영 인사를, 두 번째 페이지에는 독서 순서를 넣으세요. 두 페이지를 모두 탐색 메뉴에 포함하세요. 독서 순서를 바로 연 방문자도 어느 모임이 작성했는지 알 수 있어야 합니다.'],
     },
     settings: {
-      label: '설정',
-      headline: '테마 설정 예시',
+      label: '홈',
+      headline: '저장한 Zone ID 사용',
       tokens: {
         language: 'ts',
-        code: lines(
-          'const tokens: ZoneTokens = {',
-          "  colorScheme: 'system',",
-          "  accent: '#3b4a5a',",
-          "  density: 'comfortable',",
-          "  cardRadius: 'md',",
-          "  headingFontScale: 'md',",
-          "  surfaceTint: 'subtle',",
-          "  fontPairing: 'serif',",
-          "  pageSurface: 'flat',",
-          "  coverStyle: 'portrait',",
-          '};',
-        ),
+        code: lines('const home = (id: string) =>', '  `/en/zones/${id}`;'),
       },
-      caption: '테마 설정의 필수 필드 전체입니다. 타입은 @rezics/zone-sdk에서 가져옵니다.',
+      caption: '사이트 홈 경로에는 인터페이스 언어와 Zone ID가 들어갑니다. 저장한 Zone의 ID를 입력하세요.',
     },
     slots: {
-      label: '슬롯',
-      headline: '이름이 있는 슬롯에 코드 배치',
-      lead: '표시 코드는 패키지 형태로 제공됩니다. 헤더, 대표 영역, 검색창, 데이터 패널, 작품 카드, 모듈, 푸터처럼 이름이 지정된 슬롯에 자체 컴포넌트를 넣습니다. 각 슬롯은 플랫폼의 기본 버전을 받으며 패키지가 이를 감싸거나 대체할 수 있습니다.',
+      label: '페이지 링크',
+      headline: '독서 순서 바로 공유',
+      lead: 'reading-order 같은 경로로 페이지를 저장하세요. 저장한 미리 보기에서 링크를 복사해 예상 경로와 대조하세요.',
       pkg: {
         language: 'ts',
-        code: lines(
-          'export default defineZonePackage({',
-          "  slug: 'anime',",
-          '  css,',
-          "  catalogue: { count: 'episodes',",
-          '    formatNames: animeFormatNames',
-          '  },',
-          '  slots: {',
-          '    browseHeader:',
-          '      AnimeBrowseHeader,',
-          '    workCard: AnimeCard,',
-          '    cataloguePanel:',
-          '      AnimeCataloguePanel,',
-          '    footer: AnimeFooter,',
-          '  },',
-          '});',
-        ),
+        code: lines('const readingOrder = (id: string) =>', '  `${home(id)}/reading-order`;'),
       },
-      caption: 'REZICS 애니메이션 Zone 패키지의 진입점에서 발췌했습니다.',
+      caption: '영어 사이트의 경로 도우미 예시입니다. 실제 저장한 경로가 다르면 그 경로를 쓰세요.',
     },
     rules: {
-      label: '경계',
-      headline: '패키지의 경계',
+      label: '소유권',
+      headline: '안내서가 연결할 수 있는 대상',
       rows: [
-        { title: '직접 데이터를 가져오지 않음', body: '플랫폼이 데이터를 읽어 슬롯에 전달하므로 패키지는 요청을 보내지 않습니다.' },
-        { title: '인증 정보에 접근하지 않음', body: 'Cookie, 브라우저 저장 공간, 기타 인증 정보를 읽지 않습니다.' },
-        { title: '플랫폼 인터페이스를 가리지 않음', body: '계정 메뉴, Zone 메뉴, 신고, 연령 확인은 슬롯 바깥에 있습니다. 각 작품의 “여기에 있는 이유” 표시도 계속 보입니다.' },
-        { title: '스타일은 자체 영역에만 적용', body: '스타일은 이 Zone 안에 한정되며 색상과 글꼴에는 플랫폼이 제공하는 변수만 사용합니다.' },
-        { title: '크기 제한', body: 'gzip 압축 후 CSS는 40 KiB, JavaScript는 50 KiB를 넘지 않습니다.' },
+        { title: '책', body: '판본과 출판 정보, 크레딧을 볼 수 있게 Subject에 연결하세요. 다른 모임의 독자도 같은 페이지를 이용할 수 있습니다.' },
+        { title: '컬렉션', body: '큐레이터가 순서와 공개 범위를 관리합니다. 안내서에 공개 주소를 부여해도 이 설정은 유지됩니다.' },
+        { title: 'Realm', body: '링크를 따라 토론으로 이동합니다. 가입과 게시 자격은 커뮤니티가 관리합니다.' },
+        { title: '독서 위치', body: '독자마다 읽던 위치를 따로 보관합니다. 모임 안내서는 누가 다 읽었는지 몰라도 다음 장을 추천할 수 있습니다.' },
+        { title: '실시간 목록', body: '동적 출처를 쓰려면 설치 환경에 명시적 권한이 필요합니다. 정적 안내서에서도 읽는 순서를 설명할 수 있습니다.' },
       ],
     },
     review: {
-      label: '게시',
-      headline: '검토부터 게시까지',
+      label: '공개',
+      headline: '비회원의 첫 방문 시험',
       rows: [
-        { title: '해시 계산', body: '패키지의 모든 파일을 합쳐 해시 하나를 계산합니다. 바이트 하나만 바뀌어도 해시가 달라집니다.' },
-        { title: '다른 사람이 검토', body: '다른 계정에서 소스 코드, 빌드 파일, 접근성, 오류 시 동작을 확인하고 결정과 증거의 해시를 기록합니다.' },
-        { title: '활성화와 만료일 설정', body: '검토한 버전만 활성화할 수 있으며 만료일이 있습니다. 이전 버전으로 되돌려도 과거 승인이 다시 유효해지지 않습니다.' },
-        { title: '언제든 기본 레이아웃으로 전환', body: '해시가 일치하지 않으면 기본 레이아웃을 표시합니다. 독자는 패키지를 끄거나 URL에 ?safe를 추가해 안전 모드로 전환할 수 있고, 플랫폼에는 전체 사이트용 스위치도 있습니다.' },
+        { title: '저장된 페이지 미리 보기', body: '탐색 메뉴에서 각 페이지를 열고 두 번째 링크를 복사하세요. 초안 경로에는 아직 공개된 목적지가 없습니다.' },
+        { title: '공개 범위 선택', body: '비공개 사이트에는 접근 권한이 필요합니다. 미등록 사이트는 직접 링크를 가진 자격 있는 방문자가 볼 수 있습니다. 공개 사이트는 디렉터리에도 나올 수 있습니다.' },
+        { title: '두 링크 확인', body: '비회원으로 홈과 안내서 자체 주소에서 각각 접속해 보세요. 비공개 목적지가 계속 비공개인지 확인하세요.' },
+        { title: '다음 편집 검토', body: '미등록 또는 공개 Zone의 변경을 저장하면 즉시 보입니다. 기밀 내용을 작성하기 전에 비공개로 전환하세요.' },
       ],
     },
     statement: {
-      text: '백엔드는 하나, 프런트엔드는 자유롭게.',
-      sub: 'AI 에이전트도 같은 데이터를 읽습니다.',
-      note: '새 커뮤니티 사이트에 새 백엔드 프로그램은 필요하지 않습니다. 표시 코드는 공개 API만 읽고 비즈니스 로직을 포함하지 않습니다. Zone에 표시되는 데이터는 API에서도 읽을 수 있습니다.',
+      text: '링크 하나로 모임을 소개할 수 있습니다.',
+      sub: '가입은 따로 결정합니다.',
+      note: '팔로우는 Zone 전체에 적용됩니다. 토론 회원 관리는 Realm에, 독자의 소장본은 서재에 남습니다.',
     },
   },
 
   open: {
     hero: {
-      headline: '소스 코드는 공개하고 독립 패키지는 자유롭게 사용하세요.',
-      lede: '서비스, 웹사이트, 계정 페이지, 설계 문서, API 정의가 하나의 공개 저장소에 있습니다. 플랫폼은 AGPL-3.0으로 제공하고 Wiki 도구 모음과 문서 형식 패키지는 REZICS 서비스에 의존하지 않으며 Apache-2.0으로 제공합니다.',
-      link: '소스 코드 보기',
+      headline: '안내서의 기반 코드를 읽어 보세요.',
+      lede: 'REZICS 저장소에는 웹사이트, 서비스, 타입 지정 클라이언트, 작동하는 예시가 있습니다. 계정 없이 로컬 에이전트 안내서를 시험한 뒤 코드에서 요청을 추적하세요.',
+      link: '저장소 둘러보기',
       href: shared.footer.sourceUrl,
     },
     licences: {
-      label: '라이선스',
-      headline: '두 가지 라이선스',
+      label: '출처',
+      headline: '프로젝트와 약관 확인',
       rows: [
-        { code: { name: 'AGPL-3.0', paths: 'services/ · apps/ · generated/ · docs/' }, line: '플랫폼: 서비스, 웹사이트, 계정 페이지, 문서.' },
-        { code: { name: 'Apache-2.0', paths: 'packages/wiki-toolkit/ · packages/document/' }, line: '독립 패키지: @rezics/wiki-toolkit과 @rezics/document. REZICS 계정이 필요하지 않습니다.' },
+        { code: { name: 'AGPL-3.0', paths: 'LICENSE' }, line: '프로젝트 루트 라이선스는 GNU Affero General Public License 버전 3입니다.' },
+        { code: { name: 'Examples', paths: 'examples/agents/README.md' }, line: '서비스를 연결하기 전에 각 예시 옆의 설정과 접근 요건을 읽으세요.' },
       ],
     },
     map: {
       label: '저장소',
-      headline: '저장소 구성',
+      headline: '작업 공간에서 요청 따라가기',
       rows: [
-        { code: 'services/', licence: 'AGPL-3.0', body: '백엔드 서비스입니다. Main은 API와 MCP 서버를 제공하고 Account는 로그인과 OAuth 승인을 담당합니다.' },
-        { code: 'apps/web/', licence: 'AGPL-3.0', body: 'REZICS 웹사이트입니다. 사용자 프로그램과 마찬가지로 API를 통해서만 데이터를 가져옵니다.' },
-        { code: 'apps/web/zones/official/', licence: 'AGPL-3.0', body: '공식 Zone의 표시 코드입니다. 패키지마다 폴더가 하나씩 있습니다.' },
-        { code: 'apps/accounts/', licence: 'AGPL-3.0', body: '계정 페이지입니다. 로그인, 보안, 연결된 앱을 다룹니다.' },
-        { code: 'packages/wiki-toolkit/', licence: 'Apache-2.0', body: '프로토콜과 스킬을 포함한 로컬 Wiki 도구 모음입니다.' },
-        { code: 'packages/document/', licence: 'Apache-2.0', body: '텍스트와 블록을 JSON 스키마로 정의하는 REZICS 문서 형식입니다.' },
-        { code: 'generated/openapi/', licence: 'AGPL-3.0', body: '라우트 선언에서 생성한 OpenAPI 문서입니다.' },
-        { code: 'docs/', licence: 'AGPL-3.0', body: '설계 결정, 계약, 운영 절차와 그 이유를 기록합니다.' },
+        { code: 'services/kernel/', licence: 'AGPL-3.0', body: 'Subject 하나를 읽고 공개 범위를 확인하는 작업을 찾으세요.' },
+        { code: 'apps/web/', licence: 'AGPL-3.0', body: '판본 페이지에서 저장 검토를 시작하는 방법을 살펴보세요.' },
+        { code: 'apps/web/public/agents/', licence: 'AGPL-3.0', body: '스킬 색인을 찾아 판본 확인 지침을 읽으세요.' },
+        { code: 'apps/auth/', licence: 'AGPL-3.0', body: '개발자 콘솔에서 클라이언트 등록과 선택적 공유를 검토하세요.' },
+        { code: 'packages/client/', licence: 'AGPL-3.0', body: '타입 지정 요청이나 에이전트의 도구 디스패처를 추적하세요.' },
+        { code: 'examples/agents/', licence: 'AGPL-3.0', body: '저장소 루트에서 로컬 CLI나 MCP 호스트를 시작하세요.' },
+        { code: 'examples/connect/', licence: 'AGPL-3.0', body: '로컬 로그인을 시험하거나 오프라인 독서 상태 예시를 여세요.' },
+        { code: 'docs/', licence: 'AGPL-3.0', body: '제품 안내서, 첫 공개 범위, 기술 참조를 확인하세요.' },
       ],
     },
     run: {
-      label: '실행',
-      headline: '내 컴퓨터에서 실행',
-      lead: '고정 버전의 도구 체인과 컨테이너 실행 환경을 설치한 뒤 명령 세 개로 API, 계정 서비스, 웹사이트, 계정 페이지를 시작하고 각 URL을 확인할 수 있습니다.',
+      label: '로컬 예시',
+      headline: '로그인 없이 안내서 읽기',
+      lead: '지정된 Bun 버전과 작업 공간 의존성을 설치한 신뢰할 수 있는 체크아웃을 쓰세요. 로컬 작업은 오리진과 계정을 설정하지 않은 채 진행하세요.',
       blocks: [
-        { sample: { language: 'sh', code: lines('task toolchain:install', 'task dev', 'task urls') }, caption: '저장소 문서에서 발췌했습니다.' },
+        { sample: { language: 'sh', code: lines('bun examples/agents/cli.ts tools', 'echo \'{}\' | bun examples/agents/cli.ts rezics_capabilities') }, caption: '첫 명령은 입력 스키마를 출력합니다. 두 번째는 이 세션의 안내서와 접근 수준을 알려 줍니다.' },
         {
           sample: {
             language: 'ts',
-            code: lines(
-              'import {',
-              '  fromPlainText, parseDocument,',
-              '  serializeDocument,',
-              "} from '@rezics/document';",
-              '',
-              'const snapshot = fromPlainText(',
-              "  '한자\\n두 번째 문단',",
-              ');',
-              'parseDocument(snapshot);',
-              'const stored =',
-              '  serializeDocument(snapshot);',
-            ),
+            code: lines("import { rezicsAgent } from '@rezics/client/agent';", "import { guides } from './cli.ts';", '', 'const host = rezicsAgent({ guides });', "const guide = await host.call('rezics_guide', {", "  topic: 'subjects',", '});', 'console.log(guide);'),
           },
-          caption: '@rezics/document는 REZICS 계정, 서비스, 데이터베이스가 필요하지 않습니다. 패키지 문서에서 예시를 발췌했습니다.',
+          caption: 'examples/agents 디렉터리의 TypeScript 예시에서는 같은 안내서 리더를 디스패처에 전달하고 결과를 살펴보세요.',
         },
       ],
     },
     statement: {
-      text: '규칙은 코드에,',
-      sub: '이유는 문서에 기록합니다.',
-      note: '타입, 테스트, 검사로 표현할 수 있는 규칙은 코드로 작성합니다. 결정의 이유는 날짜와 함께 문서에 기록합니다.',
+      text: '코드는 도구의 작동 방식을 보여 줍니다.',
+      sub: '도구가 언제 보일지는 호스트가 결정합니다.',
+      note: '연결된 서비스도 독자와 요청된 동작을 확인합니다. 설치 환경에서 제공된다고 가정하기 전에 첫 공개 범위를 확인하세요.',
     },
   },
 };
@@ -673,56 +473,56 @@ export default {
       slug: '',
       label: '개요',
       meta: {
-        title: 'REZICS 개발자: 하나의 API',
-        description: 'REZICS 웹사이트의 모든 버튼 뒤에는 API 작업이 있습니다. 프로그램은 HTTP로 호출하고 AI 에이전트는 MCP 서버를 통해 호출합니다. ID 확인, 처리 기록, 오류 코드는 사용자가 버튼을 눌렀을 때와 같습니다.',
+        title: 'REZICS에 저장 링크 만들기',
+        description: '독자가 정확한 판본을 저장하도록 돕고 두 언어를 비교한 뒤 연동에 등록된 로그인 클라이언트가 필요한지 판단하세요.',
       },
     },
     {
       slug: 'api',
       label: 'API와 SDK',
       meta: {
-        title: 'API와 SDK: 모든 작업에 명세가 있습니다',
-        description: 'REZICS의 모든 API 작업에는 경로, 권한 범위, 멱등성 키, 오류 코드가 명시되어 있습니다. OpenAPI 문서와 TypeScript 타입은 같은 라우트 선언에서 생성되므로 웹사이트와 사용자 프로그램이 같은 명세를 사용합니다.',
+        title: 'REZICS API와 SDK로 Subject 조회',
+        description: '개발 환경의 OpenAPI 색인에서 subject.get을 찾고 요건을 살펴본 뒤 타입 지정 클라이언트로 선택한 판본을 조회하세요.',
       },
     },
     {
       slug: 'mcp-server',
       label: 'MCP 서버',
       meta: {
-        title: 'REZICS MCP 서버',
-        description: 'AI 에이전트는 OAuth 승인으로 REZICS 원격 MCP 서버에 연결해 API 선언에서 생성된 도구를 사용합니다. 각 호출은 해당 HTTP 작업으로 한 번만 전달되며 ID, 권한, 한도는 작업에서 결정합니다.',
+        title: '로컬 REZICS MCP 호스트 실행',
+        description: 'Bun으로 로컬 호스트를 시작하고 어시스턴트가 쓸 도구를 살펴본 뒤 작업에 맞는 권한을 고르세요.',
       },
     },
     {
       slug: 'apps',
       label: '연결된 앱',
       meta: {
-        title: '연결된 앱: OAuth로 승인받기',
-        description: '타사 앱은 OAuth 승인 코드와 PKCE로 토큰을 받습니다. 동의 화면에는 사용자 언어로 권한이 표시되고 번역이 없으면 영어가 사용됩니다. 사용자는 계정의 연결된 앱 페이지에서 승인을 확인하고 삭제할 수 있으며 삭제 후에는 토큰을 사용할 수 없습니다.',
+        title: 'REZICS 로그인과 책 한 권의 상태 공유',
+        description: '클라이언트를 등록하고 로그인을 시험한 뒤 독서 상태 하나를 공유하거나 보류하는 독자의 선택을 처리하세요.',
       },
     },
     {
       slug: 'wiki-toolkit',
-      label: 'Wiki 도구 모음',
+      label: '위키 크레딧',
       meta: {
-        title: '로컬 Wiki 도구 모음: REZICS는 전문을 받지 않습니다',
-        description: '오픈 소스 Wiki 도구 모음은 사용자 컴퓨터에서 TXT와 EPUB를 검증 가능한 문단으로 나눕니다. 선택한 AI 에이전트가 인물과 사건을 추출하고 REZICS는 위치와 짧은 인용문이 포함된 제안만 받습니다.',
+        title: '출처가 있는 위키 크레딧 제안',
+        description: 'Subjects 안내서로 두 판본을 구분하고 번역자 크레딧과 제안 접수증을 확인하세요.',
       },
     },
     {
       slug: 'zones',
-      label: 'Zone 테마',
+      label: 'Zone 페이지',
       meta: {
-        title: 'Zone 테마와 표시 코드',
-        description: '각 Zone은 테마 설정과 모듈로 사이트를 구성하거나 전용 표시 코드를 이름이 지정된 슬롯에 넣을 수 있습니다. 코드는 다른 사람의 검토를 거치고 해시를 고정한 뒤에 실행되며 독자는 언제든 기본 레이아웃으로 전환할 수 있습니다.',
+        title: '독서 모임 안내 공유',
+        description: '두 페이지로 Zone을 만들고 독서 순서를 공유한 뒤 가입하지 않은 방문자에게 보이는 내용을 확인하세요.',
       },
     },
     {
       slug: 'open-source',
       label: '오픈 소스',
       meta: {
-        title: '오픈 소스: AGPL과 Apache',
-        description: 'REZICS 플랫폼 소스 코드는 AGPL-3.0으로 공개되어 전체 서비스를 로컬에서 실행할 수 있습니다. Wiki 도구 모음과 문서 형식 같은 독립 패키지는 Apache-2.0으로 제공되며 REZICS 계정이 필요하지 않습니다.',
+        title: 'REZICS 소스 살펴보기',
+        description: 'REZICS 저장소에서 웹사이트와 서비스, 타입 지정 클라이언트, 로컬 에이전트 예시를 찾으세요.',
       },
     },
   ],

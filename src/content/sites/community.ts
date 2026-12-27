@@ -1,8 +1,6 @@
-// 社群 /engine/community/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md). The section shapes are shared with create and trust.
 import type { Item, MiniSite } from '../schema';
 
-/** A v3 section: eyebrow, serif heading, lead text and an optional hairline facts list. */
+/** A guide section with eyebrow, serif heading, lead text and an optional hairline facts list. */
 export interface ModuleSection {
   label: string;
   headline: string;
@@ -16,7 +14,7 @@ export interface ModuleFamilyStrings {
   closing: string;
 }
 
-/** A number written into the rules: a numeral, its unit and one sentence. */
+/** A figure with contextual information including a numeral, its unit and one sentence. */
 export interface Figure {
   value: string;
   unit: string;
@@ -35,7 +33,7 @@ export interface CommunityStrings {
   contentsLabel: string;
   person: ModuleSection;
   lead: ModuleSection & {
-    /** The post's byline as two kinds of reader see it (示意). */
+    /** Preview the same question in either forum. */
     specimen: {
       toggleLabel: string;
       toggle: [string, string];
@@ -59,112 +57,104 @@ export interface CommunityStrings {
 const strings: CommunityStrings = {
   contentsLabel: '本頁內容',
   hero: {
-    headline: '你是說話的人，Realm 是場地。',
-    lede: '你只有一個公開身分，評論、清單與書庫都跟著你。每個 Realm 給你話題、規則與管理，不會把你收進它的名下。',
-    imageAlt: '許多小紙片圍在一張較大的深灰色紙片四周，像一群人聚在同一張桌子旁。',
+    headline: '一起讀到結局。',
+    lede: '讀書會成員都以為末班車上空無一人，卻有一位讀者看到乘客。把兩個版本放在一起討論吧。',
+    imageAlt: '小紙片圍著一張深色紙，像桌邊的一圈椅子。',
   },
   person: {
-    label: '身分',
-    headline: '一個公開身分，走過每一個 Realm。',
-    lead: '你可以用筆名，只是不能冒充別人。書庫、清單、評論、作品、譯本與討論都歸在這個身分名下，不屬於任何一個社群；換一個 Realm，你還是同一個人。',
+    label: '回覆',
+    headline: '回應讓你改變想法的那句話。',
+    lead: '讀到討論串中段，有人貼出你漏看的細節。讓這段對話方便回查。',
     facts: [
-      { title: '改名不斷線', body: '改名之後，舊網址會轉到新名字；跟別人長得太像的名字會被擋下。' },
-      { title: '認領你的作品', body: '資料庫裡已經收錄你的作品時，你可以認領那個身分。' },
-      { title: '追蹤是單向的', body: '別人追蹤你，不必等你同意，你也可以拒絕。要收哪些通知、收多少，由追蹤的人自己設定。' },
-      { title: '貼文留在原處', body: '離開一個 Realm 以後，你在那裡的貼文仍然署著你的名字，也還留在那裡。' },
-      {
-        title: 'Realm 開口的時候',
-        body: 'Realm 也會用自己的名義發出精選與決定，只能由它授權的代表發出，每一筆精選都連到背後的決定。你的貼文放在 Realm 裡，不會因此變成 Realm 的發言。',
-      },
+      { title: '閱讀上層貼文', body: '開啟對方回覆的貼文。對方談的可能是連載版，你手上的卻是平裝版。' },
+      { title: '選擇回覆', body: '選擇要回應的對象，確認你有回覆權限。' },
+      { title: '引用段落', body: '選取一句話，選擇「在回覆中引用」。引文會連回你讀過的版本。' },
+      { title: '註明頁碼', body: '在頁碼旁註明版本，方便他人核對原文。' },
+      { title: '儲存閱讀位置', body: '在「貼文詳細資料」標記讀到哪裡。選擇「繼續閱讀」就能回到該篇貼文。' },
     ],
   },
   lead: {
-    label: '署名',
-    headline: '貼文上誰先出場，照一條固定的規則。',
-    lead: '每則貼文同時寫著你和 Realm 的名字。對還不認識你的人，名字說明不了什麼，所以先讓他看見場地；追蹤你以後，就先看見你。',
+    label: '討論',
+    headline: '選擇提問地點。',
+    lead: '每個社群都有自己的成員和規則。你也可以在「全站」綜合論壇發起討論。試試下方兩個去處。',
     specimen: {
-      toggleLabel: '切換觀看的人',
-      toggle: ['追蹤你的人看到', '還沒追蹤你的人看到'],
-      you: '你',
-      realm: '奇幻小說讀書會',
-      follow: '追蹤',
-      post: '第三卷的結尾，比我想的還要安靜。',
-      caption: '示意：同一則貼文，兩種讀者看到的署名。',
+      toggleLabel: '為這則範例討論選擇發表地點',
+      toggle: ['全站', '夜車讀書會'],
+      you: '向 REZICS 全站讀者提問。開啟「討論」，即可在綜合論壇找到討論串。',
+      realm: '到讀書會的社群提問。請遵守讀書會規則，部分讀者可能得先加入。',
+      follow: '追蹤討論',
+      post: '「第 217 頁下車的是誰？」',
+      caption: '僅供示範。在這裡選擇論壇不會發布問題。',
     },
     facts: [
-      { title: '讀者追蹤了你', body: '先寫你，再寫 Realm。' },
-      { title: '貼文不在任何 Realm 裡', body: '署名從你開始。' },
-      { title: '其他情況', body: '先寫 Realm，追蹤按鈕就在同一行。' },
-      { title: 'Realm 的精選與決定', body: '只寫 Realm，不寫挑選的人。' },
+      { title: '從書籍開始', body: '開啟「討論」並確認發表地點。書籍頁面可能顯示多個社群的討論串。' },
+      { title: '連結兩個版本', body: '在首篇貼文的「主題」加入相關條目。讀者就能從多處進入同一場討論。' },
+      { title: '保留結局的驚喜', body: '發布前標記劇透。標題別透露驚喜。' },
+      { title: '保留草稿', body: '若要核對平裝版，先儲存草稿，回來時再確認讀書會規則。' },
     ],
-    note: '先出場的一方排在最前面，加上圖示與粗體。規則固定，同一則貼文不會每次換一種樣子。',
+    note: '回覆中的連結能補充背景。要變更哪些條目連到討論串，若功能開放，請編輯首篇貼文連結的「主題」。',
   },
   realm: {
-    label: 'Realm',
-    headline: 'Realm 是場地，規矩由它來定。',
-    lead: '誰能進來、新成員看得到多少、內容怎麼管，每個 Realm 自己決定，並把設定寫在看得到的地方。',
+    label: '社群',
+    headline: '尋找閱讀喜好相近的人。',
+    lead: '有的讀書會每週讀一章，有的讀完全書才比較譯本。各自都能訂定劇透規則。',
     facts: [
-      { title: '三種加入方式', body: '開放加入、申請加入或受邀加入。加入會同時追蹤這個 Realm；離開時，只取消因為加入而來的那個追蹤。' },
-      { title: '規則用每種語言寫', body: '講中文的成員讀中文版，講日文的讀日文版；發文也不限語言。' },
-      {
-        title: '讀得到，不一定找得到',
-        body: 'Realm 可以公開給人讀，同時不出現在搜尋、推薦與網站地圖裡。私密 Realm 若接受申請，外人只看得到名稱、介紹、規則與申請按鈕。',
-      },
-      { title: '檢舉成為案件', body: '成員檢舉的內容成為一個案件，處理結果附上理由，當事人可以申訴。' },
-      { title: '投票決議', body: 'Realm 可以發起投票；通過的決議，只能執行這個 Realm 本來就獲准做的事。' },
-      { title: '平台規則在上', body: 'Realm 可以把規矩訂得比平台更嚴，不能更鬆。擁有者無法自行關閉 Realm，只有平台會因為管理或權利問題讓它下架，也能再恢復。' },
+      { title: '先逛逛', body: '在社群目錄中開啟團體的「關於」頁面，看看近期討論。' },
+      { title: '加入', body: '確認團體是否開放加入。若申請仍在審核中，請先確認成員資格再試一次。' },
+      { title: '尋找小說', body: '若讀書會設有百科，開啟「作品」並選擇該書，就能找到相關討論。' },
+      { title: '提出問題', body: '在社群發起討論串。即使書架上沒有這本書，也可以選取。' },
+      { title: '分享閱讀順序', body: '把同一本書加入收藏集兩次，為每次聚會分別設定閱讀終點。' },
+      { title: '成立團體', body: '需要管理成員和內容時可建立社群。單一討論可在「全站」發起。' },
     ],
   },
   leave: {
-    statement: '你隨時可以離開一個 Realm，',
-    sub: '因為你的身分、書庫與清單，本來就不在它裡面。',
+    statement: '退出讀書會後，可能無法再查看該會的討論串。',
+    sub: '若也想停止接收更新，請查看「收藏庫」中的「追蹤中」。',
   },
   ratings: {
-    label: '評分',
-    headline: '分數旁邊，寫著問題、對象與評分的人。',
+    label: '評論',
+    headline: '每個分數都對應一個問題。',
     lead: [
-      '每個分數都標出三件事：問的是什麼、評的是哪一個對象、由哪一群人評。問的不是同一件事，分數就不會被平均在一起；單集的分數不算進整部，某一版的分數留在那一版。',
-      '評論可以不打分，只要寫明評的是故事、翻譯、朗讀還是製作，以及哪一個版本。預設先看全站，旁邊排著你所在的 Realm 和評分最多的幾個 Realm；一則評分都沒有時，畫面不顯示零分，也不畫空白的分布圖。',
+      '你喜歡這部小說，卻覺得對話難懂。分別回答兩個問題，就能保留這兩種看法。',
+      '你可以撰寫評論解釋任一分數。選擇「全站」或你已加入的社群，也可以單獨發布評論。',
     ],
     figures: [
-      { value: '5', unit: '則評分', body: '一部作品有 5 則評分以後才顯示平均；不足時只列出筆數與分布，再告訴你還差幾則。' },
-      { value: '10', unit: '則評分', body: '細分的對象，例如單一集數裡的一個角色，要 10 則才顯示平均。' },
-      { value: '50', unit: '則評分', body: '從 50 則評分起才能進入排行榜，排行榜公開它採用的平均值與權重。' },
+      { value: '8', unit: '整體', body: '你對小說的評分。日後更改其他答案不會影響這項評分。' },
+      { value: '6', unit: '對話', body: '讀書會另外詢問角色說話方式時，你給出的評分。' },
+      { value: '5', unit: '有效票數', body: '在特定團體中，作品針對某個問題顯示平均分數所需的最低票數。' },
     ],
-    note: '門檻是預設值，每一種評分可以依自己的資料調整。',
+    note: '這些分數僅供示範。共用問題的私人回答可匿名計入。選擇「在評論中顯示」後，評論讀者就能看到選定分數。',
   },
   follow: {
-    label: '追蹤',
-    headline: '想追蹤什麼，就追蹤什麼。',
-    lead: '人、組織、Realm、作品、主題、清單，連一組存起來的篩選條件都能追蹤。每一個追蹤各有三段通知：全部、精選或關閉。',
+    label: '追蹤中',
+    headline: '選擇想持續關注的內容。',
+    lead: '追蹤作者看貼文、追蹤小說看相關討論，或追蹤讀書會看動態。到「收藏庫」的「追蹤中」調整選項。',
     facts: [
-      { title: '人與組織', body: '預設通知新作品與公告。' },
-      { title: '作品', body: '在你看得懂的語言有新章、新版本時通知；放進「閱讀中」就自動追蹤。' },
-      { title: 'Realm', body: '預設只通知公告與決定，一般貼文留在動態裡。' },
-      { title: '主題與檢視', body: '預設不通知，各自成為首頁上的一個分頁。' },
-      { title: '清單', body: '清單不分種類，小說後面可以接著動畫和遊戲。每一項寫得下註解，順序由你排，整份隨時匯出。' },
-      { title: '關閉也不漏掉你', body: '通知關閉時，回覆、提及這類直接牽涉到你的事照樣通知。' },
+      { title: '作者', body: '看到熟悉的名字，追蹤前先核對帳號。' },
+      { title: '書籍', body: '看看其他讀者的看法，包括你沒有個別追蹤的人。' },
+      { title: '讀書會', body: '關注社群動態。成員限定的討論串仍需權限才能查看。' },
+      { title: '指南', body: '追蹤收藏集不會改變自己的閱讀進度。' },
+      { title: '網站', body: '追蹤專區，就能在側邊欄找回讀書會的頁面。' },
+      { title: '回覆', body: '在收件匣找到直接回覆，開啟討論串中的那篇貼文。' },
     ],
   },
   feed: {
-    label: '動態',
-    headline: '最新的排在最前面，看完了會告訴你。',
-    lead: '追蹤動態的「最新」完全照時間排列，不會偷偷重排；換一種排法時，也看得到它依據的是什麼。',
+    label: '動態消息',
+    headline: '留個位置給你追蹤的作者。',
+    lead: '除了平常探索新內容，也保留作者更新的動態消息。將喜愛的動態釘選到側邊欄，或設為首頁第一個分頁。',
     facts: [
-      { title: '「最佳」各自計分', body: '「最佳」排序在每個 Realm 裡各自計分，一頁不會被同一個 Realm 佔滿，小 Realm 也看得到。' },
-      { title: '推薦寫明理由', body: '推薦只參考你的追蹤、語言與書庫，每一則寫明理由，也可以整個關掉。' },
-      { title: '靜音、忽略與封鎖', body: '三件不同的事，放在同一個選單裡。' },
-      { title: '在哪裡收通知', body: '收件匣、推播與定期的郵件摘要可以分開選；不想再收的郵件，按一下就退訂。' },
+      { title: '核對來源', body: '在「動態消息」選擇「作者」。「來源」列出作者，「動態」顯示他們發布的作品。' },
+      { title: '重新排列首頁', body: '使用「編輯首頁分頁」，讓下次造訪時先看到指定的動態消息。' },
+      { title: '依序閱讀', body: '在「作者更新」選擇「最舊優先」，標記系列讀到哪裡。' },
+      { title: '試著調整', body: '使用「調整動態消息」就能把特定主題放到獨立分頁。先試用一次再決定是否儲存。' },
     ],
   },
   recognition: {
-    label: '等級',
-    headline: '被採納的貢獻才算數，簽到不算。',
-    lead: '每個 Realm 有自己的經驗值與等級，來源是被採納、真正幫上忙的評論、修正、翻譯、管理與創作。等級不能花用，不能轉讓，也不代表管理權；用多個帳號灌水換等級，違反使用規範。',
+    label: '收件匣',
+    headline: '讀書會又找到一本。',
+    lead: '從回覆回到原文段落。看完後將通知標為已讀。首版預計提供回覆、提及和管理決定的站內通知。',
   },
-  family: {
-    closing: '想自己決定每一頁，就替社群架一個站點。',
-  },
+  family: { closing: '為讀書會建立專屬空間。' },
 };
 
 export default {
@@ -177,9 +167,8 @@ export default {
       slug: '',
       label: '總覽',
       meta: {
-        title: '社群：一個人，走過每個 Realm',
-        description:
-          '你在 REZICS 只有一個公開身分，書庫、清單與評論跟著你進出每個 Realm。Realm 提供場地、規則與管理，評分寫明問題與對象，追蹤與通知由你設定。',
+        title: 'REZICS 社群',
+        description: '選擇論壇、加入社群、比較評分或成立讀書會。追蹤作者與書籍，再決定首頁要顯示哪些更新。',
       },
     },
   ],

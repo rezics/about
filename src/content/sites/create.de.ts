@@ -1,182 +1,133 @@
-// 創作與發行 /engine/create/: copy for the v3 module page (plan in src/sites/community/SITE.md,
-// sources in src/sites/community/facts.md).
 import type { MiniSite } from '../schema';
-import type { ModuleFamilyStrings, ModuleSection, ModuleStatement } from './community';
-
-export interface CreateStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
-  contentsLabel: string;
-  writing: ModuleSection;
-  world: ModuleSection;
-  chapters: ModuleSection;
-  editions: ModuleSection & {
-    specimen: {
-      label: string;
-      items: { title: string; value: string; unit: string; note: string }[];
-      caption: string;
-    };
-  };
-  copyright: ModuleStatement;
-  rights: ModuleSection;
-  sell: ModuleSection;
-  /** The statement of account: its lines and what fills each, never amounts or shares. */
-  account: ModuleSection & {
-    rows: { label: string; detail: string; kind: 'paid' | 'deduct' | 'net' | 'share' }[];
-    deduct: string;
-    caption: string;
-  };
-  /** The module family (SITE.md): the ring's three labels and the page's closing line. */
-  family: ModuleFamilyStrings;
-}
+import type { CreateStrings } from './create';
 
 const strings: CreateStrings = {
   contentsLabel: 'Auf dieser Seite',
   hero: {
-    headline: 'Autorenschaft, Ausgaben und Rechte sind klar festgehalten.',
-    lede: 'Hier schreibst du, planst Veröffentlichungen und veröffentlichst Kapitel. Jede Ausgabe wird archiviert, Übersetzungen und Lizenzen werden einzeln erfasst. Verkaufst du Bücher und Spiele direkt, zeigt die Abrechnung jeden Abzug.',
-    imageAlt: 'Zwei Papierstapel sind an einer Seite mit dunkelgrauen Papierstreifen gebunden. An den Seiten zeigen sich mehrere Farbschichten.',
+    headline: 'Schreib das nächste Kapitel.',
+    lede: 'Beginne im Studio ein privates Buch. Schreib ein Ende oder lass die Leser entscheiden, was geschieht, wenn der letzte Zug einfährt.',
+    imageAlt: 'Ein dunkler Einband hält gefaltete Seiten mit farbigen Rändern zusammen.',
   },
   writing: {
-    label: 'Schreiben',
-    headline: 'Jede gespeicherte Fassung bleibt auffindbar.',
-    lead: 'Beim Schreiben öffnet sich die vollständige Werkzeugleiste. Für Antworten in Diskussionen bleiben die wichtigsten Formatierungen verfügbar. Auf dem Smartphone sitzt die Leiste über der Tastatur. Sie bleibt beim Tippen geöffnet, auch bei langen Kapiteln.',
+    label: 'Erster Entwurf',
+    headline: 'Beginne mit der Szene, die du vor dir siehst.',
+    lead: 'Ein Bahnhofsvorsteher hört einen Pfiff, lange nachdem der letzte Zug abgefahren ist. Du kannst diese Szene schreiben, bevor du den Titel des ersten Kapitels kennst.',
     facts: [
-      { title: 'Jedes Speichern ist eine neue Fassung', body: 'Jeder Speichervorgang hält eine genaue Fassung fest. Auch wenn du ein Kapitel leerst, wird eine leere Fassung gespeichert. Leere Kapitel lassen sich nicht veröffentlichen.' },
-      { title: 'Veröffentlichen nach deiner Zeitzone', body: 'Legst du Freitag, 20 Uhr, fest, erscheint das Kapitel zu dieser Zeit in deiner Zeitzone. Der Zeitplan läuft auf dem Server, auch wenn dein Computer ausgeschaltet ist.' },
-      { title: 'Klare Rechte für Mitwirkende', body: 'Wenn du andere zum Schreiben einlädst, kannst du ihnen einzeln erlauben, zu lesen, Vorschläge zu machen, direkt zu bearbeiten oder zu veröffentlichen. Bearbeiten zu dürfen bedeutet nicht automatisch, veröffentlichen zu dürfen. Rückmeldungen findest du in einem gemeinsamen Posteingang.' },
-      { title: 'Dein gesamtes Werk bleibt übertragbar', body: 'Du kannst dein Werk vollständig sichern und in einem Format exportieren, das alle Formatierungen erhält. Reiner Text ist eine zusätzliche, vereinfachte Option. Ältere Text- und Markdown-Manuskripte kannst du importieren und weiterschreiben.' },
-      { title: 'Anmerkungen und Hervorhebungen', body: 'Im Editor kannst du Anmerkungen wie Zhuyin oder Kana sowie Hervorhebungen ergänzen. Werke auf Japanisch unterstützen vertikalen Text.' },
+      { title: 'Ein privates Buch beginnen', body: 'Wähle im Studio „Neues Buch“. Gib einen Arbeitstitel und einen Einstieg ein und prüfe die Lizenz.' },
+      { title: 'Szene speichern', body: 'Wähle „Neues Kapitel“ und schreib ein paar Zeilen. „Entwurf speichern“ legt diese Fassung unter „Kapitelentwürfe“ ab.' },
+      { title: 'Szene wiederfinden', body: 'Suche in deinen gespeicherten Entwürfen nach „Pfiff“. Die Suche umfasst auch Kapitel, die noch nicht in der Gliederung stehen.' },
+      { title: 'Zu einer früheren Zeile zurückkehren', body: 'Vergleiche die Textstellen im „Versionsverlauf“. Kopiere den früheren Text zur Überarbeitung in deinen Arbeitsentwurf.' },
+      { title: 'Vor dem Einordnen lesen', body: 'Sieh dir das Kapitel in der Vorschau an. Die gespeicherte Szene bleibt privat, während du entscheidest, wohin sie gehört.' },
     ],
   },
   world: {
-    label: 'Weltenhandbuch',
-    headline: 'Neben deinem Manuskript entsteht deine eigene Welt.',
-    lead: 'Figuren, Orte, Gruppen, Ereignisse, Gegenstände und Hintergründe haben eigene Vorlagen, die du versionieren kannst. Sie stehen neben deinem Manuskript und sind nur für dich sichtbar.',
+    label: 'Spielbücher',
+    headline: 'Lass die Leser das Tor öffnen.',
+    lead: 'Ein Spielbuch kann sich eine Entscheidung merken und später eine Textstelle ändern. Probiere es in diesem kurzen Beispiel aus.',
     facts: [
-      { title: 'Karte', body: 'Markiere Orte auf einer selbst gezeichneten Karte.' },
-      { title: 'Beziehungsdiagramm', body: 'Verbinde die Beziehungen zwischen Figuren in einem Diagramm.' },
-      { title: 'Zeitleiste', body: 'Auch Ereignisse mit ungenauem Datum lassen sich in die Zeitleiste einordnen. Zu jeder Grafik gibt es eine Liste, die du Eintrag für Eintrag lesen kannst.' },
-      { title: 'Einzelne Seiten veröffentlichen', body: 'Wenn du etwas teilen möchtest, veröffentliche ausgewählte Seiten im Wiki+ des Werks. Private Überarbeitungen bleiben für Leser unsichtbar.' },
-      { title: 'Hilfe für den Zusammenhang', body: 'Der gewählte Assistent markiert nur Widersprüche zwischen deinen Notizen und dem Manuskript. Die Kapitel schreibst weiterhin du.' },
-      { title: 'Kein Abonnement nötig', body: 'Für das Weltenhandbuch und vollständige Exporte, die du wieder importieren kannst, brauchst du kein kostenpflichtiges Abonnement.' },
+      { title: 'Das Tor aufschließen', body: 'Ein Mädchen betritt den Bahnsteig. „Du hast dein Versprechen gehalten“, sagt sie.' },
+      { title: 'Die Glocke läuten', body: 'Der Schaffner antwortet mit zwei kurzen Pfiffen. Ein Fenster schiebt sich auf.' },
+      { title: 'Stillhalten', body: 'Der Zug gleitet davon. Zwischen den Schienen liegt ein Umschlag mit deinem Namen.' },
+      { title: 'Entscheidung schreiben', body: 'Füge in die Szene eine „Entscheidung beim Lesen“ ein. Jede Option kann hier weiterführen oder zu einem anderen Kapitel springen.' },
+      { title: 'Auswahl merken', body: 'Lass das Spielbuch die gewählte Option speichern. Bring später mit einer bedingten Textstelle das Mädchen, den Pfiff oder den Umschlag zurück.' },
+      { title: 'Beide Wege spielen', body: 'Wähle „Entwurf spielen“. Spule zum Tor zurück und probiere vor dem Speichern einen anderen Weg aus.' },
     ],
   },
   chapters: {
-    label: 'Kapitel',
-    headline: 'Ein Kapitel ist ein Beitrag in einem Buch.',
-    lead: 'Ein Kapitel wird nicht zu einem eigenen Werk. Das Buch ist das Werk. Bewertungen, Folgen und Autorennennung gehören zum Buch. Jedes Kapitel ist ein Beitrag im Inhaltsverzeichnis.',
+    label: 'Gliederung',
+    headline: 'Gib der Szene einen Platz.',
+    lead: 'Du hast den Entwurf „Pfiff“ genannt. Fürs Inhaltsverzeichnis gefällt dir „The Passenger“ besser. Behalte beide Titel.',
     facts: [
-      { title: 'Ein Kapitel an zwei Stellen', body: 'Derselbe Kapitelbeitrag kann sowohl in einer Fortsetzung als auch in einer Sammlung stehen. Text und Kommentare werden nur einmal gespeichert. Der Lesefortschritt wird für jede Stelle separat erfasst.' },
-      { title: 'Auch Bilder oder Umfragen allein', body: 'Ein Beitrag mit nur Bildern oder einer Umfrage lässt sich ohne zusätzlichen Text veröffentlichen.' },
-      { title: 'Anmerkung des Autors zählt nicht zum Text', body: 'Die Anmerkung des Autors am Kapitelende ist ein Zusatz zum Beitrag. Sie zählt nicht zur Wortzahl, wird beim Übersetzen ausgelassen und nicht in die offizielle Ausgabe aufgenommen.' },
-      { title: 'Mit dem nächsten Kapitel weiterlesen', body: 'Der Bereich „Weiterlesen“ auf der Startseite öffnet direkt das nächste ungelesene Kapitel. Die Diskussion bleibt an der Stelle stehen, bis zu der du gelesen hast. Spoiler danach bleiben verborgen.' },
-      { title: 'Kommentare bleiben am Original', body: 'Kommentare und Zitate verweisen auf die damalige Fassung und den jeweiligen Absatz. Wenn der Autor den Text später ändert, bleiben die Kommentare an derselben Stelle.' },
+      { title: 'Gespeicherte Fassung hinzufügen', body: 'Prüfe Text und Lizenz. Gib dem Kapitel seinen öffentlichen Titel und füge es am Ende der privaten Gliederung ein.' },
+      { title: 'Reihenfolge ändern', body: 'Öffne „Gliederung bearbeiten“ und setze die Szene hinter die Stelle, an der der Bahnhofsvorsteher abschließt.' },
+      { title: 'Überarbeitung ausprobieren', body: 'Schreib die letzte Zeile neu und speichere sie. Die Gliederung verwendet weiterhin deine frühere Fassung.' },
+      { title: 'Ersatz wählen', body: 'Prüfe die Änderung der Gliederung, vergleiche beide Textstellen und bestätige deine Wahl.' },
+      { title: 'Route testen', body: 'Folge bei einer interaktiven Geschichte jeder Entscheidung und prüfe, ob alle Ziele in der Gliederung stehen.' },
     ],
   },
   editions: {
-    label: 'Ausgabe',
+    label: 'Veröffentlichung',
     specimen: {
-      label: 'Beispielausgaben',
+      label: 'Beispiel eines Fortsetzungsromans vor der Veröffentlichung',
       items: [
-        { title: 'Hauptfassung', value: '13', unit: 'Kapitel', note: 'Wird mit neuen Kapiteln fortgesetzt' },
-        { title: 'Archivierte erste Ausgabe', value: '12', unit: 'Kapitel', note: 'Enthält weiterhin den damaligen Veröffentlichungsstand' },
+        { title: 'Private Gliederung', value: '13', unit: 'Kapitel', note: 'Ein neues Ende und eine Korrektur in Kapitel vier.' },
+        { title: 'Lesefassung', value: '12', unit: 'Kapitel', note: 'Das ursprüngliche vierte Kapitel steht noch an seinem Platz.' },
       ],
-      caption: 'Dasselbe Werk: Kapitel 13 kommt zur Hauptfassung hinzu, während die erste Ausgabe weiterhin nur die ersten zwölf Kapitel enthält.',
+      caption: 'Wenn du Kapitel dreizehn einzeln veröffentlichst, bleibt die Korrektur in Kapitel vier privat.',
     },
-    headline: 'Veröffentlichte Ausgaben werden archiviert. Spätere Änderungen erhalten einen eigenen Eintrag.',
-    lead: 'Jedes Werk hat eine fortlaufend aktualisierte Hauptfassung, zu der neue Kapitel und Sprachen hinzukommen. Eine offizielle Ausgabe ist ein archivierter Stand dieser Hauptfassung und hält fest, was damals tatsächlich veröffentlicht wurde. Spätere Übersetzungen und Ergänzungen erhalten einen eigenen Eintrag mit Verweis auf ihre Quelle.',
+    headline: 'Veröffentliche nur das neue Ende.',
+    lead: 'Deine Leser warten auf Kapitel dreizehn. Über eine Änderung in Kapitel vier denkst du noch nach. Entscheide, wie viel vom Buch du veröffentlichst.',
     facts: [
-      { title: 'Hauptfassung', body: 'Jedes Werk hat genau eine Hauptfassung, von der alle Leser ausgehen. Neue Kapitel und Sprachen kommen hier hinzu, ohne die Identität des Werks aufzuteilen.' },
-      { title: 'Online-Fortsetzung', body: 'Auch eine Online-Fortsetzung gilt als Veröffentlichung. Da sich ihr Inhalt ändern kann, werden die ursprüngliche URL und datierte Momentaufnahmen festgehalten und jeweils archiviert.' },
-      { title: 'Feste Ausgabe', body: 'Wähle veröffentlichte Inhalte aus und archiviere sie als feste Ausgabe. Später hinzugefügte Kapitel erscheinen nicht darin.' },
-      { title: 'Eine Ausgabe, mehrere Vertriebswege', body: 'Eine Ausgabe kann in mehreren Shops und auf mehreren Websites erhältlich sein. Das bleibt ein einziger Veröffentlichungseintrag. Nicht autorisierte Kopien werden separat erfasst und nie mit der offiziellen Ausgabe zusammengeführt.' },
-      { title: 'Übersetzung', body: 'Eine Übersetzung ist eine eigene Inhaltsfassung. Sie nennt die Revision oder Ausgabe, auf der sie beruht. Ist die Quelle unklar, wird sie als ungeklärt markiert, statt sie zu erraten.' },
-      {
-        title: 'Übersetzungen von Lesern',
-        body: 'Wenn Leser ein Online-Werk übersetzen, wird die Übersetzung als virtuelle Ausgabe mit ihrem Umfang erfasst, etwa „die ersten 20 von 100 Kapiteln“ (Beispiel). Eine virtuelle Ausgabe dient nur der Ordnung auf REZICS. Sie bedeutet nicht, dass diese Fassung veröffentlicht wurde.',
-      },
+      { title: 'Ein Kapitel hinzufügen', body: 'Wähle „Ein Kapitel zur Veröffentlichung prüfen“. Wähle das neue Kapitel und lies genau diesen gespeicherten Text noch einmal.' },
+      { title: 'Position prüfen', body: 'Bestätige die Platzierung samt Teilüberschriften und angefügten Sprachfassungen.' },
+      { title: 'Ergebnis prüfen', body: 'Öffne im veröffentlichten Stand „Lesen“. Folge dem Kapitellink, um zu sehen, was Leser öffnen können.' },
+      { title: 'Ein Kapitel korrigieren', body: 'Sobald Kapitel vier fertig ist, ersetze die öffentliche Fassung. Prüfe vor der Bestätigung die aktuelle Version.' },
+      { title: 'Verschieben oder umbenennen', body: 'Ersetze das Inhaltsverzeichnis, um ein Kapitel zu verschieben oder seinen veröffentlichten Titel zu ändern.' },
+      { title: 'Das ganze Buch ersetzen', body: 'Wähle alle Kapitel, die Leser erhalten sollen. Prüfe vor der Veröffentlichung Auslassungen und Änderungen.' },
     ],
-    note: 'Jede Veröffentlichung nennt ihren Status: offiziell, inoffiziell, virtuell, eingestellt oder abgesagt. Ändert sich der Status, bleibt der Eintrag bestehen.',
+    note: 'Veröffentliche beim ersten Mal zuerst den Einstieg. Du kannst die Einführung teilen, während alle Kapitel noch privat sind.',
   },
   copyright: {
-    statement: 'Öffentlich lesbar zu sein,',
-    sub: 'bedeutet nicht, dass andere den Inhalt weiterverbreiten, verkaufen, übersetzen oder zum Trainieren von KI verwenden dürfen.',
+    statement: 'Ein Kapitel kann als Essay beginnen.',
+    sub: 'In einem Buch eröffnet es die Geschichte. In einem anderen steht es nach dem Ende.',
   },
   rights: {
-    label: 'Übersetzungen und Rechte',
-    headline: 'Übersetzungen nennen ihre Übersetzer. Rechte werden einzeln festgehalten.',
-    lead: 'Wer übersetzen darf, ob eine Übersetzung öffentlich sein darf und wie viel KI ein Werk nutzt, wird nicht stillschweigend angenommen. Jede Erklärung nennt Person und Zeitpunkt.',
+    label: 'Mitwirkende',
+    headline: 'Hole einen weiteren Autor ins Buch.',
+    lead: 'Ein Freund hat einen Beitrag über die Eisenbahn geschrieben, die dich zu deiner Geschichte inspiriert hat. Du möchtest ihn als Nachwort aufnehmen.',
     facts: [
-      {
-        title: 'Die Nutzungslizenz ist klar begrenzt',
-        body: 'Das Urheberrecht bleibt bei dir. Für Inhalte auf REZICS erlaubst du REZICS nur, sie für den von dir genutzten Dienst zu speichern, zu vervielfältigen, zu übertragen, anzuzeigen, zu verarbeiten und zu konvertieren. Diese Lizenz umfasst weder Werbung noch den Verkauf privater Inhalte, neue kommerzielle Ausgaben oder uneingeschränktes KI-Training.',
-      },
-      { title: 'Jede Übersetzung mit eigener Urhebernennung', body: 'Ein Werk kann mehrere Übersetzungen haben. Leser und Communities können sie jeweils auswählen; jede Übersetzung nennt ihren Übersetzer. Autoren können verhindern, dass eine Übersetzung auf der Originalseite verlinkt wird, und eine Rechtebeschwerde einreichen.' },
-      {
-        title: 'Öffentlichkeit braucht eine Grundlage',
-        body: 'Übersetzungen von Lesern sind standardmäßig privat. Sie dürfen nur aus einem dokumentierten Grund öffentlich werden: Das Original ist gemeinfrei, steht unter einer offenen Lizenz, die Übersetzungen erlaubt, der Autor hat zugestimmt oder sie ausdrücklich erlaubt. Eine Abstimmung der Community kann eine Übersetzung nicht freigeben.',
-      },
-      {
-        title: 'Fortschritt Absatz für Absatz',
-        body: 'Jeder übersetzte Abschnitt hat einen Status: Entwurf, übersetzt, geprüft oder fertig. Ändert sich ein Abschnitt im Original, wird die Übersetzung als „Aktualisierung nötig“ markiert. Sie bleibt unverändert und wird nicht einem anderen Satz zugeordnet.',
-      },
-      {
-        title: 'Lizenzerklärung',
-        body: 'Jede Lizenzerklärung nennt den lizenzierten Inhalt, die Lizenz und ihre Version, die erklärende Person, den Zeitpunkt und den Umfang. Unbekanntes wird als unbekannt angegeben. Die Erklärung bestätigt keine Lizenz im rechtlichen Sinn. Autoren können auch eine allgemeine Erlaubnis veröffentlichen, etwa für Übersetzungen. Wird sie zurückgezogen, bleibt die ursprüngliche Erklärung unverändert.',
-      },
-      {
-        title: 'Erklärung zur KI-Nutzung',
-        body: 'Für Text, Bilder und Übersetzungen wird einzeln angegeben, ob KI nicht, unterstützend oder generierend beteiligt war. Eine menschliche Prüfung wird separat vermerkt, damit Leser nach ihren Wünschen filtern können.',
-      },
+      { title: 'Text wählen', body: 'Wähle die genaue gespeicherte Fassung des Beitrags. Der ursprüngliche Autor bleibt beim Essay genannt.' },
+      { title: 'Nutzung vereinbaren', body: 'Bei einem privaten Beitrag erlaubt der Autor die Verwendung dieser Fassung in diesem Buch.' },
+      { title: 'Essay einordnen', body: 'Gib ihm in der Gliederung einen Titel und setze ihn hinter das letzte Kapitel.' },
+      { title: 'Korrektur erwägen', body: 'Überarbeitet der Autor den Beitrag, entscheide, ob du die neuere Fassung für das Buch wählst.' },
+      { title: 'Wenn der Zugriff endet', body: 'Widerruft der Autor die Erlaubnis, können Leser den Zugriff auf den Essay auch in einer früheren Ausgabe verlieren.' },
+      { title: 'Weiterschreiben', body: 'Deine eigenen Kapitel bleiben unabhängig von der Erlaubnis, das Nachwort zu verwenden.' },
     ],
   },
   sell: {
-    label: 'Veröffentlichung',
-    headline: 'Bücher und Spiele direkt an Leser verkaufen.',
-    lead: 'Autoren mit einem Vertrag mit REZICS können Bücher und Spiele direkt an Leser verkaufen. Bücher werden als EPUB oder PDF angeboten, Spiele und Visual Novels als herunterladbare Dateien. Ohne DRM und ohne Launcher.',
+    label: 'Übersetzung',
+    headline: 'Erhalte die Entscheidungen in einer anderen Sprache.',
+    lead: 'Auch ein anderes Wort für „Tor“ sollte zum selben Mädchen führen. Prüfe neben dem Wortlaut auch den Weg.',
     facts: [
-      { title: 'Vor dem Kauf alles im Blick', body: 'Vor dem Bezahlen werden Ausgabe, Sprache, Systemanforderungen, Preis, Steuern, Verkäufer, Nutzungslizenz und Rückgabebedingungen angezeigt.' },
-      { title: 'Probelesen, aktualisieren, erneut herunterladen', body: 'Leser können zuerst eine Leseprobe ansehen. Aktualisierungen und erneute Downloads nach dem Kauf richten sich nach den Kaufbedingungen.' },
-      { title: 'Auch nach dem Entfernen verfügbar', body: 'Wird ein Werk allgemein entfernt oder endet der Vertrag, behalten Käufer ihre Lizenz gemäß den ursprünglichen Bedingungen und dem geltenden Recht.' },
-      { title: 'Privatsphäre der Leser', body: 'Du erhältst weder den Lesefortschritt noch die Bibliothek der Käufer. Du bekommst nur zusammengefasste Daten für die Abrechnung.' },
-      { title: 'Der Vertrag erlaubt nur den Vertrieb', body: 'Der Vertriebsvertrag erlaubt REZICS nur, Inhalte zu hosten, zu konvertieren, zu bewerben und zu verkaufen. Für Übersetzungen, Bearbeitungen, neue Ausgaben und KI-Training ist deine zusätzliche Zustimmung nötig.' },
-      { title: 'Verkauf nur für vertraglich gebundene Autoren', body: 'Dies ist kein offener Marktplatz. Explizite sexuelle Inhalte sowie Werke mit der Einstufung R18 oder R18G werden nicht verkauft.' },
+      { title: 'Quelle wählen', body: 'Öffne im Kapitelentwurf für die neue Sprache „Übersetzen“ und wähle Ausgangskapitel und Ausgangssprache.' },
+      { title: 'Lücken füllen', body: 'Ergänze die mit „Übersetzung fehlt“ markierten Zeilen. Prüfe Löschungen vor dem Übernehmen der Änderungen.' },
+      { title: 'Entscheidungen abgleichen', body: 'Prüfe für jede übersetzte Option, ob Regeln und Ziel stimmen.' },
+      { title: 'Wiederholungen unterscheiden', body: 'Tragen zwei Kapitel denselben Titel, vergleiche ihre Positionen in der Gliederung.' },
+      { title: 'Entwurf anfügen', body: 'Speichere die Übersetzung. Öffne im ursprünglichen Kapitel „Sprachen des Kapiteltexts“, um diese Fassung anzufügen.' },
+      { title: 'Beide Wege lesen', body: 'Spiele die Szene in beiden Sprachen. Prüfe vor der Veröffentlichung jeden angefügten Text.' },
     ],
   },
   account: {
-    label: 'Abrechnung',
-    headline: 'Jeder Betrag ist einzeln aufgeschlüsselt.',
-    lead: 'Der Nettoerlös entspricht den tatsächlich eingegangenen Zahlungen abzüglich eingezogener Steuern, vereinbarter Zahlungs- und Transaktionsgebühren sowie Rückerstattungen, Rückbuchungen und abgelehnten Zahlungen. Betriebskosten wie Server, Gehälter und Marketing sowie die Einkommensteuer von REZICS werden nicht abgezogen.',
+    label: 'Abschlussprüfung',
+    headline: 'Geh ein letztes Mal durch das Buch.',
+    lead: 'Prüfe die Route, die du anbieten möchtest. Eine spielbare Fassung und eine reine Lesefassung können aus demselben Manuskript entstehen.',
     rows: [
-      { label: 'Zahlung des Lesers', detail: 'Vom Leser gezahlter Betrag einschließlich Steuern', kind: 'paid' },
-      { label: 'Steuern', detail: 'Gesetzlich eingezogene und abgeführte Steuern', kind: 'deduct' },
-      { label: 'Zahlungs- und Transaktionsgebühren', detail: 'Belegte Zahlungsgebühren sowie vertraglich vereinbarte Wechselkurs- und Streitkosten', kind: 'deduct' },
-      { label: 'Rückerstattungen und strittige Zahlungen', detail: 'Rückerstattete, rückgängig gemachte oder zurückgebuchte Zahlungen', kind: 'deduct' },
-      { label: 'Nettoerlös', detail: 'Zahlungen abzüglich der vereinbarten Transaktionskosten', kind: 'net' },
-      { label: 'Anteil des Autors', detail: 'Wird gemäß Vertrag an dich ausgezahlt', kind: 'share' },
-      { label: 'Anteil von REZICS', detail: 'Wird gemäß Vertrag von der Plattform einbehalten', kind: 'share' },
+      { label: 'Einstieg', detail: 'Prüfe den veröffentlichten Titel, die Einführung und optionale Kataloglinks.', kind: 'paid' },
+      { label: 'Kapitel', detail: 'Nimm alle Kapitel auf, die über Entscheidungen erreichbar sind.', kind: 'deduct' },
+      { label: 'Startpunkt', detail: 'Wähle bei mehrfach vorkommenden Kapiteln genau die Stelle, an der das Spiel beginnt.', kind: 'deduct' },
+      { label: 'Erste Entscheidung', detail: 'Prüfe, ob neue Spieler ohne Punkte oder Hinweise eine Wahl treffen können.', kind: 'deduct' },
+      { label: 'Sprachen', detail: 'Prüfe die angefügten Fassungen und geänderte Ziele.', kind: 'net' },
+      { label: 'Veröffentlichung', detail: 'Lies die vorgeschlagenen Änderungen und bestätige die geprüfte Auswahl.', kind: 'share' },
+      { label: 'Reader', detail: 'Öffne „Inhalt“ und prüfe den Weg durch die Geschichte. Leser können die Kapitel auch frei durchstöbern.', kind: 'share' },
     ],
-    deduct: 'Abzüge',
-    caption: 'Beispielabrechnung: Jeder Abzug steht in einer eigenen Zeile und wird nur einmal berechnet. Die Beträge werden für jede Transaktion einzeln ermittelt.',
+    deduct: 'Spielbuch vor Veröffentlichung prüfen',
+    caption: 'Wird die Veröffentlichung unterbrochen, lass die Prüfung offen und wiederhole denselben Vorgang. Prüfe vor weiteren Änderungen den „Veröffentlichungsverlauf“.',
   },
-  family: {
-    closing: 'Du schreibst. REZICS hält jede Ausgabe und jede Abrechnung fest.',
-  },
+  family: { closing: 'Entscheide, was deine Leser erreicht.' },
 };
 
 export default {
   id: 'create',
   base: '/engine/create/',
-  name: 'Erstellen und Veröffentlichen',
+  name: 'Studio',
   theme: { module: 'create' },
   pages: [
     {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'Erstellen und Veröffentlichen: Manuskripte, Ausgaben und Abrechnung',
-        description:
-          'Auf REZICS schreibst du, planst Veröffentlichungen und veröffentlichst Kapitel. Jeder Speichervorgang hält eine Fassung fest. Ausgaben werden archiviert, Übersetzungen ihren Übersetzern zugeordnet und Rechte einzeln erklärt. Du kannst auch Bücher und Spiele direkt verkaufen; die Abrechnung führt jeden Abzug auf.',
+        title: 'Im Studio schreiben und veröffentlichen',
+        description: 'Probiere eine Entscheidung in einem Spielbuch aus, verfolge ein Kapitel vom Entwurf bis zur Veröffentlichung und sieh, wie du ein neues Ende veröffentlichst, während eine frühere Korrektur privat bleibt.',
       },
     },
   ],

@@ -1,111 +1,86 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
-import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site';
-
-export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
-  picker: {
-    label: string;
-    headline: string;
-    lead: string;
-    legend: string;
-    /** `{kind}` */
-    listTitle: string;
-    /** `{kind}` */
-    link: string;
-    note: string;
-  };
-  statement: [string, string];
-  parts: { label: string; headline: string; lead: string; toggle: string; example: string; examples: Record<PartId, string> };
-  modules: { label: string; headline: string; lead: string; roles: Record<ModuleId, string> };
-  config: { label: string; headline: string; lead: string; items: { title: string; body: string }[]; note: string };
-  closing: string;
-}
+import type { MiniSite } from '../schema';
+import type { EngineStrings } from './engine';
 
 export default {
   id: 'engine',
   base: '/engine/',
-  name: 'Módulos',
+  name: 'Cómo funciona',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: 'Resumen',
       meta: {
-        title: 'Módulos de REZICS: quince partes, cinco módulos',
-        description:
-          'Desde los libros, el anime y los videojuegos hasta MCP Hub, los nueve tipos de elementos se forman con las mismas quince partes. Elige un tipo para ver cuáles ocho partes usa y a qué cinco módulos pertenecen.',
+        title: 'Cómo funciona REZICS',
+        description: 'Sigue la pista de un capítulo perdido desde una edición de bolsillo hasta un club de lectura. Explora el catálogo, compara fuentes y elige un espacio para escribir.',
       },
     },
   ],
   strings: {
     hero: {
-      headline: 'Nueve tipos, las mismas partes.',
-      lede: 'Libros, anime, videojuegos y software, también los servidores MCP: cada tipo se forma con ocho de las quince partes compartidas.',
-      alt: 'Cinco hojas grises de distintos tonos se apilan como una escalera. En la de arriba hay cinco hojas pequeñas de colores.',
-    },
-    picker: {
-      label: 'Nueve tipos',
-      headline: 'Elige un tipo y descubre cuáles ocho partes usa.',
-      lead: 'Las partes tienen el mismo nombre, pero su función depende del tipo. En los libros, las ediciones son traducciones y recopilaciones. En los videojuegos, son plataformas y regiones.',
-      legend: 'Elige un tipo',
-      listTitle: 'Ocho partes de {kind}',
-      link: 'Ver {kind}',
-      note: 'Cada tipo usa las partes que necesita. Aquí se muestran las ocho que mejor lo definen.',
-    },
-    statement: ['Cada parte se implementa una vez,', 'para cada tipo se organiza de otra manera.'],
-    parts: {
-      label: 'Quince partes',
-      headline: 'Quince partes, una función cada una.',
-      lead: 'Cada parte cumple una función distinta según el tipo. El catálogo completo explica para qué sirve cada una y muestra ejemplos.',
-      toggle: 'Ver el catálogo de partes y sus ejemplos',
-      example: 'Ejemplo',
-      examples: {
-        identity: 'La ficha de créditos de su novela y la de su videojuego enlazan con la misma persona.',
-        names: 'El título original en japonés, su traducción al chino y la romanización de una novela visual aparecen juntos. Puedes encontrarla con cualquiera de esos nombres.',
-        editions: 'Una edición recopilatoria de tres tomos queda en un solo registro de edición; los tres tomos siguen siendo obras distintas.',
-        credits: 'La persona que da voz, el personaje y la obra figuran en el mismo registro desde el principio.',
-        relations: 'La ficha del anime indica «Adaptación de» y la de la obra original muestra «Adaptaciones». Ambas relaciones parten del mismo registro.',
-        facets: 'Puedes guardar una vista, ponerle nombre y seguirla para encontrar, por ejemplo, animes adaptados de novelas con protagonista femenina.',
-        ratings: 'Un mismo audiolibro puede recibir valoraciones distintas por la historia, la traducción y la narración.',
-        discussion: 'Los debates siguen tu progreso de lectura, así quienes aún no han llegado al final no ven el desenlace antes de tiempo.',
-        wiki: 'La ficha de un personaje muestra datos del grafo. Una corrección se refleja en todas las páginas que los usan.',
-        lists: 'Una lista para empezar reúne, en orden, novelas, manga y anime, y añade una breve razón para cada obra.',
-        progress: 'Si terminas los tomos del uno al diez en japonés y luego cambias a la edición en chino, puedes continuar desde el tomo once.',
-        follow: 'Sigue una vista guardada y recibirás un aviso cuando aparezca un elemento nuevo que cumpla los criterios.',
-        offers: 'Si se desconoce la disponibilidad, se indica como desconocida y no como disponible.',
-        specs: 'Un registro de compatibilidad indica el cliente, la versión y la fecha de observación.',
-        schedule: 'Anunciado, previsto, confirmado y aplazado son estados distintos, y cada uno se registra por separado.',
-      },
-    },
-    modules: {
-      label: 'Cinco módulos',
-      headline: 'Las partes se agrupan en cinco módulos según su función.',
-      lead: 'Cada módulo responde una pregunta y usa algunas partes. Confianza es la excepción: está presente en todas ellas y gestiona las fuentes, los derechos y la privacidad.',
-      roles: {
-        'universal-index': 'Qué es este elemento',
-        community: 'Cómo se relacionan las personas con él',
-        zones: 'Cómo organizarlo en un sitio',
-        create: 'Cómo crearlo y publicarlo',
-        trust: 'Por qué confiar en él',
-      },
+      headline: 'Dos amigos. Dos finales.',
+      lede: 'Terminas una novela en un andén vacío. Tu amigo recuerda que alguien se bajaba del tren. Ambos leísteis el mismo libro.',
+      alt: 'Cinco muestras de papel de colores descansan sobre una pila de hojas superpuestas.',
     },
     config: {
-      label: 'Un tipo nuevo',
-      headline: 'Añadir un tipo es cuestión de configuración.',
-      lead: 'No hace falta escribir otro backend para añadir un tipo. Las partes ya existen. Solo hay que preparar cinco ajustes.',
+      label: 'The Last Train',
+      headline: 'Abre ambos ejemplares.',
+      lead: 'Busca el libro en REZICS. En Ediciones, compara los capítulos de la versión por entregas en línea y la edición de bolsillo de tu amigo.',
       items: [
-        { title: 'Vocabulario', body: 'Los tipos y propiedades de este elemento, reutilizando el vocabulario existente siempre que sea posible.' },
-        { title: 'Asignaciones', body: 'La propiedad del grafo que corresponde a cada campo de los datos externos.' },
-        { title: 'Datos iniciales', body: 'Los primeros elementos y sus relaciones.' },
-        { title: 'Vistas guardadas', body: 'Conjuntos de filtros habituales que forman índices y páginas.' },
-        { title: 'Zone', body: 'Un sitio que reúne las páginas de este tipo.' },
+        { title: 'Por entregas en línea', body: 'A medianoche, el jefe de estación cierra la verja. El horario está en blanco.' },
+        { title: 'Edición de bolsillo', body: 'Un tren llega poco después de medianoche. Baja un pasajero.' },
+        { title: 'Comprueba el orden', body: 'La edición de bolsillo tiene los mismos doce capítulos y una coda titulada «The Passenger».' },
+        { title: 'Comprueba la fuente', body: 'Tu amigo encuentra la coda en la página 217. El índice confirma el título y la posición.' },
+        { title: 'Vuelve al debate', body: 'Cita la edición de bolsillo y la página en tu respuesta. Así otra persona podrá comprobar el final en su propio ejemplar.' },
       ],
-      note: 'Si hace falta una función nueva, se implementa una vez como parte y la usan todos los tipos que la necesiten.',
+      note: 'Si falta un capítulo en el catálogo, quizá aún nadie lo haya añadido. Consulta el libro antes de sacar conclusiones.',
     },
-    closing: 'Empieza por el tipo que te importa. Los otros ocho ya están vinculados a la misma cuenta.',
+    statement: ['Un capítulo puede tener página en REZICS', 'aunque solo exista en un libro impreso.'],
+    modules: {
+      label: 'Cómo funciona',
+      headline: 'Sigue al pasajero.',
+      lead: 'La coda da al club un nuevo final que debatir. También inspira a alguien a escribir otra historia.',
+      roles: {
+        'universal-index': 'Busca la edición con la coda',
+        community: 'Pregunta quién vio al pasajero',
+        zones: 'Crea una guía para el club',
+        create: 'Escribe otro final',
+        trust: 'Comprueba las pruebas',
+      },
+    },
+    picker: {
+      label: 'Espacios de trabajo',
+      headline: 'Trae tu propia pregunta.',
+      lead: 'Elige una tarea para abrir su guía. REZICS está en desarrollo. Los libros y las novelas alojadas son el centro de la primera versión.',
+      legend: 'Guías de espacios de trabajo',
+      listTitle: 'Explora {kind}',
+      link: 'Lee sobre {kind}',
+      note: 'Guarda un espacio de trabajo en favoritos para empezar allí la próxima vez. Para compartir algo que creaste, usa el enlace a la obra terminada.',
+    },
+    parts: {
+      label: 'Más allá de los libros',
+      headline: 'Una pista puede llevarte a otro campo.',
+      lead: 'Imagina que vuelves a encontrar la estación en una película u oyes la melodía de salida en un juego. Estas son preguntas que un índice más amplio podría ayudarte a responder.',
+      toggle: 'Explora más conexiones',
+      example: 'Por ejemplo',
+      examples: {
+        identity: 'Un novelista también escribe un juego. ¿Qué créditos le corresponden?',
+        names: '¿Qué título usó quien tradujo la obra para la estación?',
+        editions: '¿Qué impresión incluye el mapa en las guardas?',
+        credits: '¿Quién compuso la melodía y quién la interpretó?',
+        relations: '¿Qué adaptación toma su escena final de la edición de bolsillo?',
+        facets: '¿Qué novelas de misterio traducidas transcurren en trenes nocturnos?',
+        ratings: '¿El club puntuó la historia o la traducción?',
+        discussion: '¿Qué lectores se fijaron en un segundo pasajero?',
+        wiki: '¿En qué pasaje se nombra la estación?',
+        lists: '¿Leerías la coda antes o después de ver la película?',
+        progress: '¿Dónde dejaste la versión por entregas antes de pasar al papel?',
+        follow: '¿Quieres novedades del autor o debates sobre el libro?',
+        offers: '¿Qué edición vende una tienda concreta?',
+        specs: '¿Funciona la adaptación interactiva en tu dispositivo?',
+        schedule: '¿Cuándo se reúne el club de lectura para comentar el último capítulo?',
+      },
+    },
+    closing: 'Encuentra por dónde empezar.',
   },
 } satisfies MiniSite<EngineStrings>;

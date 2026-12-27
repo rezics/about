@@ -1,0 +1,69 @@
+---
+import '../engine/options.css';
+import Arrow from '../../kit/components/Arrow.astro';
+
+interface Props {
+  id: 'train' | 'forum';
+  legend: string;
+  choices: { title: string; body: string; link?: { text: string; href: string } }[];
+  caption?: string;
+}
+const { id, legend, choices, caption } = Astro.props;
+---
+<figure class:list={['choice', id]}>
+  <fieldset class="guide-options">
+    <legend class="serif">{legend}</legend>
+    <div class="options" style={`--count:${choices.length}`}>
+      {choices.map(({ title, body, link }, i) => (
+        <>
+          <label>
+            <input type="radio" name={id} value={i} aria-controls={`${id}-answer-${i}`} checked={id === 'forum' && i === 0} />
+            {title}
+          </label>
+          <div class="answer" id={`${id}-answer-${i}`} role="status">
+            <p class:list={{ serif: id === 'train' }}>{body}</p>
+            {link && <a class="link-draw" href={link.href}>{link.text}<Arrow /></a>}
+          </div>
+        </>
+      ))}
+    </div>
+  </fieldset>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  .choice { margin-bottom: var(--space-tight); }
+  legend { width: 100%; padding: 0 0 24px; font-size: var(--t-tile); line-height: 1.5; }
+  .options { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 0 3px; }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 16px;
+    font-size: var(--t-s);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--c-fg);
+    background: var(--c-soft);
+  }
+  .answer { grid-area: 2 / 1 / 3 / -1; padding: clamp(20px, 3vw, 44px); background: var(--c-surface); }
+  label:not(:has(:checked)) + .answer { display: none; }
+  .answer p { max-width: 38em; line-height: 1.7; }
+  .link-draw { margin-top: 16px; }
+  figcaption { margin-top: 14px; font-size: var(--t-xs); line-height: 1.75; color: var(--c-text); }
+
+  .train { background: var(--c-surface); padding: clamp(20px, 3vw, 44px); }
+  .train legend { max-width: 28em; font-weight: var(--w-statement); }
+  .train label { border-block: 1px solid var(--c-line-strong); }
+  .train .answer { padding: 24px 0 0; }
+  .train .answer p { hyphens: manual; max-width: 28em; font-size: var(--t-tile); font-weight: var(--w-statement); line-height: 1.5; }
+  @media (max-width: 959px) {
+    legend, .train .answer p { font-size: var(--t-h3); }
+    legend { padding-bottom: 18px; }
+    .options { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
+    .answer { grid-row: calc(var(--count) + 1); }
+    .train .answer { padding-top: 16px; }
+    label { justify-content: flex-start; min-height: 46px; padding-block: 8px; }
+  }
+</style>

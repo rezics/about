@@ -1,6 +1,4 @@
 ---
-// MCP Hub landing (v3; src/sites/mcp/SITE.md section 3): the photograph hero, what a record pins,
-// what it proves, the site's five pages, the neighbouring indexes, the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import PhotoPreload from '../../kit/components/PhotoPreload.astro';
@@ -10,6 +8,7 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
+import ToolTable from '../../sites/mcp/ToolTable.astro';
 import Arrow from '../../kit/components/Arrow.astro';
 import Words from '../../sites/mcp/Words.astro';
 import site from '../../content/sites/mcp';
@@ -42,12 +41,13 @@ const heroImage = {
       bar
       image={heroImage}
     >
-      <ProductCall />
+      <ProductCall href="#tools" label={l.record.label} />
     </PhotoHero>
 
-    <Section eyebrow={l.record.label} title={l.record.headline} lead={l.record.body}>
+    <Section id="tools" eyebrow={l.record.label} title={l.record.headline} lead={l.record.body}>
+      <ToolTable />
+      <FactList items={l.record.fields} numbered />
       <p class="mcp-record-link"><a class="link-draw" href={`${site.base}evidence/`}>{l.record.link}<Arrow /></a></p>
-      <FactList items={l.record.fields} />
     </Section>
 
     <Statement text={l.statement.text} sub={l.statement.sub} />
@@ -64,8 +64,12 @@ const heroImage = {
   </Words>
 </MiniSiteLayout>
 
+<script>
+  import '../../sites/skills/guide-tiles';
+</script>
+
 <style>
-  .mcp-record-link { margin-bottom: 44px; }
+  .mcp-record-link { margin-top: 36px; }
   /* Keep the photographed empty paper beside the copy on medium-width screens. */
   @media (min-width: 1200px) and (max-width: 1279px) {
     :global(.mcp-hero .phero__copy) { grid-column: 1 / 7; }

@@ -1,111 +1,86 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
-import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site';
-
-export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
-  picker: {
-    label: string;
-    headline: string;
-    lead: string;
-    legend: string;
-    /** `{kind}` */
-    listTitle: string;
-    /** `{kind}` */
-    link: string;
-    note: string;
-  };
-  statement: [string, string];
-  parts: { label: string; headline: string; lead: string; toggle: string; example: string; examples: Record<PartId, string> };
-  modules: { label: string; headline: string; lead: string; roles: Record<ModuleId, string> };
-  config: { label: string; headline: string; lead: string; items: { title: string; body: string }[]; note: string };
-  closing: string;
-}
+import type { MiniSite } from '../schema';
+import type { EngineStrings } from './engine';
 
 export default {
   id: 'engine',
   base: '/engine/',
-  name: '模块',
+  name: '运作方式',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: '总览',
       meta: {
-        title: 'REZICS 模块：十五个组成部分，五个模块',
-        description:
-          '从书库、动画、游戏到 MCP Hub，九种内容都由同一套十五个组成部分构成。选择一种内容，查看它使用的八个部分，以及这些部分所属的五个模块。',
+        title: 'REZICS 如何运作',
+        description: '从一本平装书追查缺失的章节，把发现带回读书会。探索目录，比较来源，为自己的写作选择工作区。',
       },
     },
   ],
   strings: {
     hero: {
-      headline: '九种内容，共用一套组成部分。',
-      lede: '书籍、动画、游戏、软件，包括 MCP 服务器，都从十五个共用部分中选择八个组成。',
-      alt: '五张深浅不同的灰纸叠成阶梯，最上面一张排着五张小彩纸',
-    },
-    picker: {
-      label: '九种内容',
-      headline: '选择一种内容，查看它使用的八个部分。',
-      lead: '组成部分的名称始终相同，具体作用则因内容种类而异：书库的版本指译本和合订本，游戏的版本指平台和地区。',
-      legend: '选择一种内容',
-      listTitle: '{kind}使用的八个组成部分',
-      link: '前往{kind}',
-      note: '各种内容按需连接共用部分。这里列出的是最能说明这一种内容的八个部分。',
-    },
-    statement: ['组成部分只需实现一次，', '切换内容，只需调整组合方式。'],
-    parts: {
-      label: '十五个组成部分',
-      headline: '十五个组成部分，各有分工。',
-      lead: '同一个组成部分在不同内容类型中承担不同作用。完整目录列出各部分的用途，并附有示例场景。',
-      toggle: '查看组成部分目录和示例',
-      example: '示意',
-      examples: {
-        identity: '同一位作者既写小说，也制作游戏。两边的制作人员栏都链接到同一个人。',
-        names: '一部视觉小说的日文原名、中文译名和罗马字并列显示，搜索任一名称都能找到。',
-        editions: '一套三册的合订本作为一条发行记录，三册仍分别是三部作品。',
-        credits: '声优、角色和作品都记在同一条记录中，无须事后拼凑。',
-        relations: '动画页面标注“改编自”，原著页面便显示“改编作品”，两者来自同一条记录。',
-        facets: '“主角为女性、改编自小说的动画”可以保存为一个视图，命名后即可关注。',
-        ratings: '同一本有声书的故事、译文和朗读可以分别评分。',
-        discussion: '讨论按阅读进度展开，没有读到的内容不会提前泄露结局。',
-        wiki: '人物页面中的信息框读取关系图中的事实。修改一次，所有引用该信息的页面都会同步更新。',
-        lists: '入门书单按顺序列出小说、漫画和动画，每项都附有一句说明。',
-        progress: '日文版读完前十册，改读中文版时，进度会从第十一册接续计算。',
-        follow: '关注已保存的筛选视图。有新项目符合条件时，你会收到通知。',
-        offers: '没有相关数据时，供应情况会标为“未知”，不会显示为“有货”。',
-        specs: '兼容性记录会注明客户端、版本和观察日期。',
-        schedule: '公布、预定、确认和延期是四种状态，分别记录。',
-      },
-    },
-    modules: {
-      label: '五个模块',
-      headline: '组成部分按用途归入五个模块。',
-      lead: '每个模块回答一个问题，使用若干组成部分。信任模块是个例外：它不选择组成部分，而是贯穿每个部分，管理来源、权利和隐私。',
-      roles: {
-        'universal-index': '这是什么内容',
-        community: '人们如何参与',
-        zones: '如何搭建网站',
-        create: '如何创作和发布',
-        trust: '为什么可信',
-      },
+      headline: '两位朋友，两个结局。',
+      lede: '你读到的小说以空荡荡的站台作结。朋友却记得有人下了火车。你们读的是同一本书。',
+      alt: '五张彩色纸样放在一叠交错的纸上。',
     },
     config: {
-      label: '新增种类',
-      headline: '新增一种内容，只需配置。',
-      lead: '加入一种新内容，无须为它另写一套后端。组成部分已经就位，只需准备五项配置。',
+      label: '末班车',
+      headline: '打开两个版本。',
+      lead: '在 REZICS 查找这本书。在“版本”下比较网络连载和朋友那本平装书的章节。',
       items: [
-        { title: '词汇', body: '这一种内容有哪些类型和属性，尽量沿用现有词汇。' },
-        { title: '映射', body: '将外部数据的每个字段对应到图谱中的属性。' },
-        { title: '初始数据', body: '第一批条目，以及它们之间的关系。' },
-        { title: '已保存的视图', body: '将几组常用筛选条件设为索引和标签页。' },
-        { title: 'Zone', body: '搭建一个网站，为这一种内容整理页面。' },
+        { title: '网络连载', body: '午夜，站长锁上了大门。时刻表一片空白。' },
+        { title: '平装版', body: '刚过午夜，一列火车驶入车站。一名乘客下了车。' },
+        { title: '核对顺序', body: '平装版也有这十二章，之后多了一篇名为《乘客》的尾声。' },
+        { title: '核对来源', body: '朋友在第 217 页找到了尾声。目录页证实了标题和位置。' },
+        { title: '带回讨论', body: '回复时注明平装版和页码。其他读者就可以对照手里的书核实结局。' },
       ],
-      note: '需要新增行为时，只需实现一次并加入新的组成部分，需要它的种类都可以接入。',
+      note: '目录里缺了一章，也可能只是还没人添加。下结论前先查原书。',
     },
-    closing: '从你在意的种类开始，其他八种内容也已关联到同一个账号。',
+    statement: ['章节可以在 REZICS 中拥有自己的页面，', '即使它只在纸质书里出现。'],
+    modules: {
+      label: '运作方式',
+      headline: '跟着乘客走。',
+      lead: '这篇尾声给读书会带来了一个值得讨论的新结局，也给一位作者带来了另一个故事的灵感。',
+      roles: {
+        'universal-index': '找出有尾声的版本',
+        community: '问问谁看到了乘客',
+        zones: '为读书会制作指南',
+        create: '另写一个结局',
+        trust: '核对依据',
+      },
+    },
+    picker: {
+      label: '工作区',
+      headline: '带着自己的问题来。',
+      lead: '选择任务，打开对应指南。REZICS 仍在开发中。首个版本以图书和站内托管小说为主。',
+      legend: '工作区指南',
+      listTitle: '探索{kind}',
+      link: '了解{kind}',
+      note: '将工作区加入书签，下次可以从这里开始。分享自己的成果时，请使用成品链接。',
+    },
+    parts: {
+      label: '图书之外',
+      headline: '一条线索也能跨越领域。',
+      lead: '想象一下，在电影中又见到那座车站，或在游戏里听到发车旋律。覆盖面更广的索引或许能帮助你回答以下问题。',
+      toggle: '探索更多关联',
+      example: '例如',
+      examples: {
+        identity: '一位小说家也参与游戏编剧。哪些署名属于这位作家？',
+        names: '译者把车站名译成了什么？',
+        editions: '哪一印次的环衬上印有地图？',
+        credits: '谁写了这段旋律，又是谁演奏的？',
+        relations: '哪部改编作品的最后一幕取自平装版？',
+        facets: '哪些翻译过来的推理作品以夜车为舞台？',
+        ratings: '读书会评的是故事还是译文？',
+        discussion: '哪些读者注意到了第二位乘客？',
+        wiki: '哪一段提到了车站的名字？',
+        lists: '你想在看电影前还是看完后读尾声？',
+        progress: '改读纸质版之前，连载读到了哪里？',
+        follow: '你想看作者更新还是关于这本书的讨论？',
+        offers: '某家店卖的是哪个版本？',
+        specs: '互动改编版能在你的设备上运行吗？',
+        schedule: '读书会什么时候聚在一起讨论最后一章？',
+      },
+    },
+    closing: '找个起点。',
   },
 } satisfies MiniSite<EngineStrings>;

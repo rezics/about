@@ -1,36 +1,76 @@
 ---
-// The editions page's two orders (books): the same four volumes in publication order and in the
-// recommended reading order, each a row of small flat tiles; the side story is the one tile in
-// sage (the skills paper, a neighbour), so its move between the rows reads at a glance. Ordered lists, so the order is content.
+// Both editions label the same four radio buttons. The paths follow chapter identity,
+// so the reader can start on either side even when the two orders disagree.
 import site from '../../content/sites/books';
-import { fieldStyle, kindFields } from '../../kit/theme';
+import { fieldText, kindFields } from '../../kit/theme';
 
 const o = site.strings.editions.orders;
-const side = 1; // index of the side story in `tiles`
-const sideStyle = fieldStyle(kindFields.skills);
-const rows: { label: string; order: number[] }[] = [
-  { label: o.rows[0], order: o.tiles.map((_, i) => i) },
-  { label: o.rows[1], order: o.reading },
-];
+const letter = 1;
+const orders = [o.tiles.map((_, i) => i), o.reading];
+const middle = (index: number) => 100 * (index + 0.5) / o.tiles.length;
+const sage = kindFields.skills;
+const selection = o.tiles.map((_, i) =>
+  `.bk-orders:has(#chapter-${i}:checked) [data-entry="${i}"] { --paper: ${sage.field}; --ink: ${fieldText(sage)}; --thread: var(--c-fg); --weight: 3; }`
+).join('');
 ---
-<div class="bk-orders">
-  {rows.map((r) => (
-    <div class="bk-orders__row">
-      <p class="bk-orders__label">{r.label}</p>
-      <ol class="bk-orders__tiles" role="list" aria-label={r.label}>
-        {r.order.map((i) => <li class:list={['bk-orders__tile', 'serif', i === side && 'is-side']} style={i === side ? sideStyle : undefined}>{o.tiles[i]}</li>)}
+<fieldset class="bk-orders" aria-label={site.strings.landing.editions.link}>
+  <style is:inline set:html={selection}></style>
+  <div class="binding">
+    {o.rows.map((label, i) => <p class="eyebrow" id={`edition-${i}`}>{label}</p>)}
+    {orders.map((order, side) => (
+      <ol role="list" aria-labelledby={`edition-${side}`}>
+        {order.map((chapter, position) => (
+          <li data-entry={chapter}>
+            <label for={`chapter-${chapter}`}>
+              {side === 0 && (
+                <input type="radio" name="chapter" id={`chapter-${chapter}`} checked={chapter === letter}
+                  aria-labelledby={`title-${chapter} edition-0 serial-${chapter} edition-1 print-${chapter}`} />
+              )}
+              <span class="number" id={`${side === 0 ? 'serial' : 'print'}-${chapter}`}>{String(position + 1).padStart(2, '0')}</span>
+              <span class="serif" id={side === 0 ? `title-${chapter}` : undefined}>{o.tiles[chapter]}</span>
+            </label>
+          </li>
+        ))}
       </ol>
-    </div>
-  ))}
-</div>
+    ))}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {o.tiles.map((_, i) => {
+        const start = middle(i);
+        const end = middle(o.reading.indexOf(i));
+        return <path data-entry={i} d={`M0 ${start} C40 ${start} 60 ${end} 100 ${end}`} vector-effect="non-scaling-stroke" />;
+      })}
+    </svg>
+  </div>
+</fieldset>
 <style>
-  .bk-orders { display: grid; gap: 28px; margin-bottom: 56px; }
-  .bk-orders__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 8px var(--gutter); align-items: center; }
-  .bk-orders__label { font-size: 13px; color: var(--c-muted); letter-spacing: 0.04em; }
-  .bk-orders__tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
-  .bk-orders__tile { display: flex; align-items: flex-end; height: 88px; padding: 12px 14px; background: var(--field); color: var(--on-field); font-size: 18px; font-weight: 600; letter-spacing: 0.04em; }
-  @media (max-width: 767px) {
-    .bk-orders__row { grid-template-columns: minmax(0, 1fr); }
-    .bk-orders__tile { height: 72px; padding: 10px; font-size: 16px; }
+  .bk-orders { min-width: 0; margin: 0 0 56px; padding: 0; border: 0; }
+  .binding { display: grid; grid-template-columns: minmax(0, 1fr) 15% minmax(0, 1fr); row-gap: .75rem; align-items: end; }
+  .binding p + p, .binding ol + ol { grid-column: 3; }
+  .binding p { overflow-wrap: anywhere; }
+  .binding ol { display: grid; grid-auto-rows: 1fr; align-self: stretch; }
+  .binding li { display: grid; padding-block: 2px; }
+  .binding label {
+    display: flex; gap: .875rem; align-items: center; padding: .875rem 1.125rem; min-height: 4rem;
+    cursor: pointer; line-height: 1.45; background: var(--paper, var(--field)); color: var(--ink, var(--on-field));
+  }
+  .binding label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .binding input {
+    appearance: none; cursor: pointer; flex: none; width: 1.125rem; height: 1.125rem;
+    border: 1px solid currentColor; border-radius: 50%; padding: 3px; outline: none;
+  }
+  .binding input:checked { background: currentColor content-box; }
+  @media (forced-colors: active) {
+    .binding input { appearance: auto; }
+  }
+  .binding .number { font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+  .binding .serif { min-width: 0; font-size: var(--t-h3); }
+  .binding svg { grid-column: 2; grid-row: 2; width: 100%; height: 100%; min-height: 0; align-self: stretch; }
+  .binding path { fill: none; stroke: var(--thread, var(--c-line-strong)); stroke-width: var(--weight, 1); }
+  @media (hover: hover) {
+    .binding label:hover .serif { text-decoration: underline; text-underline-offset: .2em; }
+  }
+  @media (max-width: 639px) {
+    .binding label { flex-wrap: wrap; align-content: center; gap: .25rem .5rem; padding: .625rem; }
+    .binding .serif { flex-basis: 100%; font-size: 1rem; }
   }
 </style>

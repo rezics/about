@@ -1,95 +1,5 @@
-// The manga site (漫畫): every visible string of /manga/ and its six inner pages, read as the
-// site's chapters 第 1 話 to 第 6 話. Design record: src/sites/manga/SITE.md ("v3"); sources for
-// every claim: src/sites/manga/facts.md.
-import type { Item, KindId, MiniSite, ModuleId, PartId } from '../schema';
-
-/** A section head in the v3 grid: eyebrow in columns 1 to 3, serif h2, optional lead. */
-export interface MangaHead {
-  eyebrow: string;
-  heading: string;
-  lead?: string;
-}
-/** A large serif statement: the first half in ink, the second in muted ink. */
-export interface MangaStatement {
-  text: string;
-  muted?: string;
-}
-/** One of this site's paper still-life pictures (public/images/sites/manga/). */
-export interface MangaPicture {
-  name: 'hero' | 'series' | 'progress' | 'adaptations' | 'publish';
-  alt: string;
-}
-/** The intro of an inner page: chapter eyebrow, h1 and lede. */
-export interface MangaIntro {
-  eyebrow: string;
-  headline: string;
-  lede: string;
-}
-/** The closing: a final statement, the action into REZICS, then the next page or site. */
-export interface MangaClosing {
-  statement: string;
-  /** The small label of the next link, e.g. 下一話　第 2 話. */
-  nextLabel: string;
-  /** The next page's or site's name. */
-  nextName: string;
-}
-
-export interface MangaStrings {
-  /** The action into REZICS (the product's address comes from `site.productUrl`). */
-  action: string;
-  landing: {
-    hero: Omit<MangaIntro, 'eyebrow'> & { picture: MangaPicture };
-    parts: MangaHead & { notes: Partial<Record<PartId, string>> };
-    pages: MangaHead & { tiles: { slug: string; chapter: string; line: string }[] };
-    statement: MangaStatement;
-    neighbours: MangaHead & { tiles: { kind: KindId; line: string }[] };
-    closing: MangaClosing;
-  };
-  series: {
-    intro: MangaIntro;
-    levels: MangaHead & { picture: MangaPicture; items: Item[] };
-    catalogue: MangaHead & { items: Item[]; footnotes: string[] };
-    names: MangaHead & { body: string[]; items: Item[] };
-    closing: MangaClosing;
-  };
-  progress: {
-    intro: MangaIntro;
-    language: MangaHead & { picture: MangaPicture };
-    caught: MangaHead & { items: Item[] };
-    statement: MangaStatement;
-    travels: MangaHead & { items: Item[]; footnote: string };
-    closing: MangaClosing;
-  };
-  creators: {
-    intro: MangaIntro;
-    roles: MangaHead & { items: Item[]; footnotes: string[] };
-    person: MangaHead & { tiles: { kind: KindId; line: string }[] };
-    statement: MangaStatement;
-    closing: MangaClosing;
-  };
-  adaptations: {
-    intro: MangaIntro;
-    example: MangaHead & { picture: MangaPicture; items: Item[]; footnote: string };
-    relations: MangaHead & { items: Item[]; footnote: string };
-    apart: MangaHead;
-    statement: MangaStatement;
-    closing: MangaClosing;
-  };
-  community: {
-    intro: MangaIntro;
-    spoilers: MangaHead & { items: Item[] };
-    ratings: MangaHead;
-    gather: MangaHead & { items: Item[]; footnote: string; tiles: { module: ModuleId; line: string }[] };
-    closing: MangaClosing;
-  };
-  publish: {
-    intro: MangaIntro;
-    steps: MangaHead & { picture: MangaPicture; items: Item[] };
-    decides: MangaHead & { items: Item[] };
-    elsewhere: MangaHead;
-    closing: MangaClosing;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { MangaStrings } from './manga';
 
 export default {
   id: 'manga',
@@ -101,183 +11,183 @@ export default {
       slug: '',
       label: 'Inicio',
       meta: {
-        title: 'Manga: de la primera a la última entrega',
+        title: 'El manga tras el final de temporada',
         description:
-          'REZICS asigna una identidad a cada manga y reúne en ella cada entrega de la serie, los tomos y las traducciones en todos los idiomas. Recuerda por dónde vas, indica qué entrega falta en el idioma que elegiste y te permite hablar con quienes han llegado al mismo punto.',
+          'Elige por dónde empezar a leer cuando el anime se salta un capítulo del manga y mueve otro.',
       },
     },
     {
       slug: 'series',
-      label: 'Serie',
+      label: 'Ediciones',
       meta: {
-        title: 'Tomos, entregas y traducciones de un manga',
+        title: 'Sigue un capítulo de manga hasta la edición impresa',
         description:
-          'La serie y cada tomo son obras, y cada entrega ocupa un lugar numerado dentro del tomo. Las ediciones recopilatorias indican qué tomos incluyen. Las ediciones japonesas y taiwanesas pertenecen a la misma obra y acreditan a sus traductores por separado, sin duplicar nada.',
+          'Compara una entrega de revista, un tomo recopilatorio y una traducción mediante los créditos y el índice.',
       },
     },
     {
       slug: 'progress',
       label: 'Progreso',
       meta: {
-        title: 'Progreso del manga: hasta dónde has leído',
+        title: 'Localiza dónde te quedaste en otra edición del manga',
         description:
-          'Registra tu progreso por entrega, aunque cambies de tomo, edición o dispositivo. Si cambias el idioma de lectura, se conserva lo que ya has leído. Si la siguiente entrega aún no está disponible en tu idioma, sabrás cuál estás esperando.',
+          'Pasa de una revista a una recopilación buscando la historia, el capítulo y la última viñeta que leíste.',
       },
     },
     {
       slug: 'creators',
       label: 'Autores',
       meta: {
-        title: 'Autores de manga: historia, dibujo y traducción',
+        title: 'Busca a quien dibujó una página de manga',
         description:
-          'Cada crédito de un manga indica el papel de quien participa: historia, dibujo, ilustración o traducción. Una persona conserva la misma identidad en novelas, manga, anime y juegos. Síguela para ver sus nuevas obras y anuncios.',
+          'Distingue los créditos de guion, dibujo, cubierta y traducción. Sigue al artista por libros y juegos.',
       },
     },
     {
       slug: 'adaptations',
       label: 'Adaptaciones',
       meta: {
-        title: 'Manga y adaptaciones: novelas, anime y juegos',
+        title: 'Compara el final con el manga',
         description:
-          'REZICS conecta cada manga con las obras de las que procede y las adaptaciones que ha inspirado. Cada obra tiene su propio progreso, valoraciones y límite de spoilers. Las relaciones pendientes también se indican.',
+          'Relaciona escenas y capítulos y mira cómo cambia el orden de lectura sugerido cuando un episodio mueve una escena.',
       },
     },
     {
       slug: 'community',
       label: 'Debates',
       meta: {
-        title: 'Debates sobre manga, hasta donde has leído',
+        title: 'Comenta una página con un grupo de lectura',
         description:
-          'Cada entrega tiene su propio debate, y el contenido que aún no has leído permanece oculto. Las valoraciones indican si se refieren a la obra, un tomo o una traducción, junto con el número de participantes y la distribución. Los fans pueden crear una comunidad, montar un Zone y escribir una Wiki+ para la obra.',
+          'Indica la edición y el último capítulo del debate para que un amigo pueda participar sin descubrir un giro posterior.',
       },
     },
     {
       slug: 'publish',
-      label: 'Publicar',
+      label: 'Listas de lectura',
       meta: {
-        title: 'Publica tu manga por entregas en REZICS',
+        title: 'Comparte un orden de lectura tras el anime',
         description:
-          'Publica tu manga en REZICS, incluso con entregas compuestas solo de imágenes. Programa su publicación según tu zona horaria, invita a colaboradores y configura sus permisos por separado. Las traducciones de otras personas solo se publican con tu consentimiento. Cada página se vincula a la original y puedes descargar una copia completa de la obra cuando quieras.',
+          'Explica tu recorrido por el manga y comprueba qué puede ver un invitado en una colección compartida.',
       },
     },
   ],
   strings: {
-    action: 'Ir a REZICS',
+    action: 'Elige una ruta de lectura',
     landing: {
       hero: {
-        headline: 'REZICS recuerda hasta qué entrega has leído.',
-        lede: 'Los tomos, cada entrega de la serie y sus traducciones en todos los idiomas enlazan al mismo manga. REZICS guarda tu progreso y busca la siguiente entrega en el idioma que elijas.',
+        headline: 'Sigue leyendo tras el final.',
+        lede: 'El anime movió un capítulo y se saltó otro. Prueba dos formas de empezar el manga en este ejemplo ficticio para REZICS.',
         picture: {
           name: 'hero',
           alt: 'Una hoja gruesa casi negra, cortada como una página de manga con ventanas de distintos tamaños. Por una de ellas asoma papel rosa.',
         },
       },
       parts: {
-        eyebrow: 'Ocho partes',
-        heading: 'Las partes compartidas, aplicadas al manga.',
+        eyebrow: 'Notas de lectura',
+        heading: 'Comprueba el tomo de tu estantería.',
         notes: {
-          identity: 'Con cualquier título traducido, encuentras la misma obra.',
-          editions: 'Las versiones japonesa, taiwanesa, digital y recopilatoria tienen su propio registro.',
-          credits: 'La obra original y el dibujo llevan créditos separados. El traductor figura en la versión que tradujo.',
-          relations: 'Puedes consultar qué obra inspiró una adaptación y qué obras surgieron de ella.',
-          progress: 'El progreso se guarda capítulo a capítulo y se sincroniza entre dispositivos.',
-          ratings: 'Cada valoración indica qué capítulo y traducción se puntuaron.',
-          discussion: 'Los hilos se separan por capítulo. Los comentarios posteriores a tu progreso quedan ocultos.',
-          offers: 'Indica dónde se vende cada versión en cada idioma y la fecha de la consulta.',
+          identity: 'Un manga y la novela en que se basa pueden compartir título. Compara quién firma los dibujos.',
+          editions: 'Un tomo recopilatorio puede añadir un relato entre capítulos conocidos.',
+          credits: 'El crédito de traducción ayuda a identificar el ejemplar que leyó tu amigo.',
+          relations: 'El anime puede basarse tanto en la novela original como en el manga.',
+          progress: 'Anota la última viñeta que leíste en tu edición.',
+          ratings: 'Una reseña de la traducción resulta más útil si indica la edición.',
+          discussion: 'Indica hasta qué capítulo llega el debate.',
+          offers: 'Comprueba la edición antes de fiarte del número de tomo que da una librería.',
         },
       },
       pages: {
-        eyebrow: 'Este sitio',
-        heading: 'Este sitio tiene seis entregas. Léelas en orden o ve directamente a la que te interese.',
+        eyebrow: 'Guía de lectura',
+        heading: 'Del lomo a la última viñeta.',
         tiles: [
-          { slug: 'series', chapter: 'Entrega 1', line: 'Tomos, entregas y traducciones dentro de una misma obra' },
-          { slug: 'progress', chapter: 'Entrega 2', line: 'Retoma tu lectura en cualquier dispositivo' },
-          { slug: 'creators', chapter: 'Entrega 3', line: 'Historia, dibujo y traducción, con sus propios créditos' },
-          { slug: 'adaptations', chapter: 'Entrega 4', line: 'Relaciones entre novelas, manga, anime y juegos' },
-          { slug: 'community', chapter: 'Entrega 5', line: 'Spoilers ocultos y valoraciones con contexto' },
-          { slug: 'publish', chapter: 'Entrega 6', line: 'Publica tu manga por entregas' },
+          { slug: 'series', chapter: 'Entrega 1', line: 'Compara la revista y el tomo recopilatorio' },
+          { slug: 'progress', chapter: 'Entrega 2', line: 'Busca dónde te quedaste en una traducción' },
+          { slug: 'creators', chapter: 'Entrega 3', line: 'Sigue el crédito de un artista' },
+          { slug: 'adaptations', chapter: 'Entrega 4', line: 'Busca el capítulo de una escena' },
+          { slug: 'community', chapter: 'Entrega 5', line: 'Comenta la página que leíste' },
+          { slug: 'publish', chapter: 'Entrega 6', line: 'Comparte tu orden de lectura' },
         ],
       },
       statement: {
-        text: 'Si has leído toda la edición publicada en Taiwán, estás al día.',
-        muted: 'REZICS indica qué tomo espera una traducción.',
+        text: 'La temporada termina en el puerto.',
+        muted: 'El capítulo que te perdiste empieza tierra adentro.',
       },
       neighbours: {
-        eyebrow: 'Tipos relacionados',
-        heading: 'Una misma historia suele tener varias formas.',
-        lead: 'Las novelas, el anime, los juegos y las novelas visuales tienen identidades propias. Las relaciones de adaptación los conectan con el manga.',
+        eyebrow: 'Otras adaptaciones',
+        heading: 'La carta sigue otro camino.',
+        lead: 'Descubre cómo un capítulo, un pasaje musical o una elección del jugador pueden cambiar lo que sabe el público.',
         tiles: [
-          { kind: 'books', line: 'Novelas y novelas ligeras originales' },
-          { kind: 'anime', line: 'Adaptación al anime con progreso independiente' },
-          { kind: 'games', line: 'Adaptaciones a videojuegos y desde videojuegos' },
-          { kind: 'visual-novels', line: 'El manga enlaza con la obra original' },
+          { kind: 'books', line: 'Comprueba el orden en papel' },
+          { kind: 'anime', line: 'Conoce el sonido de la escena del puerto' },
+          { kind: 'games', line: 'Busca la edición con un capítulo extra' },
+          { kind: 'visual-novels', line: 'Comprueba el idioma de una ruta' },
         ],
       },
       closing: {
-        statement: 'De la primera a la última entrega, todo está en un mismo lugar.',
+        statement: 'Abre la guía para comparar ediciones.',
         nextLabel: 'Siguiente entrega, 1',
-        nextName: 'Serie',
+        nextName: 'Ediciones',
       },
     },
     series: {
       intro: {
-        eyebrow: 'Entrega 1: la serie',
-        headline: 'Decenas de tomos y cientos de entregas, una sola obra.',
-        lede: 'La serie es una obra, igual que cada tomo. Cada entrega ocupa un lugar fijo dentro de la obra. Las ediciones recopilatorias, las nuevas ediciones y las traducciones en otros idiomas se registran por separado y enlazan con la misma identidad.',
+        eyebrow: 'Capítulo 1  Ediciones',
+        headline: 'Un capítulo puede cambiar de tomo.',
+        lede: 'Empieza por una escena que recuerdes. La entrega de revista, el tomo recopilatorio y la traducción pueden situarla en distintos lugares.',
       },
       levels: {
-        eyebrow: 'Por partes',
-        heading: 'La serie, vista por partes.',
-        lead: 'La serie completa, cada tomo y cada entrega tienen su propio nivel y se reúnen bajo una misma identidad.',
+        eyebrow: 'La estantería',
+        heading: 'Mira dentro del tomo.',
+        lead: 'La cubierta puede decirte qué serie tienes. El índice te dice dónde buscar la carta.',
         picture: {
           name: 'series',
           alt: 'Una pila ordenada de cuadernillos delgados casi negros. Una tira verde oscuro sujeta los de arriba.',
         },
         items: [
-          { title: 'Serie', body: 'La serie completa es una obra. Sus autores, seguidores y valoraciones pertenecen a ella.' },
+          { title: 'Serie', body: 'Busca la serie de entregas que incluye la historia del puerto.' },
           {
             title: 'Tomo',
-            body: 'Cada tomo también es una obra que puedes guardar, valorar y comentar por separado. Se conserva la numeración de publicación, incluidos los tomos especiales.',
+            body: 'Comprueba los títulos de los capítulos y el material extra.',
           },
           {
             title: 'Entrega',
-            body: 'Cada entrega tiene una posición y un número fijos en la obra. Tu progreso, los debates y las citas de Wiki+ apuntan a esa ubicación.',
+            body: 'Busca el título de la escena. Un número por sí solo puede señalar otro capítulo en otra edición.',
           },
-          { title: 'Edición recopilatoria', body: 'Una edición recopilatoria o integral reúne varios tomos. REZICS indica cuáles incluye sin crear obras duplicadas.' },
+          { title: 'Edición integral', body: 'Un solo libro puede reunir varios tomos. Comprueba si se reinicia la numeración.' },
           {
             title: 'Traducción',
-            body: 'La versión original y las traducciones pertenecen a la misma obra. Cada traducción registra a sus traductores, derechos y datos de publicación. Las traducciones de fans también indican de qué versión proceden.',
+            body: 'Busca el crédito de traducción y la edición de origen.',
           },
         ],
       },
       catalogue: {
-        eyebrow: 'Datos del catálogo',
-        heading: 'Si falta un dato del catálogo de un manga, se indica «sin registrar».',
+        eyebrow: 'Comparar ejemplares',
+        heading: 'Lee los datos editoriales además del lomo.',
         items: [
-          { title: 'Formato', body: 'Serie de manga o historia única.' },
-          { title: 'Año de publicación', body: 'El año de la primera publicación. Explora las obras de cualquier año hasta llegar a la última.' },
-          { title: 'Número de tomos', body: 'El número de tomos publicados.' },
-          { title: 'Estado', body: 'En publicación, terminado, en pausa, inédito o cancelado.' },
+          { title: 'Formato', body: '¿Es un número de revista, un libro de bolsillo o una recopilación?' },
+          { title: 'Año de publicación', body: 'Al comprobar una reimpresión, usa el año de esta edición.' },
+          { title: 'Número de tomo', body: 'Busca un número de parte o una nueva serie que empiece en uno.' },
+          { title: 'Índice', body: 'Comprueba dónde aparecen las páginas extra.' },
         ],
         footnotes: [
-          'No se inventan los datos que faltan. Los datos del catálogo importados indican su fuente y licencia.',
-          'El Zone de manga permite filtrar todo el catálogo por título, formato, estado y año.',
+          'Conserva la fuente de cada dato que compartas.',
+          'Si falta el número de la revista, indica qué recopilación consultaste.',
         ],
       },
       names: {
-        eyebrow: 'Nombres y ediciones',
-        heading: 'Conserva el título original y reúne sus traducciones.',
+        eyebrow: 'Títulos',
+        heading: 'Una escena conocida con otro nombre.',
         body: [
-          'REZICS reúne el título original, sus traducciones y los alias que usan los lectores. Puedes encontrar la obra con cualquiera de ellos. Los títulos en chino tradicional no se convierten automáticamente a chino simplificado. Si se convierten, se indica que es una conversión.',
-          'También puedes elegir en privado qué edición estás leyendo. REZICS recuerda si es una edición digital, una nueva edición o la taiwanesa.',
+          'En una traducción, «The Crossing» pasa a llamarse «The Far Shore». Compara la primera viñeta y el lugar donde atraca el barco.',
+          'Si las escenas coinciden, incluye ambos títulos en tu recomendación para que se pueda usar cualquiera de las dos ediciones.',
         ],
         items: [
-          { title: 'ISBN', body: 'Un ISBN te lleva al tomo, a la traducción a la que pertenece y a la obra completa.' },
-          { title: 'Traducción', body: 'Que un título esté traducido no significa que exista una edición en ese idioma.' },
+          { title: 'ISBN', body: 'Busca una edición por el número impreso en el libro.' },
+          { title: 'Idioma del título', body: 'Comprueba el idioma del interior. Un título traducido solo es una pista.' },
         ],
       },
       closing: {
-        statement: 'Por muchos tomos que tenga, la obra conserva una sola identidad.',
+        statement: 'Deja que el índice aclare el orden.',
         nextLabel: 'Siguiente entrega, 2',
         nextName: 'Progreso',
       },
@@ -285,53 +195,53 @@ export default {
     progress: {
       intro: {
         eyebrow: 'Entrega 2: progreso',
-        headline: 'La última vez llegaste a la entrega 12. Ahora sigue la 13.',
-        lede: 'REZICS organiza las entregas de cada tomo e indica dónde lo dejaste y cuál sigue. Si empiezas a leer en el móvil, puedes continuar desde la misma entrega en el ordenador.',
+        headline: 'Empieza por la última viñeta que recuerdes.',
+        lede: 'Tu revista termina en el puerto. Una recopilación prestada empieza con el mismo barco, pero han cambiado los números de capítulo.',
       },
       language: {
-        eyebrow: 'Cambiar de idioma',
-        heading: 'Lo que ya leíste cuenta, aunque cambies de idioma.',
-        lead: 'Si lees los diez primeros capítulos en japonés y después cambias al chino tradicional, seguirán contando como leídos. REZICS te indica cuál es el siguiente capítulo en chino tradicional. Si aún no se ha publicado esa versión, te señala el que estás esperando.',
+        eyebrow: 'Una nueva traducción',
+        heading: 'Identifica la escena antes de pasar página.',
+        lead: 'En The Tide Ledger, la pista es un sobre cerrado en la última viñeta. Búscalo en la nueva edición y localiza el siguiente encabezado. Quizá haya antes un capítulo extra.',
         picture: {
           name: 'progress',
           alt: 'Una larga tira de papel casi negro está doblada en varios segmentos. A la derecha, varios están desplegados y apilados, con un pequeño trozo de papel rosa entre ellos.',
         },
       },
       caught: {
-        eyebrow: '¿Has terminado?',
-        heading: '«Estar al día» puede significar varias cosas. REZICS te indica cuál.',
+        eyebrow: 'Historial de lectura',
+        heading: 'Decide qué te queda por leer.',
         items: [
-          { title: 'Al día en este idioma', body: 'Has leído todo lo disponible en tu idioma y esperas la siguiente traducción.' },
-          { title: 'Has leído todo lo publicado', body: 'Has leído todo lo que se ha publicado, aunque la serie continúe.' },
-          { title: 'Serie terminada', body: 'La serie ha terminado y no habrá nuevas entregas.' },
-          { title: 'Correspondencia sin confirmar', body: 'Si la versión en línea y el tomo no coinciden, la correspondencia queda sin confirmar. El progreso de una versión no se aplica a la otra.' },
-          { title: 'Las historias extra no bloquean el progreso', body: 'Puedes saltarte las historias derivadas y los especiales opcionales sin que afecten a tu progreso en la obra principal.' },
+          { title: 'Al día con la traducción', body: 'Terminaste el último tomo en ese idioma. El original puede ir más adelantado.' },
+          { title: 'Al día con la revista', body: 'Llegaste al número más reciente. Una recopilación puede añadir páginas después.' },
+          { title: 'Fin de la serie', body: 'La editorial identifica el capítulo final. Comprueba si tu edición lo incluye.' },
+          { title: 'Coincidencia dudosa', body: 'Conserva tu posición en la primera edición hasta identificar la escena en la segunda.' },
+          { title: 'Historia paralela', body: 'Decide si leerlo ahora o volver después de la historia principal.' },
         ],
       },
       statement: {
-        text: 'Comprar no significa haber leído.',
-        muted: 'Marca los tomos que tienes como colección y registra tu lectura por separado.',
+        text: 'Un tomo en la estantería',
+        muted: 'puede seguir pendiente de su primera lectura.',
       },
       travels: {
-        eyebrow: 'Te acompaña',
-        heading: 'Tu progreso te acompaña cuando cambias de dispositivo.',
+        eyebrow: 'Biblioteca',
+        heading: 'Guarda una nota de lectura que puedas reutilizar.',
         items: [
-          { title: 'Dos dispositivos', body: 'El móvil y el ordenador comparten el mismo progreso. Puedes deshacer un cambio y se actualizará también en el otro dispositivo.' },
-          { title: 'Seguir leyendo', body: 'Pulsa la primera fila de la página de inicio para abrir la siguiente entrega.' },
+          { title: 'Edición', body: 'Indica la editorial y el idioma del tomo.' },
+          { title: 'Capítulo', body: 'Anota el título tal como aparece en tu ejemplar.' },
           {
-            title: 'Seguir',
-            body: 'Marca un manga como «Leyendo» para seguirlo. Recibirás un aviso cuando haya una nueva entrega o un nuevo tomo en tu idioma. Puedes recibir solo avisos importantes o desactivarlos.',
+            title: 'Ubicación',
+            body: 'Añade la página y el número de viñeta si los sabes.',
           },
           {
-            title: 'Importar',
-            body: 'Importa listas de manga de otros sitios. Se conservan los estados, las fechas, las valoraciones, las etiquetas y las notas privadas que se puedan asociar. Los campos originales, como el número de relecturas, se guardan durante siete días. Descarga una copia antes.',
+            title: 'Última escena',
+            body: 'Una breve pista visual puede ayudarte a encontrarla en otro formato.',
           },
-          { title: 'Exportar', body: 'Puedes exportar toda tu biblioteca en cualquier momento, incluidas las fechas y las notas.' },
+          { title: 'Próxima visita', body: 'Anota si debes empezar otro capítulo o terminar la escena actual.' },
         ],
-        footnote: 'Por defecto, REZICS no utiliza tu historial privado de lectura para entrenar modelos de IA ni crear perfiles publicitarios.',
+        footnote: 'La primera versión prevista se centra en libros y obras por entregas. Este ejemplo de manga muestra por qué importa la edición para el progreso de lectura.',
       },
       closing: {
-        statement: 'Retoma la lectura donde la dejaste.',
+        statement: 'Mira cómo gestiona Continuar una relectura.',
         nextLabel: 'Siguiente entrega, 3',
         nextName: 'Autores',
       },
@@ -339,37 +249,37 @@ export default {
     creators: {
       intro: {
         eyebrow: 'Entrega 3: autores',
-        headline: 'Quien escribe la historia y quien la dibuja tienen sus propios créditos.',
-        lede: 'Muchas obras de manga tienen una persona a cargo de la historia y otra del dibujo. REZICS acredita a cada persona por su papel y enlaza su nombre con todas sus obras, ya sean manga, novelas o anime.',
+        headline: 'Descubre quién dibujó la escena del puerto.',
+        lede: 'Reconoces los mismos trazos finos en la cubierta de una novela. Empieza por el crédito de la página que recuerdas.',
       },
       roles: {
         eyebrow: 'Créditos',
-        heading: 'Cada crédito indica el papel correspondiente.',
+        heading: 'Busca la función junto al nombre.',
         items: [
-          { title: 'Obra original', body: 'Quien concibe y escribe la historia.' },
-          { title: 'Dibujo', body: 'Quien dibuja la historia página a página.' },
-          { title: 'Ilustración', body: 'Quien ilustra la portada, las páginas a color o la novela.' },
-          { title: 'Traductor', body: 'El traductor aparece acreditado en la versión que tradujo, no en otras.' },
-          { title: 'Supervisión del concepto', body: 'Quien aporta la idea original o supervisa el concepto.' },
+          { title: 'Obra original', body: '¿Quién escribió la escena?' },
+          { title: 'Dibujo', body: '¿Quién dibujó las viñetas y sus fondos?' },
+          { title: 'Ilustración', body: '¿Quién hizo la cubierta o la lámina en color?' },
+          { title: 'Traductor', body: '¿Quién eligió las palabras de la edición que leíste?' },
+          { title: 'Supervisión', body: '¿Asesoró el autor original en esta adaptación?' },
         ],
-        footnotes: ['Los equipos de traducción de fans también aparecen acreditados, pero sus traducciones nunca se presentan como oficiales.', 'Los nombres de los papeles forman parte de los datos y pueden traducirse a cada idioma.'],
+        footnotes: ['Conserva la grafía impresa en el crédito aunque el artista use ahora otro nombre.', 'Un crédito solo de cubierta deja abierta la autoría del dibujo interior.'],
       },
       person: {
-        eyebrow: 'Una persona',
-        heading: 'Un nombre reúne sus obras de todos los tipos.',
-        lead: 'Una artista puede ilustrar una novela, publicar su propio manga y dibujar para un juego. REZICS reúne esas obras en una misma identidad. Síguela para ver sus nuevas obras y anuncios en tu actividad.',
+        eyebrow: 'Por el índice',
+        heading: 'Sigue al artista en otro campo.',
+        lead: 'Una misma persona podría dibujar el manga, ilustrar la novela original y diseñar escenarios para un juego. Comprueba una fuente por función antes de vincular los nombres.',
         tiles: [
-          { kind: 'books', line: 'Ilustraciones para novelas' },
-          { kind: 'anime', line: 'Obra original adaptada al anime' },
-          { kind: 'games', line: 'Ilustraciones para juegos' },
+          { kind: 'books', line: 'Cubierta de una novela' },
+          { kind: 'anime', line: 'Diseños para la serie' },
+          { kind: 'games', line: 'Fondos de un juego' },
         ],
       },
       statement: {
-        text: 'Los créditos corresponden a personas, no a cuentas.',
-        muted: 'La página del autor reúne sus obras acreditadas, aunque aún no se haya unido a REZICS.',
+        text: 'Un nombre en los créditos',
+        muted: 'puede llevar a un artista que jamás abrió una cuenta.',
       },
       closing: {
-        statement: 'Cada nombre indica qué hizo esa persona.',
+        statement: 'Busca a la persona que figura en el crédito.',
         nextLabel: 'Siguiente entrega, 4',
         nextName: 'Adaptaciones',
       },
@@ -377,50 +287,50 @@ export default {
     adaptations: {
       intro: {
         eyebrow: 'Entrega 4: adaptaciones',
-        headline: 'Una historia, cuatro formas.',
-        lede: 'En REZICS, las novelas, el manga, el anime y los juegos son obras distintas. Las relaciones con nombre propio las conectan: desde el manga puedes encontrar la obra original y sus adaptaciones.',
+        headline: 'El anime tomó un atajo.',
+        lede: 'Para encontrar tu posición en el manga, compara escenas de antes y después del final de temporada.',
       },
       example: {
-        eyebrow: 'Un ejemplo',
-        heading: 'Por ejemplo, «A Certain Magical Index».',
-        lead: 'La obra original es una novela ligera escrita por Kazuma Kamachi e ilustrada por Kiyotaka Haimura. REZICS registra cada versión como una obra distinta e indica cómo se relacionan.',
+        eyebrow: 'The Tide Ledger',
+        heading: 'La parada que falta en el viaje.',
+        lead: 'En esta historia ficticia, la serie llega a la otra orilla antes de volver a la carta. Por el camino, el manga sigue al pintor tierra adentro.',
         picture: {
           name: 'adaptations',
           alt: 'Tres hojas verde oscuro, casi negra y rosa forman una línea diagonal y se tocan por las esquinas.',
         },
         items: [
-          { title: 'Novela ligera', body: 'Obra original. Las series principal, Nuevo Testamento y Génesis se conectan en orden como continuaciones.' },
-          { title: 'Manga', body: 'Adaptación de la novela ligera, dibujada por Chūya Kogino.' },
-          { title: 'Anime', body: 'También adaptado de la novela ligera. Su progreso se registra por separado del manga.' },
-          { title: 'A Certain Scientific Railgun', body: 'Obra derivada con su propio manga y adaptación al anime.' },
-          { title: 'Juegos', body: 'Una de ellas es una novela visual, enlazada con esa categoría.' },
+          { title: 'Capítulo 9 · El muelle', body: 'En 02:14 del episodio ocho, el barco deja el muelle.' },
+          { title: 'Capítulo 10 · La carta', body: 'El anime reserva esta escena para el final del episodio ocho.' },
+          { title: 'Capítulo 11 · El pintor', body: 'La temporada omite el viaje al interior. Empieza aquí para leer la historia que falta.' },
+          { title: 'Capítulo 12 · El desembarco', body: 'En 18:32 vuelve la melodía cuando el barco llega a la otra orilla.' },
+          { title: 'Capítulo 13 · El faro', body: 'El primer suceso posterior a la temporada. Empieza aquí para seguir directamente.' },
         ],
-        footnote: 'Este ejemplo solo muestra cómo REZICS registra una obra y no implica colaboración ni licencia alguna.',
+        footnote: 'La última escena en pantalla viene del capítulo 10, aunque la temporada ya ha cubierto el 12.',
       },
       relations: {
-        eyebrow: 'Relaciones',
-        heading: 'Cada relación indica de qué tipo es.',
+        eyebrow: 'Pruebas',
+        heading: 'Justifica cada coincidencia.',
         items: [
-          { title: 'Adaptada de', body: 'Una novela, un anime o un juego adaptado a manga, o un manga adaptado a otro formato.' },
-          { title: 'Continuación o precuela', body: 'La historia continúa después de la obra anterior.' },
-          { title: 'Obra derivada', body: 'Las historias derivadas y de personajes secundarios enlazan con la obra principal.' },
-          { title: 'Nueva versión de', body: 'Si el autor vuelve a escribir la historia y cambia la trama, se registra como otra obra.' },
-          { title: 'Reinicio de', body: 'Una nueva versión que vuelve a contar la historia desde el principio.' },
-          { title: 'Orden de lectura', body: 'Además del orden de publicación, puedes crear un orden de lectura según la trama. Ambos se conservan.' },
+          { title: 'Fuente', body: 'Comprueba qué obra citan los créditos. Puede que tanto el anime como el manga adapten una novela.' },
+          { title: 'Episodio', body: 'Identifica la temporada, el título del episodio y el montaje.' },
+          { title: 'Capítulo', body: 'Anota el tomo y el capítulo de la edición que consultaste.' },
+          { title: 'Escena compartida', body: 'Usa un detalle reconocible, como el barco que se aleja.' },
+          { title: 'Escena nueva', body: 'Describe un añadido de la serie sin asignarle número de capítulo.' },
+          { title: 'Orden de lectura', body: 'Explica por qué convendría retroceder un capítulo antes de seguir.' },
         ],
-        footnote: 'Las relaciones no confirmadas se indican como tales. Se dejan vacías antes que conectarlas sin pruebas.',
+        footnote: 'Deja las coincidencias dudosas pendientes hasta que otra persona pueda comparar la escena.',
       },
       apart: {
-        eyebrow: 'Por separado',
-        heading: 'Terminar el anime no hace avanzar tu progreso en el manga.',
-        lead: 'El progreso del anime y el del manga se registran por separado. También puedes filtrar sus reseñas por separado, y las valoraciones de cada uno se calculan con sus propios participantes.',
+        eyebrow: 'Progreso',
+        heading: 'Tras ver la serie aún queda una primera lectura.',
+        lead: 'Aunque hayas visto toda la temporada, aún puedes descubrir el capítulo del pintor. Guarda tu posición en el libro que piensas leer.',
       },
       statement: {
-        text: 'Si dos versiones cuentan cosas distintas, puedes registrar ambas en Wiki+.',
-        muted: 'Cada dato indica a qué versión pertenece. Lo que se muestra depende de tu progreso de lectura.',
+        text: 'La serie te dice cuándo llega el barco.',
+        muted: 'El manga te dice por qué se fue el pintor.',
       },
       closing: {
-        statement: 'Cada versión conserva su identidad y todas están conectadas.',
+        statement: 'Compara el montaje con la escena impresa.',
         nextLabel: 'Siguiente entrega, 5',
         nextName: 'Debates',
       },
@@ -428,98 +338,98 @@ export default {
     community: {
       intro: {
         eyebrow: 'Entrega 5: debates',
-        headline: 'Debate hasta la entrega que has leído.',
-        lede: 'Cada entrega tiene su propio hilo. Lo que otras personas escriban más adelante queda oculto hasta que llegues a esa parte.',
+        headline: 'Indica una página y hasta dónde leer.',
+        lede: 'Quieres comentar una carta del capítulo 10. Alguien que va por el mismo punto en la serie quizá ya sepa qué ocurre en el desembarco.',
       },
       spoilers: {
-        eyebrow: 'Spoilers',
-        heading: 'El contenido posterior a tu progreso queda oculto hasta que decidas abrirlo.',
+        eyebrow: 'Un debate del club',
+        heading: 'Deja espacio para una primera lectura.',
         items: [
-          { title: 'Debate de esta entrega', body: 'Cada entrega tiene su propio hilo. Puedes leerlo sin unirte a una comunidad.' },
-          { title: 'Comentarios ocultos', body: 'Los comentarios posteriores a tu progreso quedan ocultos por defecto. Puedes abrirlos y la elección solo afecta a esta sesión.' },
-          { title: 'Votos sobre spoilers', body: 'Los lectores pueden votar qué contenido consideran un spoiler. Estos votos se cuentan por separado de las marcas del autor.' },
+          { title: 'Título', body: 'Nombra el capítulo. Evita desvelar el giro en el asunto.' },
+          { title: 'Edición', body: 'Identifica la traducción para que otra persona pueda comprobar la frase.' },
+          { title: 'Alcance', body: 'Indica si las respuestas pueden mencionar el anime o capítulos posteriores.' },
           {
-            title: 'Tres tipos de conversación',
-            body: 'Los debates sobre la trama, las reseñas y las correcciones de datos tienen espacios propios. Al cambiar entre ellos, se conservan la versión elegida y tu punto de lectura.',
+            title: 'Sucesos posteriores',
+            body: 'Abre otro debate con un aviso claro cuando llegues al final.',
           },
         ],
       },
       ratings: {
-        eyebrow: 'Valoraciones',
-        heading: 'Cada valoración indica qué se está valorando.',
-        lead: 'La serie, cada tomo y cada traducción tienen sus propias valoraciones. La de la serie no se calcula a partir de las valoraciones de cada tomo. Cada resultado indica el número de participantes, la distribución y el grupo. Las reseñas especifican si tratan de la historia o de la traducción, y pueden publicarse sin puntuación.',
+        eyebrow: 'Reseñas',
+        heading: 'Escribe sobre el tomo que tienes en las manos.',
+        lead: 'Quien elige una traducción necesita saber cuál probaste. Una reseña de toda la historia puede servir aunque la rotulación de tu ejemplar sea distinta.',
       },
       gather: {
         eyebrow: 'Fans',
-        heading: 'Un lugar de encuentro para fans.',
+        heading: 'Reúne al grupo de lectura.',
         items: [
           {
             title: 'Comunidad',
-            body: 'Los lectores de un manga pueden crear una comunidad con miembros, reglas y moderadores. Las obras destacadas enlazan al debate en el que se tomó cada decisión.',
+            body: 'Acordad las normas del club sobre spoilers y quién modera los debates.',
           },
-          { title: 'Zone', body: 'Una comunidad puede crear un sitio completo para una obra, con sus propias páginas, navegación y aspecto. Los datos siguen siendo los mismos.' },
+          { title: 'Zone', body: 'Ofrece a los visitantes una página inicial con el orden que propone el grupo.' },
           {
-            title: 'Wiki+',
-            body: 'Los personajes, lugares, cronologías y guías de cada entrega se muestran hasta donde has leído. Cada dato de las fichas está revisado.',
+            title: 'Wiki',
+            body: 'Cita los datos editoriales al corregir la fecha de publicación.',
           },
-          { title: 'Lista', body: 'Crea una lista de recomendaciones o de orden de lectura, añade un motivo para cada obra, ordénala y expórtala.' },
-          { title: 'Seguir', body: 'Sigue una obra, un autor o una comunidad, y elige qué avisos quieres recibir de cada uno.' },
+          { title: 'Colección', body: 'Explica por qué la lista vuelve al capítulo 11.' },
+          { title: 'Seguir', body: 'Usa Novedades para ver publicaciones nuevas de quienes sigues.' },
         ],
-        footnote: 'Configura por separado las clasificaciones por edad: general, R15, R18 y R18G. El contenido aún no evaluado se marca como «sin evaluar».',
+        footnote: 'Compartir el orden de lectura permite mantener en privado el progreso real de cada miembro.',
         tiles: [
-          { module: 'community', line: 'Debates, valoraciones y listas para fans' },
-          { module: 'zones', line: 'Zone y Wiki+, el sitio de la comunidad' },
+          { module: 'community', line: 'Organiza un debate en grupo' },
+          { module: 'zones', line: 'Planifica una guía pública de lectura' },
         ],
       },
       closing: {
-        statement: 'Debate cada entrega cuando termines de leerla.',
+        statement: 'Lleva el capítulo a tu grupo de lectura.',
         nextLabel: 'Siguiente entrega, 6',
-        nextName: 'Publicar',
+        nextName: 'Listas de lectura',
       },
     },
     publish: {
       intro: {
-        eyebrow: 'Entrega 6: publicación',
-        headline: 'Tu manga tiene identidad desde la primera entrega.',
-        lede: 'Las obras que publicas por entregas en REZICS aparecen junto a otros manga en el mismo índice. Los lectores usan las mismas herramientas para registrar su progreso, debatir y valorar. Las adaptaciones y traducciones también enlazan con tu obra.',
+        eyebrow: 'Capítulo 6  Listas de lectura',
+        headline: 'Comparte cómo lo leíste.',
+        lede: 'Convierte una recomendación en una breve guía para quien acaba de terminar el anime. Una colección permite ordenar los libros y explicar cada elección.',
       },
       steps: {
-        eyebrow: 'Proceso',
-        heading: 'Del original a tus lectores.',
-        lead: 'Tú decides cada paso desde que subes una entrega hasta que se publica, y todo queda registrado en la obra.',
+        eyebrow: 'Un orden sugerido',
+        heading: 'Empieza por el capítulo que falta.',
+        lead: 'Toma The Tide Ledger como ejemplo. Un amigo quiere leer lo que se perdió antes de seguir con la historia.',
         picture: {
           name: 'publish',
           alt: 'Una hoja casi negra, doblada en tres paneles, forma un pequeño biombo. Cada panel tiene varias ventanas por las que pasa la luz. Al lado hay varias páginas sueltas.',
         },
         items: [
-          { title: 'Subir una entrega', body: 'Una entrega puede contener solo páginas de imágenes, sin añadir texto. Las notas del autor van aparte, no cuentan como parte del texto y no se traducen.' },
-          { title: 'Programar la publicación', body: 'Elige la fecha y la zona horaria. La entrega se publica a la hora prevista aunque cierres el navegador.' },
-          { title: 'Trabajar en equipo', body: 'Invita a asistentes y editores con permisos independientes para leer, sugerir, editar o publicar. Los permisos de publicación y edición son distintos.' },
-          { title: 'Cada página tiene su lugar', body: 'Cada página tiene una ubicación fija. Las traducciones se vinculan página por página con el original.' },
-          { title: 'Recibir comentarios', body: 'Los comentarios de los lectores y sus propuestas de corrección llegan a la bandeja de comentarios del autor.' },
+          { title: 'Elige la edición', body: 'Indica qué traducción consultaste.' },
+          { title: 'Añade el tomo', body: 'Incluye el libro que contiene el viaje al interior.' },
+          { title: 'Escribir una nota', body: 'Recomienda empezar por el capítulo 11.' },
+          { title: 'Continúa la historia', body: 'Señala el capítulo 13 para el siguiente suceso nuevo.' },
+          { title: 'Explica el salto', body: 'Menciona que la temporada ya mostró el capítulo 12.' },
         ],
       },
       decides: {
-        eyebrow: 'Decide el autor',
-        heading: 'El autor decide estas cuestiones.',
+        eyebrow: 'Antes de compartir',
+        heading: 'Lee la guía como si acabaras de llegar.',
         items: [
           {
-            title: 'Traducción',
-            body: 'Las traducciones de otras personas son privadas por defecto. Solo se publican con tu consentimiento o con una licencia abierta que hayas concedido de antemano. También puedes impedir que tu obra enlace con una traducción concreta.',
+            title: 'Título',
+            body: 'Indica a qué temporada sigue la guía.',
           },
-          { title: 'Derechos', body: 'Añade una declaración de licencia que explique cómo pueden usar la obra los lectores y traductores.' },
-          { title: 'Uso de IA', body: 'Indica en cada entrega si no se usó IA, si se usó como ayuda o si generó contenido. Los lectores pueden filtrar por este dato.' },
-          { title: 'Revisiones', body: 'Las páginas editadas conservan su historial de revisiones. La versión que vio un lector al dejar un comentario no se reemplaza en silencio.' },
-          { title: 'Copia de seguridad', body: 'Puedes descargar una copia completa de la obra y de todas sus revisiones cuando quieras.' },
+          { title: 'Spoilers', body: 'Omite en las notas el motivo de la partida del pintor.' },
+          { title: 'Traducciones', body: 'Indica dónde cambia el título de un capítulo.' },
+          { title: 'Público', body: 'Comprueba quién puede abrir la colección y ver las entradas de la lista.' },
+          { title: 'Una segunda ruta', body: 'Deja que quien tenga prisa por avanzar salte directamente al faro.' },
         ],
       },
       elsewhere: {
-        eyebrow: 'Publicada en otro sitio',
-        heading: 'También puedes registrar una serie que ya publicas en otro sitio.',
-        lead: 'Puedes crear en REZICS una identidad para una obra que publiques en tu sitio o en otra plataforma. La publicación en línea se registra como una edición, con su URL y capturas fechadas. Cuando salga en tomo, se registra cada uno por separado.',
+        eyebrow: 'Mantener la guía al día',
+        heading: 'Comprueba la ruta cuando llegue una nueva edición.',
+        lead: 'Una editorial puede unir tomos o añadir una historia paralela. Conserva la ruta antigua vinculada a su edición y explica en qué difiere la nueva.',
       },
       closing: {
-        statement: 'La obra está en REZICS y el autor conserva el control.',
+        statement: 'Crea una colección para el siguiente lector.',
         nextLabel: 'Siguiente sitio',
         nextName: 'Juegos',
       },

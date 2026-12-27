@@ -1,4 +1,4 @@
 /* The short phone tile keeps 代理 together. */
 @media (max-width: 767px) {
-  [data-site='skills'] .sk-pages a[href='/skills/use/'] .tile__name { max-width: 4.3em; }
+  html:lang(zh) [data-site='skills'] .sk-pages a[href='/skills/use/'] .tile__name { max-width: 4.3em; }
 }

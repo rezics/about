@@ -1,133 +1,8 @@
-// The games site (遊戲): every visible string of /games/ and its six inner pages.
-// Design record: src/sites/games/SITE.md (section "v3"); sources for every claim:
-// src/sites/games/facts.md. Example data (one fictional adventure game, its releases, versions
-// and playthroughs) is always captioned 示意 on screen; it describes no real game. The one real
-// work named is 《魔法禁書目錄》, text only, as an example of how relations are recorded.
-import type { KindId, MiniSite } from '../schema';
-
-export type Lang = 'zh' | 'ja' | 'en';
-export type Platform = 'pc' | 'console' | 'handheld' | 'mobile';
-export type Edition = 'std' | 'deluxe' | 'complete';
-
-export interface Titled {
-  title: string;
-  body: string;
-}
-
-/** A section: the eyebrow, the serif heading and its lead text. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-
-/** A large statement: the first half in ink, the second half muted. */
-export interface Said {
-  text: string;
-  more: string;
-  /** A sentence or two in body size under the statement. */
-  note?: string;
-}
-
-/** One release of the example game, as the release filter shows it. */
-export interface ExampleRelease {
-  id: string;
-  platform: Platform;
-  edition: Edition;
-  /** Shown inside the table cell when a cell holds more than one release (regions). */
-  region?: string;
-  langs: Lang[];
-  /** A state instead of languages (announced, no date yet). */
-  state?: string;
-}
-
-export type GamesStrings = {
-  /** The line under every page's closing statement, above 前往 REZICS. */
-  closingBody: string;
-  /** Alternative text of the paper still-life photographs (public/images/sites/games/). */
-  pictures: Record<'hero' | 'store' | 'library' | 'guides' | 'creators', string>;
-  example: {
-    langNames: Record<Lang, string>;
-    platforms: Record<Platform, string>;
-    editions: Record<Edition, string>;
-    releases: ExampleRelease[];
-  };
-  landing: {
-    hero: { headline: string; lede: string };
-    releases: Head & { items: (Titled & { id: string })[]; caption: string; link: string };
-    versions: Said;
-    store: Head & { link: string };
-    pages: Head & { lines: Record<string, string> };
-    connections: Head & { tiles: { to: KindId; line: string }[] };
-    closing: string;
-  };
-  releases: {
-    hero: { headline: string; lead: string };
-    filter: Head & {
-      groups: { lang: string; platform: string };
-      clear: string;
-      none: string;
-      result: string;
-      resultNone: string;
-      corner: string;
-      caption: string;
-    };
-    states: Head & { items: Titled[] };
-    languages: Head & { items: Titled[] };
-    bundles: Head & { tiles: Titled[]; caption: string };
-    requirements: Head & { tiles: Titled[] };
-    offers: Said;
-    closing: string;
-  };
-  store: {
-    hero: { headline: string; lead: string };
-    checkout: Head & { items: Titled[] };
-    purchase: Head & { steps: Titled[] };
-    keep: Head & { lead: string; more: string };
-    privacy: Said;
-    refuses: Head & { items: Titled[] };
-    closing: string;
-  };
-  library: {
-    hero: { headline: string; lead: string };
-    status: Head & { items: Titled[] };
-    slots: Head & { columns: [string, string, string]; rows: { slot: string; release: string; state: string }[]; caption: string };
-    together: Head & { tiles: { to: KindId; name: string; at: string }[]; caption: string };
-    playtime: Head & { items: Titled[]; note: string };
-    takeout: Said;
-    closing: string;
-  };
-  reviews: {
-    hero: { headline: string; lead: string };
-    versions: Head & { tiles: Titled[]; caption: string };
-    who: Head & { items: Titled[] };
-    targets: Head & { tiles: Titled[] };
-    rules: Head & { items: Titled[] };
-    talk: Said;
-    closing: string;
-  };
-  guides: {
-    hero: { headline: string; lead: string };
-    fog: Head;
-    guides: Head & { lead: string; more: string };
-    rules: Head & { items: Titled[] };
-    adaptations: Head & { lead: string; chain: { to: KindId; name: string; line: string; rel?: string }[]; note: string; caption: string };
-    zone: Said;
-    closing: string;
-  };
-  creators: {
-    hero: { headline: string; lead: string };
-    rights: Head & { items: Titled[] };
-    ledger: Head & { rows: { label: string; op?: string; total?: boolean }[]; note: string; reserve: string; caption: string };
-    name: Head & { tiles: { to?: KindId; name: string; role: string }[]; caption: string };
-    home: Head & { lead: string; more: string };
-    rules: Said;
-    closing: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: '같은 계정으로 버전을 찾고 플레이 기록과 리뷰를 남기며 독립 창작자의 게임을 구매할 수 있습니다.',
+  closingBody: '개발 중인 도구를 살펴보는 예시입니다. 각 도구의 범위는 안내서에서 설명합니다.',
   pictures: {
     hero: '따뜻한 흰 종이 위에 큰 파란 종이가 놓여 있고, 한쪽 모서리에서 여러 농도의 파란색, 보라색, 청록색 종이가 부채처럼 펼쳐집니다.',
     store: '연한 파란 종이가 파란 종이에 난 틈을 지나며 아래쪽이 살짝 말려 있습니다.',
@@ -153,409 +28,409 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: '게임과 각 버전을 정확히 기록합니다.',
-      lede: '플랫폼별 출시, 버전, 언어를 따로 기록하고 평점에는 어느 버전인지 표시합니다. 공략과 Wiki+는 같은 게임에 연결됩니다. 독립 창작자에게서 소장할 수 있는 게임 파일을 구매할 수도 있습니다.',
+      headline: '맞는 발매본을 찾으세요.',
+      lede: '게임에 중국어 번역이 있습니다. 휴대용 게임기판에도 들어 있을까요? The Tide Ledger 예시로 시험해 보세요.',
     },
     releases: {
-      label: '출시',
-      headline: '같은 게임의 각 출시를 따로 기록합니다.',
-      lead: 'PC, 가정용 콘솔, 휴대용 게임기, 모바일 출시를 각각 기록합니다. 지역판, 디럭스판, 완전판도 별도 항목입니다. 각 항목에는 언어, 요구 사항, 판매 기록을 표시합니다.',
+      label: '가상의 모험',
+      headline: '게임 하나, 여러 답',
+      lead: '언어와 플랫폼을 고르세요. 강조된 판본에는 둘 다 표시돼 있습니다. 같은 휴대용 게임기에서 영어로 바꿔 번역 지원 범위를 확인하세요.',
       items: [
-        { id: 'handheld-asia', title: '휴대용 게임기, 아시아판', body: '텍스트: 중국어 번체, 일본어. 지역: 아시아. 일본판은 별도로 기록하며 텍스트는 일본어만 있습니다.' },
-        { id: 'pc-std', title: 'PC, 일반판', body: '텍스트와 자막: 중국어 번체, 일본어, 영어. 음성: 일본어. 세 언어를 따로 기록합니다.' },
-        { id: 'console-complete', title: '가정용 콘솔, 완전판', body: '텍스트: 중국어 번체, 일본어, 영어. 콘텐츠: 본편과 모든 확장 콘텐츠를 각각의 페이지와 평점으로 관리합니다.' },
-        { id: 'mobile-std', title: '모바일, 일반판', body: '언어: 미상. 상태: 공개됨. 정보가 확인되지 않았으면 다른 플랫폼의 언어를 대신 표시하지 않습니다.' },
+        { id: 'handheld-asia', title: '휴대용 게임기', body: '아시아판은 중국어 번체와 일본어를 포함합니다. 일본판에는 일본어만 나옵니다.' },
+        { id: 'pc-std', title: 'PC', body: 'Standard와 Deluxe 모두 영어, 일본어, 중국어 번체를 포함합니다.' },
+        { id: 'console-complete', title: '콘솔', body: 'Complete판은 Standard의 언어에 중국어 번체를 추가합니다.' },
+        { id: 'mobile-std', title: '모바일', body: '발표에는 언어 정보가 없습니다. PC에서 일치해도 이 버전에 관해서는 알 수 없습니다.' },
       ],
-      caption: '예시: 가상의 어드벤처 게임 출시 네 건.',
-      link: '플레이할 수 있는 버전 찾기',
+      caption: '네 플랫폼 비교',
+      link: '발매표 체험',
     },
     versions: {
-      text: '평점은 버전별로 기록하고 다운로드 수로 순위를 매기지 않습니다.',
-      more: '확인할 수 없는 정보는 추측하지 않고 “미상”으로 표시합니다.',
+      text: '언어 팩에도 자체 버전이 있습니다.',
+      more: '어떤 게임 버전이 필요한지 확인하세요.',
     },
     store: {
-      label: '스토어',
-      headline: '구매한 게임 파일은 직접 보관합니다.',
-      lead: 'REZICS 스토어는 계약을 맺은 독립 창작자의 게임과 비주얼 노벨을 판매합니다. DRM과 런처가 필요하지 않습니다. 창작자는 저작권을 보유하고 정산서에는 각 공제 항목이 표시됩니다. 플레이어는 같은 페이지에서 평점, 토론, Wiki+를 확인할 수 있습니다.',
-      link: '스토어와 구매 과정 보기',
+      label: '추가 콘텐츠',
+      headline: '등대 장은 별도로 나옵니다.',
+      lead: '콘솔 번들에는 추가 장이 들어 있습니다. PC판은 추가 콘텐츠로 표시합니다. 패키지를 고르기 전에 기본 게임과 필수 버전을 확인하세요.',
+      link: '번들 구성 읽기',
     },
     pages: {
-      label: '여섯 페이지',
-      headline: '여섯 가지 정보를 한 페이지씩',
+      label: '플레이와 기여',
+      headline: '첫 설치부터 리뷰까지',
       lines: {
-        releases: '출시 하나에서 언어, 플랫폼, 버전을 함께 필터링',
-        store: '한 번 구매하고 구매 조건에 따라 다시 다운로드',
-        library: '플레이한 플랫폼을 회차별로 기록',
-        reviews: '평점마다 버전과 평가자 그룹 표시',
-        guides: '진행 상황에 맞게 표시하고 각색 작품과 연결',
-        creators: '창작자는 저작권을 보유하고 정산서에는 공제 내역 표시',
+        releases: '발매 정보 확인',
+        store: '기본 게임에 맞는 패키지 찾기',
+        library: '런처에서 저장 데이터 찾기',
+        reviews: '플레이한 버전 밝히기',
+        guides: '한 장면의 힌트 쓰기',
+        creators: '스프라이트 작가 표시하기',
       },
     },
     connections: {
-      label: '관련 종류',
-      headline: '게임과 연결되는 다섯 가지',
-      lead: '각색, 원작, 같은 창작자를 통해 게임과 다른 종류의 작품이 연결됩니다. 원작 소설부터 게임까지 따라가고, 소설 읽기와 게임 플레이 진행 상황은 따로 기록합니다.',
+      label: '색인 전체',
+      headline: '다른 작품에서 본 장면을 찾아보세요.',
+      lead: '이 가상 게임의 배는 소설에 처음 등장했습니다. 음악, 그림, 이야기를 따라 어디에서 바뀌었는지 확인하세요.',
       tiles: [
-        { to: 'visual-novels', line: '언어, 플랫폼, 수록 범위로 출시 선택' },
-        { to: 'books', line: '게임의 원작과 게임에서 파생된 소설' },
-        { to: 'anime', line: '애니메이션을 게임으로, 게임을 애니메이션으로 각색' },
-        { to: 'manga', line: '같은 이야기의 만화를 게임과 연결' },
-        { to: 'software', line: '엔진, 제작 도구, 모드의 버전을 게임과 연결' },
+        { to: 'visual-novels', line: 'PC판 번역 찾기' },
+        { to: 'books', line: '게임북에서 경로 선택' },
+        { to: 'anime', line: '피아노 녹음 추적' },
+        { to: 'manga', line: '빠진 장 읽기' },
+        { to: 'software', line: '도구 요건 확인' },
       ],
     },
-    closing: '다음 게임은 버전부터 확인하세요.',
+    closing: '발매본을 고른 뒤 추가 콘텐츠를 확인하세요.',
   },
 
   releases: {
     hero: {
-      headline: '플레이할 수 있는 버전 찾기',
-      lead: '원하는 언어와 가진 기기가 같은 출시 항목에 있어야 합니다. REZICS는 플랫폼, 지역, 버전을 따로 기록하고 필터링할 때 함께 비교합니다.',
+      headline: '플랫폼과 언어를 함께 확인하세요.',
+      lead: '상자에 번역된 제목이 있어도 본문까지 번역됐다는 보장은 없습니다. 이 가상 게임의 판본을 비교해 보세요.',
     },
     filter: {
-      label: '필터',
-      headline: '조건은 같은 출시 항목에서 확인합니다.',
-      lead: '중국어 번체와 휴대용 게임기를 선택했다면 두 조건을 모두 충족하는 출시만 남습니다. 다른 버전에 중국어 번체가 있거나 다른 플랫폼에 휴대용 버전이 있어도 포함되지 않습니다.',
-      groups: { lang: '언어', platform: '플랫폼' },
+      label: '발매표',
+      headline: '다른 플랫폼을 시험해 보세요.',
+      lead: '휴대용 게임기 아시아판에는 중국어 번체가 표시됩니다. 콘솔로 바꿔 Complete판을 찾으세요.',
+      groups: { lang: '텍스트 언어', platform: '플랫폼' },
       clear: '조건 지우기',
-      none: '이 버전 없음',
-      result: '조건에 맞는 출시: {count}건',
-      resultNone: '모든 조건을 충족하는 출시가 없습니다.',
-      corner: '플랫폼 / 버전',
-      caption: '예시: 가상의 어드벤처 게임 출시.',
+      none: '등록된 발매본 없음',
+      result: '일치하는 발매본 · {count}',
+      resultNone: '두 조건을 모두 명시한 발매본이 없습니다.',
+      corner: '판본',
+      caption: 'The Tide Ledger · 발매본과 텍스트 언어 예시',
     },
     states: {
-      label: '출시 상태',
-      headline: '공개부터 판매 종료까지 단계별 기록',
-      lead: '날짜는 바뀌어도 기록을 덮어쓰지 않습니다. 게임을 팔로우하면 진행 상황을 알 수 있습니다.',
+      label: '근거',
+      headline: '날짜의 맥락을 살펴보세요.',
+      lead: '발매 계획 자료만으로는 플레이어가 지금 무엇을 구할 수 있는지 알기 어렵습니다.',
       items: [
-        { title: '공개', body: '게임이나 버전을 공식 발표하고 출처를 첨부합니다.' },
-        { title: '출시 예정', body: '출시일이 발표되었습니다. 예정일은 계획일 뿐 아직 출시된 것은 아닙니다.' },
-        { title: '출시', body: '구매하고 플레이할 수 있으며 확인된 날짜를 표시합니다.' },
-        { title: '연기', body: '날짜가 바뀌어도 이전 날짜는 기록에 남습니다.' },
-        { title: '판매 종료', body: '판매 또는 제공이 중단되며 종료된 날짜를 표시합니다.' },
+        { title: '발표', body: '배급사가 명시한 게임과 플랫폼을 확인하세요.' },
+        { title: '일정', body: '예정일과 발표를 함께 보관하세요.' },
+        { title: '발매본', body: '플레이어가 실제로 받은 판본을 확인하세요.' },
+        { title: '연기', body: '같은 배급사가 이후에 밝힌 날짜를 찾으세요.' },
+        { title: '등록 해제', body: '상점이 상품을 내려도 플레이어에게는 소장본이 남을 수 있습니다.' },
       ],
     },
     languages: {
       label: '언어',
-      headline: '텍스트, 음성, 자막의 언어를 구분합니다.',
-      lead: '“중국어 지원”은 자막만 있다는 뜻일 수도 있고 음성까지 있다는 뜻일 수도 있습니다. REZICS는 텍스트, 음성, 자막의 언어를 따로 기록합니다. 번역된 이름이 있어도 번역본이 있다는 뜻은 아닙니다. 중국어 이름이 있다고 중국어판이 있는 것은 아닙니다.',
+      headline: '번역 제목 너머를 살펴보세요.',
+      lead: '메뉴를 읽거나 대사를 듣거나 자막을 따라갈 수 있나요? 필요한 부분마다 언어를 확인하세요.',
       items: [
-        { title: '공식 중국어', body: '출시사가 제공하며 실제로 포함된 출시 항목에 기록합니다.' },
-        { title: '팬 번역', body: '제작 팀을 표시하고 기반 버전과 수록 범위를 명시합니다. 공식 번역으로 표시하지 않습니다.' },
-        { title: '추가된 언어', body: '업데이트로 추가한 언어는 새로운 언어 버전으로 기록하고 출처를 연결합니다. 기존 출시 기록은 바꾸지 않습니다.' },
+        { title: '기본 제공 텍스트', body: '내 플랫폼과 지역에 해당하는 발매본을 보세요.' },
+        { title: '별도 패치', body: '원본 판본, 번역자, 이야기 번역 범위를 확인하세요.' },
+        { title: '이후 업데이트', body: '해당 언어를 사용하기 전에 어느 버전에서 추가됐는지 확인하세요.' },
       ],
     },
     bundles: {
-      label: '합본과 확장 콘텐츠',
-      headline: '하나의 출시 항목에 여러 작품이 포함될 수 있습니다.',
-      lead: '합본에 포함된 작품은 각각의 ID를 유지합니다. 구매는 출시 항목 하나로 기록하지만 평점과 토론은 각 작품에 남습니다.',
+      label: '목차',
+      headline: 'Complete판 구성을 살펴보세요.',
+      lead: '이 예시의 번들에는 기본 게임, 확장팩, 사운드트랙이 있습니다. 리메이크와 모드에는 별도 요건이 있습니다.',
       tiles: [
-        { title: '완전판', body: '본편과 모든 확장 콘텐츠 포함' },
-        { title: '본편', body: '게임 자체이며 별도의 평점이 있습니다.' },
-        { title: '확장 콘텐츠', body: '독립된 콘텐츠는 자체 페이지를 갖고 본편과 연결됩니다.' },
-        { title: '사운드트랙', body: '작곡가의 작품으로 등록되는 음악 작품' },
-        { title: '리메이크', body: '별도의 작품으로 등록하고 원작과 연결' },
-        { title: '모드', body: '필요한 게임 버전을 명시' },
+        { title: 'Complete', body: '콘솔 번들 하나' },
+        { title: '본편', body: '항구 이야기' },
+        { title: '확장 콘텐츠', body: '등대에서 펼쳐지는 새 장' },
+        { title: '사운드트랙', body: '트리오의 녹음' },
+        { title: '리메이크', body: '별도의 각색작' },
+        { title: '모드', body: '원본 PC판 필요' },
       ],
-      caption: '예시: 완전판 한 건과 관련 작품. 콘텐츠를 바꾸지 않고 새 플랫폼으로 이식하면 같은 게임의 새 출시로 기록합니다.',
+      caption: 'The Tide Ledger의 구성 예시입니다. 내 판본의 상품 정보를 확인하세요.',
     },
     requirements: {
-      label: '요구 사항',
-      headline: '요구 사항에는 출처를 표시합니다.',
-      lead: '같은 컴퓨터에서도 공식 사양과 실제 결과가 다를 수 있습니다. 두 정보를 나란히 두고 각각 출처와 날짜를 표시합니다.',
+      label: '호환성',
+      headline: '근거가 가리키는 버전을 확인하세요.',
+      lead: '배급사 사양과 플레이어 경험은 서로 다른 질문에 답합니다.',
       tiles: [
-        { title: '공식 사양', body: '최소 및 권장 사양, 출처, 적용되는 게임 버전 표시' },
-        { title: '사용자 테스트', body: '하드웨어, 설정, 결과, 테스트 날짜 기록' },
-        { title: '아직 확인되지 않음', body: '미상, 호환되지 않음, 정보 만료는 서로 다른 상태입니다.' },
+        { title: '배급사', body: '대상 플랫폼과 요건' },
+        { title: '플레이어 보고', body: '테스트한 하드웨어, 설정, 버전' },
+        { title: '미상', body: '이 구성에 대한 근거 없음' },
       ],
     },
     offers: {
-      text: '정보가 없는 곳에는',
-      more: '“미상”이라고 표시합니다.',
-      note: '스토어별, 지역별 판매 여부와 가격을 날짜가 포함된 기록으로 남겨 가격 변화를 확인할 수 있습니다. 확인할 수 없는 정보를 한 스토어의 가격으로 대신하지 않습니다.',
+      text: '같은 제목이라도',
+      more: '다른 설치본이 필요할 수 있습니다.',
+      note: '모드를 고르기 전에 패키지 요건과 보유 버전을 대조하세요.',
     },
-    closing: '언어와 기기에 맞는 릴리스를 찾으세요.',
+    closing: '카탈로그에서 내 기기까지 한 발매본을 따라가세요.',
   },
 
   store: {
     hero: {
-      headline: '한 번 구매하고 파일은 직접 보관하세요.',
-      lead: '이곳의 게임과 비주얼 노벨은 REZICS와 계약한 독립 창작자의 작품입니다. DRM과 런처가 필요하지 않으며 구매한 게임은 구매 조건에 따라 다시 다운로드할 수 있습니다.',
+      headline: '추가 장을 찾으세요.',
+      lead: '콘솔 번들에는 등대가 등장합니다. 내 PC판은 항구에서 끝납니다. 별도 확장팩에 필요한 항목을 확인하세요.',
     },
     checkout: {
-      label: '결제 전',
-      headline: '결제 전에 여덟 가지를 확인하세요.',
-      lead: '모든 게임 페이지에 아래 정보가 표시되어 결제 전에 확인할 수 있습니다.',
+      label: '번들 구성',
+      headline: '게임에 포함된 항목을 확인하세요.',
+      lead: '내 플랫폼의 발매본에서 구성부터 보세요. 번들 이름은 단서일 뿐입니다.',
       items: [
-        { title: '버전과 언어', body: '구매할 버전과 포함된 언어를 표시합니다.' },
-        { title: '호환성', body: '지원 플랫폼과 실행에 필요한 조건을 표시합니다.' },
-        { title: '세금 포함 가격', body: '결제 전에 세금이 포함된 총액을 확인할 수 있습니다.' },
-        { title: '판매자', body: '판매자와 결제 금액을 받는 곳을 표시합니다.' },
-        { title: '라이선스', body: '구매 후 어떤 방식으로 사용할 수 있는지 표시합니다.' },
-        { title: '환불 조건', body: '환불이 가능한 상황과 절차를 표시합니다.' },
-        { title: '외부 계정', body: '다른 계정이나 실행 환경이 필요하면 구매 전에 표시합니다.' },
-        { title: 'AI 사용 안내', body: '이미지, 텍스트, 번역에 AI를 사용했는지 창작자가 표시합니다.' },
+        { title: '기본 게임', body: '목록에서 원래 이야기를 찾으세요.' },
+        { title: '확장팩', body: '추가 장을 단독 실행할 수 있는지 확인하세요.' },
+        { title: '플랫폼', body: '내 기기용 패키지인지 확인하세요.' },
+        { title: '지역', body: '구입한 지역에 배포된 발매본을 확인하세요.' },
+        { title: '언어', body: '본편과 추가 장의 언어를 모두 확인하세요.' },
+        { title: '게임 버전', body: '필수 버전과 사용 중인 설치본을 비교하세요.' },
+        { title: '기타 패키지', body: '누락된 런타임이나 두 번째 추가 콘텐츠가 있는지 확인하세요.' },
+        { title: '출처', body: '배급사 릴리스 노트를 참조하는지 살펴보세요.' },
       ],
     },
     purchase: {
-      label: '한 번 구매',
-      headline: '체험판부터 재다운로드까지, 구매 여섯 단계',
-      lead: '게임 페이지에서 구매할 수 있고 평점, 토론, Wiki+도 함께 볼 수 있습니다.',
+      label: '예시',
+      headline: '언어 팩의 요건을 따라가 보세요.',
+      lead: '팩과 게임의 버전 번호는 다릅니다. 함께 확인하세요.',
       steps: [
-        { title: '체험', body: '체험판을 먼저 플레이한 뒤 결정' },
-        { title: '결제', body: '한 번에 결제하고 영수증을 기록에 저장' },
-        { title: '다운로드', body: '플랫폼에 맞는 파일 받기' },
-        { title: '업데이트', body: '수정 버전에 변경 기록 첨부' },
-        { title: '재다운로드', body: '컴퓨터를 바꿔도 로그인 후 다시 다운로드' },
-        { title: '판매 종료 후', body: '일반 판매 종료 후에도 기존 조건에 따라 사용 권한 유지' },
+        { title: '게임', body: 'The Tide Ledger' },
+        { title: '판본', body: 'PC Standard' },
+        { title: '추가 콘텐츠', body: 'Lighthouse' },
+        { title: '팩', body: '버전 3.1' },
+        { title: '필요 항목', body: '게임 1.0' },
+        { title: '확인', body: '설치 버전' },
       ],
     },
     keep: {
-      label: '보관하는 항목',
-      headline: '구매 후에도 간직하는 세 가지',
-      lead: 'DRM 없는 게임 파일은 구매 조건에 따라 다시 다운로드할 수 있습니다. 영수증은 구매 기록에 보관하고 사용 권한과 조건도 함께 저장합니다.',
-      more: 'DRM이 없다고 재판매하거나 배포할 수 있는 것은 아닙니다. 개인 사용 권한이 제공됩니다. 환불은 페이지에 표시된 조건에 따라 처리되며 각 지역의 소비자 보호법에 따른 권리도 적용됩니다.',
+      label: '언어 팩',
+      headline: '별도 판매되는 번역을 찾으세요.',
+      lead: '게임 안내서의 발매본에는 판본별로 명시된 언어가 보입니다. 별도 번역은 이 결과에 빠질 수 있습니다.',
+      more: '플랫폼을 선택한 채 모든 언어 표시를 쓰세요. 발매본을 열어 패치, 언어 팩, 기타 패키지를 확인하세요.',
     },
     privacy: {
-      text: '구매한 게임이 무엇인지',
-      more: '창작자는 알 수 없습니다.',
-      note: '창작자에게는 정산과 고객 지원에 필요한 정보만 전달됩니다. 구매만으로 플레이 기록, 목록, 기타 활동이 공개되지 않습니다.',
+      text: '구입 내역은 서재에 먼저 남을 수 있습니다.',
+      more: '이 컴퓨터에 게임을 설치하기 전에도 그렇습니다.',
+      note: '구입처 기록은 소장본을 다시 찾는 데 도움이 됩니다. 다운로드는 여전히 상점에서 관리합니다.',
     },
     refuses: {
-      label: '스토어 원칙',
-      headline: '스토어에서 하지 않는 일',
+      label: '가능한 네 가지 결과',
+      headline: '무엇이 더 필요한지 정하세요.',
       items: [
-        { title: '런처를 요구하지 않음', body: '구매한 게임을 플레이하기 위해 REZICS 프로그램을 설치할 필요가 없습니다.' },
-        { title: 'DRM을 추가하지 않음', body: 'REZICS는 파일에 활성화 확인을 추가하지 않습니다.' },
-        { title: '성인 등급 작품을 판매하지 않음', body: 'R18과 R18G 작품은 다른 등급으로 표시하거나 패치로 분리해도 스토어에서 판매하지 않습니다.' },
-        { title: '아무나 작품을 게시할 수 없음', body: '스토어의 게임은 REZICS와 계약한 창작자의 작품이며 권리를 먼저 확인합니다.' },
+        { title: '포함', body: '번들에 원하는 장과 언어가 명시돼 있습니다.' },
+        { title: '별도', body: '해당 장에는 내 판본용 패키지가 필요합니다.' },
+        { title: '다른 버전', body: '팩은 이전 게임 발매본을 명시합니다. 제작자의 호환성 안내를 확인하세요.' },
+        { title: '미확인', body: '상품 정보에 필수 버전이 없습니다. 다른 출처를 찾으세요.' },
       ],
     },
-    closing: '결제 전에는 분명하게, 결제 후에는 오래도록.',
+    closing: '패키지를 고르기 전에 기본 게임을 확인하세요.',
   },
 
   library: {
     hero: {
-      headline: '플랫폼과 종류를 아우르는 게임 서재',
-      lead: 'PC, 콘솔, 휴대용 게임기, 모바일 게임을 한곳에 기록합니다. 플레이 회차마다 플랫폼과 버전을 표시하며 읽는 책과 보는 애니메이션도 함께 관리할 수 있습니다.',
+      headline: '제목 하나, 설치본 두 개',
+      lead: '같은 PC에 번역판과 원본을 함께 둡니다. 지난 일요일 저장 데이터는 어느 설치본에 있을까요?',
     },
     status: {
-      label: '상태',
-      headline: '하고 싶은 게임부터 클리어까지 따로 기록합니다.',
+      label: '알맞은 기록 찾기',
+      headline: '답을 찾고 싶은 질문부터 시작하세요.',
       items: [
-        { title: '플레이하고 싶음', body: '목록에 추가하면 게임을 팔로우합니다. 이해할 수 있는 언어의 새 버전이 나오면 알림을 받습니다.' },
-        { title: '플레이 중', body: '챕터 순서가 있는 게임은 진행 상황과 버전을 기록합니다. 토론과 Wiki+는 이 기록에 따라 스포일러를 가립니다.' },
-        { title: '일시 정지', body: '잠시 멈추는 것으로 포기가 아닙니다. 진행 상황을 보관해 두었다가 같은 지점에서 다시 플레이할 수 있습니다.' },
-        { title: '클리어', body: '클리어 기록은 작품에 남깁니다. 완전판에 포함된 확장 콘텐츠는 각각 따로 기록합니다.' },
-        { title: '포기', body: '더 플레이하고 싶지 않으면 포기로 표시합니다. 기록은 남으며 나중에 다시 시작할 수도 있습니다.' },
+        { title: '어느 발매본인가요?', body: '카탈로그에서 플랫폼과 버전을 확인합니다.' },
+        { title: '어느 소장본인가요?', body: '서재에는 판본과 구입처에 관한 개인 기록이 남습니다.' },
+        { title: '어느 설치본인가요?', body: '런처는 각 로컬 설치본의 프로그램과 작업 폴더, 저장 위치를 보관합니다.' },
+        { title: '어느 루트인가요?', body: '비주얼 노벨의 독서 일지는 설치본 하나에 속합니다.' },
+        { title: '얼마나 했나요?', body: '발자취에는 개별 세션과 플랫폼 합계를 함께 남길 수 있습니다.' },
       ],
     },
     slots: {
-      label: '플레이 기록',
-      headline: '플레이할 때마다 기록을 남깁니다.',
-      lead: '같은 게임을 두 번째 플레이하면 새 회차로 기록해 첫 기록을 덮어쓰지 않습니다. 회차마다 플랫폼, 버전, 진행 상황을 남깁니다.',
-      columns: ['기록', '플랫폼과 버전', '상태'],
+      label: '플레이어 메모',
+      headline: '각 소장본의 위치를 정해 주세요.',
+      lead: '같은 모험이 카트리지와 PC의 서로 다른 폴더 두 곳에 있을 수 있습니다.',
+      columns: ['소장본', '발매본', '마지막 방문'],
       rows: [
-        { slot: '첫 회차', release: '휴대용 게임기, 아시아판', state: '클리어' },
-        { slot: '두 번째 회차', release: 'PC, 1.2 버전', state: '플레이 중, 5장' },
-        { slot: '세 번째 회차', release: '가정용 콘솔, 완전판', state: '일시 정지, 확장 콘텐츠' },
+        { slot: '카트리지', release: '휴대용 게임기, 아시아', state: '배로 건너기 완료' },
+        { slot: '원본', release: 'PC, 버전 1.0', state: '부두 도착' },
+        { slot: '번역판', release: 'PC, 버전 1.2', state: '등대 도착' },
       ],
-      caption: '예시: 보유 버전은 따로 기록합니다. 구매했다고 플레이한 것은 아닙니다.',
+      caption: '가상 플레이어의 메모입니다. 구입 기록만으로는 마지막 장면을 알 수 없습니다.',
     },
     together: {
-      label: '하나의 서재',
-      headline: '책, 애니메이션, 만화, 게임을 한곳에서',
-      lead: '종류에 맞는 단위로 진행 상황을 기록합니다. 목록에는 여러 종류를 함께 담을 수 있습니다. 여름에 할 게임 목록에 게임과 원작 소설, 각색 애니메이션을 넣고 순서와 메모를 정한 다음 전체를 내보낼 수 있습니다.',
+      label: '컬렉션',
+      headline: '나머지 이야기도 함께 살펴보세요.',
+      lead: '독서 모임이 소설을 읽고 에피소드를 본 뒤 각색 게임을 플레이할 수 있습니다. 매체마다 모임이 함께 이야기할 지점이 달라집니다.',
       tiles: [
-        { to: 'games', name: '게임', at: '5장' },
-        { to: 'books', name: '소설', at: '3권' },
+        { to: 'games', name: '게임', at: '등대 장' },
+        { to: 'books', name: '소설', at: '편지' },
         { to: 'anime', name: '애니메이션', at: '8화' },
-        { to: 'manga', name: '만화', at: '42화' },
-        { to: 'visual-novels', name: '비주얼 노벨', at: '두 번째 루트' },
+        { to: 'manga', name: '만화', at: '11장' },
+        { to: 'visual-novels', name: '비주얼 노벨', at: '화가 루트' },
       ],
-      caption: '예시: 한 사람의 서재에 담긴 다섯 종류와 각각의 진행 단위.',
+      caption: 'The Tide Ledger를 따라가며 쉬어 갈 추천 지점입니다.',
     },
     playtime: {
       label: '플레이 시간',
-      headline: '플랫폼과 플레이 방식별로 클리어 시간 계산',
-      lead: '오늘 밤 게임을 시작할 시간이 충분한지 알려면 신뢰할 수 있는 시간이 필요합니다. REZICS는 플레이어가 자발적으로 제공한 기록만 계산에 사용합니다.',
+      headline: '중복 기록을 확인하세요.',
+      lead: '플랫폼에 플레이 시간 90시간이 표시됩니다. 노트북도 일요일 세션을 기록했습니다. 플랫폼 합계에 이미 포함됐을 수 있습니다.',
       items: [
-        { title: '플랫폼별', body: 'PC와 휴대용 게임기의 시간은 따로 계산합니다. 플랫폼을 쓰지 않은 기록은 별도 그룹으로 둡니다.' },
-        { title: '플레이 방식별', body: '메인 스토리만 완료한 기록과 모든 요소를 수집한 기록은 따로 계산합니다.' },
-        { title: '클리어 기록만 계산', body: '클리어하지 않았거나 시간을 입력하지 않은 기록은 평균에 포함하지 않습니다.' },
-        { title: '기록 수 표시', body: '평균과 함께 중앙값이 속한 구간과 기록 수를 표시합니다.' },
+        { title: '플랫폼 합계', body: '합계와 출처를 함께 보관하세요.' },
+        { title: '로컬 실행', body: '이 기기의 설치본과 시간을 기록하세요.' },
+        { title: '시작 시간 누락', body: '날짜나 소요 시간만 기억한다면 그것만 쓰세요.' },
+        { title: '공용 컴퓨터', body: '발자취에 보내기 전에 직접 끝낸 실행 기록만 선택하세요.' },
       ],
-      note: '플레이 시간은 기본적으로 비공개입니다. 직접 제공하기로 선택한 경우에만 통계에 포함되고 공개되는 것은 집계 결과뿐입니다.',
+      note: '시간 기록만으로는 이야기를 끝냈는지 알 수 없습니다.',
     },
     takeout: {
-      text: '게임 서재는 내 것입니다.',
-      more: '언제든 가져갈 수 있습니다.',
-      note: '내보내기는 무료입니다. 다른 곳에서 가져온 기록은 출처와 연결 정보를 보존합니다. 계정에 로그인할 수 없어도 내보내기를 요청할 수 있습니다.',
+      text: '게임을 옮기면',
+      more: '저장 데이터는 남겨질 수 있습니다.',
+      note: '런처는 Windows x64용으로 개발 중입니다. 안내서에서 이동 후 설치 폴더를 확인하는 방법을 설명합니다.',
     },
-    closing: '플레이한 모든 회차를 내 서재에 기록합니다.',
+    closing: '마지막 저장 데이터가 있는 설치본을 찾으세요.',
   },
 
   reviews: {
     hero: {
-      headline: '어느 버전을 평가하는지 밝힌 뒤 평점을 매깁니다.',
-      lead: '게임은 출시 후에도 계속 업데이트됩니다. 1.0 버전의 평점이 2.0 버전의 평점을 대신해서는 안 됩니다. 한 커뮤니티의 취향이 모든 사람을 대표해서도 안 됩니다. 그래서 모든 평점에 버전과 평가자 그룹을 표시합니다.',
+      headline: '플레이한 버전을 밝혀 주세요.',
+      lead: '리뷰에 저장 문제를 적었습니다. 일주일 뒤 업데이트로 해결됐습니다. 버전 번호가 있으면 두 기록을 함께 남길 수 있습니다.',
     },
     versions: {
-      label: '버전',
-      headline: '버전마다 평점을 따로 기록합니다.',
-      lead: '평점은 플레이한 버전에 연결됩니다. 여러 버전을 합산한 점수는 별도로 계산하고 계산 방식을 표시합니다.',
+      label: '발매 이력',
+      headline: '수정으로 추천이 달라집니다.',
+      lead: '보고가 모순된다고 판단하기 전에 각 플레이어가 시험한 환경을 비교하세요.',
       tiles: [
-        { title: '1.0 버전', body: '출시 당시 버전' },
-        { title: '1.1 버전', body: '저장 문제를 수정한 업데이트' },
-        { title: '1.2 버전', body: '새로운 스테이지 추가' },
-        { title: '2.0 버전', body: '대규모 업데이트' },
-        { title: '완전판', body: '모든 확장 콘텐츠를 포함한 출시' },
+        { title: '1.0', body: '부두에서 저장 실패' },
+        { title: '1.1', body: '패치로 해당 저장 문제 해결' },
+        { title: '1.2', body: '장 추가' },
+        { title: '2.0', body: '지도 변경' },
+        { title: 'Complete', body: '확장팩 포함' },
       ],
-      caption: '예시: 가상 게임의 버전.',
+      caption: 'The Tide Ledger의 가상 발매 이력입니다.',
     },
     who: {
-      label: '평가자',
-      headline: '평가자 그룹을 함께 표시합니다.',
-      lead: '전체, 가입한 커뮤니티, 평점을 가장 많이 남긴 커뮤니티의 점수를 나란히 볼 수 있습니다. 최근 평점과 전체 평점은 다른 기준으로 다룹니다.',
+      label: '대상',
+      headline: '평점이 답하는 질문을 읽어 보세요.',
+      lead: '한 모임은 번역 품질을 중요하게 볼 수 있습니다. 다른 모임은 모험 전체를 평가할 수 있습니다.',
       items: [
-        { title: '개수와 분포', body: '모든 평점에 개수와 분포를 표시합니다.' },
-        { title: '평가자 수 부족', body: '평가자가 충분하지 않으면 평균을 계산하지 않고 개수와 분포만 표시합니다.' },
-        { title: '가져온 평점', body: '다른 사이트에서 가져온 평점은 별도로 표시하고 REZICS의 평점에 합치지 않습니다.' },
+        { title: '대상', body: '리뷰 작성자가 어떤 발매본이나 작품을 선택했는지 확인하세요.' },
+        { title: '집단', body: '점수를 매긴 이들이 누구인지 살펴보세요.' },
+        { title: '근거', body: '함께 실린 리뷰를 읽고 평가 이유를 파악하세요.' },
       ],
     },
     targets: {
-      label: '평가 대상',
-      headline: '이야기, 번역, 제작을 구분해 평가합니다.',
-      lead: '리뷰에는 먼저 평가 대상을 표시합니다. 이야기는 좋지만 중국어 번역은 아쉬울 수 있으므로 나눠서 이야기할 수 있습니다. 평점을 매기지 않고 글만 쓸 수도 있습니다.',
+      label: '초점',
+      headline: '다른 플레이어에게 유용한 정보를 주세요.',
+      lead: '경험 중 설명하고 싶은 부분을 고르세요.',
       tiles: [
-        { title: '이야기', body: '줄거리와 등장인물' },
-        { title: '번역', body: '특정 언어 버전의 번역 품질' },
-        { title: '제작', body: '게임 방식, 그래픽, 음악, 기술적 완성도' },
-        { title: '이 버전', body: '특정 플랫폼과 버전에서의 실제 성능' },
-        { title: '이 버전의 등장인물', body: '등장인물 자체의 평점에는 영향을 주지 않습니다.' },
+        { title: '이야기', body: '부두에서의 선택' },
+        { title: '번역', body: '편지의 문구' },
+        { title: '제작', body: '피아노와 항구의 종소리' },
+        { title: '발매본', body: 'PC 저장 문제 수정' },
+        { title: '연주', body: '더빙판 선장의 목소리' },
       ],
     },
     rules: {
-      label: '순위',
-      headline: '순위 기준을 공개합니다.',
+      label: '리뷰 쓰기',
+      headline: '다른 사람이 확인할 수 있는 추천을 남기세요.',
       items: [
-        { title: '다운로드 수 제외', body: 'REZICS는 다운로드 수를 기록하지 않으므로 순위에 사용하거나 표시하지 않습니다.' },
-        { title: '추천 이유 표시', body: '커뮤니티가 게임을 추천하면 그 결정을 내린 기록과 연결합니다.' },
-        { title: '인기가 정확성을 뜻하지 않음', body: '평점 수는 정렬에만 영향을 주며 게임의 분류나 정보를 바꾸지 않습니다.' },
-        { title: '스포일러 별도 표시', body: '커뮤니티 투표로 스포일러를 표시하며 창작자의 경고와는 별도로 관리합니다.' },
+        { title: '환경 밝히기', body: '시험한 플랫폼과 버전을 적으세요.' },
+        { title: '추가 콘텐츠 밝히기', body: '다른 결말을 본 이유가 확장팩일 수 있습니다.' },
+        { title: '스포일러 표시', body: '마지막 선택을 논하기 전에 경고를 넣으세요.' },
+        { title: '관찰 날짜 기록', body: '이후 업데이트로 다음 플레이어의 경험이 달라질 수 있습니다.' },
       ],
     },
     talk: {
-      text: '토론, 리뷰, 정보 수정은',
-      more: '각각 따로 관리합니다.',
-      note: '공략에 대해 이야기하고 리뷰에 답하거나 정보 오류를 알리는 공간이 각각 있습니다. 다른 공간으로 이동해도 선택한 버전과 스포일러 진행 상황은 유지됩니다.',
+      text: '리뷰는 내 경험을 설명합니다.',
+      more: '수정에는 출처가 필요합니다.',
+      note: '위키에서 등록된 요건의 변경을 제안하세요. 수정한 버전의 출처를 제시하세요.',
     },
-    closing: '모든 평점에 버전과 평가자 그룹을 표시합니다.',
+    closing: '리뷰에 맞는 독자를 고르세요.',
   },
 
   guides: {
     hero: {
-      headline: '플레이한 곳까지 볼 수 있습니다.',
-      lead: '인물, 장소, 스테이지, 공략을 같은 게임에 연결합니다. Wiki+는 해당 챕터나 루트 진행 상황에 따라 뒤에 나오는 스포일러를 가립니다.',
+      headline: '한 버전에 한 힌트',
+      lead: '부두에 배가 없습니다. 해답을 밝히기 전에 장과 플레이어의 판본을 확인하세요.',
     },
     fog: {
-      label: '스포일러',
-      headline: '플레이하지 않은 구간은 먼저 가립니다.',
-      lead: '선택한 지점까지의 인물, 장소, 사건은 표시하고 이후 내용은 가립니다. 원하면 한 번에 모두 펼칠 수 있습니다. 로그인하지 않은 방문자에게는 기본적으로 스토리 스포일러를 표시하지 않습니다.',
+      label: '첫 힌트',
+      headline: '답은 나중에 알려 주세요.',
+      lead: '플레이어에게 어디를 보면 될지 알려 주세요. 전체 해답은 명확한 경고와 함께 별도 섹션에 두세요.',
     },
     guides: {
-      label: '공략',
-      headline: '공략에 적용 버전을 표시합니다.',
-      lead: '같은 스테이지라도 1.0 버전과 2.0 버전의 공략은 완전히 다를 수 있습니다. 공략에 적용되는 게임 버전과 플랫폼을 표시해 업데이트 후에도 어느 버전에 맞는 글인지 알 수 있습니다.',
-      more: '커뮤니티에서 정리한 모드 모음에도 필요한 게임 버전과 호환성 확인 여부를 표시합니다. 모든 수정 내용을 기록해 누가 무엇을 바꿨는지 확인하고 두 버전을 비교하거나 되돌릴 수 있습니다.',
+      label: '버전',
+      headline: '확장 지도에서는 선착장이 옮겨집니다.',
+      lead: '버전 1.0 안내서는 동쪽으로 보냅니다. 버전 2.0에서는 서쪽에 보행교가 열립니다.',
+      more: '버전별로 길을 안내하고 등대 확장팩 사용 여부를 밝히세요.',
     },
     rules: {
-      label: 'Wiki+',
-      headline: 'Wiki+의 다섯 가지 규칙',
+      label: '위키',
+      headline: '플레이어의 관찰을 수정 제안으로 옮기세요.',
       items: [
-        { title: '같은 데이터, 어디서나 동일하게', body: '인물 정보 상자, 필터, 목록은 같은 데이터를 사용합니다. 한곳에서 바로잡으면 모든 곳에 반영됩니다.' },
-        { title: 'AI 에이전트가 제안하고 사람이 검토', body: '에이전트는 출처를 첨부해 새 정보를 제안할 수 있습니다. 사람이 검토하지 않은 에이전트 작성 내용은 독자에게 표시되지 않습니다.' },
-        { title: '인물마다 페이지 하나', body: '게임, 소설, 애니메이션에 등장하는 같은 인물은 하나의 페이지를 사용합니다. 성우도 인물과 작품에 연결해 표시합니다.' },
-        { title: '대본에서 정리', body: '스크립트 형식을 지원하는 비주얼 노벨은 대본을 가진 사람이 로컬 도구 모음으로 자기 컴퓨터에서 인물, 장소, 사건을 구간별로 정리해 제안할 수 있습니다. REZICS는 출처가 포함된 제안만 받고 대본 전문은 받지 않습니다.' },
-        { title: '전체 내보내기', body: 'Wiki+ 내용과 수정 기록을 모두 내보낼 수 있습니다.' },
+        { title: '판본 찾기', body: '관련 PC 버전과 추가 콘텐츠를 확인하세요.' },
+        { title: '출처 찾기', body: '릴리스 노트에서 지도를 찾으세요.' },
+        { title: '항목 확인', body: '기존 위치와 해당 출처를 비교하세요.' },
+        { title: '변경 제안', body: '버전을 포함하고 관련 지도를 가리키세요.' },
+        { title: '결과 검토', body: '기록에서 제안을 추적하고 다른 근거에 답하세요.' },
       ],
     },
     adaptations: {
-      label: '각색',
-      headline: '원작에서 게임까지 연결합니다.',
-      lead: '예를 들어 카마치 카즈마의 라이트 노벨 《어떤 마술의 금서목록》에는 만화, TV 애니메이션 세 시즌과 영화 한 편, 격투 게임, 비주얼 노벨, 모바일 RPG가 있습니다. REZICS에서는 각각 별개의 작품으로 등록하고 원작과 연결합니다. 같은 인물은 각 작품에서 같은 ID를 사용합니다.',
+      label: '다른 버전',
+      headline: '여러 각색작에서 배를 따라가 보세요.',
+      lead: '원작 소설은 편지를 묘사합니다. 게임에서는 봉한 채로 둘 수 있습니다. 각 장면을 따라 해당 작품을 찾으세요.',
       chain: [
-        { to: 'books', name: '라이트 노벨', line: '원작, 본편과 《신약》, 《창약》' },
-        { to: 'manga', name: '만화', line: '2007년부터 연재', rel: '각색 원작' },
-        { to: 'anime', name: '애니메이션', line: 'TV 애니메이션 세 시즌과 영화 한 편', rel: '각색 원작' },
-        { to: 'visual-novels', name: '비주얼 노벨', line: '2013년 게임', rel: '각색 원작' },
-        { to: 'games', name: '게임', line: '격투 게임과 모바일 RPG', rel: '각색 원작' },
+        { to: 'books', name: '소설', line: '편지가 항구에 도착합니다' },
+        { to: 'manga', name: '만화', line: '화가가 내륙으로 떠납니다', rel: '소설 원작' },
+        { to: 'anime', name: '애니메이션', line: '부두에서 피아노가 울립니다', rel: '소설 원작' },
+        { to: 'visual-novels', name: '비주얼 노벨', line: '편지가 루트를 엽니다', rel: '소설 원작' },
+        { to: 'games', name: '게임', line: '새벽에 배가 떠납니다', rel: '애니메이션 원작' },
       ],
-      note: '출간 순서와 추천하는 읽기 및 플레이 순서를 따로 기록합니다. 이야기의 시간선에 따라 가장 이른 사건부터 플레이하도록 순서를 만들 수도 있습니다.',
-      caption: '《어떤 마술의 금서목록》으로 작품 간 관계 기록을 설명합니다.',
+      note: '추천 순서는 발매 순서와 다를 수 있습니다. 선택한 순서를 설명하세요.',
+      caption: 'The Tide Ledger의 가상 작품들을 아우르는 예시입니다.',
     },
     zone: {
-      text: '게임 커뮤니티는',
-      more: '자체 사이트를 운영할 수 있습니다.',
-      note: '커뮤니티에는 회원, 규칙, 토론이 있습니다. Zone은 커뮤니티가 직접 운영하는 사이트입니다. 경로, 탐색, 디자인을 설정하고 공략과 Wiki+를 배치할 수 있으며 인물과 게임 정보는 REZICS 목록에서 가져옵니다.',
+      text: '모임에서 루트를 비교하고',
+      more: '새 회원과 안내서를 공유할 수 있습니다.',
+      note: '토론에는 Realm을 쓰세요. Zone에서 안내서와 읽는 순서를 소개할 수 있습니다.',
     },
-    closing: '플레이한 곳까지 확인하고 모든 각색 작품과 연결합니다.',
+    closing: '수정 근거가 된 버전을 인용하세요.',
   },
 
   creators: {
     hero: {
-      headline: '게임을 출시해도 저작권은 창작자에게 있습니다.',
-      lead: 'REZICS는 독립 창작자와 계약해 게임과 비주얼 노벨을 출시합니다. 플레이어는 DRM 없는 파일과 업데이트를 받고, 창작자는 항목별 정산서와 모든 작품을 연결하는 ID를 받습니다.',
+      headline: '스프라이트 작가를 표시하세요.',
+      lead: '등대지기가 타이틀 화면과 게임 안에 등장합니다. 그림부터 살펴본 뒤 게임이 쓰는 버전을 확인하세요.',
     },
     rights: {
-      label: '권리',
-      headline: '보유하는 권리와 허용하는 권리',
+      label: '창작 에셋',
+      headline: '그림의 출처를 따라가 보세요.',
       items: [
-        { title: '저작권', body: '게임은 계속 창작자의 소유입니다. REZICS는 합의한 기간과 지역에서 파일을 보관, 판매, 제공할 수 있는 비독점 라이선스를 받습니다.' },
-        { title: '별도 동의가 필요한 일', body: '번역, 각색, 주요 수정, 새 버전, 작품을 활용한 AI 훈련에는 별도 동의가 필요합니다.' },
-        { title: '라이선스 선언', body: '작품에 선언한 라이선스와 버전, 범위, 선언 시점을 함께 기록합니다.' },
-        { title: '계약 종료', body: '계약에 따라 신규 판매를 중단하고 이미 발생한 수익을 정산합니다. 플레이어는 기존 조건과 관련 법률에 따라 라이선스를 보유합니다.' },
+        { title: '그림', body: '원본 삽화나 스프라이트 시트를 확인하세요.' },
+        { title: '창작자', body: '작품과 함께 크레딧의 이름과 역할을 보관하세요.' },
+        { title: '버전', body: '이 발매본에 쓰인 파일 형식과 크기를 확인하세요.' },
+        { title: '이용 조건', body: '사용할 바로 그 파일에 명시된 조건을 찾으세요.' },
       ],
     },
     ledger: {
-      label: '정산서',
-      headline: '정산 내역을 항목별로 표시합니다.',
+      label: '스프라이트 시트',
+      headline: '격자와 파일을 대조하세요.',
       rows: [
-        { label: '플레이어 결제 금액' },
-        { label: '징수 세금', op: '빼기' },
-        { label: '결제와 징수 서비스 수수료', op: '빼기' },
-        { label: '환불과 결제 취소', op: '빼기' },
-        { label: '순수익', op: '같음', total: true },
-        { label: '창작자 수익 배분' },
+        { label: '등대지기' },
+        { label: '128 × 64 px', op: '시트' },
+        { label: '4 × 2', op: '격자' },
+        { label: '32 × 32 px', op: '칸' },
+        { label: '8칸', op: '합계', total: true },
+        { label: '걷기 반복 동작 6프레임' },
       ],
-      note: '같은 항목을 두 번 공제하지 않습니다. 서버와 호스팅, 급여, 마케팅 비용, REZICS의 소득세는 창작자 수익에서 공제하지 않습니다.',
-      reserve: '유보금이 필요하면 근거, 금액이나 상한, 검토 날짜, 지급 규칙을 표시합니다.',
-      caption: '정산서 예시입니다. 계약에 따른 거래 수수료, 판매 지역, 조정 항목을 별도로 표시합니다.',
+      note: '8칸짜리 시트에 6프레임짜리 애니메이션이 있을 수 있습니다. 나머지 두 칸에는 다른 장면의 자세가 들어갈 수 있습니다.',
+      reserve: '격자가 같은 더 큰 수정본은 칸 크기가 다를 수 있습니다.',
+      caption: 'The Tide Ledger 그림 예시입니다.',
     },
     name: {
-      label: '하나의 이름',
-      headline: '하나의 이름으로 모든 작품을 연결합니다.',
-      lead: '개발한 게임, 쓴 소설, 작곡한 사운드트랙, 성우로 참여한 애니메이션을 같은 ID에 연결합니다. 플레이어가 창작자를 팔로우하면 새 작품과 공지를 볼 수 있습니다.',
+      label: '크레딧',
+      headline: '여러 작품에서 한 이름을 따라가세요.',
+      lead: '같은 작가가 표지를 그리고 각색작의 캐릭터도 디자인할 수 있습니다. 각 크레딧에 맡은 역할을 적으세요.',
       tiles: [
-        { to: 'games', name: '게임', role: '개발' },
-        { to: 'books', name: '소설', role: '저자' },
-        { name: '사운드트랙', role: '작곡' },
-        { to: 'anime', name: '애니메이션', role: '성우' },
+        { to: 'games', name: '게임', role: '스프라이트 작가' },
+        { to: 'books', name: '소설', role: '표지 작가' },
+        { name: '사운드트랙', role: '음반 재킷 삽화가' },
+        { to: 'anime', name: '애니메이션', role: '캐릭터 디자이너' },
       ],
-      caption: '제작진 목록의 이름마다 이런 작품 모음을 연결합니다.',
+      caption: '한 작가에게 가능한 크레딧입니다.',
     },
     home: {
-      label: '커뮤니티와 사이트',
-      headline: '출시 후에는 게임 커뮤니티와 사이트를 운영하세요.',
-      lead: '게임 커뮤니티를 만들어 플레이어가 토론하게 하고 Zone을 공식 사이트로 운영할 수 있습니다. 공지, 출시 기록, 변경 기록은 목록에 바로 추가됩니다. 게임을 팔로우하는 플레이어는 각자의 언어로 알림을 받습니다.',
-      more: '새 버전 출시 전에 이미지, 설명, 일정을 포함한 출시 자료를 준비하면 미디어와 플레이어가 인용할 수 있습니다. 로컬 도구 모음으로 자신의 대본에서 인물과 사건을 정리해 게임의 Wiki+를 만들 수도 있습니다. 대본 전문은 REZICS로 전송되지 않습니다.',
+      label: '버전',
+      headline: '다음 작가에게 유용한 참조를 남기세요.',
+      lead: '그림에 제목을 붙이고 창작자를 밝힌 뒤 게임에 쓰인 버전을 연결하세요.',
+      more: '이후 발매본에서 격자가 바뀌면 해당 버전에 새 치수를 기록하고 기존 출처를 유지하세요.',
     },
     rules: {
-      text: '판매하기 전에',
-      more: '정확히 안내하세요.',
-      note: '체험판, 설명, 스크린샷, 호환 정보를 정확히 제공해야 합니다. 외부 계정이나 실행 환경이 필요한 게임은 구매 전에 알려야 합니다. AI 사용 여부를 사실대로 밝히고 성인 등급 작품은 게시할 수 없습니다.',
+      text: '미리 보기는 그림을 식별하는 데 도움이 됩니다.',
+      more: '파일에는 별도 조건이 있습니다.',
+      note: '파일 자체의 출처를 확인하세요. 갤러리 미리 보기의 조건은 다를 수 있습니다.',
     },
-    closing: '작품은 창작자의 것이고 정산은 투명합니다.',
+    closing: '그림과 보유 파일을 비교하세요.',
   },
 };
 
@@ -570,63 +445,63 @@ export default {
       slug: '',
       label: '개요',
       meta: {
-        title: 'REZICS 게임: 목록, 스토어, 게임 서재',
+        title: '발매본과 플랫폼별 게임',
         description:
-          'REZICS에서 게임마다 페이지 하나를 사용하고 플랫폼과 버전을 따로 기록합니다. 내 기기에서 원하는 언어로 플레이할 수 있는 버전을 찾고 각 플레이 회차를 기록하며 독립 창작자의 파일을 구매해 보관할 수 있습니다.',
+          '가상 어드벤처 게임의 발매표를 써 보세요. 언어와 플랫폼을 맞춘 뒤 해당 판본의 구성을 확인하세요.',
       },
     },
     {
       slug: 'releases',
-      label: '플랫폼과 버전',
+      label: '발매본',
       meta: {
-        title: '플랫폼과 버전: 플레이할 수 있는 버전 찾기',
+        title: '플레이 가능한 게임 발매본 고르기',
         description:
-          '같은 게임의 PC, 가정용 콘솔, 휴대용 게임기, 모바일 버전과 지역판, 디럭스판, 완전판을 REZICS에서 각각 출시 기록으로 관리합니다. 언어, 요구 사항, 판매 정보를 따로 적고 같은 출시 항목에 적용되는 조건으로 필터링합니다.',
+          '패치를 찾기 전에 한 발매본의 지역, 플랫폼, 언어, 포함된 장을 확인하세요.',
       },
     },
     {
       slug: 'store',
-      label: '스토어',
+      label: '추가 콘텐츠',
       meta: {
-        title: 'REZICS 스토어: 구매한 게임을 오래 보관',
+        title: '게임 번들 구성 확인',
         description:
-          'REZICS는 계약한 독립 창작자의 게임과 비주얼 노벨을 출시합니다. DRM과 런처가 필요하지 않으며 한 번 구매하면 조건에 따라 다시 다운로드할 수 있습니다. 결제 전에 버전, 언어, 요구 사항, 세금 포함 가격, 환불 조건을 확인할 수 있습니다.',
+          '기본 게임의 구성과 확장팩의 다른 패키지 필요 여부, 언어 팩에 필요한 버전을 확인하세요.',
       },
     },
     {
       slug: 'library',
       label: '게임 서재',
       meta: {
-        title: '게임 서재: 모든 플레이 회차를 기록',
+        title: '알맞은 게임 소장본 찾기',
         description:
-          '플레이하고 싶음, 플레이 중, 일시 정지, 클리어, 포기 상태의 게임을 하나의 서재에 담고 회차별 플랫폼과 버전을 기록합니다. 책, 애니메이션, 만화도 같은 기록에 담을 수 있습니다. 무료로 언제든 내보낼 수 있습니다.',
+          '서재의 구입 내역과 런처의 로컬 설치본, 저장 데이터, 모드를 구분하세요.',
       },
     },
     {
       slug: 'reviews',
-      label: '평점과 리뷰',
+      label: '리뷰',
       meta: {
-        title: '게임 평점과 리뷰: 버전을 표시합니다',
+        title: '플레이한 버전 리뷰하기',
         description:
-          'REZICS의 게임 평점에는 버전과 평가자 그룹이 표시되고 개수와 분포가 함께 제공됩니다. 리뷰는 글만 쓸 수 있고 이야기, 번역, 제작을 따로 평가합니다. 다운로드 수는 순위에 사용하지 않습니다.',
+          '변경의 영향을 다른 플레이어도 확인할 수 있도록 리뷰에 플랫폼과 버전을 적으세요.',
       },
     },
     {
       slug: 'guides',
-      label: '공략과 Wiki+',
+      label: '안내서',
       meta: {
-        title: '공략, Wiki+, 각색 작품',
+        title: '특정 게임 버전 안내서 쓰기',
         description:
-          '게임 공략, 인물, 장소를 Wiki+에 기록하고 진행 상황에 맞춰 스포일러를 가립니다. 모든 수정 내용을 기록합니다. 소설, 애니메이션, 만화로 각색된 작품을 같은 게임에 연결하고 커뮤니티 자체 사이트도 운영할 수 있습니다.',
+          '힌트를 주거나 수정을 제안하기 전에 장면과 발매본, 선택 콘텐츠를 확인하세요.',
       },
     },
     {
       slug: 'creators',
       label: '창작자',
       meta: {
-        title: '창작자: REZICS에서 게임 출시',
+        title: '게임 그림의 작가 표시',
         description:
-          '독립 창작자는 REZICS를 통해 게임과 비주얼 노벨을 출시합니다. 저작권을 보유하고 DRM 없는 파일과 업데이트를 제공하며 정산서에는 세금, 수수료, 환불을 항목별로 표시합니다. 하나의 ID로 게임, 소설, 음악을 연결합니다.',
+          '장면의 스프라이트를 따라 창작자, 파일 버전, 출처를 찾으세요.',
       },
     },
   ],

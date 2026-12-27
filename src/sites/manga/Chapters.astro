@@ -1,0 +1,55 @@
+---
+// The scene comparison opens the same volume as the route picker, with the
+// episode evidence alongside each panel. Only the two reading starts are targets.
+import { readingRoutes as guide } from '../../content/media-examples';
+import site from '../../content/sites/manga';
+import { fieldStyle, kindFields } from '../../kit/theme';
+
+interface Props { expanded?: boolean }
+const { expanded = false } = Astro.props;
+const Title = expanded ? 'h3' : 'span';
+const chapters = site.strings.adaptations.example.items;
+---
+<ol class:list={['chapters', expanded && 'expanded']} role="list" aria-label={guide.series} style={fieldStyle(kindFields.anime)}>
+  {chapters.map((item, index) => {
+    const chapter = index + 9;
+    const start = guide.choices.some((choice) => choice.chapter === chapter);
+    return (
+      <li data-chapter={chapter} id={expanded && start ? `chapter-${chapter}` : undefined} tabindex={expanded && start ? -1 : undefined}>
+        <div class="panel">
+          <Title class="serif">{item.title.replace(' ·', '\u00a0·')}</Title>
+          {start && <strong>{guide.start}</strong>}
+        </div>
+        {expanded && <p>{item.body}</p>}
+      </li>
+    );
+  })}
+</ol>
+<style>
+  .chapters { display: grid; gap: 4px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .panel {
+    display: flex; flex-direction: column-reverse; justify-content: space-between; height: 100%;
+    gap: 1rem; padding: clamp(.75rem, 1.2vw, 1.5rem); min-height: 10rem;
+    background: var(--chapter-bg, var(--c-fg)); color: var(--chapter-ink, var(--c-bg));
+  }
+  .serif { text-wrap: wrap; font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.35; }
+  .panel strong { color: var(--on-field); flex: none; display: var(--marker, none); font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .expanded { grid-template-columns: minmax(0, 1fr); }
+  .expanded li {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--gutter);
+    scroll-margin-block-start: 24vh;
+  }
+  .expanded .panel { min-height: 5rem; justify-content: center; gap: .25rem; }
+  .expanded p { overflow-wrap: anywhere; align-self: center; padding-block: 1rem; color: var(--c-text); line-height: 1.8; max-width: 34em; }
+  .expanded li:target { --marker: block; --chapter-bg: var(--field); --chapter-ink: var(--on-field); }
+  @media (max-width: 1040px) {
+    .chapters { grid-template-columns: minmax(0, 1fr); }
+    .panel strong { max-width: 40%; }
+    .chapters:not(.expanded) .panel { flex-direction: row; min-height: 0; align-items: center; }
+  }
+  @media (max-width: 767px) {
+    .expanded li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .expanded .panel { flex-direction: row; justify-content: space-between; gap: 1rem; min-height: 0; align-items: center; }
+    .expanded p { padding-block: .75rem 1.25rem; }
+  }
+</style>

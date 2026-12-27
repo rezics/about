@@ -1,133 +1,24 @@
-// The developers site (design record in src/sites/developers/SITE.md, sources for every claim and
-// sample in src/sites/developers/facts.md). Values under a `code` key are code, paths, tool names
-// and field names: they are copied from the REZICS source and skipped by the copy rules.
-import type { KindId, MiniSite } from '../schema';
+import type { MiniSite } from '../schema';
 import { site as shared } from '../site';
-
-/** Languages used by the site's real code excerpts; `text` is plain. */
-export type CodeLanguage = 'http' | 'json' | 'ts' | 'sh' | 'text';
-
-export interface CodeSample {
-  language: CodeLanguage;
-  code: string;
-}
-/** A hairline row: title left, text right. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A row whose title is a field name, path or command (set in mono). */
-export interface CodeRow {
-  code: string;
-  body: string;
-}
-/** A row with a plain title and the field name, path or command it is about. */
-export interface NamedRow extends Row {
-  code: string;
-}
-/** A section's meta label, heading and optional lead. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-export interface Hero {
-  headline: string;
-  lede: string;
-}
-export interface Said {
-  text: string;
-  sub: string;
-  note?: string;
-}
-export interface Shown {
-  label: string;
-  sample: CodeSample;
-  caption?: string;
-}
-/** A photo row's text: eyebrow, heading and one paragraph or several. */
-export interface Photo {
-  label: string;
-  headline: string;
-  body: string[];
-}
-
-export type DevelopersStrings = {
-  common: { nextSite: string; more: Head; closing: { title: string; body: string } };
-  /** Descriptions of the paper still-lifes (SITE.md "Pictures"). */
-  alts: Record<'hero' | 'mcp' | 'apps' | 'wiki' | 'zones', string>;
-  landing: {
-    hero: Hero;
-    ways: Head & {
-      person: { label: string; body: string };
-      calls: Shown[];
-      shared: Shown;
-    };
-    pages: Head & { lines: Record<string, string> };
-    statement: Said;
-    rules: Head & { rows: NamedRow[] };
-    hubs: Head & { items: { kind: KindId; line: string }[] };
-  };
-  api: {
-    hero: Hero;
-    anatomy: Head & { request: CodeSample; caption: string; rows: NamedRow[] };
-    replay: Head & { responses: Shown[] };
-    sdk: Head & { sample: CodeSample; caption: string; openapi: string; code: { path: string } };
-    reads: Head & { rows: CodeRow[] };
-  };
-  mcp: {
-    hero: Hero;
-    adapter: Photo;
-    connect: Head & { rows: NamedRow[] };
-    same: Head & { calls: Shown[]; shared: Shown; caption: string };
-    tools: Head & {
-      scopes: string;
-      groups: { name: string; tools: { title: string; code: { tool: string; op: string; scopes: string[] } }[] }[];
-    };
-    limits: Head & { rows: Row[] };
-  };
-  apps: {
-    hero: Hero;
-    layers: Photo;
-    each: Head & { rows: Row[] };
-    authorize: Head & { sample: CodeSample; caption: string };
-    consent: Head & { rows: { text: string; code: string }[]; note: string };
-    revoke: Head & { rows: Row[] };
-  };
-  wiki: {
-    hero: Hero;
-    boundary: Photo;
-    steps: Head & { sample: CodeSample; caption: string; rows: NamedRow[] };
-    limits: Head & { rows: Row[] };
-    statement: Said & { licence: string };
-  };
-  zones: {
-    hero: Hero;
-    theme: Photo;
-    settings: Head & { tokens: CodeSample; caption: string };
-    slots: Head & { pkg: CodeSample; caption: string };
-    rules: Head & { rows: Row[] };
-    review: Head & { rows: Row[] };
-    statement: Said;
-  };
-  open: {
-    hero: Hero & { link: string; href: string };
-    licences: Head & { rows: { line: string; code: { name: string; paths: string } }[] };
-    map: Head & { rows: (CodeRow & { licence: string })[] };
-    run: Head & { blocks: { sample: CodeSample; caption: string }[] };
-    statement: Said;
-  };
-};
+import type { DevelopersStrings } from './developers';
 
 const lines = (...l: string[]) => l.join('\n');
+
+const edition = '01a17a3b-0884-721b-91ef-d7ffd7bb58e4';
+const saveLink = (language: string, label: string) => lines(
+  `<a href="https://rezics.com/${language}/subjects/${edition}?slot=save"`,
+  `   lang="${language}" target="_blank" rel="noopener noreferrer">`,
+  `  ${label}`,
+  '</a>',
+);
 
 const strings: DevelopersStrings = {
   common: {
     nextSite: '下一个站点',
-    more: { label: '开发者', headline: '其他页面' },
+    more: { label: '开发者', headline: '选择其他集成方式' },
     closing: {
-      title: '用同一套 API，打造自己的工具。',
-      body: '让自己的程序读写作品、书架和社区数据。每次操作都遵循 REZICS 的身份与授权规则。',
+      title: '先看读者要做什么决定。',
+      body: '连接工具前，核对具体字段、权限和版本范围。',
     },
   },
   alts: {
@@ -140,524 +31,433 @@ const strings: DevelopersStrings = {
 
   landing: {
     hero: {
-      headline: '每个按钮，都是一次 API 操作。',
-      lede: 'REZICS 网站本身就调用这套 API。你的程序发送 HTTP 请求，AI 代理通过 MCP 服务器调用工具，最终执行的都是同一项操作。',
+      headline: '给图书加上保存链接。',
+      lede: '帮助读者保存页面上展示的确切版本。读者在 REZICS 确认，书店不会收到回调。这项集成仍在开发中。',
     },
     ways: {
-      label: '三种方式',
-      headline: '通过三种方式，得到同一份响应。',
-      lead: '在书架页面点击“下载书架”，网站发送的就是这个请求。你的程序和代理发送相同的请求，经过同样的检查，得到同一份书架导出文件。',
-      person: { label: '用户', body: '在 REZICS 的书架页面，点击“下载书架”。' },
+      label: '比较保存链接',
+      headline: '同一版本，不同界面语言',
+      lead: '假设你向使用两种语言的读者出售法语平装版。在开发者指南中选择“创建‘保存到 REZICS’链接”。对照手里的书核对语言、出版社和 ISBN。',
+      person: { label: '链接语言', body: '切换语言，比较 HTML。将示例 ID 替换为生成器中已核实的 Subject ID。' },
       calls: [
         {
-          label: '程序',
-          sample: { language: 'http', code: lines('GET /v1/me/library-export', '  ?actingSubject=…&limit=20', 'Authorization: Bearer …') },
+          label: '英语',
+          sample: { language: 'html', code: saveLink('en', 'Save to REZICS') },
         },
         {
-          label: '代理',
+          label: '法语',
           sample: {
-            language: 'json',
-            code: lines(
-              '{',
-              '  "name": "library_export",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "actingSubject": "…",',
-              '      "limit": 20',
-              '    }',
-              '  }',
-              '}',
-            ),
+            language: 'html',
+            code: saveLink('fr', 'Enregistrer dans REZICS'),
           },
-          caption: 'tools/call 的参数。身份由你指定。',
+          caption: '目标页面的界面语言变了，书仍是法语版。',
         },
       ],
       shared: {
-        label: '同一项操作',
-        sample: { language: 'text', code: lines('operationId', '  getV1MeLibrary-export', 'profile', '  rezics-library-export-v1') },
+        label: '示例版本 ID',
+        sample: { language: 'text', code: edition },
       },
     },
     pages: {
-      label: '六个部分',
-      headline: '你会用到的六样东西',
-      lead: '每一页的路径、字段和命令都取自 REZICS 源代码。',
+      label: '集成',
+      headline: '确定所需的访问权限',
+      lead: '保存链接无需注册。登录、智能体工具和开发版 API 各有要求。首个公开版本不含通用合作伙伴 API。',
       lines: {
-        api: '写入请求可以安全重试，失败时返回固定代码',
-        'mcp-server': 'AI 代理从 /mcp 接入，工具按权限列出',
-        apps: '通过 OAuth 获取授权，用户可以随时撤销',
-        'wiki-toolkit': '在自己的电脑上抽取内容，只提交提案',
-        zones: '为社区站点编写专属版面',
-        'open-source': '平台采用 AGPL-3.0，独立软件包采用 Apache-2.0',
+        api: '用类型化客户端读取一个版本',
+        'mcp-server': '将助手连接到本地主机',
+        apps: '请求分享一条阅读状态',
+        'wiki-toolkit': '依据来源提议补录署名',
+        zones: '为读书会发布阅读指南',
+        'open-source': '运行本地示例',
       },
     },
     statement: {
-      text: 'REZICS 网站不直接访问数据库，所有读写都通过 API；',
-      sub: '网站能做的事，API 也都能做到。',
+      text: '一次点击表示有人打开了链接。',
+      sub: '链接不会告诉书店读者有没有保存这本书。',
     },
     rules: {
-      label: '规则',
-      headline: '从哪里接入，规则都一样',
+      label: '链接检查',
+      headline: '添加按钮之前',
       rows: [
-        { title: '同一个身份', code: 'actingSubject', body: '写入时注明本次以哪个身份操作。访问令牌不会替你选择身份，服务器每次都会重新检查。' },
-        { title: '同一权限上限', code: 'scope', body: '应用程序和代理获得的权限只会少于用户本人，不会更多。' },
-        { title: '同一张回执', code: 'Idempotency-Key', body: '写入请求带有幂等键。超时后用同一个请求重试，会得到原来的结果，不会重复执行。' },
-        { title: '同一套代码', code: 'application/problem+json', body: '失败时返回问题详情，code 字段固定，程序按代码处理，无需解析消息。' },
+        { title: '核对具体版本', code: 'subjectId', body: '搜索书名或粘贴公开的 Subject 地址。使用对应版本的 UUID。两个译本可能采用同一张封面。' },
+        { title: '选择界面', code: '/en/ · /fr/', body: '为读者设置语言。预览结果，确认仍指向同一版本。' },
+        { title: '打开确认页', code: '?slot=save', body: '用普通链接直接打开页面。读者可以登录，选择状态和可见范围，再确认或离开。' },
+        { title: '保留读者的隐私', code: 'rel="noopener noreferrer"', body: '保存流程不会向书店发送回调。如果读书小组需要成员的阅读状态，请通过已注册的客户端另行请求。' },
       ],
     },
     hubs: {
-      label: '索引',
-      headline: '其他人制作的工具，也有索引',
-      lead: 'REZICS 也为其他人的 MCP 服务器、Skill 和 API 建立索引，收录版本、来源、测试或使用记录、评分和讨论。',
+      label: '智能体工具',
+      headline: '追查工具的来源',
+      lead: '查找建议执行某项操作的指南、提供工具的主机，以及检查权限的 API。三者都可能独立变化。',
       items: [
-        { kind: 'mcp', line: 'MCP 服务器索引' },
-        { kind: 'skills', line: 'AI 代理 Skill 索引' },
-        { kind: 'apis', line: '公开 API 索引' },
+        { kind: 'mcp', line: '查看主机的工具列表' },
+        { kind: 'skills', line: '阅读任务说明' },
+        { kind: 'apis', line: '核对具体操作' },
       ],
     },
   },
 
   api: {
     hero: {
-      headline: '把一本书标记为读过，就是一次 API 操作。',
-      lede: '用户在书架中把作品标记为“读过”，网站发送的就是下面这个请求。你的程序发送相同的请求，会得到相同的结果，也会经过相同的检查。',
+      headline: '读取链接指向的版本。',
+      lede: '从版本的 Subject ID 开始。类型化客户端可以从 REZICS 部署中读取该条目。这些开发版契约描述的是网站背后的服务 Kernel。通用合作伙伴 API 已推迟。',
     },
     anatomy: {
-      label: '写入',
-      headline: '逐行看一个写入请求',
+      label: '查找',
+      headline: '先查找操作',
       request: {
         language: 'http',
-        code: lines(
-          'PUT /v1/works/{id}/reader-status',
-          'Authorization: Bearer …',
-          'Idempotency-Key: 7f3c2a9e-read',
-          'Content-Type: application/json',
-          '',
-          '{',
-          '  "actingSubject":',
-          '    "https://rezics.com/id/…",',
-          '  "expectedVersion": 3,',
-          '  "status": "read",',
-          '  "finishedOn": "2026-10-19"',
-          '}',
-        ),
+        code: lines('GET /v1/openapi.json?view=index', 'GET /v1/openapi.json?operationId=subject.get'),
       },
-      caption: '版本号、日期和幂等键仅作示意。',
+      caption: '向当前部署配置的 Kernel 源地址分别发送两个请求。两次使用同一访问身份。',
       rows: [
-        { code: '{id}', title: '路径指向一部作品', body: 'REZICS 中的每个实体都有一个以 https://rezics.com/id/ 开头的固定标识符，切换语言或站点后仍然相同。' },
-        { code: 'actingSubject', title: '注明身份', body: '一个账户可以代表自己，也可以代表组织。每次写入都要注明以哪个身份操作，服务器会在执行前检查该身份的权限。' },
-        { code: 'Idempotency-Key', title: '安全重试', body: '每次写入都带有幂等键。超时或断线后，用同一个键重试，不会重复写入。' },
-        { code: 'expectedVersion', title: '避免覆盖', body: '你读取的是第 3 版，写入时就注明第 3 版。如果期间有人先做了修改，本次写入不会覆盖对方的内容。' },
-        { code: 'application/problem+json', title: '错误会返回问题详情', body: '失败时，code 是固定代码，程序按它分支处理，无需比对消息文本。' },
+        { code: 'view=index', title: '查找操作', body: '在索引中搜索读取单个 Subject 的操作。显示哪些内容取决于安装版本和当前访问身份。' },
+        { code: 'operationId=subject.get', title: '阅读接口契约', body: '核对参数和响应。路径为空表示操作未知或当前访问者不可用。' },
+        { code: 'subject:read', title: '检查权限', body: '即使索引列出了操作，特定请求仍可能被拒绝。以相同身份检查目标。' },
+        { code: 'GET /v1/subjects/{id}', title: '使用版本 ID', body: '用已核对的公开 UUID 替换占位符。一本书和它的平装版各有独立 ID。' },
+        { code: 'application/problem+json', title: '查看错误码', body: '根据问题代码选择处理方式。提示文案的译文可能变化，代码可以保持不变。' },
       ],
     },
     replay: {
-      label: '重试',
-      headline: '重试同一个请求，得到同一个结果。',
-      lead: '使用同一个键再次发送相同内容，服务器会返回第一次的结果，版本仍是 4，replayed 变为 true。同一个键对应不同内容时，返回 409 reader_status_conflict；版本已不是 3 时，返回 409 stale_reader_status，需要重新读取后再写入。',
+      label: '智能体视角',
+      headline: '通过助手查看同一接口契约',
+      lead: '已连接的主机可以提供两个发现工具。先用 rezics_operations 搜索，再用 rezics_operation 查询确切的 ID 或某个章节。这些输入仅读取文档，不执行操作。',
       responses: [
         {
-          label: '首次请求',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": false', '}') },
+          label: '搜索',
+          sample: { language: 'json', code: lines('{', '  "query": "subject get",', '  "method": "GET"', '}') },
         },
         {
-          label: '重试',
-          sample: { language: 'json', code: lines('200', '{', '  "status": "read",', '  "version": 4,', '  "replayed": true', '}') },
+          label: '查看',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get"', '}') },
         },
         {
-          label: '版本过期',
-          sample: { language: 'json', code: lines('409', '{', '  "status": 409,', '  "code":', '    "stale_reader_status"', '}') },
+          label: '核对响应',
+          sample: { language: 'json', code: lines('{', '  "operationId": "subject.get",', '  "section": ["responses"]', '}') },
         },
       ],
     },
     sdk: {
-      label: '类型',
-      headline: 'API 和类型来自同一份定义',
-      lead: 'REZICS 网站使用 TypeScript 调用 API，请求和响应的类型直接取自服务器的路由声明。字段改名或新增错误代码时，调用端在编译时就会发现。TypeScript SDK 也由同一份定义生成，因此你拿到的类型和网站相同。',
+      label: 'TypeScript',
+      headline: '读取单个 Subject',
+      lead: '仓库包含 @rezics/client。在应用中将 Kernel 源地址和选定的 UUID 传给此函数。比较返回的 Subject 和读者选中的版本。',
       sample: {
         language: 'ts',
-        code: lines(
-          'main().v1',
-          '  .works({ id: uuid(work) })',
-          "  ['reader-status'].put({",
-          '    actingSubject,',
-          '    expectedVersion,',
-          "    status: 'read',",
-          '    ...dates,',
-          '  }, headers())',
-        ),
+        code: lines('import {', '  createKernelClient, decodeKernelFailure,', "} from '@rezics/client';", '', 'async function readEdition(origin: string, id: string) {', '  const client = createKernelClient(origin);', '  const result = await client.subjects({ id }).get();', '  if (result.error) throw decodeKernelFailure(result);', '  return result.data.subject;', '}'),
       },
-      caption: '摘自 REZICS 网站的书架功能。',
-      openapi: 'OpenAPI 3.1 文档也由同一份路由声明生成，注明每项操作的验证方式、请求格式和各状态码对应的响应。',
-      code: { path: 'generated/openapi/main/public.json' },
+      caption: '改编自工作区客户端示例。调用方负责处理解码后的失败信息。',
+      openapi: '生成的客户端和 OpenAPI 文档描述同一批已挂载的操作。两者版本不一致时，核对当前部署的接口契约。',
+      code: { path: 'packages/client/README.md' },
     },
     reads: {
-      label: '读取',
-      headline: '读取也有规则',
+      label: '恢复',
+      headline: '根据结果决定下一步',
       rows: [
-        { code: 'nextCursor · snapshot', body: '长列表会附上下一页游标，方便逐页读到底。导出的书架数据还会附带快照；如果数据在中途发生变化，会明确说明，不会让你拼凑文件。' },
-        { code: 'count.precision', body: '搜索结果总数会注明是精确值，还是“至少这么多”。' },
-        { code: 'title.language · basis', body: '标题附有语言标签和书写方向，并说明这是你指定的语言、同一种文字的语言、其他文字的语言，还是备用语言。' },
-        { code: '404 resource_unavailable', body: '你无权查看的资源会像不存在的资源一样响应，不会泄露它的存在。' },
+        { code: 'problem', body: '通过验证的错误包含代码和请求 ID。向用户显示的消息中不要包含私人细节。' },
+        { code: 'http · malformed · transport', body: '响应可能采用其他格式、未通过验证，甚至始终没有返回。只说明结果不可用，别猜测原因。' },
+        { code: 'effect_status', body: '写入标为 applied 时，回读状态。如果无法确定请求是否送达，核查期间保留原始输入和键。' },
+        { code: 'Retry-After', body: '按指定时间等待后再重试。如果修订版已过期，读取最新版并重新审核变更。' },
       ],
     },
   },
 
   mcp: {
     hero: {
-      headline: '你的 AI 代理从 /mcp 接入。',
-      lede: 'REZICS 在 /mcp 提供远程 MCP 服务器。代理使用你授权的令牌连接，可用工具会按当前权限列出，每个工具都对应一项 HTTP 操作。',
+      headline: '给助手一份本地指南。',
+      lede: '从可信的仓库副本启动 REZICS 模型上下文协议主机。连接服务或登录前，它就能说明如何辨认版本。',
     },
     adapter: {
-      label: '转接',
-      headline: 'MCP 只负责转接，不会另开一条写入通道。',
+      label: '本地工具',
+      headline: '先问一个关于书的问题',
       body: [
-        '每次工具调用只会转发一次到对应的 HTTP 操作，并携带同一个令牌和幂等键。操作会决定由谁执行、能做什么，以及使用多少请求额度。',
-        '工具读取到的作品正文和网页文字一律视为数据，不会当成指令。',
+        '请助手找出如何为两份译文匹配正确版本的指南。没有连接时，它也能解释核对步骤并列出所需字段。',
+        '要查真实图书，主机需要 Kernel 源地址及相应工具的访问权限。如果现有依据不足以区分版本，暂不确定匹配结果。',
       ],
     },
     connect: {
-      label: '连接',
-      headline: '连接分四步',
+      label: '设置',
+      headline: '连接兼容客户端',
       rows: [
-        { title: '读取资源元数据', code: 'GET /.well-known/oauth-protected-resource/mcp', body: '没有令牌的请求会收到 401 响应，响应头会指向这份元数据，其中注明授权服务器和支持的权限范围。' },
-        { title: '注册并获取令牌', code: 'RFC 7591 · PKCE', body: '代理客户端可以自行注册，再通过授权码和 PKCE 获取令牌。注册本身不会获得任何资源权限。' },
-        { title: '列出工具', code: 'tools/list', body: '列表只会列出这个身份当前可用的工具。' },
-        { title: '调用工具', code: 'tools/call', body: '结果会原样返回 HTTP 状态码、响应头和内容，状态码达到 400 或更高时会标记为错误。' },
+        { title: '检查工作区', code: 'bun examples/agents/cli.ts tools', body: '安装 Bun 依赖后，在仓库根目录查看已启用的工具和输入架构。' },
+        { title: '设置工作目录', code: 'bun examples/agents/cli.ts mcp', body: '使用仓库副本的根目录。将客户端命令设为 bun，参数设为 ["examples/agents/cli.ts","mcp"]。主机通过标准输入和标准输出读写。' },
+        { title: '查看会话', code: 'tools/list', body: '请客户端列出可用工具。用空对象调用 rezics_capabilities，获取访问级别和指南列表。' },
+        { title: '阅读说明', code: 'resources/read', body: '选择 resources/list 返回的 URI。只支持工具调用的客户端可以用同一主题调用 rezics_guide。' },
       ],
     },
     same: {
-      label: '同一项操作',
-      headline: '代理的调用会转发到同一项 HTTP 操作。',
+      label: '查询契约',
+      headline: '对照 API 核对已连接的工具',
       calls: [
-        { label: '程序', sample: { language: 'http', code: lines('GET /v1/search/catalogue', '  ?q=旅行&limit=5') } },
+        { label: 'Kernel 请求', sample: { language: 'http', code: 'GET /v1/openapi.json?operationId=subject.get' } },
         {
-          label: '代理',
+          label: 'MCP 工具调用',
           sample: {
             language: 'json',
-            code: lines(
-              '{',
-              '  "name": "search_catalogue",',
-              '  "arguments": {',
-              '    "query": {',
-              '      "q": "旅行",',
-              '      "limit": 5',
-              '    }',
-              '  }',
-              '}',
-            ),
+            code: lines('{', '  "name": "rezics_operation",', '  "arguments": {', '    "operationId": "subject.get"', '  }', '}'),
           },
-          caption: '通过 tools/call 发送这组参数。',
+          caption: '在已启用 API 发现功能的主机上，将这些参数用于 tools/call。',
         },
       ],
       shared: {
-        label: '同一份响应',
-        sample: { language: 'text', code: lines('operationId', '  getV1SearchCatalogue', 'profile', '  public-catalogue-ranked-v1') },
+        label: '待比较字段',
+        sample: { language: 'text', code: lines('subject.get', 'GET /v1/subjects/{id}', 'subject:read') },
       },
-      caption: '按“旅行”搜索目录（示意）。代理得到同一份响应，外层多包了一层 HTTP 状态码和响应头；参数按 HTTP 操作分为 path、query、headers 和 body。',
+      caption: '本例读取定义。要查看实际版本，请在提供 subject_inspect 的主机上用已核实的 Subject ID 调用该工具。',
     },
     tools: {
-      label: '工具',
-      headline: '工具列表',
-      lead: '工具根据 API 的能力声明生成。声明注明工具名称、用途和所需权限范围；如果名称重复或对应的操作不存在，生成就会失败。',
-      scopes: '所需权限范围',
+      label: '工具参考',
+      headline: '从对话记录到带引用的笔记',
+      lead: '每行列出一种工具的访问级别和部分输入字段。完整架构见会话工具列表。主机可能只开放其中部分工具。',
+      scopes: '访问级别',
       groups: [
         {
-          name: '读取目录',
+          name: '识别 Subject',
           tools: [
-            { title: '按关键词搜索目录', code: { tool: 'search_catalogue', op: 'GET /v1/search/catalogue', scopes: ['work:read'] } },
-            { title: '读取一个资源', code: { tool: 'read_resource', op: 'GET /v1/resources/{resource}', scopes: ['work:read', 'context:read'] } },
-            { title: '一次读取多个资源摘要', code: { tool: 'resource_summaries', op: 'POST /v1/resources/summaries', scopes: ['work:read', 'context:read'] } },
-            { title: '读取资源的关联', code: { tool: 'resource_relations', op: 'GET /v1/resources/{resource}/relations', scopes: ['work:read'] } },
-            { title: '读取作品的各个版本', code: { tool: 'work_editions', op: 'GET /v1/works/{id}/releases', scopes: ['work:read'] } },
+            { title: '列出这里可用的指南和访问级别。', code: { tool: 'rezics_capabilities', op: 'local', scopes: ['{}'] } },
+            { title: '按书名和语言找书。', code: { tool: 'subject_search', op: 'read', scopes: ['text', 'language'] } },
+            { title: '查询特定类型的字段。', code: { tool: 'subject_describe', op: 'read', scopes: ['typeId', 'propertyId'] } },
+            { title: '读取某个版本的现有依据。', code: { tool: 'subject_inspect', op: 'read', scopes: ['subjectId'] } },
+            { title: '用保存的回执查看先前提案的处理决定。', code: { tool: 'subject_proposal_status', op: 'read', scopes: ['candidate'] } },
           ],
         },
         {
-          name: '书架',
+          name: '审核对话',
           tools: [
-            { title: '导出整个书架', code: { tool: 'library_export', op: 'GET /v1/me/library-export', scopes: ['work:read', 'rating:read'] } },
-            { title: '上传书架文件', code: { tool: 'library_import_create', op: 'POST /v1/me/library-imports', scopes: ['work:read', 'library:write'] } },
-            { title: '逐行查看匹配结果', code: { tool: 'library_import_rows', op: 'GET /v1/me/library-imports/{id}/rows', scopes: ['work:read'] } },
-            { title: '为一行选择作品', code: { tool: 'library_import_resolve', op: 'PUT /v1/me/library-imports/{id}/rows/{row}', scopes: ['work:read', 'library:write'] } },
-            { title: '采用目录之外的候选作品', code: { tool: 'library_import_adopt', op: 'POST /v1/me/library-imports/{id}/rows/{row}/adoptions', scopes: ['work:read', 'library:write', 'work:create'] } },
-            { title: '应用已审核的导入', code: { tool: 'library_import_apply', op: 'POST /v1/me/library-imports/{id}/apply', scopes: ['work:read', 'library:write', 'collection:edit', 'rating:read', 'rating:submit'] } },
-            { title: '查看导入进度', code: { tool: 'library_import_status', op: 'GET /v1/me/library-imports/{id}/apply', scopes: ['work:read'] } },
-            { title: '删除上传的文件', code: { tool: 'library_import_delete', op: 'DELETE /v1/me/library-imports/{id}', scopes: ['work:read', 'library:write'] } },
+            { title: '从本地导入的内容中只保留选定的消息。', code: { tool: 'conversation_project', op: 'local', scopes: ['conversation', 'selection'] } },
+            { title: '按所选格式保存本地副本。', code: { tool: 'conversation_export', op: 'local', scopes: ['conversation', 'format'] } },
+            { title: '在本设备上检查导出文件并查看警告。', code: { tool: 'conversation_import', op: 'local', scopes: ['source'] } },
+            { title: '读取一个公开版本以便引用。', code: { tool: 'conversation_get', op: 'read', scopes: ['id', 'revisionId'] } },
+            { title: '核对从私人草稿中选取的具体内容。', code: { tool: 'conversation_preview', op: 'private', scopes: ['id', 'expectedRevisionId', 'selection'] } },
+            { title: '仅在作者许可后发布审核过的选段。', code: { tool: 'conversation_publish', op: 'publish', scopes: ['id', 'selection', 'previewSha256', 'permissionConfirmed', 'key'] } },
+            { title: '重新打开私人草稿进行审核。', code: { tool: 'conversation_draft', op: 'private', scopes: ['id'] } },
+            { title: '将审核过的对话保存为私密内容。', code: { tool: 'conversation_create', op: 'draft', scopes: ['conversation', 'key'] } },
           ],
         },
         {
-          name: 'Wiki',
+          name: '写笔记',
           tools: [
-            { title: '匹配抽取出的名称', code: { tool: 'wiki_candidates', op: 'POST /v1/wiki/candidates', scopes: ['wiki:propose'] } },
-            { title: '预检一份抽取结果', code: { tool: 'wiki_validate', op: 'POST /v1/wiki/validations', scopes: ['wiki:propose'] } },
-            { title: '读取已接受的 Wiki 内容', code: { tool: 'wiki_history', op: 'GET /v1/wiki/{work}/history', scopes: ['work:read'] } },
-            { title: '读取主张的来源和引文', code: { tool: 'wiki_evidence', op: 'GET /v1/wiki/evidence/{id}', scopes: ['work:read'] } },
+            { title: '在本地渲染正文和引用。', code: { tool: 'knowledge_prepare', op: 'local', scopes: ['content'] } },
+            { title: '列出某个 Subject 的私人笔记本。', code: { tool: 'knowledge_notebooks', op: 'private', scopes: ['subjectId'] } },
+            { title: '在选定的笔记本中保存草稿。', code: { tool: 'knowledge_create', op: 'draft', scopes: ['notebookId'] } },
+            { title: '如果作者发布了笔记，另行回读公开修订版。', code: { tool: 'knowledge_get', op: 'read', scopes: ['documentId'] } },
           ],
         },
       ],
     },
     limits: {
-      label: '限制',
-      headline: '每次调用的限制',
+      label: '权限',
+      headline: '选择本次会话的权限',
       rows: [
-        { title: '30 秒', body: '每次工具调用的时限。' },
-        { title: '1 MiB', body: '一般工具请求的大小上限，上传书架文件另行计算。' },
-        { title: '无状态', body: '每个请求都会单独验证令牌，服务器不保留会话。' },
+        { title: '本地', body: '指南和导入工具无需源地址即可工作。远程模型仍能看到你提供的提示词和工具结果。' },
+        { title: '已连接', body: 'REZICS_ORIGIN 指定 Kernel。读取私密内容还需在可信主机中配置账号和令牌。不要把凭据写进消息和工具参数。' },
+        { title: '更改', body: 'REZICS_AGENT_ACCESS 默认为 read。私密修改使用 draft，已批准的公开操作使用 publish。服务会逐项检查。' },
       ],
     },
   },
 
   apps: {
     hero: {
-      headline: '应用获得的权限，永远不会多于你。',
-      lede: 'REZICS 分别记录登录、代表身份、资源权限和应用授权。应用程序和 AI 代理的令牌只能在这些边界内进一步缩小权限。',
+      headline: '只询问一本书。',
+      lede: '读书小组想知道谁读完了本月选定的版本。成员可以用 REZICS 登录，再单独决定是否分享阅读状态。',
     },
     layers: {
-      label: '四层',
-      headline: '权限逐层收窄',
-      body: ['账户、身份、安装与同意、令牌范围分成四层记录，内层始终位于外层范围内。应用获得的权限只会到最内层。'],
+      label: '读者选择',
+      headline: '无论是否分享都能参与',
+      body: ['一位成员分享快照，另一位登录后跳过所有可选字段。两人都应能进入讨论。无论哪种选择，小组都看不到成员的书库。'],
     },
     each: {
-      label: '逐层',
-      headline: '每一层负责什么',
+      label: '注册',
+      headline: '以正确的发布者身份测试客户端',
       rows: [
-        { title: '账户', body: '账户服务确认你的身份。登录本身不代表可以操作任何资源。' },
-        { title: '身份', body: '你以个人或组织身份操作，服务器会检查这层代表关系和资源权限。' },
-        { title: '安装与同意', body: '安装和同意分别构成一道权限上限。注册应用本身不会获得任何资源权限。' },
-        { title: '令牌范围', body: '令牌只包含你同意的权限范围，例如 library:write。每项操作仍会重新检查本次使用的身份。' },
+        { title: '选择发布者', body: '在“账号”中打开“开发者控制台”。选择“个人应用”或“管理组织应用”。注册信息始终归最初的发布者所有。' },
+        { title: '添加客户端', body: '在“新建应用”中选择平台，注册确切的返回地址，只启用该客户端需要的可选字段。权限需求不同时，另加客户端。' },
+        { title: '尝试本地登录', body: '使用指南中的示例。以所有者或发布组织现有成员的身份测试。批准和拒绝两种情况都要检查。' },
+        { title: '申请审核', body: '面向公众使用时，逐个提交客户端。首页、隐私政策和支持页面应与回调地址使用同一 HTTPS 源。可自行决定是否在目录中展示。' },
       ],
     },
     authorize: {
-      label: '授权',
-      headline: '授权码与 PKCE',
+      label: 'OpenID Connect',
+      headline: '读取已获授权的快照',
       sample: {
         language: 'http',
-        code: lines(
-          'GET /api/auth/oauth2/authorize',
-          '  ?response_type=code',
-          '  &client_id=…',
-          '  &redirect_uri=https://a.example/',
-          '  &scope=work:read%20library:write',
-          '  &code_challenge=…',
-          '  &code_challenge_method=S256',
-          '  &state=…',
-        ),
+        code: lines('GET /connect/.well-known/openid-configuration', 'GET /connect/userinfo'),
       },
-      caption: '授权请求会发送到 REZICS 账户服务。回调网址必须与注册时完全一致。',
+      caption: '在登录流程中使用发现机制。获授权后，用签发的访问令牌读取 UserInfo。ID 令牌不含可选的个人资料或阅读信息。',
     },
     consent: {
-      label: '同意',
-      headline: '同意页面会注明这些信息',
+      label: '分享',
+      headline: '应对字段缺失',
       rows: [
-        { text: '应用名称和网站', code: 'name · uri' },
-        { text: '每项权限都会用你的语言说明，缺少译文时使用英文', code: 'scopes[].description' },
-        { text: '应用尚未通过验证时会明确标出', code: 'unverified' },
-        { text: '授权完成后跳转到哪个域名', code: 'redirectHost' },
-        { text: '应用的隐私政策和服务条款', code: 'policy · terms' },
+        { text: '登录可在本应用内识别成员。结合使用已验证的 issuer 和 subject。', code: 'openid · sub' },
+        { text: '仅在需要时请求显示名称或公开用户名。', code: 'profile' },
+        { text: '电子邮箱和验证状态需要成员另行批准。', code: 'email' },
+        { text: '此范围的请求须附上且仅附上一本已保存图书或一个已保存版本的小写 UUID。其他请求省略该 ID。', code: 'reading_status · subject_id' },
+        { text: '对照请求核对返回的 ID 和类型。将状态视为不透明值。进度、笔记和历史仍然保密。', code: 'subject_id · subject_type · state' },
       ],
-      note: 'REZICS 自有产品不会显示同意页面，它们会以产品会话的形式列在账户页面中。',
+      note: '成员可以拒绝全部可选请求，仍然可以登录。缺少状态代表应用没有得到答案。',
     },
     revoke: {
-      label: '撤销',
-      headline: '随时撤销授权',
+      label: '登录后',
+      headline: '访问权结束后会怎样',
       rows: [
-        { title: '查看', body: '账户的“已连接应用”页面会列出每个应用的权限、授权时间和最近使用时间。' },
-        { title: '确认', body: '移除前会再次验证你的身份。' },
-        { title: '失效', body: '移除后，应用持有的令牌将无法继续使用，续期令牌也一样。' },
-        { title: '停用', body: 'REZICS 停用的应用会明确标出，你仍然可以移除它留下的授权。' },
+        { title: '五分钟', body: '应用最多可在五分钟内获取获准字段。快照不会跟踪读者之后的改动。' },
+        { title: '管理分享', body: '读者可以提前停止分享某类信息。服务可能仍保有已收到的信息副本。' },
+        { title: '安全', body: '读者可以在“账号”中断开应用连接。应用自身的账号记录独立保存。' },
+        { title: '目录', body: '从目录下架会改变用户发现客户端的方式。现有连接继续保留。' },
       ],
     },
   },
 
   wiki: {
     hero: {
-      headline: 'REZICS 收到的是提案，不是全文。',
-      lede: '文本持有者可以使用自己的 AI 代理和模型，逐章抽取角色、别名、关系、事件和地点。每一项都附有定位信息和短引文，提交给 REZICS 后由人审核。工具包不联网，也不会回传使用记录。',
+      headline: '核对译者署名。',
+      lede: '两个版本可能书名、封面和出版社都相同。在助手建议修正前，先把署名追溯到具体版本和读者能核对的来源。',
     },
     boundary: {
-      label: '边界',
-      headline: '哪些内容会留下，哪些会提交',
+      label: '依据',
+      headline: '从扉页开始',
       body: [
-        '原始文件和完整章节文本会留在你的电脑上，转换和定位由工具包离线完成。提交给 REZICS 的是角色、别名、关系、事件和地点，每一项都附有定位信息和短引文，还会注明抽取时使用的代理与模型，以及推理在本地还是云端进行。',
-        '使用云端模型时，代理读取的文本会发送给相应的模型供应商，这由你决定。要完全在本地处理，可以使用本地模型，并关闭能够读取文件的云端工具。',
+        '假设出版社标明平装版采用新译文，精装版仍署原译者的名字。找到两个目录条目，比较日期、装帧和标识符。',
+        '请助手提供平装版 ID、现有署名的依据，以及可能令匹配结果存疑的原因。保留精装版原样。',
       ],
     },
     steps: {
-      label: '步骤',
-      headline: '从一个文件到一份提案',
+      label: 'Subject 与 Wiki',
+      headline: '先读指南，再核对依据',
       sample: {
         language: 'sh',
-        code: lines('rezics-wiki units novel.epub', 'rezics-wiki verify novel.epub \\', '  - < locator.json'),
+        code: lines('echo \'{"topic":"subjects"}\' |', '  bun examples/agents/cli.ts rezics_guide'),
       },
-      caption: 'units 每行输出一个段落及其定位信息；verify 读取定位信息，并用同一个文件核对引文。',
+      caption: '在已安装依赖的可信仓库副本中，这条命令会读取本地 Subjects 指南。后续工具需要配置连接。',
       rows: [
-        { code: 'rezics-wiki units', title: '切分段落', body: '将 TXT、EPUB 2/3 或视觉小说的纯文本脚本（.rpy）转换为段落。每段都附有 rezics-locator-v1 定位信息和整个文件的 SHA-256 哈希值。' },
-        { code: 'skill/SKILL.md', title: '交给你的代理', body: '工具包附带一份 Skill，指导代理逐章抽取，并区分叙述、角色台词、传闻和假设。' },
-        { code: 'wiki_candidates · wiki_validate', title: '匹配并预检', body: '先查询已有名称和别名，结果分为匹配、新增、不明确和无法获取；再预检引文额度和缺失的章节对应关系。' },
-        { code: 'wiki-extraction-v1', title: '提交审核', body: '提案经人工审核后才会发布。审核者拿到同一版本后，就能在自己的电脑上核对每段引文。' },
-        { code: 'wiki-delta-v1', title: '继续整理新章节', body: '后续章节以差异提案提交。没有提及的已有内容会保持原样，不会被悄悄删除。' },
+        { code: 'subject_search', title: '查找版本', body: '尝试原名、译名和别名。如果首页还有后续结果，使用下一页游标。' },
+        { code: 'subject_inspect', title: '比较候选项', body: '对照出版社资料逐一核对具体 ID。单独查看署名者，区分姓名相近的人。' },
+        { code: 'subject_describe', title: '查询属性', body: '检查可用字段和目标类型。需要额外限定信息的署名请用目录编辑器处理。' },
+        { code: 'subject_propose', title: '提交前询问', body: '审核具体版本、属性、值和公开来源。提交提案需要授权、publish 权限和一个新键。' },
+        { code: 'subject_proposal_status', title: '保留回执', body: '用原始回执核对提案的处理决定、值是否获选，以及读者可见的依据。' },
       ],
     },
     limits: {
-      label: '限制',
-      headline: '支持的格式和限制',
+      label: '评论',
+      headline: '三种需要暂停的情况',
       rows: [
-        { title: 'TXT、EPUB、.rpy', body: '支持的文件格式。' },
-        { title: '200', body: '每段引文的字符上限。' },
-        { title: '128 MiB', body: '单个文件的大小上限。' },
+        { title: '书名匹配两次', body: '保留名称，解释歧义。选择 ID 前，请对方提供出版日期或 ISBN。' },
+        { title: '来源不公开', body: '避免分享私人网址或文件。查找能证实这条具体署名的公开资料。' },
+        { title: '没有收到响应', body: '保留原始请求和键。重试同一请求前先检查结果。' },
       ],
     },
     statement: {
-      text: '不解密，也不绕过；',
-      sub: '受保护的文件会直接读取失败。',
-      licence: '工具包没有解密、密钥恢复或绕过保护的功能，也不推荐这类插件。工具包和协议均采用 Apache-2.0 许可证，不引用 REZICS 的 AGPL 代码。无需 REZICS 账户，任何兼容的服务器都能搭配使用；示例只使用公有领域或你有权使用的作品。',
+      text: '提案可能已经获采纳，',
+      sub: '读者却还看不到署名。',
+      licence: '当前决定、值是否入选、该读者可见的依据都要分别核对。仅凭搜索不到结果，无法确定其中任何一项。',
     },
   },
 
   zones: {
     hero: {
-      headline: '版面由 Zone 决定，数据和规则由平台管理。',
-      lede: 'Zone 是社区自己的站点，可以附带专属展示代码。代码只负责排版，数据由平台读取后再交给它，权限与审核也都由平台管理。',
+      headline: '给读书会安个家。',
+      lede: 'Zone 可以介绍读书会，说明阅读顺序。首个公开版本计划支持编辑编写的页面。实时列表和目录数据源需要单独授权。',
     },
     theme: {
-      label: '主题',
-      headline: '先设置，再写代码',
-      body: ['每个 Zone 都从一套默认主题开始，可以调整信息密度、页面底色和封面比例，也可以自选强调色，再安排精选、书架、热门排行和编辑推荐等模块。设置无法实现所需布局时，才需要编写代码。'],
+      label: '站点设计',
+      headline: '先建两个页面',
+      body: ['在“我的 Zone”选择“简单页面”。首页写欢迎词，第二页放阅读顺序。导航中加入这两页。访客直接打开阅读顺序时，也应知道是哪家读书会写的。'],
     },
     settings: {
-      label: '设置',
-      headline: '一组主题设置',
+      label: '首页',
+      headline: '使用已保存的 Zone ID',
       tokens: {
         language: 'ts',
-        code: lines(
-          'const tokens: ZoneTokens = {',
-          "  colorScheme: 'system',",
-          "  accent: '#3b4a5a',",
-          "  density: 'comfortable',",
-          "  cardRadius: 'md',",
-          "  headingFontScale: 'md',",
-          "  surfaceTint: 'subtle',",
-          "  fontPairing: 'serif',",
-          "  pageSurface: 'flat',",
-          "  coverStyle: 'portrait',",
-          '};',
-        ),
+        code: lines('const home = (id: string) =>', '  `/en/zones/${id}`;'),
       },
-      caption: '主题设置中的所有必填字段，类型来自 @rezics/zone-sdk。',
+      caption: '站点首页路径包含界面语言和 Zone ID。请提供已保存的 Zone 的 ID。',
     },
     slots: {
-      label: '插槽',
-      headline: '将代码填入具名插槽',
-      lead: '展示代码是一个软件包，可以在页眉、主视觉、搜索栏、数据面板、作品卡片、模块和页脚等具名插槽中换上自己的组件。每个插槽都会收到平台提供的组件，软件包可以在外层包装，也可以替换它。',
+      label: '页面链接',
+      headline: '直接分享阅读顺序',
+      lead: '保存页面时设置路径，例如 reading-order。从已保存的预览中复制链接，核对是否符合预期路径。',
       pkg: {
         language: 'ts',
-        code: lines(
-          'export default defineZonePackage({',
-          "  slug: 'anime',",
-          '  css,',
-          "  catalogue: { count: 'episodes',",
-          '    formatNames: animeFormatNames',
-          '  },',
-          '  slots: {',
-          '    browseHeader:',
-          '      AnimeBrowseHeader,',
-          '    workCard: AnimeCard,',
-          '    cataloguePanel:',
-          '      AnimeCataloguePanel,',
-          '    footer: AnimeFooter,',
-          '  },',
-          '});',
-        ),
+        code: lines('const readingOrder = (id: string) =>', '  `${home(id)}/reading-order`;'),
       },
-      caption: '摘自 REZICS 动画 Zone 的软件包入口。',
+      caption: '英文站点的路径辅助函数示例。如有不同，以实际保存的路径为准。',
     },
     rules: {
-      label: '边界',
-      headline: '软件包的边界',
+      label: '归属',
+      headline: '指南可以链接到哪里',
       rows: [
-        { title: '不自行获取数据', body: '数据由平台读取后送入插槽，软件包不会发起请求。' },
-        { title: '不接触凭证', body: '不会读取 Cookie、浏览器存储空间或任何凭证。' },
-        { title: '不遮挡平台界面', body: '账户菜单、Zone 菜单、举报和年龄确认都在插槽之外，每部作品的“为何入选”标记也会保留。' },
-        { title: '样式只影响自身', body: '样式仅限于这个 Zone 的范围，颜色和字体只使用平台提供的变量。' },
-        { title: '限制文件大小', body: 'gzip 压缩后的 CSS 不超过 40 KiB，JavaScript 不超过 50 KiB。' },
+        { title: '一本书', body: '链接到 Subject，展示版本、出版信息和署名。其他读书会的读者也能使用同一页面。' },
+        { title: '一个合集', body: '编选者控制合集的顺序和可见范围。指南有了公开地址，这些设置依然有效。' },
+        { title: '一个 Realm', body: '链接带访客进入讨论。社区决定谁能加入和发帖。' },
+        { title: '阅读位置', body: '每位读者各自保存进度。读书会指南可以推荐下一章，无需知道谁已经读完。' },
+        { title: '实时列表', body: '部署环境需要明确授权才能使用动态数据源。静态指南同样可以说明阅读顺序。' },
       ],
     },
     review: {
       label: '发布',
-      headline: '从审核到发布',
+      headline: '测试访客首次访问体验',
       rows: [
-        { title: '计算哈希值', body: '软件包的所有文件会合并计算出一个哈希值。任何一个字节发生变化，哈希值都会不同。' },
-        { title: '由他人审核', body: '另一个账户会检查源代码、构建文件、无障碍情况和出错时的表现，并记录决定和证据的哈希值。' },
-        { title: '启用并设置到期日', body: '只有经过审核的版本才能启用，而且会设置到期日。恢复旧版本也不会让旧的批准重新生效。' },
-        { title: '随时切回标准版面', body: '哈希值不匹配时会显示标准版面。读者可以关闭软件包，或在网址中添加 ?safe 进入安全模式，平台也有全站总开关。' },
+        { title: '预览已保存的页面', body: '从导航逐一打开页面，复制第二个链接。草稿路径暂时没有公开的目标页面。' },
+        { title: '选择受众', body: '私密站点需要访问权限。未列出的站点允许符合条件的访客通过直达链接访问。公开站点还可以出现在目录中。' },
+        { title: '检查两个链接', body: '以访客身份分别从首页和指南自身地址打开指南。确认私密目标仍受保护。' },
+        { title: '审核下次编辑', body: '未列出或公开的 Zone 一旦保存改动就会立即可见。起草保密内容前先切到私密模式。' },
       ],
     },
     statement: {
-      text: '后端只有一套，前端由你编写；',
-      sub: 'AI 代理也能读取同一份数据。',
-      note: '新的社区站点不需要新的后端程序。展示代码只读取公开 API，不包含业务逻辑，Zone 能展示的数据也都能通过 API 读取。',
+      text: '一条链接就能介绍读书会。',
+      sub: '是否加入由访客另行决定。',
+      note: '关注适用于整个 Zone。讨论成员资格由 Realm 管理，读者自己的藏本仍在书库里。',
     },
   },
 
   open: {
     hero: {
-      headline: '源代码公开，独立软件包可自由使用。',
-      lede: '服务、网站、账户页面、设计文档和 API 定义都在同一个公开代码库中。平台采用 AGPL-3.0 许可证；Wiki 工具包和文档格式软件包采用 Apache-2.0 许可证，不依赖 REZICS 服务。',
-      link: '查看源代码',
+      headline: '阅读指南背后的代码。',
+      lede: 'REZICS 仓库包含网站、服务、类型化客户端和可运行的示例。无需账号就能试用本地智能体指南，再沿代码追踪一次请求。',
+      link: '浏览仓库',
       href: shared.footer.sourceUrl,
     },
     licences: {
-      label: '许可证',
-      headline: '两种许可证',
+      label: '来源',
+      headline: '查看项目和相关条款',
       rows: [
-        { code: { name: 'AGPL-3.0', paths: 'services/ · apps/ · generated/ · docs/' }, line: '平台本身：服务、网站、账户页面和文档。' },
-        { code: { name: 'Apache-2.0', paths: 'packages/wiki-toolkit/ · packages/document/' }, line: '独立软件包：@rezics/wiki-toolkit 和 @rezics/document，无需 REZICS 账户。' },
+        { code: { name: 'AGPL-3.0', paths: 'LICENSE' }, line: '项目根目录采用 GNU Affero 通用公共许可证第 3 版。' },
+        { code: { name: 'Examples', paths: 'examples/agents/README.md' }, line: '连接服务前，先看每个示例旁的配置和访问要求。' },
       ],
     },
     map: {
       label: '代码库',
-      headline: '代码库中有什么',
+      headline: '在工作区追踪请求',
       rows: [
-        { code: 'services/', licence: 'AGPL-3.0', body: '后端服务。Main 提供 API 和 MCP 服务器，Account 负责登录和 OAuth 授权。' },
-        { code: 'apps/web/', licence: 'AGPL-3.0', body: 'REZICS 网站。它和你的程序一样，只通过 API 获取数据。' },
-        { code: 'apps/web/zones/official/', licence: 'AGPL-3.0', body: '官方 Zone 的展示代码，每个软件包对应一个文件夹。' },
-        { code: 'apps/accounts/', licence: 'AGPL-3.0', body: '账户页面：登录、安全和已连接应用。' },
-        { code: 'packages/wiki-toolkit/', licence: 'Apache-2.0', body: '本地 Wiki 工具包及其协议和 Skill。' },
-        { code: 'packages/document/', licence: 'Apache-2.0', body: 'REZICS 文档格式，通过 JSON 结构定义文本和区块。' },
-        { code: 'generated/openapi/', licence: 'AGPL-3.0', body: '根据路由声明生成的 OpenAPI 文档。' },
-        { code: 'docs/', licence: 'AGPL-3.0', body: '设计决策、契约和运维流程，并记录原因。' },
+        { code: 'services/kernel/', licence: 'AGPL-3.0', body: '查找读取单个 Subject 并检查其可见性的操作。' },
+        { code: 'apps/web/', licence: 'AGPL-3.0', body: '看看版本页如何发起保存确认。' },
+        { code: 'apps/web/public/agents/', licence: 'AGPL-3.0', body: '找到技能索引，阅读核对版本的说明。' },
+        { code: 'apps/auth/', licence: 'AGPL-3.0', body: '在开发者控制台查看客户端注册和可选分享设置。' },
+        { code: 'packages/client/', licence: 'AGPL-3.0', body: '追踪类型化请求或智能体的工具分派程序。' },
+        { code: 'examples/agents/', licence: 'AGPL-3.0', body: '在仓库根目录启动本地 CLI 或 MCP 主机。' },
+        { code: 'examples/connect/', licence: 'AGPL-3.0', body: '尝试本地登录，或打开离线阅读状态示例。' },
+        { code: 'docs/', licence: 'AGPL-3.0', body: '查看产品指南、首个公开版本的范围和工程参考资料。' },
       ],
     },
     run: {
-      label: '运行',
-      headline: '在自己的电脑上运行',
-      lead: '安装固定版本的工具链和容器运行环境后，运行三条命令就能启动 API、账户服务、网站和账户页面，并列出它们的网址。',
+      label: '本地示例',
+      headline: '免登录阅读指南',
+      lead: '使用可信的仓库副本，安装指定版本的 Bun 和工作区依赖。本地运行时不设置源地址和账号。',
       blocks: [
-        { sample: { language: 'sh', code: lines('task toolchain:install', 'task dev', 'task urls') }, caption: '摘自代码库中的说明文档。' },
+        { sample: { language: 'sh', code: lines('bun examples/agents/cli.ts tools', 'echo \'{}\' | bun examples/agents/cli.ts rezics_capabilities') }, caption: '第一条命令打印输入架构。第二条报告当前会话可用的指南和访问级别。' },
         {
           sample: {
             language: 'ts',
-            code: lines(
-              'import {',
-              '  fromPlainText, parseDocument,',
-              '  serializeDocument,',
-              "} from '@rezics/document';",
-              '',
-              'const snapshot = fromPlainText(',
-              "  '漢字\\nSecond paragraph',",
-              ');',
-              'parseDocument(snapshot);',
-              'const stored =',
-              '  serializeDocument(snapshot);',
-            ),
+            code: lines("import { rezicsAgent } from '@rezics/client/agent';", "import { guides } from './cli.ts';", '', 'const host = rezicsAgent({ guides });', "const guide = await host.call('rezics_guide', {", "  topic: 'subjects',", '});', 'console.log(guide);'),
           },
-          caption: '@rezics/document 无需 REZICS 账户、服务或数据库。示例摘自它的说明文档。',
+          caption: '在 examples/agents 目录的 TypeScript 示例中，将相同的指南读取器传给分派程序，查看结果。',
         },
       ],
     },
     statement: {
-      text: '把规则写进代码，',
-      sub: '把理由写进文档。',
-      note: '能用类型、测试和检查表达的规则，就写进程序；记录决定的原因时，要在文档中附上日期和理由。',
+      text: '代码展示工具如何工作。',
+      sub: '主机决定它何时出现。',
+      note: '已连接的服务仍会核对读者身份和请求的操作。判断部署是否提供此功能前，先查看首个公开版本的范围。',
     },
   },
 };
@@ -673,56 +473,56 @@ export default {
       slug: '',
       label: '总览',
       meta: {
-        title: 'REZICS 开发者：同一套 API',
-        description: 'REZICS 网站上的每个按钮背后都是一项 API 操作。你的程序通过 HTTP 调用，AI 代理通过 MCP 服务器调用，身份检查、回执和错误代码都与用户点击按钮时相同。',
+        title: '创建“保存到 REZICS”链接',
+        description: '帮助读者保存确切版本，比较两种语言选项，判断集成是否需要注册登录客户端。',
       },
     },
     {
       slug: 'api',
       label: 'API 与 SDK',
       meta: {
-        title: 'API 与 SDK：每项操作都有契约',
-        description: 'REZICS 的每项 API 操作都会注明路径、权限范围、幂等键和错误代码。OpenAPI 文档和 TypeScript 类型都由同一份路由声明生成，网站和你的程序使用相同定义。',
+        title: '使用 REZICS API 和 SDK 读取 Subject',
+        description: '在开发环境的 OpenAPI 索引中找到 subject.get，查看要求，再用类型化客户端读取所选版本。',
       },
     },
     {
       slug: 'mcp-server',
       label: 'MCP 服务器',
       meta: {
-        title: 'REZICS MCP 服务器',
-        description: 'AI 代理通过 OAuth 授权连接 REZICS 远程 MCP 服务器，并使用根据 API 声明生成的工具。每次调用只转发一次到对应的 HTTP 操作，身份、权限和额度都由该操作决定。',
+        title: '运行本地 REZICS MCP 主机',
+        description: '用 Bun 启动本地主机，查看助手可用的工具，为任务选择访问权限。',
       },
     },
     {
       slug: 'apps',
       label: '已连接应用',
       meta: {
-        title: '已连接应用：通过 OAuth 获取授权',
-        description: '第三方应用通过 OAuth 授权码和 PKCE 获取令牌。同意页面会按用户语言列出权限，缺少译文时使用英文；用户可以在账户的已连接应用页面查看并移除授权，令牌也会随之失效。',
+        title: '用 REZICS 登录并分享一本书的阅读状态',
+        description: '注册客户端，测试登录，处理读者分享或保留单条阅读状态的选择。',
       },
     },
     {
       slug: 'wiki-toolkit',
-      label: 'Wiki 工具包',
+      label: 'Wiki 署名',
       meta: {
-        title: '本地 Wiki 工具包：REZICS 不接收全文',
-        description: '开源 Wiki 工具包会在你的电脑上把 TXT 和 EPUB 切分为可验证的段落。你选择的 AI 代理抽取角色和事件，REZICS 只接收附有定位信息和短引文的提案，不会接收全文。',
+        title: '提议添加有来源的 Wiki 署名',
+        description: '用 Subjects 指南区分两个版本，核实译者署名，并查看提案回执。',
       },
     },
     {
       slug: 'zones',
-      label: 'Zone 主题',
+      label: 'Zone 页面',
       meta: {
-        title: 'Zone 主题与展示代码',
-        description: '每个 Zone 都能通过主题设置和模块排出自己的站点，也能附带专属展示代码填入具名插槽。代码经过他人审核并锁定哈希值后才会运行，读者随时可以切回标准版面。',
+        title: '分享读书会的阅读指南',
+        description: '创建两页的 Zone，分享阅读顺序，检查未加入读书会的访客能看到什么。',
       },
     },
     {
       slug: 'open-source',
       label: '开源',
       meta: {
-        title: '开源：AGPL 与 Apache',
-        description: 'REZICS 平台源代码采用 AGPL-3.0 许可证公开，可以在本地运行整套服务。Wiki 工具包和文档格式等独立软件包采用 Apache-2.0 许可证，无需 REZICS 账户。',
+        title: '探索 REZICS 源码',
+        description: '在 REZICS 仓库中找到网站、服务、类型化客户端和本地智能体示例。',
       },
     },
   ],

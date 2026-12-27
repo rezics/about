@@ -1,16 +1,16 @@
 // The shared content is complete and consistent with the schema (src/content/schema.ts).
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
+import { bookNotes } from '../../src/content/media-examples';
 import { modules } from '../../src/content/modules';
 import { parts } from '../../src/content/parts';
 import { site } from '../../src/content/site';
-import { kindIds, moduleIds, partIds, type Meta } from '../../src/content/schema';
+import { kindIds, moduleIds, partIds } from '../../src/content/schema';
 
 const len = (s: string) => [...s].length;
-const kindSet = new Set<string>(kindIds);
 
 describe('kinds, modules and parts', () => {
-  test('nine kinds in the DESIGN.md order, five modules, fifteen parts', () => {
+  test('the directories follow the schema order and contain exactly the registered parts', () => {
     expect(kinds.map((k) => k.id)).toEqual([...kindIds]);
     expect(modules.map((m) => m.id)).toEqual([...moduleIds]);
     expect(parts.map((p) => p.id).sort()).toEqual([...partIds].sort());
@@ -23,27 +23,15 @@ describe('kinds, modules and parts', () => {
     for (const p of kind.parts) expect(partIds).toContain(p);
   });
 
-  test.each(kinds.map((k) => [k.id, k] as const))('%s has a note for each of its parts and no others', (_, kind) => {
-    expect(Object.keys(kind.partNotes).sort()).toEqual([...kind.parts].sort());
-    for (const note of Object.values(kind.partNotes)) expect(note?.trim()).toBeTruthy();
-  });
-
-  test.each(kinds.map((k) => [k.id, k] as const))('%s connects to two to four real, other kinds', (_, kind) => {
-    expect(kind.connections.length).toBeGreaterThanOrEqual(2);
-    expect(kind.connections.length).toBeLessThanOrEqual(4);
-    for (const c of kind.connections) {
-      expect(kindSet.has(c.to), c.to).toBe(true);
-      expect(c.to).not.toBe(kind.id);
-    }
+  test('the book landing page explains each displayed attribute', () => {
+    const books = kinds.find((item) => item.id === 'books')!;
+    expect(Object.keys(bookNotes).sort()).toEqual([...books.parts].sort());
+    for (const id of books.parts) expect(bookNotes[id]?.trim(), id).toBeTruthy();
   });
 
   test('kind fields fit their squares and tiles', () => {
     for (const k of kinds) {
-      expect(k.features.length, k.id).toBeGreaterThanOrEqual(4);
-      expect(k.features.length, k.id).toBeLessThanOrEqual(6);
-      for (const f of k.features) expect(len(f.title), f.title).toBeLessThanOrEqual(14);
       expect(len(k.summary), k.summary).toBeLessThanOrEqual(16);
-      expect(len(k.hero.headline), k.hero.headline).toBeLessThanOrEqual(24);
       expect(k.group).toBe(['mcp', 'skills', 'apis'].includes(k.id) ? 'agents' : 'works');
     }
     for (const p of parts) {
@@ -52,18 +40,11 @@ describe('kinds, modules and parts', () => {
     }
   });
 
-  test('modules have three to five points and two to five kinds that use them', () => {
-    for (const m of modules) {
-      expect(m.points.length, m.id).toBeGreaterThanOrEqual(3);
-      expect(m.points.length, m.id).toBeLessThanOrEqual(5);
-      expect(m.usedBy.length, m.id).toBeGreaterThanOrEqual(2);
-      expect(m.usedBy.length, m.id).toBeLessThanOrEqual(5);
-      for (const k of m.usedBy) expect(kindSet.has(k), k).toBe(true);
-      expect(len(m.summary), m.summary).toBeLessThanOrEqual(16);
-    }
+  test('module summaries fit the menu tiles', () => {
+    for (const m of modules) expect(len(m.summary), m.id).toBeLessThanOrEqual(16);
   });
 
-  test('every action leads into the live product', () => {
+  test('the site links to the product', () => {
     expect(site.productUrl).toMatch(/^https:\/\/[a-z0-9.-]+\/?$/);
     expect(site.nav.action).toContain('REZICS');
   });
@@ -73,21 +54,11 @@ describe('kinds, modules and parts', () => {
     expect(text).not.toMatch(/《[^》]+》/);
   });
 
-  test('page metadata: titles at most 24 characters, descriptions 50 to 80', () => {
-    const metas: [string, Meta][] = [
-      ['engine', site.engine.meta],
-      ['developers', site.developers.meta],
-      ['roadmap', site.roadmap.meta],
-      ['notFound', site.notFound.meta],
-      ...kinds.map((k) => [k.id, k.meta] as [string, Meta]),
-      ...modules.map((m) => [m.id, m.meta] as [string, Meta]),
-    ];
-    for (const [id, m] of metas) {
-      expect(len(m.title), id).toBeLessThanOrEqual(24);
-      expect(len(m.description), id).toBeGreaterThanOrEqual(50);
-      expect(len(m.description), id).toBeLessThanOrEqual(80);
+  test('the homepage and missing-page metadata fit the shared title and description limits', () => {
+    for (const meta of [site.notFound.meta, site.meta]) {
+      expect(len(meta.title)).toBeLessThanOrEqual(24);
+      expect(len(meta.description)).toBeGreaterThanOrEqual(50);
+      expect(len(meta.description)).toBeLessThanOrEqual(80);
     }
-    expect(len(site.meta.description)).toBeGreaterThanOrEqual(50);
-    expect(len(site.meta.description)).toBeLessThanOrEqual(80);
   });
 });

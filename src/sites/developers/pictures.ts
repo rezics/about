@@ -1,4 +1,4 @@
-// The site's paper still-lifes (SITE.md "Pictures"): section pictures at 640 and 1200 wide with a
+// The site's paper still-lifes: section pictures at 640 and 1200 wide with a
 // 3:2 phone crop at 640 and 960 that keeps the paper subject in the frame.
 import site from '../../content/sites/developers';
 

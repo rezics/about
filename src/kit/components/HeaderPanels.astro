@@ -1,16 +1,8 @@
 ---
-/**
- * The header's two dropdown panels (產品, 模組) and the phone sheet, rendered at the end of the
- * document by BaseLayout. The panels are native popovers opened by the header's tab buttons
- * (popovertarget); the sheet is a modal <dialog> opened by the 選單 button (invoker commands,
- * script fallback in src/kit/motion/nav.ts).
- *
- * v3 (V3-SPEC "Dropdown panels"): a full-width area under the header, a short introduction on
- * paper and near-seamless flat tiles (3 px apart) in the muted kind colours (modules in ink
- * tints) with the name in the serif and a subtle paper grain; on hover the tone shifts, the name
- * rises and an arrow slides in (Tile).
- */
-import { kinds, modules, site, kindHref, moduleHref, productHref } from '../content';
+// The homepage retains the original directory. Guide menus share the names
+// and descriptions of the destinations, including in the compact dialog.
+import { site, kindHref, moduleHref } from '../content';
+import { navigation } from '../handbook';
 import { kindFields, moduleFields } from '../theme';
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
@@ -24,25 +16,26 @@ interface Props {
 }
 const { path } = Astro.props;
 
-const nav = site.nav;
+const { action, home, nav, kinds, modules, all } = navigation(path);
+const current = (href: string) => !home && path.startsWith(href) ? (path === href ? 'page' : 'true') : undefined;
 ---
-<div class="nav-layers">
-  <div id="panel-products" class="panel" popover data-panel>
+<div class="nav-layers" data-guide={!home || undefined}>
+  <div id="panel-products" class="panel" popover data-panel data-lenis-prevent={!home || undefined}>
     <ul class="ptiles ptiles--products" role="list">
       <li class="ptiles__intro">
         <p class="panel__title serif"><Clauses text={nav.productsIntro.title} /></p>
         <p class="panel__body">{nav.productsIntro.body}</p>
-        <a class="panel__all link-draw" href="/#products">{nav.productsIntro.all}<Arrow /></a>
+        <a class="panel__all link-draw" href={all}>{nav.productsIntro.all}<Arrow /></a>
       </li>
       {kinds.map((k) => (
-        <li>
+        <li aria-current={current(kindHref(k.id))}>
           <Tile name={k.name} line={k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
         </li>
       ))}
     </ul>
   </div>
 
-  <div id="panel-engine" class="panel" popover data-panel>
+  <div id="panel-engine" class="panel" popover data-panel data-lenis-prevent={!home || undefined}>
     <ul class="ptiles ptiles--engine" role="list">
       <li class="ptiles__intro">
         <p class="panel__title serif"><Clauses text={nav.engineIntro.title} /></p>
@@ -50,38 +43,51 @@ const nav = site.nav;
         <a class="panel__all link-draw" href="/engine/">{nav.engineIntro.all}<Arrow /></a>
       </li>
       {modules.map((m) => (
-        <li>
+        <li aria-current={current(moduleHref(m.id))}>
           <Tile name={m.name} line={m.summary} href={moduleHref(m.id)} bg={moduleFields[m.id].field} on={moduleFields[m.id].on} size="m" grain />
         </li>
       ))}
     </ul>
   </div>
 
-  <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu>
+  <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu data-lenis-prevent={!home || undefined}>
     <div class="sheet__top">
       <Logo label={site.name} />
-      <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close>{nav.close}</button>
+      <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close autofocus={!home}>{nav.close}</button>
     </div>
     <div class="sheet__body">
-      <p class="sheet__label eyebrow">{nav.products}</p>
+      <p class="sheet__label eyebrow">
+        {nav.products}
+        {!home && <a class="link-draw" href={all}>{nav.productsIntro.all}<Arrow /></a>}
+      </p>
       <ul class="sheet__tiles" role="list">
         {kinds.map((k) => (
-          <li>
-            <Tile name={k.name} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
+          <li aria-current={current(kindHref(k.id))}>
+            <Tile name={k.name} line={home ? undefined : k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
           </li>
         ))}
       </ul>
-      <p class="sheet__label eyebrow">{nav.engine}</p>
+      <p class="sheet__label eyebrow">
+        {nav.engine}
+        {!home && <a class="link-draw" href="/engine/" aria-current={path === '/engine/' ? 'page' : undefined}>{nav.engineIntro.all}<Arrow /></a>}
+      </p>
       <ul class="sheet__list" role="list">
-        <li><a class="serif" href="/engine/">{nav.engineIntro.all}</a></li>
+        {home && <li><a class="serif" href="/engine/">{nav.engineIntro.all}</a></li>}
         {modules.map((m) => (
-          <li><a class="serif" href={moduleHref(m.id)}>{m.name}</a></li>
+          <li>
+            {home ? <a class="serif" href={moduleHref(m.id)}>{m.name}</a> : (
+              <a class="sheet__module" href={moduleHref(m.id)} aria-current={current(moduleHref(m.id))}>
+                <span class="serif">{m.name}</span>
+                <span class="sheet__summary">{m.summary}</span>
+              </a>
+            )}
+          </li>
         ))}
       </ul>
       <ul class="sheet__list sheet__list--main" role="list">
-        <li><a class="serif" href="/developers/">{nav.developers}</a></li>
-        <li><a class="serif" href="/roadmap/">{nav.roadmap}</a></li>
-        <li><a class="serif" href={productHref}>{nav.action}</a></li>
+        <li><a class="serif" href="/developers/" aria-current={current('/developers/')}>{nav.developers}</a></li>
+        <li><a class="serif" href="/roadmap/" aria-current={current('/roadmap/')}>{nav.roadmap}</a></li>
+        <li><a class="serif" href={action.href}>{action.label}</a></li>
       </ul>
       <p class="sheet__label eyebrow">{languageLabel[locale]}</p>
       <ul class="sheet__langs" role="list">
@@ -92,6 +98,18 @@ const nav = site.nav;
     </div>
   </dialog>
 </div>
+{!home && (
+  <script is:inline data-astro-rerun>
+    // Native popovers can stay open after Tab has moved behind them. Listen
+    // on this page's body so the handler goes away with the page on swap.
+    document.body.addEventListener('focusin', (event) => {
+      const panel = document.querySelector('[data-guide] :popover-open');
+      if (panel && !panel.contains(event.target) && event.target.popoverTargetElement !== panel) {
+        panel.hidePopover();
+      }
+    });
+  </script>
+)}
 <style>
   .panel {
     position: fixed;
@@ -168,4 +186,62 @@ const nav = site.nav;
   .sheet__langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
   .sheet__langs a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--c-line); font-size: 15px; }
   .sheet__langs a[aria-current] { font-weight: 600; color: var(--c-link); }
+
+  /* The intro, label and summary all contribute to row height. Leave the
+     upper corner clear for the arrow on keyboard focus. */
+  [data-guide] .ptiles { grid-auto-rows: auto; }
+  [data-guide] .ptiles > li { min-height: clamp(156px, 19vh, 196px); }
+  [data-guide] .ptiles__intro { padding: 14px 18px 14px 0; }
+  [data-guide] .panel__title { line-height: 1.3; }
+  [data-guide] .panel__body { line-height: 1.6; }
+  [data-guide] .panel__all { overflow-wrap: anywhere; }
+  [data-guide] .ptiles :global(.tile) {
+    padding-top: calc(var(--pad) + 28px);
+    --tile-name: clamp(1.25rem, 1.6vw, 1.5rem);
+  }
+  [data-guide] :global(.tile .nw) { white-space: normal; }
+  [data-guide] :global(.tile__line) { hyphenate-limit-chars: 10 4 4; }
+  [data-guide] li[aria-current] :global(.tile__name),
+  [data-guide] .sheet__list a[aria-current] { text-decoration: underline; text-underline-offset: 0.18em; }
+  @media (max-width: 1299px) {
+    [data-guide] .ptiles--engine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1079px) {
+    [data-guide] .ptiles--products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-guide] .ptiles--products .ptiles__intro {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 24px;
+      min-height: 0;
+      padding-bottom: 24px;
+    }
+    [data-guide] .ptiles--products .panel__all { margin: 0 0 0 auto; }
+    [data-guide] .ptiles > li:not(.ptiles__intro) { min-height: 132px; }
+  }
+
+  [data-guide] .sheet { scroll-padding-block: calc(var(--header-h) + 8px) 12px; }
+  [data-guide] .sheet__label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-block: 24px 16px;
+    letter-spacing: normal;
+  }
+  [data-guide] .sheet__label a { font-size: 14px; overflow-wrap: anywhere; }
+  [data-guide] .sheet__tiles { grid-auto-rows: minmax(108px, auto); }
+  [data-guide] .sheet__tiles :global(.tile) { padding-top: 32px; --tile-name: 18px; }
+  [data-guide] .sheet__tiles :global(.tile__arrow) { top: 8px; }
+  [data-guide] .sheet__tiles :global(.tile__line),
+  .sheet__summary { font-size: 13px; line-height: 1.5; }
+  [data-guide] .sheet__tiles :global(.tile__line) { margin-top: 5px; }
+  [data-guide] .sheet__module { display: grid; gap: 3px; line-height: 1.35; padding-block: 12px; }
+  .sheet__summary { color: var(--c-text); }
+  @media (max-width: 539px) {
+    [data-guide] .sheet__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-guide] .sheet__tiles > li:last-child { grid-column: 1 / -1; }
+  }
 </style>

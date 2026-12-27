@@ -1,7 +1,4 @@
 ---
-// 軟體 landing (v3): the photograph hero, the six pages as tiles, compatibility as a photo row,
-// the statement on 未知, what one identity carries, the neighbouring kinds, the closing.
-// Plan: src/sites/software/SITE.md "v3".
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
@@ -11,6 +8,7 @@ import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
+import ReleaseCheck from '../../sites/software/ReleaseCheck.astro';
 import Body from '../../sites/software/Body.astro';
 import site from '../../content/sites/software';
 import { heroPicture, kindTile, pageHref, pageTiles, sectionPicture } from '../../sites/software/site';
@@ -28,11 +26,14 @@ const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id:
 ---
 <MiniSiteLayout>
   <PhotoHero eyebrow={s.hero.label} title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
-    <ProductCall />
+    <ProductCall href="#releases" label={site.strings.common.go} />
   </PhotoHero>
 
-  <Section eyebrow={s.pages.label} title={s.pages.headline}>
-    <TileMasonry slot="wide" items={pageTiles} columns={pageColumns} height={520} label={s.pages.label} />
+  <Section id="releases" eyebrow={s.pages.label} title={s.pages.headline} lead={site.strings.common.sample}>
+    <div slot="wide">
+      <ReleaseCheck />
+      <a class="link-draw test-log" data-astro-reload href={`${pageHref('compatibility')}#test-log`}>{s.compatibility.link}</a>
+    </div>
   </Section>
 
   <PhotoRow
@@ -40,11 +41,14 @@ const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id:
     eyebrow={s.compatibility.label}
     title={s.compatibility.headline}
     body={s.compatibility.lead}
-    link={{ href: pageHref('compatibility'), text: s.compatibility.link }}
     image={sectionPicture(pics.holes)}
   />
 
   <Statement text={s.statement.text} sub={s.statement.sub} />
+
+  <Body wide>
+    <TileMasonry items={pageTiles} columns={pageColumns} height={520} label={s.pages.label} />
+  </Body>
 
   <Section eyebrow={s.program.label} title={s.program.headline}>
     <FactList items={s.program.items} />
@@ -64,3 +68,7 @@ const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id:
 
   <Closing title={s.closing} />
 </MiniSiteLayout>
+
+<style>
+  .test-log { margin-top: 24px; }
+</style>

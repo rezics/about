@@ -1,0 +1,42 @@
+---
+import site from '../../content/sites/mcp';
+
+const { diff } = site.strings.versions;
+---
+<figure class="tool-table">
+  <table aria-label={diff.headline}>
+    <thead>
+      <tr>{diff.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+    </thead>
+    <tbody>
+      {diff.rows.map(({ tool, before, after }) => (
+        <tr>
+          <th scope="row">
+            <code>{tool.split(/(?<=_)/).map((part) => <Fragment>{part}<wbr /></Fragment>)}</code>
+          </th>
+          <td>{before}</td>
+          <td class:list={{ changed: before !== after }}>{after}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>{diff.caption}</figcaption>
+</figure>
+<style>
+  .tool-table { margin-bottom: 52px; }
+  table { width: 100%; table-layout: fixed; border-spacing: 0 3px; }
+  th, td { padding: 16px 12px; font-size: 15px; line-height: 1.6; text-align: center; overflow-wrap: anywhere; }
+  th:first-child { width: 46%; text-align: left; }
+  thead th { font-weight: 600; background: var(--field); color: var(--on-field); }
+  tbody th, td { background: var(--tint); }
+  code { font: 400 13.5px/1.65 var(--f-mono); hyphens: none; }
+  .changed { font-weight: 700; background: var(--tint-strong); }
+  figcaption { margin-top: 12px; color: var(--c-muted); font-size: 14px; line-height: 1.7; max-width: 46em; }
+  @media (max-width: 580px) {
+    th, td { padding: 12px 4px; font-size: 13px; }
+    code { font-size: 12px; }
+    th:first-child { width: 45%; }
+    th:nth-child(2) { width: 22%; }
+    .tool-table { margin-bottom: 32px; }
+  }
+</style>

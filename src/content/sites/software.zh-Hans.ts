@@ -1,98 +1,5 @@
-// The software site (軟體): every visible string of /software/ and its six inner pages, in the
-// v3 language (.temp/sites/V3-SPEC.md). Design record and sources: src/sites/software/SITE.md and
-// facts.md. All sample data (the program 範例編輯器, 甲／乙／丙系統, version numbers, dates, sizes,
-// the hash, package names) is fictional and is labelled 示意 wherever it appears.
-import type { Item, KindId, MiniSite } from '../schema';
-
-export type StateId = 'compatible' | 'incompatible' | 'unknown' | 'stale' | 'unavailable';
-/** One compatibility observation: a state, and the date of the adopted measurement where there is one. */
-export type Cell = readonly [StateId, string?];
-/** A section's opening: the eyebrow, the serif heading and its lead text. */
-export interface Head {
-  label: string;
-  headline: string;
-  lead?: string;
-}
-/** A still-life picture in public/images/sites/software/ (`<name>-<width>.avif|webp`). */
-export interface Picture {
-  name: string;
-  alt: string;
-}
-
-export interface SoftwareStrings {
-  common: { nextPage: string; nextSite: string; sample: string; go: string };
-  pictures: Record<'hero' | 'versions' | 'holes' | 'slit' | 'tabs', Picture>;
-  states: Record<StateId, string>;
-  channels: { stable: string; beta: string };
-  sample: {
-    program: string;
-    /** Newest first. */
-    releases: { version: string; channel: 'stable' | 'beta'; date: string; platforms: string; note?: string }[];
-    environments: { name: string; short: string }[];
-    /** Rows follow `environments`, columns follow `releases`. */
-    cells: Cell[][];
-  };
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    pages: Head & { lines: Record<string, string> };
-    compatibility: Head & { link: string };
-    statement: { text: string; sub: string };
-    program: Head & { items: Item[] };
-    neighbours: Head & { link: string; tiles: { kind: KindId; line: string }[] };
-    closing: string;
-  };
-  catalogue: {
-    hero: { headline: string; lede: string };
-    releases: Head;
-    list: { caption: string; columns: [string, string, string, string]; points: Item[] };
-    statement: { text: string; sub: string };
-    identity: Head & { rows: Item[] };
-    browse: Head & { points: Item[] };
-    closing: string;
-  };
-  compatibility: {
-    hero: { headline: string; lede: string };
-    anatomy: Head & { rows: Item[] };
-    states: Head & { body: Record<StateId, string>; caption: string; corner: string };
-    conditions: Head & { example: string; candidates: Item[]; result: string };
-    statement: { text: string; sub: string; note: string };
-    closing: string;
-  };
-  reviews: {
-    hero: { headline: string; lede: string };
-    rules: Head & { facts: Item[] };
-    anatomy: Head & { points: Item[] };
-    statement: { text: string; sub: string };
-    picks: Head & { rows: Item[] };
-    closing: string;
-  };
-  updates: {
-    hero: { headline: string; lede: string };
-    levels: Head & { rows: Item[] };
-    targets: Head & { rows: Item[] };
-    changelog: Head & { more: string; caption: string; start: string };
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-  publishing: {
-    hero: { headline: string; lede: string };
-    record: Head & { caption: string; fields: Item[] };
-    steps: Head & { steps: Item[]; note: string };
-    licence: Head & { points: Item[] };
-    lock: Head & { points: Item[] };
-    statement: { text: string; sub: string; note: string };
-    maintenance: Head & { rows: Item[] };
-    closing: string;
-  };
-  connections: {
-    hero: { headline: string; lede: string };
-    relations: Head & { rows: Item[] };
-    kinds: Head & { rows: { kind: KindId; line: string; body: string }[] };
-    people: Head;
-    statement: { text: string; sub: string };
-    closing: string;
-  };
-}
+import type { MiniSite } from '../schema';
+import type { SoftwareStrings } from './software';
 
 const site = {
   id: 'software',
@@ -105,68 +12,68 @@ const site = {
       slug: '',
       label: '总览',
       meta: {
-        title: '软件：版本、平台和实测兼容性',
+        title: '比较软件发行版',
         description:
-          'REZICS 为每个程序设置一个身份，并列出它在各个平台上的每次发行。兼容性基于附有方法和日期的实测，许可、获取方式、评分和更新通知也都关联到同一个身份。',
+          '按设备核对版本，查看功能依据，区分应用本身和电脑上的副本。',
       },
     },
     {
       slug: 'catalogue',
-      label: '目录与版本',
+      label: '发行版',
       meta: {
-        title: '目录与版本：一个程序，一个身份',
+        title: '选择合适的软件发行版',
         description:
-          'REZICS 软件目录为每个程序设置一个身份。各平台的发行分别归档，版本顺序按生态系统规则排列，分支单独建条目并关联到原项目，筛选结果会注明确切数量。',
+          '比较一款虚构编辑器五个版本的发布说明、日期和平台。了解哪些细节属于应用本身。',
       },
     },
     {
       slug: 'compatibility',
       label: '相容性',
       meta: {
-        title: '兼容性：附有日期的实测',
+        title: '核对所用设备的兼容性',
         description:
-          'REZICS 软件兼容性由一条条实测记录组成，注明指标、方法、条件和日期，并标出适用版本和文件。兼容、不兼容、未知、已过期和无法获取会分别标注，没有实测就标为未知。',
+          '通过完整示例了解为什么测试版试用成功，稳定版却仍有待确认。',
       },
     },
     {
       slug: 'reviews',
       label: '评价',
       meta: {
-        title: '评价：评分对应具体发行',
+        title: '在评论中注明软件发行版',
         description:
-          '在 REZICS，软件评分可以只对应某一条发行记录，并附上人数、分布和评分所属的社区。跨版本总分会单独计算并注明算法，社区精选都会关联到作出决定的讨论。',
+          '描述一次发布任务、试用的版本、运行环境，以及其他读者能复现的部分。',
       },
     },
     {
       slug: 'updates',
-      label: '关注更新',
+      label: '更改',
       meta: {
-        title: '关注更新：发行和更新说明',
+        title: '更新前阅读发布说明',
         description:
-          '在 REZICS 关注一个程序、一位开发者或一组筛选条件后，新发行和更新说明会按你选择的通知级别送达。你可以只看站内收件箱，也可以开启推送通知或接收电子邮件摘要。',
+          '追踪已安装的编辑器与拟升级版本之间的变化。切换前检查插件是否缺失。',
       },
     },
     {
       slug: 'publishing',
-      label: '发布与许可',
+      label: '软件包',
       meta: {
-        title: '发布与许可：面向软件发布者',
+        title: '规划软件包更新',
         description:
-          '开发者在 REZICS 维护自己的程序页面，发布各个平台的版本，并附上文件大小、哈希值、更新说明和截图，声明许可的具体条款和版本，并注明获取方式。',
+          '核对依赖项和许可依据，在项目快照中保留选择，再比较下一个发行版。',
       },
     },
     {
       slug: 'connections',
       label: '关联',
       meta: {
-        title: '关联：依赖它和基于它构建的内容',
+        title: '追踪软件依赖',
         description:
-          '在 REZICS，程序会关联到依赖它的游戏模组、供 AI 代理操作它的 MCP 服务器、需要它的技能，以及相关 API。每条关联都有方向和来源，从两端都能查到。',
+          '追查翻译包所需的版本，区分随附内容、必需软件和可选工具。',
       },
     },
   ],
   strings: {
-    common: { nextPage: '下一页', nextSite: '下一个网站', sample: '示意数据：程序、系统、版本号和日期均为虚构。', go: '前往' },
+    common: { nextPage: '下一页', nextSite: '下一个网站', sample: 'Proofroom 为虚构软件。逐一选择系统，比较相同的三个发行版。日期表示测试者打开示例章节的时间。', go: '比较发行版' },
     pictures: {
       hero: { name: 'hero', alt: '深青色纸片一张张错开放置，像扇子一样展开，最上面一张是淡蓝色。' },
       versions: { name: 'versions', alt: '三张深青色纸封依次排开，各自用一条灰蓝色纸带束住。' },
@@ -177,19 +84,19 @@ const site = {
     states: { compatible: '兼容', incompatible: '不兼容', unknown: '未知', stale: '已过期', unavailable: '无法获取' },
     channels: { stable: '稳定版', beta: '测试版' },
     sample: {
-      program: '示例编辑器',
+      program: 'Proofroom',
       releases: [
-        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: '甲・乙・丙', note: '新增分割窗口；修复大型文件打开缓慢的问题。' },
-        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: '甲・乙・丙', note: '新增工作区；移除旧的插件格式。' },
-        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: '甲・乙・丙', note: '新增手机版；提升搜索速度。' },
-        { version: '3.1', channel: 'stable', date: '2025-11-04', platforms: '甲・乙' },
-        { version: '3.0', channel: 'stable', date: '2025-06-10', platforms: '甲・乙' },
+        { version: '4.1', channel: 'beta', date: '2026-10-06', platforms: '系统 A · 系统 B · 系统 C', note: '新增分屏视图，方便对照原文核对译文。' },
+        { version: '4.0', channel: 'stable', date: '2026-08-25', platforms: '系统 A · 系统 B · 系统 C', note: '新增项目工作区，停止支持旧版批注插件格式。' },
+        { version: '3.2', channel: 'stable', date: '2026-03-17', platforms: '系统 A · 系统 B · 系统 C', note: '新增移动版，改进长章节内的搜索。' },
+        { version: '3.1', channel: 'stable', date: '2025-11-04', platforms: '系统 A · 系统 B' },
+        { version: '3.0', channel: 'stable', date: '2025-06-10', platforms: '系统 A · 系统 B' },
       ],
       environments: [
-        { name: '甲系统・64 位', short: '甲 64' },
-        { name: '甲系统・32 位', short: '甲 32' },
-        { name: '乙系统・64 位', short: '乙 64' },
-        { name: '丙系统・手机', short: '丙 手机' },
+        { name: '系统 A · 64 位', short: 'A 64' },
+        { name: '系统 A · 32 位', short: 'A 32' },
+        { name: '系统 B · 64 位', short: 'B 64' },
+        { name: '系统 C · 移动端', short: 'C 移动' },
       ],
       // Columns follow `releases` (4.1, 4.0, 3.2, 3.1, 3.0).
       cells: [
@@ -203,362 +110,362 @@ const site = {
     landing: {
       hero: {
         label: '软件',
-        headline: '每个版本在哪些环境可运行，都有实测和日期。',
-        lede: 'REZICS 为每个程序设置一个身份，并列出它在各个平台上的每次发行。没有人测试过的环境会标为未知；许可、获取方式、评分和讨论都关联到同一个身份。',
+        headline: '为项目选择版本。',
+        lede: '译者需要适用于 64 位系统 A 和系统 B 的稳定版编辑器。最新三个发行版中，只有一个有两个系统的测试结果。试试开发中的软件比较功能。',
       },
       pages: {
-        label: '六个页面',
-        headline: '从查找程序，到发布自己的程序。',
+        label: '发行版指南',
+        headline: '查看升级会改变什么',
         lines: {
-          catalogue: '一个身份，每次发行单独记录',
-          compatibility: '能否运行，看附有日期的实测',
-          reviews: '评分旁先注明对应版本',
-          updates: '关注程序、开发者和筛选条件',
-          publishing: '面向开发者：发行、许可和获取',
-          connections: '模组、MCP 服务器、技能和 API',
+          catalogue: '选择应用或具体版本',
+          compatibility: '阅读标有日期的测试结果',
+          reviews: '描述试过的任务',
+          updates: '查看 3.2 之后的变化',
+          publishing: '审核依赖方案',
+          connections: '追查内容包需要的软件',
         },
       },
       compatibility: {
         label: '兼容性',
-        headline: '要说能运行，就附上实测。',
-        lead: '开发者列出的支持平台只是一项声明；实测是有人在某一天、某种环境下确认的结果，并注明方法和条件。REZICS 只根据实测判断能否运行。',
-        link: '了解如何记录兼容性',
+        headline: '一次测试只能回答一部分问题',
+        lead: '这三个发行版中，只有 3.2 既是稳定版，又在两个 64 位系统上测试成功。团队可以继续使用它，同时安排人在系统 B 上测试 4.0。批注插件仍需单独测试。',
+        link: '阅读测试记录',
       },
       statement: {
-        text: '没有人测试过，就标为未知；',
-        sub: '不会猜测为兼容，也不会当作不兼容。',
+        text: '缺少结果，问题就还没有答案。',
+        sub: '再做一次测试才能确定。',
       },
       program: {
-        label: '一个程序',
-        headline: '关联到同一个身份的内容。',
+        label: '比较条目',
+        headline: '并排查看依据',
         items: [
-          { title: '发行', body: '各个平台的每次发行都会分别归档，稳定版和测试版分开标注。' },
-          { title: '兼容性', body: '在同一条发行记录中确认操作系统、系统版本和处理器架构。' },
-          { title: '许可', body: '注明具体许可条款和版本，并记录声明者和时间。' },
-          { title: '获取方式', body: '并列展示官方下载、商店和软件包仓库；如果只是外部链接，会明确说明。' },
-          { title: '评分', body: '评分可以只对应某个版本，人数和分布会显示在评分旁边。' },
-          { title: '关注', body: '关注程序或维护者后，新版本和公告都会送达。' },
+          { title: '从两个条目开始', body: '在“比较”中，两侧分别输入名称或粘贴公开条目链接或 ID。选定比较对象前，先核对发布者和版本。' },
+          { title: '选对层级', body: '比较许可协议和服务时选择应用。比较版本号、组件和发布说明时选择具体发行版。' },
+          { title: '设置要求', body: '为关注的字段选择“比较值”，或选定所需的一个值。无关字段保留“跳过”。' },
+          { title: '阅读来源', body: '选择“显示来源”，再选“为什么是这个值”。商店页面可能列出平台。功能请查对应发行版的文档。' },
+          { title: '分享问题', body: '“复制链接”保留顺序、视图和要求。每次访问都会检查当前公开记录，因此同事可能看到更新的答案。' },
+          { title: '保留查看结果', body: '导出文本，保留审核过的值。文件中的来源链接仍可能变更或失效。' },
         ],
       },
       neighbours: {
-        label: '关联',
-        headline: '程序很少单独存在。',
-        lead: '游戏模组依赖它，MCP 服务器供 AI 代理操作它，技能运行前也需要它。每条关联都有方向和来源，从任何一端都能查到。',
-        link: '查看全部关联',
+        label: '相关工具',
+        headline: '双向追查依赖关系',
+        lead: '从扩展查起，看看它需要哪个程序。从程序查起，看看升级后哪些扩展可能失效。',
+        link: '追查依赖项',
         tiles: [
-          { kind: 'games', line: '模组和加载器依赖的程序' },
-          { kind: 'mcp', line: '供代理操作的服务器' },
-          { kind: 'skills', line: '将它列为依赖项的技能' },
-          { kind: 'apis', line: '它提供或调用的 API' },
+          { kind: 'games', line: '为游戏发行版匹配模组' },
+          { kind: 'mcp', line: '检查助手的工具' },
+          { kind: 'skills', line: '阅读任务指南' },
+          { kind: 'apis', line: '比较 API 版本' },
         ],
       },
-      closing: '一个程序，一个身份，每个版本都可查询。',
+      closing: '将比较结果带回项目。',
     },
 
     catalogue: {
       hero: {
-        headline: '版本号会变，身份不会变。',
-        lede: '程序改名、迁移到另一个软件包仓库或发布到新平台，在 REZICS 中仍是同一个条目。每次发行都会单独记录当时实际发布的内容。',
+        headline: '按包含的内容选择发行版。',
+        lede: '翻译团队既需要批注插件，又需要移动端访问。单看版本号，无法确定两者是否兼备。',
       },
       releases: {
-        label: '发行',
-        headline: '每次发行，分别归档。',
-        lead: '每条发行记录都会注明版本号、发布渠道、日期、平台，以及当时实际包含的文件。错误资料可以附上证据后更正；后续发布的修补会成为新记录。',
+        label: '发布历史',
+        headline: '一款编辑器的五个发行版',
+        lead: '虚构编辑器 Proofroom 在 3.2 版加入了移动端支持。4.0 版有更新的工作区，却不再支持团队所用的插件格式。汇总信息前，先逐行看清楚。',
       },
       list: {
-        caption: '示例编辑器的发行记录，按时间从新到旧排列（示意）',
+        caption: 'Proofroom 为虚构软件。表中列出各发行公告提到的平台。',
         columns: ['版本', '发布渠道', '日期', '平台'],
         points: [
-          { title: '发布渠道', body: '稳定版和测试版分开标注。最新版本不一定适合你。' },
-          { title: '版本顺序', body: '按程序所属生态系统的规则判断先后，不会把版本号当作普通文本比较。' },
-          { title: '平台', body: '同一版本在不同平台的发行各有自己的记录。' },
+          { title: '发布渠道', body: '团队需要稳定版。4.1 测试版可以展示某项功能，稳定构建却可能还没有。' },
+          { title: '版本', body: '团队用过 3.2。从这里往后读变更说明，也要留意停止支持的内容。' },
+          { title: '平台', body: '每行都有系统 A。选择具体构建前，核对处理器架构和受测任务。' },
         ],
       },
       statement: {
-        text: 'REZICS 不统计下载次数，',
-        sub: '也不据此排序；列表会注明所用的排序方式。',
+        text: '发布者列出了平台。',
+        sub: '团队仍需试用自己的插件。',
       },
       identity: {
-        label: '名称和身份',
-        headline: '名称相同，不代表是同一个程序。',
+        label: '身份',
+        headline: '判断应打开哪个条目',
         rows: [
-          { title: '多语言名称', body: '记录中文名、原名和常见简称，用任何一个名称搜索都能找到。' },
+          { title: '应用', body: '从 Proofroom 查看项目名称、开发者和许可协议。其他注册表中的相似名称需要另行查证。' },
           {
-            title: '标识符',
-            body: '软件包仓库中的名称、网址和编号都会分别记录来源。两个仓库中相同的字符串不会自动视为同一个程序。',
+            title: '发行版',
+            body: '打开 3.2 查看首个移动版及可用文件。其他构建可能有不同的组件。',
           },
-          { title: '分支', body: '分支项目会另立条目，有自己的维护者和发行，再通过“分支自”关联回原项目。' },
-          { title: '合并和拆分', body: '重复条目会附上证据后合并，旧网址仍然有效。合并错误时可以撤回，收藏和评分不会因此重复计算。' },
+          { title: '个人副本', body: '用书库记下已有或想要的发行版。保存的条目无法说明目前已安装哪些文件。' },
+          { title: '安装', body: '对支持的软件，Launcher 可以管理本机安装。两个工作文件夹可以指向同一目录条目。' },
         ],
       },
       browse: {
-        label: '筛选',
-        headline: '所有条件必须对应同一条发行记录。',
-        lead: '搜索“能在乙系统 64 位上运行、采用开源许可的稳定版”时，REZICS 只会列出某一条发行记录同时满足全部条件的程序。条件分散在两条发行记录中的程序不会列出。',
+        label: '要求',
+        headline: '在“比较”中核对两者',
+        lead: '使用 3.2 和 4.0 的确切发行版链接。选择“要求”，再选可能影响团队工作的字段。',
         points: [
-          { title: '数量', body: '结果会注明数量；尚未统计完成时，会标为“至少”。' },
-          { title: '翻到最后', body: '列表可以一直翻到最后一条，不会停在某一页。' },
-          { title: '保存为视图', body: '常用条件可以保存为视图，之后直接关注。' },
+          { title: '比较组件', body: '并排核对组件列表和版本标签。如果插件单独分发，检查它自己的要求。' },
+          { title: '阅读两份说明', body: '用“两个条目”查看共有细节。选择“不同的值”重点查看变化。一侧显示的字段，在另一条记录中可能缺失。' },
+          { title: '确认决定', body: '阅读每项说法依据的发布说明。迁移团队项目前先单独测试插件。' },
         ],
       },
-      closing: '版本号会变，可查询的记录会保留。',
+      closing: '找到对应发行版的依据。',
     },
 
     compatibility: {
       hero: {
-        headline: '兼容性由一条条实测记录组成。',
-        lede: '开发者列出的支持平台只是一项声明，实测则是有人在某一天、某种环境下确认的结果。REZICS 会分别记录两者，只有后者用于判断兼容性。',
+        headline: '检查实际使用的系统。',
+        lede: '发行页列出了系统 A，同事也说启动成功。采信之前，先确认对方是否在同样的处理器上试过同一构建。',
       },
       anatomy: {
         label: '一条实测',
-        headline: '一条实测记录包含什么。',
-        lead: '实测记录列出这些信息，说明如何重新测试，以及结果适用于哪些环境。',
+        headline: '描述别人可以复现的结果',
+        lead: '本例中，测试者在系统 A 上启动虚构编辑器 Proofroom，打开一章示例。下列结果只涵盖这项任务。',
         rows: [
-          { title: '指标', body: '测试什么：能否启动、能否完成某项工作，或某个具体数值。有数值时，也会记录单位。' },
-          { title: '方法', body: '步骤说明清楚，其他人才能照着重新测试。' },
-          { title: '条件', body: '操作系统版本、处理器架构和相关设置对应同一条实测记录。条件发生变化，就会形成另一条记录。' },
-          { title: '文件', body: '实测会注明适用的版本和文件，并附上已验证的哈希值。哈希值只标识这些字节，不为其他文件作证。' },
-          { title: '日期和提交者', body: '每条实测都有日期和提交者。人和 AI 代理都可以提交，自动化账户会注明自己的自动化身份。' },
-          { title: '采纳', body: '实测以提案形式提交，采纳后才生效。有人提出质疑时会另行标注，之前的判断仍会保留。' },
+          { title: '任务', body: '打开提供的章节，确认第一段出现在编辑器中。' },
+          { title: '方法', body: '从全新配置开始。打开同一文档，重试前记录所有警告。' },
+          { title: '环境', body: '记录系统版本、处理器和相关设置。64 位版成功，32 位构建仍可能未经测试。' },
+          { title: '文件', body: '注明版本和安装程序的来源。如果提供了校验和，其他测试者可以据此核对使用的文件内容。' },
+          { title: '日期', body: '操作系统更新可能改变结果。除发布日期外，也要注明测试日期。' },
+          { title: '局限', body: '测试者从未打开批注插件。承诺可用前，请单独测试。' },
         ],
       },
       states: {
-        label: '五种状态',
-        headline: '五种状态，各有含义。',
-        lead: '除了兼容和不兼容，还有三种常被混淆的情况。REZICS 会分别标注。',
+        label: '测试日志',
+        headline: '看懂表格里的空白',
+        lead: '先看系统 B 那一行。最新发行版有成功结果，旁边的稳定版在本例中没有结果。',
         body: {
-          compatible: '至少有一条已采纳的实测记录在此环境中顺利完成，并注明日期。',
-          incompatible: '已采纳的实测显示无法运行，并附有证据和日期。',
-          unknown: '没有任何实测记录。不根据标签、分类或宣传文字推断。',
-          stale: '实测已超过有效期。仍可查看结果，但不再代表当前情况。',
-          unavailable: '没有可供此环境获取的发行记录，因此无法判断是否兼容。',
+          compatible: '所示日期，编辑器在该环境下打开了示例章节。',
+          incompatible: '测试者能用这个发行版和配置复现故障。',
+          unknown: '本例没有该组合的结果。',
+          stale: '测试后系统发生了变化。采信旧结果前请重新检查。',
+          unavailable: '本例未提供适合该组合的构建。',
         },
-        caption: '示例编辑器各版本在四种环境中的兼容性（示意）',
+        caption: 'Proofroom 为虚构软件。日期指示例章节的测试日期，并非发布日期。',
         corner: '环境',
       },
       conditions: {
-        label: '条件',
-        headline: '所有条件必须对应同一条实测记录。',
-        lead: '筛选兼容性时，所有条件都必须由同一个发行版本、同一条实测记录同时满足。把不同版本的结果拼在一起，看似能用，实际安装后却无法运行。',
-        example: '例如，条件是“乙系统 64 位、稳定版、兼容、4.0 及以上”，示例编辑器有两个候选发行版本（示意）：',
+        label: '选择版本',
+        headline: '在同一发行版上核对所有要求',
+        lead: '团队要找 4.0 或更高的稳定版，且在 64 位系统 B 上测试成功。',
+        example: '两个候选版本进入最后核对阶段。',
         candidates: [
-          { title: '4.1 测试版', body: '兼容。实测可以运行，但不是稳定版。' },
-          { title: '4.0 稳定版', body: '未知。是稳定版，但还没有人测试过。' },
+          { title: '4.1 测试版', body: '系统 B 成功打开了章节。该发行版仍是测试版。' },
+          { title: '4.0 稳定版', body: '这是稳定版。系统 A 测试成功，无法说明系统 B 的情况。' },
         ],
-        result: '条件分散在两个发行版本中，因此没有符合条件的结果。REZICS 会直接说明没有结果，不会悄悄放宽条件。',
+        result: '两个候选版本都未满足全部三项要求。可以在系统 B 上测试 4.0，如果团队能推迟升级，也可以继续用 3.2。',
       },
       statement: {
-        text: '每项标注，都有对应的证据和范围；',
-        sub: '外部链接本身不能证明任何事情。',
-        note: '扫描结果也一样，只说明某个文件和某次扫描。',
+        text: '缺失的结果可能影响选择，',
+        sub: '但无法证明软件运行失败。',
+        note: '保留决策依据。如果团队后来测试了 4.0，请对照最初的要求检查结果。',
       },
-      closing: '能否运行，由实测回答。',
+      closing: '比较发行信息，追查来源。',
     },
 
     reviews: {
       hero: {
-        headline: '先说明哪个版本，再给出评分。',
-        lede: '同一个程序在更新前后可能截然不同。评分可以对应整个程序，也可以只对应某个发行版本；对应某个版本的评分会一直保留在该版本下。',
+        headline: '点评用过的版本。',
+        lede: '为长篇翻译挑选编辑器的人，需要知道你用哪个版本打开了书稿，批注有没有保留下来。',
       },
       rules: {
-        label: '评分规则',
-        headline: '评分人数足够，才显示平均分。',
+        label: '目标',
+        headline: '把评论写在能帮到人的地方',
         facts: [
-          { title: '5', body: '默认至少需要 5 个评分才显示平均分。在此之前只显示人数和分布，并注明还差多少条。' },
-          { title: '50', body: '排行榜使用加权分数，默认至少有 50 个评分才会列入。加权计算使用的平均分和权重都会公开。' },
-          { title: '1', body: '同一用户对同一对象和问题只保留一条当前有效的评分，修改分数时会更新这条记录。' },
+          { title: '应用整体', body: '如果你关注项目多年，可以谈谈编辑器整体。注明实际试过哪些发行版。' },
+          { title: '单个发行版', body: '如果介绍的是 3.2 的移动版，请选 3.2。即使 4.0 已推出，该版本的评分仍有用。' },
+          { title: '特定受众', body: '社团可能根据译者需求评价工具。与更大范围的评分比较前，核对问题和受众。' },
         ],
       },
       anatomy: {
-        label: '问题和对象',
-        headline: '每项评分，都对应一个问题。',
-        lead: '评分问题、量表和对象会一并定义。不同问题的评分不会相加，单个发行版本的评分也不会自动计入整个程序。',
+        label: '示例',
+        headline: '让其他译者用得上的评论',
+        lead: '假设一位评论者用练习章节测试虚构编辑器 Proofroom。',
         points: [
-          { title: '并列显示', body: '全站和每个社区的评分会并列展示，不会合成一个数字。' },
-          { title: '跨版本', body: '跨版本总分是另一项指标，会注明算法和涵盖的发行版本数量。' },
-          { title: '不编造', body: 'REZICS 不会编造评论、投票或参与记录，自动化账户一律会标明。' },
+          { title: '设置', body: '“我在一台运行 64 位系统 A 的电脑上打开 Proofroom 3.2，启用了旧版批注插件。”' },
+          { title: '任务', body: '“我给两段文字加上批注，关闭章节再打开。两条批注仍指向正确的行。”' },
+          { title: '评价', body: '“这足以满足我们桌面端的审校需要。打算在火车上用的话，我还是会先试试移动版。”' },
         ],
       },
       statement: {
-        text: '还没有人评分时，不显示任何图表；',
-        sub: '不会显示零分，也不会出现空白的条形图。',
+        text: '结果只涵盖桌面端的两条批注。',
+        sub: '移动端的情况仍待确认。',
       },
       picks: {
-        label: '精选和替代',
-        headline: '精选由人负责，替代有理有据。',
+        label: '阅读评论',
+        headline: '判断是否适用于自己的工作',
         rows: [
-          { title: '社区精选', body: '社区选出的程序，每一项都会关联到作出这项决定的讨论。' },
-          { title: '可以替代', body: '“可以用来替代它完成某项工作”是一条关联，会附上理由和提出者，也可以被质疑。' },
-          { title: '列表', body: '整理为列表时，会注明目标环境和是否检查过兼容性。' },
-          { title: '推荐', body: '每条推荐都会说明理由，例如你关注的条件或某个社区的决定；不需要时可以全部关闭。' },
-          { title: '报告问题', body: '某个版本出现问题时，讨论会开在该版本下，之后的读者一看就知道讨论的是哪个版本。' },
+          { title: '哪个发行版', body: '查找具体版本、发布渠道和平台。' },
+          { title: '哪项任务', body: '成功启动无法说明批注保存得如何。' },
+          { title: '哪种比较', body: '4.0 的评论可能描述了相对 3.2 的变化。看看评论者在哪个环节试过两个版本。' },
+          { title: '哪个问题', body: '易用性评分和计时测量回答的是不同问题。' },
+          { title: '哪些读者', body: '如有信息，请查看评分群体和人数。平均分被隐藏，无法据此断定无人投票。' },
         ],
       },
-      closing: '评分旁会注明版本和人数。',
+      closing: '选好发行版再权衡评论。',
     },
 
     updates: {
       hero: {
-        headline: '按你选择的级别接收新发行通知。',
-        lede: '关注一个程序后，你会收到它的新发行和更新说明。每条都接收、只接收重要通知，或完全不接收，由你决定。',
+        headline: '从已安装版本往后读。',
+        lede: '新版本可能在同一次更新中新增一项功能，又移除另一项。追查团队在用的批注插件会受到什么影响。',
       },
       levels: {
-        label: '通知级别',
-        headline: '三种级别，每个关注对象单独设置。',
-        lead: '随时可以修改。某次发行特别重要时，也能单独为它设置通知。',
+        label: '升级计划',
+        headline: '比较 3.2 和 4.0',
+        lead: '用虚构编辑器 Proofroom 演练。团队想用项目工作区，却依赖一个为 3.2 开发的插件。',
         rows: [
-          { title: '全部', body: '每次发行、每条公告和帖子都会通知。' },
-          { title: '精选', body: '只通知新发行、公告和社区决定。' },
-          { title: '关闭', body: '只保留与你直接相关的回复和提及通知。' },
-          { title: '接收方式', body: '可以选择站内收件箱、推送通知或电子邮件摘要。不想再收邮件时，点击一次即可退订。' },
+          { title: '确认安装版本', body: '核对应用显示的版本。商店页面可能已经在介绍下一个版本。' },
+          { title: '查找变化', body: '阅读 4.0 说明中关于插件格式的部分。新工作区听起来很实用，还要看看这个版本移除了什么。' },
+          { title: '检查依赖项', body: '找到插件自身的发布说明。查找支持新格式并保留已有批注的版本。' },
+          { title: '选择测试', body: '用拟采用的组合打开示例章节的副本。迁移项目前，核对批注及其位置。' },
         ],
       },
       targets: {
-        label: '关注对象',
-        headline: '可以关注的不只有程序。',
+        label: '依据',
+        headline: '区分这些日期',
         rows: [
-          { title: '程序', body: '查看它的新发行和更新说明。' },
-          { title: '开发者或组织', body: '查看他们发布的新条目和公告。' },
-          { title: '筛选条件', body: '将“能在乙系统上运行的开源文本编辑器”保存为视图。符合条件的新程序会出现在首页标签页中，也可以接收摘要。' },
-          { title: '社区', body: '查看社区公告和决定，例如新增的精选内容。' },
+          { title: '公告', body: '计划更新日期告诉团队何时开始检查。' },
+          { title: '发行版', body: '发布者说明各平台实际推出了什么。' },
+          { title: '测试', body: '团队成员可以确认特定插件在受测机器上成功加载。' },
+          { title: '安装', body: '每位成员自行决定何时更改自己的副本。两个人可能使用不同的发行版工作。' },
         ],
       },
       changelog: {
         label: '更新说明',
-        headline: '更新说明随发行记录保留。',
-        lead: '每次发行下都会记录更新说明。从 3.2 升级到 4.1 测试版时，可以依次查看中间每个版本的变更。',
-        more: '首页的“继续”栏目会把兼容的软件包更新和你尚未读完的下一章放在一起。软件包更新和回退旧版本都会锁定到确切文件，回退时获取的就是当时那一份。',
-        caption: '示例编辑器的更新说明，按时间从新到旧排列（示意）',
-        start: '从这里开始阅读',
+        headline: '查看编辑器自身的历史',
+        lead: '从 3.2 开始往上读。4.0 说明解释了团队为何需要单独检查插件。',
+        more: '测试版新增分屏视图。这里没提到恢复对旧插件格式的支持。',
+        caption: '虚构编辑器 Proofroom 的发布说明示例。',
+        start: '已安装版本',
       },
       statement: {
-        text: '你的脚本和 AI 代理，',
-        sub: '读取的是同一份更新事件；中断后可以从上次的位置继续。',
+        text: '分屏视图可以等等。',
+        sub: '团队得先保住批注。',
       },
-      closing: '接收什么、接收多少，由你决定。',
+      closing: '用相同要求核对下一个版本。',
     },
 
     publishing: {
       hero: {
-        headline: '把每次发行都记录清楚，方便查找。',
-        lede: '开发者在 REZICS 维护自己的程序，记录每次发行的版本号、平台、文件和更新说明，以及许可条款和获取方式。关注者、筛选条件和 AI 代理读取的都是同一份信息。',
+        headline: '规划软件包更新。',
+        lede: '翻译团队想更换批注插件。在任何人改动安装之前，依赖方案就能显示新包需要哪个编辑器版本。',
       },
       record: {
-        label: '一条发行记录',
-        headline: '发行记录包含的字段。',
-        lead: '必填字段未填完整时，发行无法提交；提交后，这条记录就会归档。',
-        caption: '示例编辑器 4.0 的发行记录（示意）',
+        label: '软件包示例',
+        headline: '核对拟采用的替代品',
+        lead: '假设 Proofroom 4.0 要求新插件格式。维护者提供了名为 Margins 的替代品。结合发布者的文件详情阅读要求。',
+        caption: '本例的软件、软件包、文件和条款均为虚构。',
         fields: [
-          { title: '版本号', body: '4.0' },
-          { title: '发布渠道', body: '稳定版' },
-          { title: '日期', body: '2026-08-25' },
-          { title: '平台', body: '甲系统 64 位、乙系统 64 位、丙系统手机端' },
-          { title: '文件大小', body: '48.2 MB' },
-          { title: '哈希值（节选）', body: 'sha256 9f2c41d7e41a' },
-          { title: '许可', body: '某开源许可证 2.0 版' },
-          { title: '获取方式', body: '开发者网站（外部链接）' },
-          { title: '更新说明', body: '新增工作区，并移除旧的插件格式。' },
+          { title: '软件包', body: 'Margins' },
+          { title: '发行版', body: '2.1' },
+          { title: '用途', body: '为译文段落添加批注' },
+          { title: '宿主要求', body: 'Proofroom 4.0' },
+          { title: '已包含', body: '批注面板和示例章节' },
+          { title: '可选', body: '第二本词典' },
+          { title: '发布者提供的依据', body: '2.1 的发布说明和文件列表' },
+          { title: '缺失的依据', body: '词典的校验和' },
+          { title: '待解问题', body: '插件能重新打开旧格式的笔记吗？' },
         ],
       },
       steps: {
-        label: '发布流程',
-        headline: '发布一次，共分五步。',
+        label: '依赖方案',
+        headline: '下载前审核选择',
         steps: [
-          { title: '确认维护权限', body: '先确认你有项目的维护权限，再维护它的页面和发行。' },
-          { title: '填写发行信息', body: '填写版本号、发布渠道、日期和各个平台的文件。' },
-          { title: '声明许可', body: '选择许可条款和版本。声明会记录声明者、时间和适用范围。' },
+          { title: '打开软件包', body: '在目录中查看所选发行版。区分随附内容和需要另行获取的内容。' },
+          { title: '解析依赖项', body: '在“依赖方案”中将可用发行版与现有软件对照。自行确认已安装的版本。' },
+          { title: '决定附加内容', body: '选择可选组件。项目需要时锁定具体发行版。只有愿意考虑替换时才允许备选方案。' },
           {
-            title: '注明获取方式',
-            body: '明确说明文件由谁提供、在哪里下载，或需要前往哪个外部页面安装。如果 REZICS 只是提供外部链接，就不会说成由 REZICS 安装。',
+            title: '重新解析',
+            body: '检查冲突、缺失的依赖项和跳过的组件。“保存版本锁定”会保留选定的软件包和发行版 ID。',
           },
-          { title: '发布', body: '发行会成为归档记录，关注你的人会按各自的通知级别收到消息。' },
+          { title: '保存快照', body: '如有“文件和许可协议”，请先审核。下载项目快照，将选择结果与现有文件和许可依据一并保存。' },
         ],
-        note: '这些步骤都能通过 API 和 MCP 完成，你的发布流程可以自动提交每次发行。',
+        note: '规划功能仍在开发中，不会改动现有安装。首个公开版本不含付费分发。',
       },
       licence: {
-        label: '许可',
-        headline: '许可要注明具体条款和版本。',
-        lead: '每项许可声明都会记录具体条款和版本、声明者、时间、适用范围和来源。从外部来源导入的许可文本会注明来源，不会被当作你本人的声明。',
+        label: '文件和许可协议',
+        headline: '为每个组件保留对应条款',
+        lead: '即使插件附有词典链接，词典也可能有独立的发布者和条款。',
         points: [
-          { title: '不等于认证', body: '声明本身不是法律认证，也不会改变任何人的编辑权限。' },
-          { title: '不清楚就如实说明', body: '如果不清楚最初由谁授权、授权年份，就如实标为未知。' },
-          { title: '可以筛选', body: '许可可以作为筛选条件，查找条款符合需求的程序。' },
+          { title: '逐一阅读许可协议', body: '核对具体版本、范围和来源。决定如何分发项目前，记下任何缺漏。' },
+          { title: '审核署名', body: '为已完成依赖解析的项目选择“审核署名”。对照原始来源逐行核对，只纳入审核过的署名。' },
+          { title: '将文件保存在一起', body: '将署名表与项目快照一起保存。即使所有文件一致，条款变化也可能需要重新审核。' },
         ],
       },
       lock: {
-        label: '依赖',
-        headline: '依赖关系遵循各生态系统自身的规则。',
-        lead: 'REZICS 解析软件包依赖关系时，会保留各生态系统原有的身份、版本顺序和依赖含义，再将结果锁定到确切的文件。',
+        label: '项目历史',
+        headline: '比较下一个方案',
+        lead: '在相同的目录环境下，从同一软件包或它的另一发行版打开之前的项目。',
         points: [
-          { title: '必需项和建议项', body: '必需的依赖和冲突，与建议的搭配和提醒会分别记录。' },
-          { title: '已撤下的版本', body: '已撤下的版本按所属生态系统规则处理；已有锁定仍会保留当初选择的文件。' },
-          { title: '分别报告', body: '来源无法查询、条款不支持或超出预算，会与确实无解的情况分开报告。' },
-          { title: '查不到不等于不存在', body: '无法查询的依赖信息，不会被当作没有依赖。' },
+          { title: '选择早先的快照', body: '使用原始 JSON 文件。它仍在你的设备上。' },
+          { title: '确认本地版本', body: '快照保留了所需的运行时版本范围。检查电脑目前实际安装的版本。' },
+          { title: '解析新选择', body: '如果新运行时与编辑器冲突，先保留早先的记录，再决定改什么。' },
+          { title: '检查变更的文件', body: '有校验和时请比较。仅凭文件名和大小相同，无法认定文件一致。' },
         ],
       },
       statement: {
-        text: '安装不代表允许执行；',
-        sub: '软件包中的脚本只有经过你明确同意才会执行。',
-        note: 'REZICS 的安装流程只接受经过验证的文件，并将它们放在隔离的暂存区。',
+        text: '保存的方案记录了选择。',
+        sub: '机器上可能还在运行昨天的构建。',
+        note: '审完方案，先用章节副本测试新插件，再更改团队的安装。',
       },
       maintenance: {
-        label: '发布之后',
-        headline: '发布之后的维护。',
+        label: '维护',
+        headline: '为下次更新留下有用的依据',
         rows: [
-          { title: '截图和声明', body: '截图、隐私和无障碍声明都会注明提供者。' },
-          { title: '撤回过时信息', body: '某个平台的信息过时后，可以撤回这条信息，但不会删除程序、发行记录或讨论。' },
-          { title: '上架', body: '销售时会用表格列出价格、地区和有效期，价格变动也会保留记录。' },
-          { title: '演职人员', body: '维护者和贡献者都会注明角色；即使更换项目，仍使用同一个身份。' },
+          { title: '版本', body: '分别发布软件包和宿主的变更说明。' },
+          { title: '依赖项', body: '注明哪些组件随附、哪些必需、哪些可选。' },
+          { title: '文件', body: '写明具体文件，尽可能添加校验和，标明镜像站。' },
+          { title: '演职人员', body: '为每份许可协议保留创作者、发行版和来源。发布署名前补齐缺失信息。' },
         ],
       },
-      closing: '发布一次，所有人看到同一份记录。',
+      closing: '审核完整的软件包方案。',
     },
 
     connections: {
       hero: {
-        headline: '依赖它或基于它构建的内容，都关联到同一个程序。',
-        lede: '游戏模组、MCP 服务器、技能和 API 在 REZICS 中各有自己的身份，再通过有方向的关联连接到它们依赖的程序。从任何一端都能找到另一端。',
+        headline: '从翻译包追查宿主。',
+        lede: '编号 3.1 的翻译包可能要求游戏版本 1.0。判断是否适用前，先找到具体的游戏发行版。',
       },
       relations: {
-        label: '关联类型',
-        headline: '每条关联都有名称和方向。',
-        lead: '关联的两个方向各有自己的表述，并且都能在不同语言中准确表达。',
+        label: '要求',
+        headline: '从平台和语言开始',
+        lead: '查看游戏的“发行版”是否列出内置译文。如果没有，保留所选平台，显示全部语言，检查该发行版列出的内容包。',
         rows: [
-          { title: '需要／被需要', body: '必需的依赖。缺少它，程序就无法运行。' },
-          { title: '建议搭配／被建议搭配', body: '安装后体验更好，但没有也能运行。' },
-          { title: '冲突', body: '同时安装两者会出现问题，双方看到的说明一致。' },
-          { title: '分支自／分支为', body: '由另一组人接手并独立维护的项目。' },
-          { title: '可以替代／可被替代', body: '可以完成相同任务的另一个程序，并附上理由。' },
+          { title: '必需软件', body: '译文可能需要特定游戏发行版和加载器。按翻译包的要求查找两者。' },
+          { title: '随附文件', body: '如果包中已包含字体，重新分发前确认创作者和条款。' },
+          { title: '可选附加内容', body: '词典可能对读者有帮助，启动游戏却未必需要。' },
+          { title: '冲突', body: '两个补丁可能替换同一个文件。核对这个组合与发行版的相关依据。' },
+          { title: '备选方案', body: '新版游戏可能已包含目标语言。添加独立翻译包前，先检查已有内容。' },
         ],
       },
       kinds: {
-        label: '其他类型',
-        headline: '与其他类型的关联。',
+        label: '游戏之外',
+        headline: '看看每个工具有何用途',
         rows: [
           {
             kind: 'games',
-            line: '模组和加载器',
-            body: '游戏模组依赖游戏本身，通常也依赖一个加载器。必需项和建议项会分别记录；加载器本身也是软件，有自己的发行和兼容性信息。',
+            line: '查找匹配的游戏',
+            body: '核对版本、平台和所含语言。补丁可以有自己的发行版本号。',
           },
           {
             kind: 'mcp',
-            line: '供代理操作',
-            body: '供 AI 代理操作这个程序的 MCP 服务器另有一个条目。项目、软件包发行、部署端点和实际观察到的能力，分别记录。',
+            line: '查看可用工具',
+            body: '如果主机提供相应工具，助手可以通过主机查看目录条目。',
           },
-          { kind: 'skills', line: '将它列为依赖项', body: '技能可以声明依赖哪些程序；组合使用前，先比对能力和环境。' },
-          { kind: 'apis', line: '提供或调用', body: '程序提供或调用的公开 API 在 API Hub 中有自己的版本和证据，并关联回这个程序。' },
+          { kind: 'skills', line: '阅读任务指南', body: '说明可以指明该查哪个发行版，缺少依据时又应在哪里停下。' },
+          { kind: 'apis', line: '查看接口契约', body: '客户端和它调用的 API 可能有不同的发布历史。换版本前请核对两者。' },
         ],
       },
       people: {
-        label: '开发人员',
-        headline: '程序开发者也只有一个身份。',
-        lead: '同一个人可以维护一款软件、写一本小说、评论一款游戏，在 REZICS 中都使用同一个身份。演职人员字段会把这些关联起来；关注这个人，就能跟进他在各个类型中的新作品。',
+        label: '署名',
+        headline: '寻找译者',
+        lead: '一位译者可能参与过多款游戏和一部小说的翻译。认定两个名字属于同一人前，先追查署名并核对来源。',
       },
       statement: {
-        text: '名称相同并不足以建立关联，关联需要来源；',
-        sub: 'AI 代理只能提出关联，不会擅自认定两者相同。',
+        text: '同一位译者可以串联两部作品。',
+        sub: '补丁仍然对应特定发行版。',
       },
-      closing: '从任何一端，都能找到另一端。',
+      closing: '下次核对，从具体版本开始。',
     },
   },
 } satisfies MiniSite<SoftwareStrings>;

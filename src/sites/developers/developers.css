@@ -1,4 +1,4 @@
-/* Developers (SITE.md "Theme"): the shared paper and type; only the code blocks take the site's
+/* Developers: the shared paper and type; only the code blocks take the site's
    slate for strings and paths (6.9:1 on the code ground). */
 html[data-site='developers'] .codetile .s { color: #3b4a5a; }
 
@@ -16,21 +16,9 @@ html[data-site='developers'] .dv-groups { display: grid; gap: 56px; }
 html[data-site='developers'] .dv-tool-nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 32px; font-size: 14px; }
 html[data-site='developers'] .dv-group__name { margin-bottom: 14px; font-weight: 400; scroll-margin-top: 24px; }
 html[data-site='developers'] .dv-stack { display: grid; gap: 28px; }
-html[data-site='developers'] .dv-ways .cset__shared { max-width: 640px; }
-html[data-site='developers'] .dv-ways .cset__item .codetile { flex: none; }
 
-/* Keep tool names together in the two-column phone index. */
-@media (max-width: 767px) {
-  html[data-site='developers'] .dv-pages .tile__name {
-    font-size: clamp(20px, calc(5.7vw + 1.75px), 24px);
-    word-break: keep-all;
-    overflow-wrap: normal;
-  }
-  html[data-site='developers'] .dv-pages .tile__name wbr { display: none; }
-}
-
-html[data-site='developers'] .codetile pre {
-  scrollbar-width: thin;
-  scrollbar-color: var(--c-muted) var(--c-panel);
-  overscroll-behavior-inline: contain;
+html[data-site='developers'] .codetile pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  hyphens: none;
 }

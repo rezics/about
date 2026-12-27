@@ -1,7 +1,4 @@
 ---
-// 改編 (第 4 話, SITE.md "v3"): the intro, three sheets beside the one approved example (text
-// only, EXAMPLE-WORK.md), the kinds of relation, progress kept apart, two continuities in Wiki+,
-// the next page and the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
@@ -10,6 +7,7 @@ import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
 import Closing from '../../kit/components/Closing.astro';
+import Chapters from '../../sites/manga/Chapters.astro';
 import RowList from '../../sites/manga/RowList.astro';
 import Notes from '../../sites/manga/Notes.astro';
 import NextChapter from '../../sites/manga/NextChapter.astro';
@@ -26,8 +24,9 @@ const s = site.strings.adaptations;
 
   <PhotoRow priority eyebrow={s.example.eyebrow} title={s.example.heading} body={s.example.lead} image={photo(s.example.picture)} />
   <RowList>
-    <FactList items={s.example.items} />
+    <Chapters expanded />
     <Notes notes={[s.example.footnote]} />
+    <a class="link-draw routes" data-astro-reload href="/manga/#routes">{site.strings.action}</a>
   </RowList>
 
   <Section eyebrow={s.relations.eyebrow} title={s.relations.heading}>
@@ -42,3 +41,7 @@ const s = site.strings.adaptations;
   <NextChapter {...nextAfter('adaptations', s.closing)} />
   <Closing title={s.closing.statement} body="" />
 </MiniSiteLayout>
+
+<style>
+  .routes { margin-top: 1rem; min-height: 44px; }
+</style>

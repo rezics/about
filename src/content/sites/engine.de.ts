@@ -1,111 +1,86 @@
-// The modules overview (/engine/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The kind picker reads each kind's eight parts and notes from kinds.ts. Shared module-ring
-// labels live in modules.ts.
-// Placeholders in braces are filled at build time.
-import type { MiniSite, ModuleId, PartId } from '../schema';
-import { site as shared } from '../site';
-
-export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
-  picker: {
-    label: string;
-    headline: string;
-    lead: string;
-    legend: string;
-    /** `{kind}` */
-    listTitle: string;
-    /** `{kind}` */
-    link: string;
-    note: string;
-  };
-  statement: [string, string];
-  parts: { label: string; headline: string; lead: string; toggle: string; example: string; examples: Record<PartId, string> };
-  modules: { label: string; headline: string; lead: string; roles: Record<ModuleId, string> };
-  config: { label: string; headline: string; lead: string; items: { title: string; body: string }[]; note: string };
-  closing: string;
-}
+import type { MiniSite } from '../schema';
+import type { EngineStrings } from './engine';
 
 export default {
   id: 'engine',
   base: '/engine/',
-  name: 'Module',
+  name: 'So funktioniert es',
   next: 'universal-index',
   pages: [
     {
       slug: '',
       label: 'Übersicht',
       meta: {
-        title: 'REZICS-Module: 15 Komponenten, 5 Module',
-        description:
-          'Von der Bibliothek über Anime und Spiele bis zum MCP Hub: Alle neun Arten bestehen aus denselben 15 Komponenten. Wähle eine Art und sieh dir ihre acht Komponenten und die fünf Module an.',
+        title: 'So funktioniert REZICS',
+        description: 'Verfolge ein fehlendes Kapitel vom Taschenbuch bis zum Leseclub. Erkunde den Katalog, vergleiche Quellen und wähle einen Arbeitsbereich für deine eigenen Texte.',
       },
     },
   ],
   strings: {
     hero: {
-      headline: 'Neun Arten, dieselben Komponenten.',
-      lede: 'Bücher, Anime, Spiele, Software und MCP-Server: Jede Art besteht aus acht der 15 gemeinsamen Komponenten.',
-      alt: 'Fünf graue Papierlagen bilden eine Treppe. Auf der obersten liegen fünf kleine farbige Karten.',
-    },
-    picker: {
-      label: 'Neun Arten',
-      headline: 'Wähle eine Art und sieh dir ihre acht Komponenten an.',
-      lead: 'Die Komponenten haben überall dieselben Namen, erfüllen aber je nach Art andere Aufgaben. Bei Büchern sind Ausgaben Übersetzungen und Sammelbände, bei Spielen Plattformen und Regionen.',
-      legend: 'Art auswählen',
-      listTitle: 'Acht Komponenten für {kind}',
-      link: 'Zu {kind}',
-      note: 'Jede Art nutzt die gemeinsamen Komponenten nach Bedarf. Hier stehen die acht, die sie am besten beschreiben.',
-    },
-    statement: ['Jede Komponente wird einmal gebaut,', 'für andere Arten wird sie nur anders angeordnet.'],
-    parts: {
-      label: '15 Komponenten',
-      headline: '15 Komponenten, jede mit einer Aufgabe.',
-      lead: 'Dieselbe Komponente erfüllt je nach Art eine andere Aufgabe. Das vollständige Verzeichnis erklärt jede anhand eines Beispiels.',
-      toggle: 'Komponenten und Beispiele ansehen',
-      example: 'Beispiel',
-      examples: {
-        identity: 'Dieselbe Person schreibt einen Roman und entwickelt ein Spiel. Die Angaben zu den Mitwirkenden führen in beiden Werken zu derselben Person.',
-        names: 'Der japanische Originaltitel, die chinesische Übersetzung und die Romanisierung eines Visual Novels stehen nebeneinander. Die Suche findet den Eintrag unter jedem Namen.',
-        editions: 'Eine dreibändige Sammelausgabe wird als eine Veröffentlichung erfasst. Die drei Bände bleiben eigenständige Werke.',
-        credits: 'Synchronsprecher, Figuren und Werk stehen in einem Datensatz. Sie müssen nicht nachträglich zusammengetragen werden.',
-        relations: 'Auf der Anime-Seite steht „Adaptiert nach“. Auf der Seite des Originals erscheint „Adaptionen“. Beide Zeilen stammen aus demselben Datensatz.',
-        facets: 'Die Ansicht „Anime mit weiblicher Hauptfigur, adaptiert nach einem Roman“ lässt sich speichern, benennen und verfolgen.',
-        ratings: 'Bei demselben Hörbuch lassen sich Geschichte, Übersetzung und Lesung getrennt bewerten.',
-        discussion: 'Diskussionen sind an den Lesestand gebunden. Wer noch nicht so weit gelesen hat, sieht das Ende nicht.',
-        wiki: 'Der Infokasten auf einer Personenseite liest Fakten aus dem Graphen. Eine Korrektur erscheint auf jeder Seite, die diese Angaben nutzt.',
-        lists: 'Eine Liste für den Einstieg führt Romane, Manga und Anime in einer festen Reihenfolge auf. Jeder Eintrag nennt einen Grund.',
-        progress: 'Nach den ersten zehn Bänden der japanischen Ausgabe setzt du beim Wechsel zur chinesischen Ausgabe ab Band elf fort.',
-        follow: 'Wenn du einer gespeicherten Ansicht folgst, erhältst du eine Benachrichtigung, sobald neue passende Einträge hinzukommen.',
-        offers: 'Fehlt eine Angabe zur Verfügbarkeit, wird sie als unbekannt markiert und nicht als verfügbar angezeigt.',
-        specs: 'Ein Kompatibilitätseintrag nennt Client, Version und Beobachtungsdatum.',
-        schedule: 'Ankündigung, Planung, Bestätigung und Verschiebung werden als vier getrennte Status erfasst.',
-      },
-    },
-    modules: {
-      label: 'Fünf Module',
-      headline: 'Die Komponenten gehören je nach Aufgabe zu fünf Modulen.',
-      lead: 'Jedes Modul beantwortet eine Frage und nutzt dafür bestimmte Komponenten. Vertrauen ist die Ausnahme: Es betrifft alle Komponenten und regelt Quellen, Rechte und Datenschutz.',
-      roles: {
-        'universal-index': 'Was ist es?',
-        community: 'Wie gehen Menschen damit um?',
-        zones: 'Wie wird daraus eine Website?',
-        create: 'Wie wird es erstellt und veröffentlicht?',
-        trust: 'Warum ist es vertrauenswürdig?',
-      },
+      headline: 'Zwei Freunde. Zwei Enden.',
+      lede: 'Dein Roman endet auf einem leeren Bahnsteig. Dein Freund erinnert sich, dass jemand aus dem Zug steigt. Ihr habt beide dasselbe Buch gelesen.',
+      alt: 'Fünf farbige Papiermuster liegen auf einem Stapel überlappender Blätter.',
     },
     config: {
-      label: 'Eine neue Art',
-      headline: 'Eine neue Art braucht Konfiguration.',
-      lead: 'Für eine neue Art brauchst du kein eigenes Backend. Die Komponenten sind schon vorhanden. Es braucht fünf Konfigurationen.',
+      label: 'The Last Train',
+      headline: 'Öffnet beide Exemplare.',
+      lead: 'Suche das Buch in REZICS. Vergleiche unter „Ausgaben“ die Kapitel des Online-Fortsetzungsromans mit denen im Taschenbuch deines Freundes.',
       items: [
-        { title: 'Begriffe', body: 'Welche Typen und Eigenschaften diese Art hat, möglichst mit vorhandenen Begriffen.' },
-        { title: 'Zuordnung', body: 'Welchem Attribut im Graphen jedes Feld externer Daten entspricht.' },
-        { title: 'Startdaten', body: 'Die ersten Einträge und ihre Verknüpfungen.' },
-        { title: 'Gespeicherte Ansichten', body: 'Häufige Filter werden zu Indizes und Tabs.' },
-        { title: 'Zone', body: 'Eine Website, die diese Seiten zum Zuhause dieser Art macht.' },
+        { title: 'Online-Fortsetzungsroman', body: 'Um Mitternacht schließt der Bahnhofsvorsteher das Tor ab. Der Fahrplan ist leer.' },
+        { title: 'Taschenbuch', body: 'Kurz nach Mitternacht fährt ein Zug ein. Ein Fahrgast steigt aus.' },
+        { title: 'Reihenfolge prüfen', body: 'Das Taschenbuch enthält dieselben zwölf Kapitel und danach einen Ausklang mit dem Titel „The Passenger“.' },
+        { title: 'Quelle prüfen', body: 'Dein Freund findet den Ausklang auf Seite 217. Das Inhaltsverzeichnis bestätigt Titel und Position.' },
+        { title: 'Fund teilen', body: 'Nenne in deiner Antwort Taschenbuch und Seite. Jetzt können andere das Ende in ihrem eigenen Exemplar prüfen.' },
       ],
-      note: 'Ein neues Verhalten wird einmal entwickelt und als Komponente allen passenden Arten zur Verfügung gestellt.',
+      note: 'Eine Lücke im Katalog kann auch bedeuten, dass noch niemand das Kapitel eingetragen hat. Prüfe das Buch, bevor du Schlüsse ziehst.',
     },
-    closing: 'Beginne mit der Art, die dir wichtig ist. Die anderen acht sind mit demselben Konto verbunden.',
+    statement: ['Ein Kapitel kann eine Seite in REZICS haben,', 'auch wenn es nur in einem gedruckten Buch steht.'],
+    modules: {
+      label: 'So funktioniert es',
+      headline: 'Folge dem Fahrgast.',
+      lead: 'Der Ausklang gibt deinem Club ein neues Ende zum Diskutieren. Einem Autor liefert er eine Idee für eine weitere Geschichte.',
+      roles: {
+        'universal-index': 'Ausgabe mit dem Ausklang finden',
+        community: 'Fragen, wer den Fahrgast gesehen hat',
+        zones: 'Leseführer für den Club erstellen',
+        create: 'Ein anderes Ende schreiben',
+        trust: 'Belege prüfen',
+      },
+    },
+    picker: {
+      label: 'Arbeitsbereiche',
+      headline: 'Bring deine eigene Frage mit.',
+      lead: 'Wähle eine Aufgabe, um die Anleitung zu öffnen. REZICS ist in Entwicklung. Im Mittelpunkt der ersten Version stehen Bücher und gehostete Romane.',
+      legend: 'Anleitungen zu Arbeitsbereichen',
+      listTitle: '{kind} erkunden',
+      link: 'Mehr über {kind} lesen',
+      note: 'Setze ein Lesezeichen für einen Arbeitsbereich, um beim nächsten Mal dort zu beginnen. Teile deine fertige Arbeit über den Link zum Ergebnis.',
+    },
+    parts: {
+      label: 'Über Bücher hinaus',
+      headline: 'Eine Spur kann in ein anderes Gebiet führen.',
+      lead: 'Stell dir vor, du entdeckst den Bahnhof in einem Film wieder oder hörst seine Abfahrtsmelodie in einem Spiel. Bei diesen Fragen könnte ein breiterer Index helfen.',
+      toggle: 'Weitere Verbindungen erkunden',
+      example: 'Zum Beispiel',
+      examples: {
+        identity: 'Ein Romanautor schreibt auch ein Spiel. Welche Mitwirkungen gehören zu ihm?',
+        names: 'Welchen Namen hat der Übersetzer dem Bahnhof gegeben?',
+        editions: 'Welcher Druck enthält die Karte auf dem Vorsatzpapier?',
+        credits: 'Wer hat die Melodie komponiert und wer hat sie gespielt?',
+        relations: 'Welche Adaption übernimmt die Schlussszene aus dem Taschenbuch?',
+        facets: 'Welche übersetzten Krimis spielen in Nachtzügen?',
+        ratings: 'Hat der Club die Geschichte oder die Übersetzung bewertet?',
+        discussion: 'Welche Leser haben einen zweiten Fahrgast bemerkt?',
+        wiki: 'An welcher Textstelle erhält der Bahnhof seinen Namen?',
+        lists: 'Würdest du den Ausklang vor oder nach dem Film lesen?',
+        progress: 'Wo hast du im Fortsetzungsroman aufgehört, bevor du zur Druckausgabe gewechselt bist?',
+        follow: 'Möchtest du Neuigkeiten vom Autor oder Diskussionen zum Buch sehen?',
+        offers: 'Welche Ausgabe führt ein bestimmter Laden?',
+        specs: 'Funktioniert die interaktive Adaption auf deinem Gerät?',
+        schedule: 'Wann trifft sich der Leseclub, um das letzte Kapitel zu besprechen?',
+      },
+    },
+    closing: 'Finde einen Einstieg.',
   },
 } satisfies MiniSite<EngineStrings>;

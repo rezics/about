@@ -2,7 +2,8 @@
 // kind colour's ramp, one colour per page everywhere it appears), the tiles of neighbouring
 // kinds, and the next pages that end every inner page.
 import site, { type Picture } from '../../content/sites/software';
-import { kindById, kindHref } from '../../kit/content';
+import { siteById } from '../../kit/sites';
+import { kindHref } from '../../kit/content';
 import { kindFields, type OnField } from '../../kit/theme';
 import type { MasonryItem } from '../../kit/components/TileMasonry.astro';
 import type { KindId } from '../../content/schema';
@@ -68,7 +69,7 @@ export const pageTiles: MasonryItem[] = inner.map((p) => ({
 
 /** A neighbouring kind as a tile in its own colour. */
 export function kindTile(id: KindId, line?: string): MasonryItem {
-  const k = kindById(id);
+  const k = siteById(id)!;
   return { id, name: k.name, line, href: kindHref(id), bg: kindFields[id].field, on: kindFields[id].on };
 }
 

@@ -57,7 +57,7 @@ const data = {
             {tableDims.map((d) => (
               <td data-dim={d} data-col={sh.dims[d]} data-out={v.fails.includes(d) ? '' : undefined}>
                 {sh.options[d]![r.values[d]]}
-                {d === 'coverage' && r.coverageNote && <span class="vrf__note">（{r.coverageNote}）</span>}
+                {d === 'coverage' && r.coverageNote && <span class="vrf__note">{r.coverageNote}</span>}
               </td>
             ))}
             <td class="vrf__verdict" data-verdict>{verdictText(r, initialSelection, labels)}</td>
@@ -100,8 +100,8 @@ const data = {
   .vrf__table tbody tr:last-child { border-bottom: 1px solid var(--c-line); }
   .vrf__table tbody th, .vrf__table td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; font-size: 16px; line-height: 1.7; }
   .vrf__name { font-weight: 600; }
-  .vrf__note { color: var(--c-muted); font-size: 14px; }
-  .vrf__verdict { font-size: 14px; color: var(--c-muted); white-space: nowrap; }
+  .vrf__note { display: block; color: var(--c-muted); font-size: 14px; }
+  .vrf__verdict { font-size: 14px; color: var(--c-muted); }
   .vrf__table tbody tr[data-state='match'] { background: var(--vn-tint); }
   .vrf__table tbody tr[data-state='match'] th { padding-left: 14px; box-shadow: inset 3px 0 0 var(--field); }
   .vrf__table tbody tr[data-state='match'] .vrf__verdict { color: var(--c-fg); font-weight: 600; }
@@ -109,7 +109,7 @@ const data = {
   .vrf__table td[data-out] { text-decoration: line-through; text-decoration-thickness: 1px; }
   .vrf__foot { margin-top: 28px; font-size: 15px; line-height: 1.9; color: var(--c-text); max-width: 34em; }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .vrf__group { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .vrf__legend { float: none; margin-bottom: 8px; }
     .vrf__table thead { display: none; }
@@ -119,7 +119,7 @@ const data = {
     .vrf__table tbody th { flex: 1 1 60%; min-width: 0; }
     .vrf__table .vrf__verdict { order: 1; flex: 0 1 40%; min-width: 0; text-align: right; white-space: normal; text-wrap: balance; padding-left: 12px; }
     .vrf__table td[data-dim] { order: 2; flex: 0 0 auto; max-width: 100%; font-size: 15px; }
-    .vrf__table td[data-dim] + td[data-dim]::before { content: '・'; display: inline-block; color: var(--c-muted); text-decoration: none; }
+    .vrf__table td[data-dim] + td[data-dim]::before { content: '·'; margin-right: .3em; display: inline-block; color: var(--c-muted); text-decoration: none; }
     .vrf__table tbody tr[data-state='match'] { padding-inline: 14px; box-shadow: inset 3px 0 0 var(--field); }
     .vrf__table tbody tr[data-state='match'] th { padding-left: 0; box-shadow: none; }
   }

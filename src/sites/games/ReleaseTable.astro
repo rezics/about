@@ -1,9 +1,9 @@
 ---
 /**
- * The release filter (SITE.md "v3"): platforms by editions of one fictional game (示意).
+ * The landing and releases page compare the editions of a fictional game.
  * Conditions (one language, one platform) must hold on the same release; releases that fail
  * fall back to the paper's deeper tone. Works without script through :has(); the driver (table.ts)
- * adds the count and the clear button. The one interaction of the games site.
+ * adds the count and the clear button.
  */
 import type { GamesStrings, Lang, Platform, Edition } from '../../content/sites/games';
 
@@ -16,7 +16,7 @@ const langs = Object.keys(example.langNames) as Lang[];
 const platforms = Object.keys(example.platforms) as Platform[];
 const editions = Object.keys(example.editions) as Edition[];
 const releasesIn = (p: Platform, e: Edition) => example.releases.filter((r) => r.platform === p && r.edition === e);
-// A release that fails the chosen language or platform falls back to a hairline (no script needed).
+// Dim mismatches even when scripts are disabled.
 const css = [
   ...langs.map((l) => `.rt:has(input[value='lang-${l}']:checked) .rt__rel:not([data-${l}]){--dim:1}`),
   ...platforms.map((p) => `.rt:has(input[value='p-${p}']:checked) .rt__rel:not([data-on='${p}']){--dim:1}`),
@@ -40,6 +40,7 @@ const css = [
     <button class="rt__clear link-draw" type="button" data-rt-clear hidden>{copy.clear}</button>
   </form>
 
+  <p class="rt__result" aria-live="polite" data-rt-result data-one={copy.result} data-none={copy.resultNone}></p>
   <div class="rt__wrap" data-rt-wrap>
     <table class="rt__table">
       <caption class="sr-only">{copy.caption}</caption>
@@ -80,7 +81,6 @@ const css = [
       </tbody>
     </table>
   </div>
-  <p class="rt__result" aria-live="polite" data-rt-result data-one={copy.result} data-none={copy.resultNone}></p>
   <p class="rt__cap g-cap">{copy.caption}</p>
 </div>
 
@@ -109,8 +109,8 @@ const css = [
   .rt__pill:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   .rt__pill:active { scale: 0.98; }
   .rt__clear { font-size: 15px; min-height: 40px; }
-  .rt__wrap { position: relative; overflow-x: auto; }
-  .rt__table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; margin: -3px; width: calc(100% + 6px); }
+  .rt__wrap { position: relative; }
+  .rt__table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; width: 100%; overflow-wrap: anywhere; }
   .rt__corner, .rt__col { text-align: left; font-weight: 400; font-size: 13px; color: var(--c-muted); padding: 0 2px 10px; vertical-align: bottom; }
   .rt__corner { width: 18%; }
   .rt__row { text-align: left; vertical-align: middle; padding: 0 12px 0 0; font-family: var(--f-serif); font-weight: 600; font-size: 18px; color: var(--c-fg); }
@@ -125,7 +125,7 @@ const css = [
     height: 100%;
     min-height: 64px;
     padding: 12px 14px;
-    background: color-mix(in oklab, var(--field) calc((1 - var(--dim)) * 100%), var(--c-panel));
+    background: color-mix(in oklab, var(--field) calc((1 - var(--dim)) * 100%), var(--c-soft));
     color: color-mix(in oklab, var(--on-field) calc((1 - var(--dim)) * 100%), var(--c-muted));
     transition: background-color 0.45s var(--ease-soft), color 0.45s var(--ease-soft);
   }
@@ -134,18 +134,20 @@ const css = [
   .rt__region { font-size: 13px; font-weight: 500; }
   .rt__state { font-size: 14px; }
   .rt__langs { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; font-weight: 500; }
-  .rt__result { min-height: 1.9em; font-size: 16px; color: var(--c-fg); }
+  .rt__result { font-size: 1rem; font-weight: 600; color: var(--c-fg); }
+  .rt__result:empty { display: none; }
   .rt__ed { display: none; }
   /* Phone: the matrix becomes a stack, one platform after another, each release named by its
      edition; combinations that do not exist are left out. */
   @media (max-width: 767px) {
+    .rt { gap: 18px; }
     .rt__filters { gap: 18px; }
     .rt__group { gap: 8px; }
     .rt__legend { flex-basis: 100%; margin: 0 0 2px; }
     .rt__table, .rt__table tbody, .rt__table tr, .rt__table th, .rt__table td { display: block; width: auto; }
     .rt__table { margin: 0; border-spacing: 0; }
     .rt__table thead { display: none; }
-    .rt__table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding-block: 16px; border-top: 1px solid var(--c-line); }
+    .rt__table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding-block: 16px; border-top: 1px solid var(--c-line); }
     .rt__row { grid-column: 1 / -1; padding: 0 0 8px; }
     .rt__cell { height: auto; display: flex; flex-direction: column; gap: 3px; }
     .rt__table .rt__cell--none { display: none; }

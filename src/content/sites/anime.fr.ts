@@ -1,121 +1,5 @@
-// The 動畫 site: every visible string of /anime/ and its six inner pages, in the v3 parts (hero,
-// sections, tile masonry, photo rows, statements, facts lists, closing). The plan is in
-// src/sites/anime/SITE.md under "v3"; claims and sources in src/sites/anime/facts.md. Example
-// data is generic and marked 示意; the one real work named is 《魔法禁書目錄》, text only
-// (.temp/sites/EXAMPLE-WORK.md).
-import type { KindId, MiniSite, PartId } from '../schema';
-import { kinds } from '../kinds';
-
-const kind = kinds.find((k) => k.id === 'anime')!;
-
-/** A title and its line: facts rows, tiles. */
-export interface Row {
-  title: string;
-  body: string;
-}
-/** A still-life from the site's paper series (public/images/sites/anime/<src>-<w>.avif|webp). */
-export interface Photo {
-  src: 'hero' | 'weeks' | 'covered' | 'threads' | 'sources';
-  alt: string;
-}
-/** An inner page's opening: the h1 and its line. */
-export interface Head {
-  headline: string;
-  lede: string;
-}
-/** A section: eyebrow in columns 1 to 3, the h2, a lead. */
-export interface Section {
-  eyebrow: string;
-  headline: string;
-  lead?: string;
-}
-/** Large serif: `text`, then `muted` in muted ink, and an optional note under it. */
-export interface Statement {
-  text: string;
-  muted: string;
-  note?: string;
-}
-/** The final invitation, specific to the subject of each page. */
-export interface ClosingCopy {
-  headline: string;
-  body: string;
-}
-
-export type AnimeStrings = {
-  common: {
-    /** Eyebrow of the section that leads to the next pages. */
-    onward: string;
-    /** Caption under generic example data. */
-    example: string;
-  };
-  landing: {
-    closing: ClosingCopy;
-    hero: Head & { photo: Photo };
-    pages: Section & { lines: { slug: string; line: string }[] };
-    schedule: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    next: Statement;
-    spoilers: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
-    parts: Section & { notes: Partial<Record<PartId, string>> };
-    neighbours: Section & { tiles: { to: KindId; label: string }[] };
-  };
-  seasons: {
-    closing: ClosingCopy;
-    head: Head;
-    marks: Section & { rows: Row[] };
-    zones: { eyebrow: string; headline: string; body: string[]; photo: Photo };
-    known: Section & { rows: Row[] };
-    years: Section;
-    /** One line that previews the next page. */
-    next: string;
-  };
-  tracking: {
-    closing: ClosingCopy;
-    head: Head;
-    statuses: Section & { rows: Row[] };
-    seasons: Section & { tiles: Row[] };
-    rewatch: Section;
-    lists: Statement;
-    next: string;
-  };
-  discussion: {
-    closing: ClosingCopy;
-    head: Head;
-    spoiler: { eyebrow: string; headline: string; body: string; photo: Photo };
-    position: Section & { rows: Row[] };
-    conversations: Section & { rows: Row[] };
-    spaces: Section & { tiles: Row[] };
-    unseen: Statement;
-    next: string;
-  };
-  ratings: {
-    closing: ClosingCopy;
-    head: Head;
-    anatomy: Section & { rows: Row[] };
-    episodes: Statement;
-    targets: Section & { rows: Row[] };
-    lists: Section & { tiles: string[] };
-    next: string;
-  };
-  credits: {
-    closing: ClosingCopy;
-    head: Head;
-    record: Section & { rows: Row[] };
-    voice: { eyebrow: string; headline: string; body: string; photo: Photo };
-    studio: Section;
-    next: string;
-  };
-  adaptations: {
-    closing: ClosingCopy;
-    head: Head;
-    example: { eyebrow: string; headline: string; body: string; photo: Photo };
-    /** Generic family: each tile in the colour of its kind (null: a relation still to confirm). */
-    family: Section & { tiles: { kind: KindId | null; relation: string; name: string }[] };
-    scoped: Section;
-    relations: Section & { rows: Row[] };
-    orders: Statement;
-    next: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { AnimeStrings } from './anime';
 
 const site: MiniSite<AnimeStrings> = {
   id: 'anime',
@@ -127,170 +11,170 @@ const site: MiniSite<AnimeStrings> = {
       slug: '',
       label: 'Vue d’ensemble',
       meta: {
-        title: 'Anime : calendrier, progression, discussions et œuvres d’origine',
+        title: 'Anime et musique de scène',
         description:
-          'Suivez les anime sur REZICS. Le calendrier indique l’heure de diffusion de chaque épisode et votre progression se met à jour à chaque visionnage. Chaque épisode a sa discussion et ses notes, reliées aux comédiens de doublage, aux studios et aux œuvres d’origine.',
+          'Suivez une mélodie dans un épisode fictif. Comparez deux passages musicaux, vérifiez le montage et remontez de l’enregistrement à la scène.',
       },
     },
     {
       slug: 'seasons',
-      label: 'Saisons et diffusions',
+      label: 'Épisodes',
       meta: {
-        title: 'Saisons et calendrier des diffusions d’anime',
+        title: 'Trouver le bon montage d’un épisode',
         description:
-          'Les anime commencent généralement quatre fois par an. REZICS réunit les nouvelles séries de chaque saison et l’heure de diffusion des épisodes dans un calendrier adapté à votre fuseau horaire. Si seule la date est connue, seule la date est affichée. Vous pouvez aussi exporter les rappels vers votre calendrier.',
+          'Situez une mention au générique grâce à la saison, au titre de l’épisode, au hors-série et au montage.',
       },
     },
     {
       slug: 'tracking',
-      label: 'Progression',
+      label: 'Revoir',
       meta: {
-        title: 'Progression dans les anime, épisode après épisode',
+        title: 'Revoir une scène dans un autre montage',
         description:
-          'Suivez vos anime sur REZICS avec cinq statuts : à voir, en cours, terminés, en pause ou abandonnés. Notez chaque épisode vu, trouvez le suivant dans l’ordre de la série et consignez chaque revisionnage séparément. Importez et exportez vos listes.',
+          'Joignez l’épisode et le minutage à votre note d’écoute pour qu’un autre spectateur puisse retrouver la scène.',
       },
     },
     {
       slug: 'discussion',
-      label: 'Discussions par épisode',
+      label: 'Discussion',
       meta: {
-        title: 'Discussions sur les anime, un fil par épisode',
+        title: 'Discuter d’une scène sans dévoiler la fin',
         description:
-          'Sur REZICS, chaque épisode d’anime a son propre fil de discussion. Les révélations sont masquées jusqu’à ce que vous choisissiez de les afficher. Wiki+ suit votre progression, et les communautés peuvent créer leur propre site d’anime dans une Zone.',
+          'Lancez la discussion à partir d’un épisode et d’un minutage. Distinguez une hypothèse sur une chanson d’une proposition de correction du générique.',
       },
     },
     {
       slug: 'ratings',
-      label: 'Notes et listes',
+      label: 'Critiques',
       meta: {
-        title: 'Notes, critiques et listes d’anime',
+        title: 'Commenter l’épisode que vous avez vu',
         description:
-          'Sur REZICS, chaque note précise l’objet évalué, l’échelle utilisée, le nombre de réponses et le groupe concerné. Les notes de la série et de ses épisodes sont séparées. Une critique peut être publiée sans note. Vous pouvez trier, annoter et exporter vos listes.',
+          'Comparez les réactions à une scène, à un doublage et à une saison entière. Vérifiez à quelle question répond chaque note.',
       },
     },
     {
       slug: 'credits',
-      label: 'Production et distribution',
+      label: 'Contributions',
       meta: {
-        title: 'Équipes de production et comédiens de doublage',
+        title: 'Retrouver un enregistrement à partir du générique',
         description:
-          'Sur REZICS, les réalisateurs, scénaristes, studios et comédiens de doublage ont chacun leur identité. Chaque crédit précise le rôle et l’œuvre, et relie le doublage au personnage. Suivez une personne ou un studio pour connaître ses nouvelles œuvres.',
+          'Vérifiez le rôle indiqué, l’interprète et la version de l’épisode pour distinguer l’enregistrement de la composition.',
       },
     },
     {
       slug: 'adaptations',
-      label: 'Œuvres d’origine et adaptations',
+      label: 'Adaptations',
       meta: {
-        title: 'Œuvres d’origine et adaptations d’anime',
+        title: 'Remonter aux origines d’un anime',
         description:
-          'Sur REZICS, un anime et son roman ou manga d’origine, ses suites et ses adaptations en jeu ont chacun leur identité et sont reliés par des relations. La progression de l’anime et celle de l’œuvre d’origine sont séparées. Les différences entre versions précisent leur source.',
+          'Vérifiez quel roman ou manga cite le générique, puis retrouvez les passages déplacés ou omis dans l’adaptation.',
       },
     },
   ],
   strings: {
     common: {
       onward: 'À suivre',
-      example: 'Exemple.',
+      example: 'Un exemple tiré de la série fictive The Tide Ledger.',
     },
     landing: {
       closing: {
-        headline: 'Retrouvez les anime que vous suivez dans votre calendrier.',
-        body: 'Organisez les anime que vous souhaitez voir sur REZICS, suivez votre progression et rejoignez la discussion de chaque épisode.',
+        headline: 'Partez d’une scène dont vous vous souvenez.',
+        body: 'Le manuel suit un passage musical de l’épisode à l’enregistrement, même sans vidéo disponible.',
       },
       hero: {
-        headline: 'Suivez chaque épisode, du premier au dernier.',
-        lede: 'Le calendrier présente les épisodes et leurs heures de diffusion dans votre fuseau horaire. Marquez chaque épisode vu. Les comédiens de doublage, les studios et les œuvres d’origine sont reliés à l’anime.',
+        headline: 'La chanson passe deux fois.',
+        lede: 'Est-ce le même enregistrement ? Suivez deux scènes d’un anime fictif dans le catalogue REZICS en cours de développement.',
         photo: {
           src: 'hero',
           alt: 'Une longue bande de papier rose est pliée en douze faces et tient debout sur un fond blanc chaud. Une feuille noire et une feuille gris mauve maintiennent son extrémité.',
         },
       },
       pages: {
-        eyebrow: 'Six pages',
-        headline: 'Du calendrier à l’œuvre d’origine, six aspects de l’anime.',
+        eyebrow: 'Explorer la série',
+        headline: 'Examinez l’épisode de plus près.',
         lines: [
-          { slug: 'seasons', line: 'Le calendrier de chaque saison dans votre fuseau horaire' },
-          { slug: 'tracking', line: 'Trouvez le prochain épisode dans l’ordre de la série' },
-          { slug: 'discussion', line: 'Les révélations restent masquées' },
-          { slug: 'ratings', line: 'Les notes des épisodes et de la série sont séparées' },
-          { slug: 'credits', line: 'Chaque nom a sa propre identité' },
-          { slug: 'adaptations', line: 'Œuvre d’origine, suite et dérivés sont reliés' },
+          { slug: 'seasons', line: 'Identifier le montage que vous avez vu' },
+          { slug: 'tracking', line: 'Revenir à la traversée' },
+          { slug: 'discussion', line: 'Poser une question sur une scène sans dévoiler la fin' },
+          { slug: 'ratings', line: 'Donner son avis sur le doublage ou la saison entière' },
+          { slug: 'credits', line: 'Suivre la piste de l’interprète' },
+          { slug: 'adaptations', line: 'Retrouver le chapitre omis à l’écran' },
         ],
       },
       schedule: {
-        eyebrow: 'Calendrier des diffusions',
-        headline: 'Une première diffusion à une heure du matin, selon votre horloge.',
-        body: 'Au Japon, les horaires indiqués « mardi 25 h » désignent le mercredi à une heure du matin. REZICS convertit l’heure selon votre fuseau horaire. Si la source ne donne qu’une date, seule la date est affichée.',
-        link: 'Saisons et calendrier des diffusions',
+        eyebrow: 'Guide des épisodes',
+        headline: 'Un hors-série peut décaler la numérotation.',
+        body: 'Un ami se souvient de l’épisode huit. Votre édition indique neuf. Comparez les titres et les montages avant les minutages.',
+        link: 'Identifier l’épisode',
         photo: {
           src: 'weeks',
           alt: 'De fines bandes de papier rose sont rangées sur quatre lignes, comme les semaines d’un calendrier. L’une est gris mauve et une place reste vide.',
         },
       },
-      next: { text: 'Quel est le prochain épisode ?', muted: 'Suivez l’ordre confirmé de la série.' },
+      next: { text: 'La prochaine fois, partez de l’enregistrement.', muted: 'Il peut ramener un autre auditeur au port.' },
       spoilers: {
-        eyebrow: 'Discussions par épisode',
-        headline: 'Un fil par épisode, avec les révélations masquées.',
-        body: 'Chaque épisode a son propre fil de discussion. Les passages qui dépassent votre progression restent masqués jusqu’à ce que vous choisissiez de les afficher. Par défaut, Wiki+ s’arrête aussi au dernier épisode que vous avez vu.',
-        link: 'Comment fonctionnent les limites de révélations',
+        eyebrow: 'Discussion',
+        headline: 'Parlez de la chanson sans dévoiler la scène.',
+        body: 'Indiquez l’épisode, le montage et le minutage. On pourra vérifier le nom de l’interprète sans apprendre qui ouvre la lettre.',
+        link: 'Annoter une scène',
         photo: {
           src: 'covered',
           alt: 'Une bande de papier rose pliée en plusieurs faces repose à plat. Une feuille noire aux coins légèrement relevés en couvre la partie arrière.',
         },
       },
       parts: {
-        eyebrow: 'Huit composants',
-        headline: 'Huit composants pour les anime.',
-        lead: 'Les livres, mangas et jeux partagent ces composants. Les anime en utilisent huit et placent le calendrier à côté de l’identité.',
+        eyebrow: 'Les sources',
+        headline: 'Points à vérifier pour annoter une scène.',
+        lead: 'Même sans vidéo disponible, une référence précise peut aider quelqu’un à identifier la musique.',
         notes: {
-          identity: 'Les titres chinois, japonais et anglais renvoient au même anime. Chaque suite et chaque film a sa propre identité.',
-          schedule: 'Dates de début, heures de diffusion, reports et annulations figurent dans le même calendrier.',
-          credits: 'Réalisateurs, scénaristes et studios sont crédités selon leur rôle. Chaque doublage est relié au comédien et au personnage.',
-          relations: 'Œuvre d’origine, suite, dérivé et remake sont qualifiés. La relation mène aussi à l’œuvre d’origine.',
-          progress: 'L’épisode vu, le retard sur la diffusion et le prochain épisode sont consignés séparément.',
-          ratings: 'La série et chaque épisode ont leur note, avec le nombre de réponses et le groupe qui les a données.',
-          discussion: 'Chaque épisode a son fil de discussion. Les révélations au-delà de votre progression s’ouvrent à votre demande.',
-          wiki: 'Chaque fait de Wiki+ indique l’épisode dont il provient. La lecture suit votre progression.',
+          identity: 'Vérifiez le titre de l’épisode et le montage que vous avez vu.',
+          schedule: 'Notez quand la chanson commence dans cette version.',
+          credits: 'Distinguez le compositeur, l’interprète et l’enregistrement.',
+          relations: 'Cherchez l’album et la position exacte de la piste.',
+          progress: 'Gardez une note d’écoute pour le prochain visionnage.',
+          ratings: 'Une critique du doublage peut préciser la langue et la version.',
+          discussion: 'Posez votre question sur la musique sans dévoiler la fin.',
+          wiki: 'Citez le livret ou le générique de fin pour proposer une modification.',
         },
       },
       neighbours: {
-        eyebrow: 'Domaines associés',
-        headline: 'Chaque œuvre garde sa propre identité.',
-        lead: 'L’œuvre d’origine peut être un roman, un manga ou un roman visuel. Un anime peut aussi être adapté en jeu. Chaque œuvre a sa propre page et les relations les relient. Un même comédien de doublage garde son identité dans chaque domaine.',
+        eyebrow: 'Après l’épisode',
+        headline: 'Le bateau réapparaît.',
+        lead: 'Dans le livre, la lettre apparaît à un autre moment. Dans le jeu, on peut la laisser cachetée.',
         tiles: [
-          { to: 'books', label: 'Romans d’origine' },
-          { to: 'manga', label: 'Manga d’origine et adaptations' },
-          { to: 'visual-novels', label: 'Adapté d’un roman visuel' },
-          { to: 'games', label: 'Adaptations en jeu et comédiens communs' },
+          { to: 'books', label: 'Comparer le feuilleton et le livre de poche' },
+          { to: 'manga', label: 'Lire le chapitre omis dans la saison' },
+          { to: 'visual-novels', label: 'Vérifier un parcours traduit' },
+          { to: 'games', label: 'Comparer les éditions du jeu' },
         ],
       },
     },
     seasons: {
       closing: {
-        headline: 'Planifiez les anime que vous voulez suivre.',
-        body: 'Commencez par les nouvelles séries de la saison, consultez le calendrier et programmez un rappel pour le prochain épisode.',
+        headline: 'Retrouvez la musique de votre montage.',
+        body: 'Une fois la version identifiée, ouvrez Œuvres et parties, puis Musique utilisée dans l’exemple du manuel.',
       },
       head: {
-        headline: 'Quatre saisons, un calendrier pour chacune.',
-        lede: 'Les anime commencent le plus souvent en janvier, avril, juillet et octobre. Le calendrier réunit les dates de début et les heures de diffusion de chaque épisode des séries que vous suivez.',
+        headline: 'Le numéro d’un épisode peut changer.',
+        lede: 'Une édition de The Tide Ledger intercale un hors-série entre deux épisodes. Une autre le place à la fin. Commencez par le titre.',
       },
       marks: {
-        eyebrow: 'Cinq statuts',
-        headline: 'Annonce, programmation, disponibilité, report et annulation sont distincts.',
+        eyebrow: 'L’épisode',
+        headline: 'Repérez « Crossing » dans votre édition.',
         rows: [
-          { title: 'Annoncé', body: 'La nouvelle est publiée, mais la date n’est pas encore fixée.' },
-          { title: 'Programmé', body: 'La date de diffusion est connue. L’heure est indiquée si elle est disponible.' },
-          { title: 'Disponible', body: 'La région, la plateforme et la langue de visionnage sont précisées.' },
-          { title: 'Reporté', body: 'La date prévue a changé et l’historique du changement reste consultable.' },
-          { title: 'Annulé', body: 'La diffusion est annulée et le statut reste affiché.' },
+          { title: 'Série', body: 'Vérifiez la série et l’année. Une nouvelle adaptation peut reprendre le même titre.' },
+          { title: 'Saison', body: 'Commencez par la saison qui se déroule au port.' },
+          { title: 'Épisode', body: 'Cherchez « Crossing » et la scène du départ du bateau.' },
+          { title: 'Hors-série', body: 'Vérifiez si le distributeur a compté le hors-série parmi les épisodes ordinaires.' },
+          { title: 'Montage', body: 'Relevez le minutage dans la version que vous avez vue.' },
         ],
       },
       zones: {
-        eyebrow: 'Votre fuseau horaire',
-        headline: 'Les heures de diffusion sont adaptées à votre fuseau horaire.',
+        eyebrow: 'Variantes de montage',
+        headline: 'Le minutage dépend du montage.',
         body: [
-          'Les heures de diffusion sont affichées dans votre fuseau horaire. Un même épisode peut donc avoir une date et une heure différentes selon le lieu.',
-          'Au Japon, « mardi 25 h » désigne le mercredi à une heure du matin. À Taipei, il est diffusé le mercredi à minuit, et à Los Angeles le mardi matin.',
+          'Un montage s’ouvre sur un quai bondé. Un autre commence par un résumé. Le même minutage peut renvoyer à une autre scène.',
+          'Si un ami regarde la version longue, décrivez aussi les cloches du port en lui donnant le minutage.',
         ],
         photo: {
           src: 'weeks',
@@ -298,257 +182,257 @@ const site: MiniSite<AnimeStrings> = {
         },
       },
       known: {
-        eyebrow: 'Informations connues',
-        headline: 'Date, heure et disponibilité sont indiquées séparément.',
+        eyebrow: 'La source',
+        headline: 'Vérifiez ce que précise le générique.',
         rows: [
           {
-            title: 'Pas d’heure sans source',
-            body: 'Si la source ne donne qu’une date, le calendrier indique cette date et la mention « heure à confirmer ». Aucune heure n’est inventée.',
+            title: 'Musique utilisée',
+            body: 'Consultez Œuvres et parties sur la fiche de l’épisode ou de la scène.',
           },
           {
-            title: 'Diffusion ne signifie pas disponibilité',
-            body: 'Connaître la date de diffusion ne signifie pas que l’épisode est accessible dans votre région. La présence de sous-titres et d’un doublage est précisée pour chaque région et plateforme. Les informations inconnues sont signalées comme telles.',
+            title: 'Références',
+            body: 'Comparez le minutage et le montage avec la source de l’attribution.',
           },
           {
-            title: 'Rappels et calendrier',
-            body: 'Suivez un anime pour recevoir un rappel à l’heure de votre choix et exporter le calendrier des diffusions. Si une source modifie l’horaire, votre rappel est signalé pour que vous décidiez de le modifier.',
+            title: 'Interprétation',
+            body: 'Un même air peut revenir dans deux enregistrements différents. Cherchez une prise clairement identifiée.',
           },
         ],
       },
       years: {
-        eyebrow: 'Par année',
-        headline: 'Parcourez les anime d’une année jusqu’au dernier.',
-        lead: 'Choisissez une année pour parcourir les anime publiés cette année-là dans le catalogue. Tant que le total n’est pas définitif, le nombre affiché est précédé de « au moins ».',
+        eyebrow: 'Question en suspens',
+        headline: 'On connaît l’épisode. Le nom du musicien reste parfois un mystère.',
+        lead: 'Si le générique ne cite que la composition, laissez l’interprétation en suspens. Un autre auditeur possède peut-être le livret de la bande originale.',
       },
-      next: 'Être à jour dans la diffusion ne signifie pas avoir terminé la série.',
+      next: 'Gardez de quoi retrouver la scène au prochain visionnage.',
     },
     tracking: {
       closing: {
-        headline: 'Reprenez là où vous en étiez.',
-        body: 'Ajoutez les anime en cours à une liste, notez les épisodes vus et gardez une trace de chaque revisionnage.',
+        headline: 'Relisez le générique.',
+        body: 'Le manuel montre comment une référence précise à une scène aide à identifier une interprétation.',
       },
       head: {
-        headline: 'Votre progression avance à chaque épisode vu.',
-        lede: 'Suivez les anime épisode après épisode. Être à jour dans votre région, avoir vu tous les épisodes diffusés et avoir terminé une série sont trois états distincts, indiqués séparément sur REZICS.',
+        headline: 'Laissez une note pour votre prochain visionnage.',
+        lede: '« Au bout de huit minutes » ne vous aide que si vous retrouvez le même épisode et le même montage. Regroupez quelques indices pour revoir une scène.',
       },
       statuses: {
-        eyebrow: 'Cinq statuts',
-        headline: 'À voir, en cours, terminée, en pause ou abandonnée.',
-        lead: 'Vos données de visionnage restent privées, sauf si vous choisissez de les partager.',
+        eyebrow: 'Note d’écoute',
+        headline: 'Notez de quoi retrouver le passage.',
+        lead: 'Voici à quoi pourrait ressembler une note privée pour un deuxième visionnage.',
         rows: [
-          { title: 'À voir', body: 'Ajoutez l’anime à votre liste. Vous serez averti de ses nouvelles annonces.' },
-          { title: 'En cours', body: 'Notez le dernier épisode vu. Choisissez les notifications à recevoir à la sortie d’un nouvel épisode.' },
-          { title: 'Terminée', body: 'Vous avez terminé la série. Par défaut, Wiki+ affiche alors toute l’histoire du même récit.' },
-          { title: 'En pause', body: 'Mettez la lecture en pause sans perdre votre progression.' },
-          { title: 'Abandonnée', body: 'Vous arrêtez de regarder, mais votre historique reste disponible si vous souhaitez reprendre un jour.' },
+          { title: 'Épisode', body: 'Première saison, « Crossing ».' },
+          { title: 'Version', body: 'Montage télévisé, sans résumé.' },
+          { title: 'Minutage', body: '02:14, au départ du bateau.' },
+          { title: 'Son', body: 'Piano sur fond de cloches du port. Le passage musical suivant commence sur l’autre rive.' },
+          { title: 'Question', body: 'Le deuxième passage reprend-il l’enregistrement de l’album du trio ?' },
         ],
       },
       seasons: {
-        eyebrow: 'Entre les saisons',
-        headline: 'Trouvez le prochain épisode dans l’ordre de la série.',
+        eyebrow: 'Ordre de visionnage',
+        headline: 'L’ordre change selon l’édition.',
         tiles: [
-          { title: 'Saison 1', body: '12 épisodes sur 12 vus, puis passez à la saison 2' },
-          { title: 'Saison 2', body: '6 épisodes sur 6 vus, à jour avec la diffusion' },
-          { title: 'Épisode spécial', body: 'Contenu supplémentaire, sans effet sur la fin de la série' },
+          { title: 'Diffusion télévisée', body: '« Crossing » est le huitième épisode.' },
+          { title: 'Coffret', body: 'Le hors-série passe avant. Cherchez l’épisode neuf.' },
+          { title: 'Épisode spécial', body: 'Une histoire indépendante qui se déroule au port.' },
         ],
       },
       rewatch: {
-        eyebrow: 'Revisionnage',
-        headline: 'Chaque revisionnage est une nouvelle lecture.',
-        lead: 'Une deuxième lecture depuis le début fait l’objet d’un relevé distinct. La date de fin de la première reste intacte. Si vous ne connaissez que l’année, seule l’année est indiquée.',
+        eyebrow: 'Comparer les montages',
+        headline: 'Retrouvez les cloches.',
+        lead: 'Dans la version longue, partez du moment où le bateau s’éloigne. Notez le nouveau minutage à part pour permettre aux deux spectateurs de vérifier votre découverte.',
       },
       lists: {
-        text: 'Vos listes vous appartiennent et restent exportables :',
-        muted: 'Importez des listes créées ailleurs et exportez vos statuts, votre progression et vos notes.',
+        text: 'Une note personnelle vous aide à revenir à la scène.',
+        muted: 'Une référence à la scène permet à quelqu’un d’autre d’écouter.',
       },
-      next: 'Après avoir vu l’épisode 8, passez à son fil de discussion.',
+      next: 'Transmettez vos indices à un autre spectateur.',
     },
     discussion: {
       closing: {
-        headline: 'Retrouvez la discussion de l’épisode que vous venez de voir.',
-        body: 'Échangez avec les personnes qui ont vu le même épisode. Les révélations suivantes attendent que vous les rattrapiez.',
+        headline: 'Permettez au prochain spectateur de vérifier.',
+        body: 'Une publication peut citer l’épisode et inviter un autre auditeur à répondre.',
       },
       head: {
-        headline: 'Discutez d’un épisode après l’avoir vu.',
-        lede: 'Chaque épisode a son propre fil de discussion. Vous n’avez pas à chercher dans un fil consacré à toute la série, ni à rejoindre une communauté pour lire les échanges.',
+        headline: 'Posez une question sur le piano.',
+        lede: '« Quel enregistrement entend-on au départ du bateau ? » indique aux autres spectateurs quelle scène vérifier sans leur révéler la fin du voyage.',
       },
       spoiler: {
-        eyebrow: 'Limite des révélations',
-        headline: 'La limite suit votre progression.',
-        body: 'Les contenus signalés comme révélations sont masqués jusqu’à ce que vous choisissiez de les afficher. Ce choix est privé et ne compte pas comme un vote indiquant qu’il s’agit d’une révélation.',
+        eyebrow: 'Divulgâchage',
+        headline: 'Gardez le dénouement hors du titre.',
+        body: 'Indiquez le dernier épisode abordé dans votre publication. Masquez la suite derrière un avertissement, surtout si vous comparez la série au livre.',
         photo: {
           src: 'covered',
           alt: 'Une bande de papier rose pliée en plusieurs faces repose à plat. Une feuille noire aux coins légèrement relevés en couvre la partie arrière.',
         },
       },
       position: {
-        eyebrow: 'Votre position',
-        headline: 'Vous choisissez votre limite, qui vous suit d’une page à l’autre.',
+        eyebrow: 'Référence à une scène',
+        headline: 'Facilitez la réponse.',
         rows: [
-          { title: 'À votre choix', body: 'Une fois connecté, Wiki+ affiche par défaut les épisodes que vous avez vus. Vous pouvez choisir un épisode ou tout afficher.' },
-          { title: 'Protection sans connexion', body: 'Les visiteurs non connectés voient les contenus jusqu’à la première révélation de l’histoire.' },
-          { title: 'Votre choix vous suit', body: 'Votre version et votre limite de révélations restent les mêmes lorsque vous passez des discussions aux critiques puis à Wiki+.' },
+          { title: 'Titre et montage', body: 'Indiquez la saison, le titre de l’épisode et le montage que vous avez vu.' },
+          { title: 'Minutage et action', body: 'À 02:14, le bateau quitte le quai. Une brève description aide les spectateurs qui regardent un autre montage.' },
+          { title: 'Sources', body: 'Citez le générique ou le livret. Précisez les points qui restent à vérifier.' },
         ],
       },
       conversations: {
-        eyebrow: 'Échanges',
-        headline: 'Trois types d’échanges, dans des espaces distincts.',
-        lead: 'Chaque publication indique à quel type d’échange elle appartient.',
+        eyebrow: 'Trois discussions',
+        headline: 'Choisissez où poser votre question.',
+        lead: 'La même scène peut susciter trois types de réactions.',
         rows: [
-          { title: 'Discussion', body: 'Parlez de l’intrigue et des personnages, ou imaginez la suite.' },
-          { title: 'Réponses aux critiques', body: 'Les échanges sur une critique restent sous cette critique.' },
-          { title: 'Corrections des données', body: 'Si une date de diffusion ou un comédien est incorrect, discutez de la proposition de correction et ajoutez une source.' },
+          { title: 'Discussion', body: 'Demandez pourquoi la mélodie revient quand le bateau approche de la côte.' },
+          { title: 'Critique', body: 'Décrivez comment le silence avant la musique a changé votre perception de la scène.' },
+          { title: 'Correction du wiki', body: 'Si le livret cite un autre interprète, indiquez la page dans votre proposition.' },
         ],
       },
       spaces: {
-        eyebrow: 'Communauté',
-        headline: 'Les communautés peuvent aussi créer leur propre site.',
-        lead: 'Les encadrés d’une Zone utilisent les mêmes faits que la page de l’œuvre.',
+        eyebrow: 'Ciné-club',
+        headline: 'Offrez au groupe un lieu de discussion.',
+        lead: 'Un groupe peut souhaiter un guide public des épisodes et une discussion réservée aux membres.',
         tiles: [
-          { title: 'Communauté', body: 'Un groupe avec ses membres, ses règles et sa modération.' },
-          { title: 'Zone', body: 'Le site de la communauté, avec ses pages de personnages, guides des épisodes, chronologies et relations, à l’adresse qu’elle choisit.' },
+          { title: 'Communauté', body: 'Organisez les discussions et les règles du club.' },
+          { title: 'Zone', body: 'Publiez une introduction et un ordre de visionnage.' },
         ],
       },
-      unseen: { text: 'Ce que vous n’avez pas vu,', muted: 'vous n’avez pas à le savoir.' },
-      next: 'L’histoire et la production peuvent être notées séparément.',
+      unseen: { text: 'Partagez cet instant.', muted: 'Laissez le lecteur découvrir la suite.' },
+      next: 'Expliquez pourquoi cet épisode vous a marqué.',
     },
     ratings: {
       closing: {
-        headline: 'Gardez votre avis avec l’œuvre.',
-        body: 'Notez un épisode ou toute la série, écrivez une critique et ajoutez les œuvres à revoir à une liste.',
+        headline: 'Écrivez sur la scène pour elle-même.',
+        body: 'Découvrez le fonctionnement des critiques et des notes dans REZICS.',
       },
       head: {
-        headline: 'Chaque note précise ce qu’elle évalue.',
-        lede: 'Pour un même anime, vous pouvez évaluer l’histoire ou le dessin d’un épisode. REZICS indique la question, l’échelle, le nombre de réponses et le groupe concerné. Les notes portant sur des questions différentes ne sont pas mélangées.',
+        headline: 'La saison et la scène méritent chacune leur critique.',
+        lede: 'On peut adorer une interprétation et détester la fin. Vérifiez ce que chacun a évalué avant de comparer les notes.',
       },
       anatomy: {
-        eyebrow: 'Exemple de note',
-        headline: '4,2 sur une échelle de 5.',
+        eyebrow: 'Exemple en ciné-club',
+        headline: 'La scène qui a divisé le public.',
         rows: [
-          { title: 'Question', body: 'Le dessin de l’épisode 8. Les notes d’un épisode et celles de la série sont calculées séparément.' },
-          { title: 'Échelle', body: 'Sur 5, la moyenne est de 4,15 et s’affiche comme 4,2.' },
-          { title: 'Nombre', body: '20 personnes. Si le nombre de notes est insuffisant, seul leur nombre et leur répartition sont affichés.' },
-          { title: 'Répartition', body: '10 notes de 5, 6 notes de 4, 2 notes de 3, 1 note de 2 et 1 note de 1.' },
-          { title: 'Groupe', body: 'Une communauté de fans. Les notes de l’ensemble du site et des autres communautés sont distinctes et peuvent être comparées.' },
+          { title: 'Question', body: 'Quel effet produit la musique dans « Crossing » ?' },
+          { title: 'Échelle', body: 'Le club utilise une échelle de un à cinq.' },
+          { title: 'Public', body: 'Ces avis viennent d’un seul club après visionnage du montage télévisé.' },
+          { title: 'Réponses', body: 'Certains membres ont adoré le retour du thème. D’autres ont regretté le silence du livre.' },
+          { title: 'Contexte', body: 'Une note pour la série entière répondrait à une question plus large.' },
         ],
       },
       episodes: {
-        text: 'Un épisode reste un épisode,',
-        muted: 'la série reste la série.',
-        note: 'Chaque épisode a ses propres notes. Celles de la série proviennent uniquement des personnes qui l’ont évaluée dans son ensemble. Toute agrégation indique sa méthode et le nombre d’épisodes concernés.',
+        text: 'La même scène',
+        muted: 'peut sonner autrement en version doublée.',
+        note: 'Précisez la langue audio et la version dans votre critique de l’interprétation.',
       },
       targets: {
-        eyebrow: 'Critiques',
-        headline: 'Une critique précise ce qu’elle porte sur.',
-        lead: 'Vous pouvez écrire une critique sans donner de note.',
+        eyebrow: 'Objet de la critique',
+        headline: 'Dites aux lecteurs ce que vous avez vu.',
+        lead: 'Un détail de la bonne version peut aider quelqu’un à choisir quoi regarder.',
         rows: [
-          { title: 'Histoire', body: 'L’intrigue, les personnages et la fin.' },
-          { title: 'Production', body: 'Le dessin, la musique et la mise en scène.' },
-          { title: 'Traduction', body: 'Les sous-titres d’une version linguistique précise.' },
-          { title: 'Épisode', body: 'Une critique consacrée à un épisode reste sur sa page.' },
-          { title: 'Personnage dans un épisode', body: '« Comment ce personnage s’en sort dans cet épisode » est une autre question, avec ses propres notes.' },
+          { title: 'Histoire', body: 'La lettre arrive plus tôt que dans le livre.' },
+          { title: 'Musique', body: 'Une simple phrase au piano revient sur l’autre rive.' },
+          { title: 'Traduction', body: 'Les sous-titres cachent un indice que l’original révèle.' },
+          { title: 'Épisode', body: 'La traversée occupe tout un épisode.' },
+          { title: 'Distribution', body: 'La voix du capitaine change dans la version doublée.' },
         ],
       },
       lists: {
-        eyebrow: 'Listes',
-        headline: 'Organisez vos listes dans l’ordre de votre choix.',
-        lead: 'Une liste peut réunir des anime, des romans d’origine, des mangas et des jeux. Ajoutez une note à chaque élément, choisissez l’ordre et exportez la liste. Suivez les listes d’autres personnes pour être averti de leurs nouveaux éléments.',
-        tiles: ['Ordre de découverte', 'Anime suivis cette saison', 'À voir ce week-end', 'Comparaison des œuvres d’origine et des anime'],
+        eyebrow: 'Collections',
+        headline: 'Donnez à un ami un point de départ.',
+        lead: 'Composez une courte sélection autour de ce qui motive votre recommandation. Ajoutez un mot sur le montage choisi.',
+        tiles: ['Premier visionnage', 'Scènes au piano', 'Entretiens avec les comédiens', 'Du livre à l’écran'],
       },
-      next: 'Les réalisateurs, studios et comédiens de doublage sont chacun reliés à leurs œuvres.',
+      next: 'Vérifiez les noms des interprètes.',
     },
     credits: {
       closing: {
-        headline: 'Trouvez une autre œuvre à partir d’un nom.',
-        body: 'Suivez les crédits des réalisateurs, artistes et comédiens de doublage pour découvrir les personnes derrière chaque œuvre.',
+        headline: 'Retrouvez l’album qui contient l’enregistrement.',
+        body: 'L’exemple de bande originale du manuel montre comment vérifier la position de la piste dans votre édition.',
       },
       head: {
-        headline: 'Les crédits mènent à chaque œuvre.',
-        lede: 'Sur REZICS, les réalisateurs, scénaristes, directeurs d’animation, studios et comédiens de doublage ont chacun une identité. Ouvrez un nom pour voir toutes les œuvres auxquelles cette personne a contribué et son rôle dans chacune.',
+        headline: 'Un air peut avoir plusieurs interprètes.',
+        lede: 'Le compositeur a écrit « Low Tide ». The Quay Trio l’a enregistré. Quelle prise le monteur a-t-il utilisée dans « Crossing » ?',
       },
       record: {
-        eyebrow: 'Un crédit',
-        headline: 'Cinq informations par crédit.',
+        eyebrow: 'Générique de fin',
+        headline: 'Lisez le rôle à côté de chaque nom.',
         rows: [
-          { title: 'Qui', body: 'Une personne ou une entreprise, avec un lien vers sa page.' },
-          { title: 'Rôle', body: 'Réalisation, scénario, animation ou doublage, avec une traduction du rôle dans chaque langue.' },
-          { title: 'Œuvre', body: 'L’œuvre concernée et sa version, originale ou doublée dans une langue donnée.' },
-          { title: 'Personnage', body: 'Le crédit de doublage relie le comédien, le personnage et l’œuvre.' },
-          { title: 'Nom crédité', body: 'Le nom utilisé à l’époque est conservé. Un changement de nom ne crée pas une nouvelle identité.' },
+          { title: 'Composition', body: 'Différentes interprétations peuvent reprendre la même musique.' },
+          { title: 'Enregistrement', body: 'La mention d’un enregistrement précis identifie la prise utilisée dans l’épisode.' },
+          { title: 'Interprète', body: 'Vérifiez les musiciens crédités sur l’enregistrement.' },
+          { title: 'Édition', body: 'Retrouvez la prise sur un album. Le même enregistrement peut y figurer deux fois.' },
+          { title: 'Sources', body: 'Comparez le générique de l’épisode au livret de votre édition de l’album.' },
         ],
       },
       voice: {
-        eyebrow: 'Comédiens de doublage',
-        headline: 'Une identité par comédien de doublage.',
-        body: 'Les rôles doublés dans les anime, les jeux et les romans visuels sont réunis sur une même page. Suivez une personne pour connaître ses nouvelles œuvres.',
+        eyebrow: 'Distribution',
+        headline: 'Le capitaine a une autre voix.',
+        body: 'Pour une réplique, partez du rôle du personnage dans cet épisode. Vérifiez la langue audio avant de retrouver le comédien dans une autre œuvre.',
         photo: {
           src: 'threads',
           alt: 'Une feuille rose est percée d’une rangée de petits trous sur le bord. Trois fils en sortent et relient de petites feuilles bleue, gris mauve et rose.',
         },
       },
       studio: {
-        eyebrow: 'Studios',
-        headline: 'La chronologie des œuvres d’un studio.',
-        lead: 'Comme une personne, un studio a sa propre identité, indépendante de tout compte ou communauté. Ses anime sont classés par année.',
+        eyebrow: 'Autre source',
+        headline: 'Identifiez l’album que vous avez en main.',
+        lead: 'Vérifiez le label, le numéro de catalogue, la date et le format. Une réédition peut déplacer l’enregistrement sur une autre piste.',
       },
-      next: 'Suivez les relations jusqu’à l’œuvre d’origine de l’anime.',
+      next: 'Retrouvez dans les livres la source citée au générique.',
     },
     adaptations: {
       closing: {
-        headline: 'Poursuivez avec l’œuvre d’origine de votre anime préféré.',
-        body: 'Suivez les relations d’adaptation et d’œuvres dérivées pour trouver les romans, mangas et jeux, chacun avec sa propre progression.',
+        headline: 'Revenez à l’œuvre citée au générique.',
+        body: 'Le guide du catalogue suit un lien dans les deux sens.',
       },
       head: {
-        headline: 'Chaque adaptation reste liée à son œuvre d’origine.',
-        lede: 'Sur REZICS, l’anime, son roman ou manga d’origine, ses suites, ses œuvres dérivées et ses adaptations en jeu sont des œuvres distinctes, reliées par des relations précises. Vous pouvez passer de l’une à l’autre.',
+        headline: 'Retrouvez le livre à l’origine de l’épisode.',
+        lede: 'Le roman, le manga et l’anime peuvent raconter la même histoire. Vérifiez lequel cite le générique.',
       },
       example: {
-        eyebrow: 'Exemple',
-        headline: 'Une histoire, plusieurs formes.',
-        body: 'Prenons « A Certain Magical Index » : le roman léger de Kazuma Kamachi a été adapté en manga, en trois saisons d’anime et en un film. Son œuvre dérivée « A Certain Scientific Railgun » a aussi son manga et son anime. Sur REZICS, chaque œuvre a sa propre fiche et ses relations précisent s’il s’agit d’une adaptation, d’une suite ou d’un dérivé.',
+        eyebrow: 'The Tide Ledger',
+        headline: 'La lettre arrive un autre jour.',
+        body: 'Cet anime fictif s’inspire d’un roman. Son adaptation en manga consacre un chapitre de plus au peintre. La même scène peut se trouver à des endroits différents dans chaque œuvre.',
         photo: {
           src: 'sources',
           alt: 'Une grande feuille vert foncé, une plus petite feuille noire et une feuille rose horizontale sont empilées en quinconce. Un petit papier bleu est posé à côté.',
         },
       },
       family: {
-        eyebrow: 'Relations',
-        headline: 'Chaque relation avec l’œuvre d’origine est précisée.',
-        lead: 'Les relations non confirmées restent visibles avec leur statut, au lieu d’être masquées.',
+        eyebrow: 'Œuvres liées',
+        headline: 'Au port, l’histoire prend plusieurs directions.',
+        lead: 'Un titre proche donne une piste. La source citée au générique la confirme.',
         tiles: [
-          { kind: 'books', relation: 'Œuvre d’origine', name: 'Roman d’origine' },
-          { kind: 'manga', relation: 'Adapté de l’œuvre d’origine', name: 'Adaptation en manga' },
-          { kind: 'anime', relation: 'Adapté de l’œuvre d’origine', name: 'Saison 1 de l’anime' },
-          { kind: 'anime', relation: 'Suite de la saison 1', name: 'Saison 2 de l’anime' },
-          { kind: 'books', relation: 'Œuvre dérivée', name: 'Roman dérivé' },
-          { kind: 'games', relation: 'Adapté de l’anime', name: 'Adaptation en jeu' },
-          { kind: 'visual-novels', relation: 'Adapté de l’œuvre d’origine', name: 'Adaptation en roman visuel' },
-          { kind: null, relation: 'Relation à confirmer', name: 'Autre adaptation' },
+          { kind: 'books', relation: 'Histoire originale', name: 'Roman' },
+          { kind: 'manga', relation: 'D’après le roman', name: 'Manga' },
+          { kind: 'anime', relation: 'D’après le roman', name: 'Première saison' },
+          { kind: 'anime', relation: 'Après la première saison', name: 'Deuxième saison' },
+          { kind: 'books', relation: 'Sur le peintre', name: 'Récit parallèle' },
+          { kind: 'games', relation: 'D’après l’anime', name: 'Jeu d’aventure' },
+          { kind: 'visual-novels', relation: 'D’après le roman', name: 'Roman visuel' },
+          { kind: null, relation: 'Source inconnue', name: 'Fiction radiophonique' },
         ],
       },
       scoped: {
-        eyebrow: 'Progressions distinctes',
-        headline: 'L’anime et l’œuvre d’origine ont des progressions distinctes.',
-        lead: 'Terminer l’anime ne marque pas le roman d’origine comme lu. Si un personnage survit dans l’œuvre d’origine mais pas dans l’anime, les deux versions sont documentées séparément, avec l’œuvre et l’épisode ou le chapitre où l’information apparaît.',
+        eyebrow: 'Comparer les scènes',
+        headline: 'Même après le dernier épisode, il peut vous rester un chapitre à lire.',
+        lead: 'Notez le chapitre du manga consacré au peintre. En passant directement à la suite, vous manqueriez la raison du voyage.',
       },
       relations: {
         eyebrow: 'Relations',
-        headline: 'Chaque relation a un nom des deux côtés.',
-        lead: 'Chaque relation a un nom dans chaque langue : une page indique « adapté de », l’autre « adapté en ».',
+        headline: 'Suivez le lien dans les deux sens.',
+        lead: 'Partez du roman pour trouver ses adaptations. Partez de l’épisode pour vérifier sa source.',
         rows: [
-          { title: 'Adaptation', body: 'Une œuvre transposée dans un autre format, par exemple un roman adapté en anime.' },
-          { title: 'Suite', body: 'Une histoire qui poursuit celle d’une œuvre précédente, comme une deuxième saison.' },
-          { title: 'Série', body: 'Les œuvres d’une même série gardent chacune leur identité.' },
-          { title: 'Remake', body: 'Une nouvelle version réalisée depuis le début, liée à l’œuvre précédente.' },
-          { title: 'Œuvre dérivée', body: 'Une autre histoire qui se développe à partir du même récit.' },
+          { title: 'Adaptation', body: 'La série s’inspire du roman.' },
+          { title: 'Suite', body: 'La deuxième saison prolonge la première.' },
+          { title: 'Série', body: 'Les récits du port suivent un ordre commun.' },
+          { title: 'Remake', body: 'Une nouvelle production raconte à nouveau le voyage.' },
+          { title: 'Œuvre dérivée', body: 'Un personnage secondaire passe au premier plan.' },
         ],
       },
       orders: {
-        text: 'Ordre de diffusion et ordre de visionnage',
-        muted: 'peuvent être différents.',
-        note: 'Les œuvres sont classées selon leur date de diffusion. Vous pouvez aussi créer une liste dans l’ordre de visionnage et expliquer où commencer.',
+        text: 'L’ordre de sortie vous donne la chronologie.',
+        muted: 'Un guide de lecture vous indique par où commencer.',
+        note: 'Quand vous conseillez un parcours au club, expliquez pourquoi vous placez l’histoire du peintre en tête.',
       },
-      next: 'Le récit de nombreux anime commence dans un manga.',
+      next: 'Choisissez un parcours dans le manga.',
     },
   },
 };

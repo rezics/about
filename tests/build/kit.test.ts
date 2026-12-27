@@ -69,9 +69,10 @@ describe.skipIf(!built)('shared photograph options', () => {
 describe.skipIf(!built)('shared module family', () => {
   test.each(['universal-index', 'community', 'zones', 'create', 'trust'])('%s has one ring with the current module unlinked', current => {
     const page = html(`/engine/${current}/`);
-    const ring = page.match(/<nav\b[^>]*class="ring"[\s\S]*?<\/nav>/)![0];
+    const ring = page.match(/<nav\b[^>]*class="ring\b[^"]*"[\s\S]*?<\/nav>/)![0];
     expect(ring).toContain('你在這裡');
-    expect(ring).toContain('回到模組總覽');
+    expect(ring).toContain('href="/zh-Hant/engine/"');
+    expect(ring.match(/aria-current="page"/g)).toHaveLength(1);
     expect(ring).not.toContain(`href="/zh-Hant/engine/${current}/"`);
     for (const other of ['universal-index', 'community', 'zones', 'create', 'trust'].filter(id => id !== current)) expect(ring).toContain(`href="/zh-Hant/engine/${other}/"`);
   });

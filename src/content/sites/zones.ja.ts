@@ -1,137 +1,100 @@
-// 站點 (/engine/zones/), designed by modules agent A (src/sites/engine/SITE.md, "v3"). The example
-// Zone is an illustrative (示意) 《魔法禁書目錄》 Wiki+ in zh-Hant; text only, per
-// .temp/sites/EXAMPLE-WORK.md. Its handle, routes and revision log are not REZICS data.
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'zones')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface ZonesStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  routes: {
-    label: string;
-    headline: string;
-    lead: string;
-    caption: string;
-    /** Route title and its path; `depth` indents a child route. */
-    entries: { title: string; path: string; depth?: 1; note?: string }[];
-    note: string;
-  };
-  templates: { label: string; headline: string; lead: string; steps: Item[]; note: string };
-  themes: { label: string; headline: string; lead: string; items: Item[] };
-  wiki: { label: string; headline: string; lead: string; items: Item[] };
-  shared: { label: string; headline: string; lead: string; more: string; alt: string };
-  log: { label: string; headline: string; lead: string; caption: string; entries: Item[]; items: Item[] };
-  closing: string;
-}
+import type { ZonesStrings } from './zones';
 
 export default {
   id: 'zones',
   base: '/engine/zones/',
-  name: mod.name,
+  name: 'Zone一覧',
   theme: { module: 'zones' },
   pages: [
     {
       slug: '',
       label: '概要',
       meta: {
-        title: 'Zone：共通のグラフ上にサイトを作る',
-        description:
-          'ZoneはコミュニティがREZICSの共有データ上に作る完全なサイトです。ルート、テンプレート、ナビゲーション、テーマを決められます。Wiki+の構成、ネタバレ対策、改訂方法を紹介します。',
+        title: '読者と読書会のためのZone',
+        description: '読書会のサイトを訪ねたり、今週の章を探したり、自分のガイドを作ったりしましょう。Zoneで共有できる内容や参加資格が必要な議論を紹介します。',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: shared.nav.engine,
-      headline: '独自のサイトに、共通のデータ。',
-      lede: 'Zoneには独自のホーム、ナビゲーション、レイアウトがあります。サイトの見た目はコミュニティが決め、作品、人物、事実には共通のデータを使います。',
-      alt: '濃い灰色の紙で屋根のない小さな家を折り、正面にドアを開けています。二つの部屋にはローズ色と青色の小さな紙があります',
+      eyebrow: '仕組み',
+      headline: '新しい読者に入り口を用意しましょう。',
+      lede: 'Zoneはテーマやグループごとのサイトです。読書会のトップページと読書順、参加方法を説明する場所を用意します。',
+      alt: '紙を折って作った家の入り口の先に、色紙を1枚ずつ置いた部屋が並んでいます。',
     },
     routes: {
-      label: 'ルート',
-      headline: 'URL配下の階層を、コミュニティが決めます。',
-      lead: '各ルートには固有のアイデンティティがあり、パスには日本語を使えます。詳細ページにはこのZoneに登録されたデータだけを表示します。ルートを作ってもデータは増えません。ナビゲーションは別のツリーで、順序を自由に決められます。',
-      caption: '例：『とある魔術の禁書目録』Wiki+のルート',
+      label: 'The Night Train Club',
+      headline: '金曜日から新しい仲間が加わります。',
+      lead: '会のほとんどの人は12章まで読みました。新しい読者は結末を知らずに追いつきたいと思っています。今週のページを送りましょう。',
+      caption: '架空の読書会のZoneにあるページの例',
       entries: [
-        { title: 'ホーム', path: '/z/index-wiki' },
-        { title: '作品', path: '/z/index-wiki/作品一覧' },
-        { title: '『新約』', path: '/z/index-wiki/作品一覧/新約', depth: 1 },
-        { title: '人物', path: '/z/index-wiki/人物紹介' },
-        { title: '読む順番', path: '/z/index-wiki/読書順', note: 'カスタムページ' },
-        { title: '年表', path: '/z/index-wiki/年譜' },
-        { title: '検索', path: '/z/index-wiki/検索' },
+        { title: 'ようこそ', path: '/' },
+        { title: '読む順序', path: '/reading' },
+        { title: '今週の金曜日', path: '/reading/friday', depth: 1 },
+        { title: '持ってくる版', path: '/editions' },
+        { title: '最終章の後で', path: '/ending', note: 'ネタバレ' },
+        { title: '参加方法', path: '/join' },
+        { title: '読書会の記録', path: '/archive' },
       ],
-      note: 'パスはZoneのルート表で管理します。プラットフォームが予約している語は少なく、URLを奪うことはありません。ディスカッションはコミュニティ側の/r/index-wikiにあり、両方を相互にリンクします。',
+      note: 'これらのパスは読書会サイトのものです。「リンクをコピー」で保存済みページの完全なアドレスを訪問者に渡せます。',
     },
     templates: {
-      label: 'テンプレート',
-      headline: '最も具体的なテンプレートから探します。',
-      lead: 'ページの各セクションには、現在のデータ、その属性、文書、リスト、保存済みクエリのいずれかを紐付けます。セクション内のリストは最後まで表示できます。',
+      label: 'Zoneを作る',
+      headline: '2ページから始めましょう。',
+      lead: '最初の集まりには歓迎の言葉と読書ガイドがあれば十分です。初回公開版では自分で書くページに重点を置きます。',
       steps: [
-        { title: 'ルート指定', body: 'このルートにテンプレートが指定されていれば、それを使います。' },
-        { title: '種類', body: '指定がなければ、その種類のテンプレートを使います。たとえば、すべての人物に同じテンプレートを使います。' },
-        { title: '構造', body: '種類ごとの指定がなければ、属する構造のテンプレートを使います。' },
-        { title: '汎用ページ', body: 'それもなければ汎用ページを使います。名称、識別子、記述と出典、双方向の関連をすべて表示します。' },
+        { title: 'サイトに名前を付ける', body: '「マイZone」で「Zoneを作成」を選びます。見出しと本文を使うなら「シンプルなページ」から始めます。' },
+        { title: '訪問者を迎える', body: 'グループが読むもの、集まる頻度、どこから始めるかを説明します。' },
+        { title: '読書ガイドを追加する', body: '2ページ目に章題と区切りを示します。ページをナビゲーションに追加します。' },
+        { title: '読み返す', body: 'サイトを保存します。保存済みのプレビューで新会員と同じ道順をたどります。' },
       ],
-      note: 'なじみのない種類に本のボタンを流用せず、その種類に必要なパーツだけをページに表示します。',
+      note: '新しいページのリンクは保存が完了してから送ります。',
     },
     themes: {
-      label: 'テーマ',
-      headline: 'テーマで外観を変えても、保護機能は変わりません。',
-      lead: 'ブランド、色、書体、レイアウトはコミュニティが決めます。プラットフォームが管理する機能は、どのテーマでも維持されます。',
+      label: '公開範囲',
+      headline: '訪問できる人を選びましょう。',
+      lead: 'Zoneの公開範囲の変更はすべてのページに適用されます。公開前に選択を確認します。',
       items: [
-        { title: 'コミュニティが決める', body: 'ロゴ、色、書体、レイアウト。' },
-        { title: 'プラットフォームが保護', body: 'アイデンティティ、検索、言語の切り替え、出典、アクセシビリティ。' },
-        {
-          title: '独自の表示コード',
-          body: '必要に応じて、Zoneに独自の表示コードを追加できます。コードは事前審査を受け、読者はいつでも標準レイアウトに切り替えられます。バックエンドは一つのままです。',
-        },
+        { title: '非公開', body: '先に確認したい変更を下書きする間はサイトを非公開にします。' },
+        { title: '限定公開', body: '有効なリンクを持つ人が訪問できます。非公開の集まりの詳細は本文に含めません。' },
+        { title: '公開', body: '読書ガイドを広く共有します。ゲストとして公開結果を確認します。' },
       ],
     },
     wiki: {
-      label: 'Wiki+',
-      headline: 'Wiki+は読んだところで止まります。',
-      lead: 'Wiki+は作品専用のZoneです。人物、場所、年表、読む順番にそれぞれページがあります。情報ボックスはグラフ上の事実を読み取り、同じ事実を使う別のページにも反映します。',
+      label: '読む順序',
+      headline: '1冊の本、2度の金曜日。',
+      lead: '読者が追える日程を作るには「リスト」でコレクションを作成します。Zoneからその公開ガイドにリンクできます。',
       items: [
-        { title: 'ログイン前', body: '物語の冒頭から表示し、まだ明かされていない事実は隠します。' },
-        { title: 'ログイン後', body: '既定では読了したところまで表示します。すべて表示することも選べます。' },
-        {
-          title: '一度の操作で作成',
-          body: 'テキストを持つ人は、自分のコンピューターでAIエージェントを選び、人物、場所、関連、出来事を章ごとに整理できます。各項目に位置と短い引用を添えて提案をまとめて送信します。審査担当者が承認した後に公開され、REZICSが全文を受け取ることはありません。',
-        },
-        { title: 'コミュニティが決定', body: 'エージェントに下書きを作らせるか、生成した記事を受け入れるかは、各コミュニティが決めます。' },
+        { title: '第1回', body: '小説を追加して第12章に区切りを設定します。ホームでまだ待っている人がいるとすれば誰か、尋ねてみましょう。' },
+        { title: '第2回', body: '同じ本をもう一度追加します。終章を区切りに設定し、この回のための問いを用意します。' },
+        { title: '1週間ずつ', body: '訪問者として一覧をプレビューします。読者が正しい問いを開けるよう今週の項目へのリンクを共有します。' },
+        { title: '驚きを残す', body: '読者は準備ができたら予定の問いを表示できます。その項目にアクセスできる人なら誰でも読めます。' },
       ],
     },
     shared: {
-      label: '共有',
-      headline: 'サイトは独立し、データは共有します。',
-      lead: '繁体字中国語のWiki+と英語の読書会サイトで、同じ作品や人物を共有できます。前者は『とある魔術の禁書目録』、後者はA Certain Magical Indexと記しますが、同じアイデンティティにつながります。名称、紹介、順序、採用する見解はそれぞれが決めます。',
-      more: '一つのZoneに本、アニメ、ゲームをまとめ、作品世界全体のサイトを作れます。',
-      alt: '濃い灰色の折り紙を二つ独立して折り、一つは手前、もう一つは奥に、同じ水色の紙帯の上に置いています',
+      label: '読書会',
+      headline: '議論はRealmで行いましょう。',
+      lead: 'Zoneには参加方法を載せます。Realmはメンバー、ルール、議論のあるコミュニティです。ガイドからスレッドにリンクできます。',
+      more: '公開ガイドから会員限定の議論にリンクできます。開くにはRealmへのアクセス権が必要です。',
+      alt: '淡い青の帯の上に紙を折った建物が2つ離れて立っています。',
     },
     log: {
-      label: '改訂',
-      headline: '改訂のたびに履歴を残します。',
-      lead: '改訂はルート、ナビゲーション、テンプレート、テーマ、クエリをまとめた一つの版です。公開前にプレビューと検証ができ、公開後は前の版への復元やサイト全体の書き出しができます。',
-      caption: '例：同じWiki+の改訂履歴',
+      label: '後日の編集',
+      headline: '集まりが土曜日に変わります。',
+      lead: 'Zoneを公開か限定公開にすると編集内容は保存後すぐに見えるようになります。大きく書き直す前にサイトを非公開に戻します。',
+      caption: '変更後に読書会の主催者が確認すること',
       entries: [
-        { title: '第3版', body: '「読む順番」ページを追加し、ナビゲーションを更新。プレビューと検証の後に公開。' },
-        { title: '第2版', body: '人物ページに新しいテンプレートを適用。公開後に第1版へ復元。' },
-        { title: '第1版', body: 'ホーム、作品、人物、年表。公開。' },
+        { title: 'サイト', body: '歓迎ページと今週の案内を更新します。' },
+        { title: '日程', body: 'コレクションの項目の日付を変更します。その項目へのリンクにも更新が反映されます。' },
+        { title: '会話', body: 'Realmでグループに伝えます。Zoneだけをフォローする読者は限定の返信を見逃すことがあります。' },
       ],
       items: [
-        { title: '4種類の権限', body: 'サイト編集、公開、コミュニティ管理、グラフへの貢献を別々に付与します。レイアウトを変更する人がグラフ上のデータも変更できるとは限りません。' },
-        { title: '2つの設定', body: '公開するかどうかと、検索やおすすめに表示するかどうかは別々に設定します。' },
-        { title: '共通の仕組み', body: '人はWebで、エージェントはAPIで編集しますが、仕組みは同じです。' },
+        { title: '1ページを共有するには', body: '保存済みのページを開いて「リンクをコピー」を使います。' },
+        { title: 'サイトの更新を追うには', body: 'Zoneをフォローします。ログイン後にサイドバーでフォロー中のZoneを探せます。' },
+        { title: '自動更新リストを表示するには', body: 'コレクションの埋め込み、保存した検索、最新のカタログ結果には初回公開版の範囲を超える別のアクセス権が必要です。' },
       ],
     },
-    closing: 'REZICSでZoneを作り、コミュニティ独自のサイトを立ち上げましょう。',
+    closing: '次に参加する人のためにガイドを作りましょう。',
   },
 } satisfies MiniSite<ZonesStrings>;

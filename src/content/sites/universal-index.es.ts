@@ -1,144 +1,98 @@
-// 通用索引 (/engine/universal-index/), designed by modules agent A (src/sites/engine/SITE.md, "v3").
-// The page follows one work, 《魔法禁書目錄》, as a plain-text example of how REZICS records a work
-// (.temp/sites/EXAMPLE-WORK.md: no cover or likeness, no publishers or studios, no counts).
 import type { MiniSite } from '../schema';
-import { modules } from '../modules';
-import { site as shared } from '../site';
-
-const mod = modules.find((m) => m.id === 'universal-index')!;
-
-export interface Item {
-  title: string;
-  body: string;
-}
-
-export interface IndexStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
-  names: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** `lang` is a BCP 47 tag; the Japanese title is set in a Japanese face (Noto Sans TC lacks 録). */
-    names: { name: string; lang: string; label: string }[];
-    caption: string;
-  };
-  people: { label: string; headline: string; lead: string; rows: Item[]; characters: string };
-  layers: { label: string; headline: string; lead: string; alt: string; items: Item[]; aside: string };
-  relations: {
-    label: string;
-    headline: string;
-    lead: string;
-    /** Related works, with each sequel's source made explicit; `kind` colours its tile. */
-    items: { id: string; rel: string; name: string; line: string; kind: 'books' | 'manga' | 'anime' | 'visual-novels' }[];
-    note: string;
-  };
-  values: { label: string; headline: string; lead: string; items: Item[] };
-  merge: { label: string; headline: string; lead: string; items: Item[] };
-  closing: string;
-}
+import type { IndexStrings } from './universal-index';
 
 export default {
   id: 'universal-index',
   base: '/engine/universal-index/',
-  name: 'Índice universal',
+  name: 'Catálogo',
   theme: { module: 'universal-index' },
   pages: [
     {
       slug: '',
       label: 'Resumen',
       meta: {
-        title: 'Índice universal: un elemento, una identidad',
-        description:
-          'Con A Certain Magical Index como ejemplo, descubre cómo REZICS asigna una sola identidad a cada obra: sus títulos en distintos idiomas, créditos, ediciones y publicaciones, secuelas y adaptaciones, filtros y vistas, fusiones y divisiones.',
+        title: 'El catálogo de REZICS',
+        description: 'Sigue un libro por sus títulos, traducciones y ediciones. Compara dos índices y cita el pasaje del ejemplar que tienes en las manos.',
       },
     },
   ],
   strings: {
     hero: {
-      eyebrow: 'Módulos',
-      headline: 'Una obra, una identidad.',
-      lede: 'Por ejemplo, A Certain Magical Index: el título original japonés y los títulos en chino e inglés apuntan a la misma obra. Se muestra primero el título adecuado para el idioma que lees.',
-      alt: 'Sobre una base de papel gris oscuro hay varias hojas grises y de colores del mismo tamaño, ordenadas en una cuadrícula. Una de ellas tiene una esquina levantada.',
+      eyebrow: 'Cómo funciona',
+      headline: 'Encuentra el libro tras un título.',
+      lede: 'Un amigo recomienda una novela por su nombre japonés. Ya tienes la traducción en tu estantería. El catálogo conecta ambas.',
+      alt: 'Se levanta una esquina de uno de los muchos cuadrados de papel colocados sobre una hoja oscura.',
     },
     names: {
-      label: 'Nombres',
-      headline: 'Puede haber muchos nombres, pero solo una identidad.',
-      lead: 'Cada nombre registra su idioma y uso: título original, traducción, alias o pronunciación. La búsqueda reconoce todos y te lleva a la misma obra.',
+      label: 'Títulos',
+      headline: 'Tres cubiertas, una novela.',
+      lead: 'El título que recuerda tu amigo solo aparece en una cubierta. Empieza por ese título, comprueba el autor y explora las ediciones.',
       names: [
-        { name: 'A Certain Magical Index', lang: 'zh-Hant', label: 'Título en español' },
-        { name: 'とある魔術の禁書目録', lang: 'ja', label: 'Título original en japonés' },
-        { name: 'A Certain Magical Index', lang: 'en', label: 'Título en inglés' },
+        { name: '00:01', lang: 'zh-Hant', label: 'Título de la edición de Taiwán' },
+        { name: '午前零時の駅', lang: 'ja', label: 'Título original en japonés' },
+        { name: 'The Last Train', lang: 'en', label: 'Título en inglés' },
       ],
-      caption: 'A Certain Magical Index sirve de ejemplo para mostrar cómo REZICS registra una obra.',
+      caption: 'Un ejemplo ficticio. Una coincidencia solo de título también puede llevar a un libro totalmente distinto.',
     },
     people: {
       label: 'Créditos',
-      headline: 'Cada persona tiene una identidad y los créditos indican su función.',
-      lead: 'Kazuma Kamachi figura como autor de la novela y creador original del manga, el anime y los videojuegos adaptados. Todos sus créditos llevan a la misma página. Cada nombre enlaza a una persona u organización y especifica su función y contribución. Si hay versiones distintas, se muestran con sus fuentes.',
+      headline: 'Lee la letra pequeña.',
+      lead: 'En la portada interior hay tres nombres. Sigue el crédito de la parte del libro que te llamó la atención.',
       rows: [
-        { title: 'Kazuma Kamachi', body: 'Autor de la novela. Creador original de las adaptaciones al manga, anime y videojuegos.' },
-        { title: 'Kiyotaka Haimura', body: 'Ilustraciones de la novela.' },
-        { title: 'Chuya Kogino', body: 'Dibujo del manga.' },
+        { title: 'El escritor', body: 'Abre la ficha del novelista para buscar el libro anterior a este.' },
+        { title: 'El traductor', body: 'La edición inglesa acredita un seudónimo. El crédito puede conservar esa grafía y enlazar a otros trabajos del traductor.' },
+        { title: 'El ilustrador', body: 'El mapa de las guardas pertenece a esta impresión. Comprueba quién lo dibujó antes de atribuírselo al autor.' },
       ],
-      characters: 'Lo mismo ocurre con los personajes. Si el mismo personaje aparece en la novela, el manga y el anime, mantiene una sola identidad y cada obra registra su aparición.',
+      characters: 'Un nombre de la historia lleva a otro lugar. Abre Personajes desde el libro para buscar al jefe de estación.',
     },
     layers: {
-      label: 'Tres niveles',
-      headline: 'Obra, texto y publicación: tres niveles.',
-      lead: 'La obra es la historia. Una misma historia puede tener distintos textos: el original japonés y las traducciones al chino y al inglés. Cada publicación real tiene su propio registro.',
-      alt: 'Tres hojas de papel gris oscuro, gris cálido y verde se superponen. Una esquina de la hoja gris cálido está ligeramente doblada.',
+      label: 'Biblioteca',
+      headline: 'Elige el ejemplar que leíste.',
+      lead: 'Una reseña del final, una cita de la página 217 y una nota sobre el ejemplar de bolsillo que prestaste a tu hermana van en lugares distintos.',
+      alt: 'Hojas de papel gris oscuro, gris y verde se superponen con una esquina curvada hacia arriba.',
       items: [
-        { title: 'Obra', body: 'La historia en sí. Las reseñas, el seguimiento y las relaciones se vinculan a este nivel.' },
-        { title: 'Texto', body: 'El original y sus traducciones. Cada traducción es otro texto de la misma obra, con su propio traductor y sus derechos.' },
-        { title: 'Publicación', body: 'Las ediciones de bolsillo, los libros electrónicos y las recopilaciones tienen registros propios que reflejan el contenido publicado en cada ocasión.' },
+        { title: 'La obra', body: 'Abre la novela para seguir debates sobre la historia o escribir una reseña.' },
+        { title: 'La edición', body: 'Elige el idioma, la editorial y el formato. Esta es la entrada que debes citar para la página 217.' },
+        { title: 'Tu ejemplar', body: 'Guarda por separado el libro de bolsillo y el electrónico en Biblioteca. Los detalles de tus ejemplares siguen en privado.' },
       ],
-      aside: 'Una corrección tipográfica o una nueva impresión sigue siendo la misma obra. Una versión que cambia la trama se registra como obra aparte y se vincula mediante la relación «reescritura».',
+      aside: 'El catálogo puede describir un capítulo aunque REZICS no ofrezca su texto. Busca un enlace de lectura en la edición que quieras.',
     },
     relations: {
-      label: 'Relaciones',
-      headline: 'Cada relación se registra una vez y se describe desde ambos extremos.',
-      lead: 'La serie original, «Nuevo Testamento» y «Testamento del Génesis» se registran por separado y se conectan como secuelas. La serie original muestra «Secuela» y «Nuevo Testamento» muestra «Predecesora». Ambas páginas consultan la misma relación. El manga, el anime y las historias derivadas también enlazan a su origen.',
+      label: 'Obras relacionadas',
+      headline: 'Otra forma de volver a la estación.',
+      lead: 'Imagina que un lector conoce al pasajero en pantalla. Estos ejemplos muestran adónde podría llevar una conexión cuando el catálogo se amplíe más allá de los libros.',
       items: [
-        { id: 'shinyaku', rel: 'Secuela de la serie original', name: '«Nuevo Testamento»', line: 'Segunda serie, de 2011 a 2019', kind: 'books' },
-        { id: 'souyaku', rel: 'Secuela de «Nuevo Testamento»', name: '«Testamento del Génesis»', line: 'Tercera serie, comenzó en 2020 y sigue publicándose', kind: 'books' },
-        { id: 'manga', rel: 'Adaptación', name: 'Manga', line: 'Dibujado por Chuya Kogino, serializado desde 2007', kind: 'manga' },
-        { id: 'anime', rel: 'Adaptación', name: 'Anime', line: 'Tres temporadas (2008, 2010 y 2018) y una película (2013)', kind: 'anime' },
-        { id: 'railgun', rel: 'Historia derivada', name: '«A Certain Scientific Railgun»', line: 'Al igual que «A Certain Scientific Accelerator», es una historia derivada que comparte personajes con la serie original', kind: 'manga' },
-        { id: 'vn', rel: 'Adaptación', name: 'Novela visual', line: 'Publicada en 2013 y también incluida en el catálogo de novelas visuales', kind: 'visual-novels' },
+        { id: 'shinyaku', rel: 'Secuela', name: 'First Light', line: 'El pasajero vuelve al amanecer.', kind: 'books' },
+        { id: 'souyaku', rel: 'Precuela', name: 'Before Midnight', line: 'El primer turno del jefe de estación.', kind: 'books' },
+        { id: 'manga', rel: 'Adaptación', name: 'Manga', line: 'Otro artista dibuja la estación desde el lado opuesto.', kind: 'manga' },
+        { id: 'anime', rel: 'Adaptación', name: 'Anime', line: 'La coda abre el primer episodio.', kind: 'anime' },
+        { id: 'railgun', rel: 'Historia derivada', name: 'The Ticket Office', line: 'Un empleado oye el tren, pero nunca lo ve.', kind: 'manga' },
+        { id: 'vn', rel: 'Adaptación', name: 'Novela visual', line: 'El jugador puede subir al tren.', kind: 'visual-novels' },
       ],
-      note: 'Cada relación tiene un nombre, una dirección y una fuente. Dos nombres parecidos no son prueba. Si no hay pruebas, no se crea la relación.',
+      note: 'Estas obras son ficticias. La primera versión pública se centra en descubrir libros, series y ediciones.',
     },
     values: {
-      label: 'Filtros',
-      headline: 'Cada valor tiene su propia página.',
-      lead: 'Los personajes, tipos, idiomas y fuentes de adaptación tienen su propia página. Combina varios valores para crear un filtro.',
+      label: 'Comparar',
+      headline: 'Busca el capítulo extra.',
+      lead: 'La edición de bolsillo termina con una coda titulada «The Passenger». La versión por entregas en línea termina en el capítulo doce. Abre Ediciones en la obra y compara los índices de capítulos.',
       items: [
-        { title: 'Vinculados a la misma aparición', body: '«Protagonista» se vincula a la aparición de un personaje concreto. No se atribuye a una obra solo porque otro personaje sea el protagonista.' },
-        { title: 'Guarda una vista', body: 'Guarda y pon nombre a las condiciones para crear una vista. Puedes seguirla, fijarla como pestaña en el inicio o usarla como catálogo de una Zone.' },
-        { title: 'Consulta todos los resultados', body: 'Puedes recorrer cada lista hasta el final. La página indica si el recuento es exacto o mínimo.' },
+        { title: 'Prueba otro orden', body: 'Comprueba Orden del índice. Una edición podría usar la coda como prólogo.' },
+        { title: 'Comprueba ambas posiciones', body: 'Un capítulo puede aparecer dos veces en una edición. Abre la aparición que recuerdas.' },
+        { title: 'Mira más allá de la primera página', body: 'Carga más capítulos antes de suponer que falta la coda. Comprueba después el índice impreso.' },
       ],
     },
     merge: {
-      label: 'Fusiones y divisiones',
-      headline: 'Las fusiones se pueden deshacer y las divisiones conservan sus destinos.',
-      lead: 'Alguien creó un registro duplicado de una obra con su título en inglés. Antes de fusionarlo, REZICS enumera todos los datos afectados y cada conflicto requiere una decisión.',
+      label: 'Citar',
+      headline: 'Indica a un amigo dónde buscar.',
+      lead: 'Quien tenga la misma edición de bolsillo puede consultar la página 217 sin copia digital. Dale los datos necesarios.',
       items: [
-        {
-          title: 'Busca antes de crear',
-          body: 'Antes de crear un elemento, busca por el título original, sus alias, pronunciación, autor e identificadores. Si ya existe, añade un alias o una edición. Un título o ISBN coincidente es una pista, no una prueba.',
-        },
-        {
-          title: 'Fusionar',
-          body: 'Las valoraciones, listas, registros de biblioteca y datos de Wiki se trasladan al registro que permanece. Dos valoraciones de una persona no se convierten en dos votos y dos ejemplares no se mezclan. Las URL anteriores siguen funcionando y te llevan al registro que permanece.',
-        },
-        { title: 'Deshacer', body: 'Deshacer es una decisión nueva, no un rebobinado. Las ediciones hechas después de la fusión vuelven a su lugar una por una. Las que no se puedan distinguir quedan pendientes de revisión.' },
-        { title: 'Dividir', body: 'Si dos libros con el mismo título quedaron registrados como uno, al dividirlos el registro anterior indica en cuáles se separaron y dónde quedó cada dato.' },
-        {
-          title: 'Deciden las personas',
-          body: 'Cualquiera puede proponer una fusión, incluidos los agentes de IA, pero la decisión corresponde a quienes revisan. Las fusiones que ya se usan o están en disputa requieren la aprobación de dos personas independientes. Un bot y quien lo opera cuentan como una sola persona.',
-        },
+        { title: 'Busca la edición', body: 'En Citar, introduce el ISBN o pega el enlace a la entrada pública. Comprueba la editorial y la fecha.' },
+        { title: 'Añade una ubicación', body: 'Escribe «The Passenger, p. 217» junto a la edición y añade la cita.' },
+        { title: 'Añade un segundo pasaje', body: 'Usa Citar de nuevo para la escena anterior en el mismo andén. Dale su propio número de página.' },
+        { title: 'Revisa la lista', body: 'Antes de exportar, contrasta con tu libro las fichas modificadas.' },
+        { title: 'Comparte el resultado', body: 'Copia una cita en el texto y su bibliografía correspondiente. Ambos pasajes pueden remitir a una misma fuente.' },
       ],
     },
-    closing: 'Busca en REZICS una obra que conozcas y consulta todos sus nombres.',
+    closing: 'Descubre qué tienen en común dos ediciones.',
   },
 } satisfies MiniSite<IndexStrings>;

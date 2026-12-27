@@ -1,10 +1,11 @@
-// Tiles for MCP Hub's own pages and its neighbours (SITE.md section 3): each page keeps one
+// Tiles for MCP pages and their neighbours: each page keeps one
 // colour from the ochre ramp on every page, so a page reads as the same paper wherever it is
 // indexed. Shapes match the kit's TileMasonry props.
 import site, { type McpPage } from '../../content/sites/mcp';
 import { accentRamp } from '../../kit/color';
 import { kindFields, siteFields, type OnField } from '../../kit/theme';
-import { kindById } from '../../kit/content';
+import { siteById } from '../../kit/sites';
+import { exampleGuides, guideHref } from '../skills/site';
 
 type Tone = { bg: string; on: OnField };
 export type McpTile = { id: string; name: string; bg: string; on: OnField; href?: string; line?: string };
@@ -59,20 +60,24 @@ export function nextPages(current: McpPage): McpMasonry {
 
 const kindTile = (id: 'software' | 'apis' | 'skills', line: string): McpTile => ({
   id,
-  name: kindById(id).name,
+  name: siteById(id)!.name,
   line,
   href: `/${id}/`,
   bg: kindFields[id].field,
   on: kindFields[id].on,
 });
 
-/** The landing's neighbours: three kinds and the developers site (REZICS's own MCP server). */
+/** The landing's neighbours: three kinds and the developers site (the local REZICS host). */
 export function neighbours(): McpMasonry {
   const n = site.strings.landing.neighbours;
   const dev = n.developers;
   return {
     items: [
-      ...n.tiles.map((t) => kindTile(t.kind, t.line)),
+      ...n.tiles.map((t) => {
+        const tile = kindTile(t.kind, t.line);
+        if (t.kind === 'skills') tile.href = guideHref(exampleGuides.conversations);
+        return tile;
+      }),
       { id: 'developers', name: dev.name, line: dev.line, href: dev.href, ...{ bg: siteFields.developers.field, on: siteFields.developers.on } },
     ],
     columns: [[{ id: 'software', h: 1 }], [{ id: 'apis', h: 1 }], [{ id: 'skills', h: 1 }], [{ id: 'developers', h: 1 }]],
@@ -80,7 +85,7 @@ export function neighbours(): McpMasonry {
   };
 }
 
-/** The last page's next site: Skill Hub leads, two neighbouring kinds follow. */
+/** The last page's next site: Agent skills leads, two neighbouring kinds follow. */
 export function nextSite(): McpMasonry {
   const lines = site.strings.maintainers.next.lines;
   return {

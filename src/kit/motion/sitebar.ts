@@ -38,10 +38,11 @@ export function wireSiteBar() {
     if (disposed || !tabs.isConnected) return;
     const gap = parseFloat(getComputedStyle(tabs).columnGap) || 0;
     const content = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0) + gap * (items.length - 1) + edge * 2;
-    overflowing = content > tabs.clientWidth;
+    overflowing = content > strip.clientWidth;
     // Enough empty space to centre even the first and final labels, with focus-ring room.
-    tabs.style.paddingInlineStart = `${overflowing ? Math.max(edge, (tabs.clientWidth - items[0]!.offsetWidth) / 2) : edge}px`;
-    tabs.style.paddingInlineEnd = `${overflowing ? Math.max(edge, (tabs.clientWidth - items.at(-1)!.offsetWidth) / 2) : edge}px`;
+    const inset = (item: HTMLElement) => overflowing ? `max(${edge}px, 50% - ${item.offsetWidth / 2}px)` : `${edge}px`;
+    tabs.style.paddingInlineStart = inset(items[0]!);
+    tabs.style.paddingInlineEnd = inset(items.at(-1)!);
     center(tabs.contains(document.activeElement) ? document.activeElement as HTMLElement : current);
   };
   const focus = (event: FocusEvent) => {
@@ -57,7 +58,7 @@ export function wireSiteBar() {
   tabs.addEventListener('focusout', restore);
   window.addEventListener('pageshow', restored);
   const observer = new ResizeObserver(layout);
-  observer.observe(tabs);
+  observer.observe(strip);
   items.forEach((item) => observer.observe(item));
   layout();
   void document.fonts.ready.then(layout);

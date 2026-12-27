@@ -1,22 +1,21 @@
 ---
-// The modules overview (v3; src/sites/engine/SITE.md): the hero, the kind picker (each kind's
-// eight parts), the statement, the fifteen parts, the five modules, a new kind as configuration,
-// the closing.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PhotoHero from '../../kit/components/PhotoHero.astro';
 import Section from '../../kit/components/Section.astro';
 import Statement from '../../kit/components/Statement.astro';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
-import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
-import ProductCall from '../../kit/components/ProductCall.astro';
-import KindPicker from '../../sites/engine/KindPicker.astro';
+import GuideCall from '../../sites/engine/GuideCall.astro';
+import Comparison from '../../sites/engine/Comparison.astro';
+import Workspaces from '../../sites/engine/Workspaces.astro';
 import PartsIndex from '../../sites/engine/PartsIndex.astro';
-import { modules, moduleHref } from '../../kit/content';
+import { navigation } from '../../kit/handbook';
+import { moduleHref } from '../../kit/content';
 import { moduleFields } from '../../kit/theme';
 import site from '../../content/sites/engine';
 
 const s = site.strings;
+const { modules } = navigation(Astro.url.pathname);
 const tiles: MasonryItem[] = modules.map((m) => ({
   id: m.id,
   name: m.name,
@@ -45,31 +44,32 @@ const phone = [[{ id: 'universal-index' }], [{ id: 'community' }, { id: 'zones' 
       phone: { src: '/images/sites/engine/hero-phone', widths: [640, 780, 960], width: 960, height: 640 },
     }}
   >
-    <ProductCall />
+    <GuideCall page="engine" target="endings" />
   </PhotoHero>
 
-  <Section eyebrow={s.picker.label} title={s.picker.headline} lead={s.picker.lead}>
-    <KindPicker slot="wide" />
+  <Section id="endings" eyebrow={s.config.label} title={s.config.headline} lead={s.config.lead}>
+    <Comparison />
   </Section>
 
   <Statement text={s.statement[0]} sub={s.statement[1]} />
 
+  <Section eyebrow={s.modules.label} title={s.modules.headline} lead={s.modules.lead}>
+    <TileMasonry class="explore" slot="wide" items={tiles} columns={columns} phone={phone} height={440} phoneRow={128} label={s.modules.label} />
+  </Section>
+
+  <Section eyebrow={s.picker.label} title={s.picker.headline} lead={s.picker.lead}>
+    <Workspaces />
+  </Section>
+
   <Section eyebrow={s.parts.label} title={s.parts.headline} lead={s.parts.lead}>
     <PartsIndex />
-  </Section>
-
-  <Section eyebrow={s.modules.label} title={s.modules.headline} lead={s.modules.lead}>
-    <TileMasonry slot="wide" items={tiles} columns={columns} phone={phone} height={440} phoneRow={128} label={s.modules.label} />
-  </Section>
-
-  <Section eyebrow={s.config.label} title={s.config.headline} lead={s.config.lead}>
-    <FactList items={s.config.items} />
-    <p class="config-note">{s.config.note}</p>
   </Section>
 
   <Closing title={s.closing} />
 </MiniSiteLayout>
 
 <style>
-  .config-note { margin-top: 32px; max-width: 34em; font-size: 16px; line-height: 1.9; color: var(--c-text); }
+  @media (max-width: 440px) {
+    :global(.explore .tile) { --tile-name: clamp(16px, 4.85vw, 20px); }
+  }
 </style>

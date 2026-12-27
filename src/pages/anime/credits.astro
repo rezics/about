@@ -1,12 +1,11 @@
 ---
-// 製作與演出 (v3): one voice actor across kinds beside the threaded sheets, one credit and its
-// five parts, and a studio's years.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import PhotoRow from '../../kit/components/PhotoRow.astro';
 import Closing from '../../kit/components/Closing.astro';
+import CueSheet from '../../sites/anime/CueSheet.astro';
 import Onward from '../../sites/anime/Onward.astro';
 import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/anime';
@@ -20,7 +19,12 @@ const voicePhoto = { ...photo, phone: { src: photo.src, widths: [640], width: 64
 ---
 <MiniSiteLayout>
   <PhotoPreload slot="head" image={voicePhoto} />
-  <PageHead label={site.name} title={s.head.headline} lede={s.head.lede} />
+  <PageHead label={site.name} title={s.head.headline} lede={s.head.lede}>
+    <CueSheet links={[
+      { href: '/anime/discussion/', text: site.strings.discussion.head.headline },
+      { href: '#album', text: s.studio.headline },
+    ]} />
+  </PageHead>
 
   <PhotoRow priority side="left" eyebrow={s.voice.eyebrow} title={s.voice.headline} body={s.voice.body} image={voicePhoto} />
 
@@ -28,7 +32,7 @@ const voicePhoto = { ...photo, phone: { src: photo.src, widths: [640], width: 64
     <FactList items={s.record.rows} />
   </Section>
 
-  <Section eyebrow={s.studio.eyebrow} title={s.studio.headline} lead={s.studio.lead} />
+  <Section id="album" eyebrow={s.studio.eyebrow} title={s.studio.headline} lead={s.studio.lead} />
 
   <Onward title={s.next} tiles={[pageTile('adaptations', 0), kindTile('manga')]} />
 

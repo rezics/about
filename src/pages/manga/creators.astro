@@ -1,7 +1,4 @@
 ---
-// 作者 (第 3 話, SITE.md "v3"): the intro, credits by role, one person across kinds, the statement
-// on people and accounts, the next page and the closing. No picture: the page is about names;
-// the person's other kinds are their own tiles.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -12,7 +9,8 @@ import Notes from '../../sites/manga/Notes.astro';
 import NextChapter from '../../sites/manga/NextChapter.astro';
 import { nextAfter } from '../../sites/manga/next';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
-import { kindById, kindHref } from '../../kit/content';
+import { kindHref } from '../../kit/content';
+import { siteById } from '../../kit/sites';
 import { kindFields } from '../../kit/theme';
 import site from '../../content/sites/manga';
 import '../../sites/manga/navigation.css';
@@ -20,7 +18,7 @@ import '../../sites/manga/navigation.css';
 const s = site.strings.creators;
 const kindsOfPerson: MasonryItem[] = s.person.tiles.map((t) => ({
   id: t.kind,
-  name: kindById(t.kind).name,
+  name: siteById(t.kind)!.name,
   line: t.line,
   href: kindHref(t.kind),
   bg: kindFields[t.kind].field,

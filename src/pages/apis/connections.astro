@@ -1,6 +1,4 @@
 ---
-// API Hub 周邊 (v3): the head and the threaded sheet, the named relations, the statement that
-// they read both ways, the provider's own page, the neighbouring kinds and the developers site.
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
@@ -10,8 +8,10 @@ import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace 
 import Closing from '../../kit/components/Closing.astro';
 import HeadPicture from '../../sites/apis/HeadPicture.astro';
 import NextPages from '../../sites/apis/NextPages.astro';
-import { kindById, kindHref } from '../../kit/content';
+import { siteById } from '../../kit/sites';
+import { kindHref } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
+import { exampleGuides, guideHref } from '../../sites/skills/site';
 import { pictures, tones } from '../../sites/apis/art';
 import site from '../../content/sites/apis';
 import '../../sites/apis/apis.css';
@@ -20,9 +20,9 @@ const s = site.strings.connections;
 const n = s.neighbours;
 const kindTile = (id: 'mcp' | 'skills' | 'software'): MasonryItem => ({
   id,
-  name: kindById(id).name,
+  name: siteById(id)!.name,
   line: n.lines[id],
-  href: kindHref(id),
+  href: id === 'skills' ? guideHref(exampleGuides.subjects) : kindHref(id),
   bg: kindFields[id].field,
   on: kindFields[id].on,
 });
@@ -30,7 +30,7 @@ const tiles: MasonryItem[] = [
   kindTile('mcp'),
   kindTile('software'),
   kindTile('skills'),
-  { id: 'developers', name: n.developers.name, line: n.developers.line, href: '/developers/', ...tones.slate },
+  { id: 'developers', name: n.developers.name, line: n.developers.line, href: '/developers/api/', ...tones.slate },
 ];
 const columns: MasonryPlace[][] = [
   [{ id: 'mcp', h: 1 }],
@@ -61,3 +61,7 @@ const phone: MasonryRowPlace[][] = [
   <NextPages slug="connections" />
   <Closing title={s.closing} body={site.strings.closingBody} />
 </MiniSiteLayout>
+
+<script>
+  import '../../sites/skills/guide-tiles';
+</script>

@@ -1,6 +1,6 @@
 ---
 /**
- * The foot of an inner page: the next two pages of API Hub as calm index rows (the last pages
+ * The foot of an inner page: the next two pages of the API guide as calm index rows (the last pages
  * continue to the developers site, where REZICS's own API lives). Placed before the closing.
  */
 import IndexRows from '../../kit/components/IndexRows.astro';
@@ -16,11 +16,11 @@ const s = site.strings;
 const lines: Record<string, string> = s.home.pages.rows;
 const inner = site.pages.filter((p) => p.slug !== '');
 const at = inner.findIndex((p) => p.slug === slug);
-if (at < 0) throw new Error(`NextPages: no API Hub page "${slug}"`);
+if (at < 0) throw new Error(`NextPages: no API guide page "${slug}"`);
 const rows: { name: string; desc: string; href: string }[] = inner
   .slice(at + 1, at + 3)
   .map((p) => ({ name: p.label, desc: lines[p.slug]!, href: pageHref(site, p) }));
-const developers = { name: s.connections.neighbours.developers.name, desc: s.connections.neighbours.developers.line, href: '/developers/' };
+const developers = { name: s.connections.neighbours.developers.name, desc: s.connections.neighbours.developers.line, href: '/developers/api/' };
 const overview = site.pages[0]!;
 if (rows.length < 2) rows.push(developers);
 if (rows.length < 2) rows.push({ name: overview.label, desc: s.home.closing, href: pageHref(site, overview) });

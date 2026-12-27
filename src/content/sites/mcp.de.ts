@@ -1,103 +1,5 @@
-// MCP Hub (`mcp`): every visible string of /mcp/ and its five inner pages. Design record and
-// sources: src/sites/mcp/SITE.md and src/sites/mcp/facts.md. Illustrative data (the notes
-// server, versions, dates, client categories, tasks, tools, views, lists) is labelled 示意 on
-// the page.
-import type { Item, MiniSite } from '../schema';
-
-/** The site's paper still-life series (public/images/sites/mcp/). */
-export type McpPicture = 'hero' | 'records' | 'identity' | 'versions' | 'zone';
-/** A combination's state on the evidence page. */
-export type McpState = 'ok' | 'fail' | 'disputed' | 'none';
-/** A site page linked from the landing's tiles. */
-export type McpPage = 'directory' | 'evidence' | 'versions' | 'community' | 'maintainers';
-
-/** A section's eyebrow, heading and lead. */
-type Head = { label: string; headline: string; body: string };
-/** A statement: the first half in ink, the continuation muted. */
-type Statement = { text: string; sub: string; note?: string };
-type RecordField = { label: string; value: string; note: string };
-
-export type McpStrings = {
-  next: { page: string; site: string };
-  /** Alt text of each picture. */
-  pictures: Record<McpPicture, string>;
-  /** A line for each page: its tile on the landing and its lead-in on the previous page. */
-  pageLines: Record<McpPage, string>;
-  landing: {
-    hero: { label: string; headline: string; lede: string };
-    record: Head & { fields: Item[]; link: string };
-    statement: Statement;
-    pages: { label: string; headline: string };
-    neighbours: Head & {
-      tiles: { kind: 'software' | 'apis' | 'skills'; line: string }[];
-      developers: { name: string; line: string; href: string };
-    };
-    closing: { title: string; body: string };
-  };
-  directory: {
-    hero: { headline: string; lede: string };
-    records: Head & { items: Item[] };
-    filters: Head & { rows: Item[]; caption: string; note: string };
-    traversal: { label: string; headline: string; facts: Item[] };
-    parts: Head & { notes: Record<string, string> };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  evidence: {
-    hero: { headline: string; lede: string };
-    specimen: {
-      label: string;
-      headline: string;
-      fields: Record<'server' | 'client' | 'task' | 'language' | 'result' | 'date' | 'submitter' | 'review', RecordField>;
-      caption: string;
-    };
-    compare: { label: string; headline: string; says: { heading: string; items: string[] }; not: { heading: string; items: string[] } };
-    states: Head & { names: Record<McpState, string>; items: Record<McpState, string> };
-    statement: Statement;
-    layers: { label: string; headline: string; chapters: Item[] };
-    client: { label: string; headline: string; body: string[] };
-    next: string;
-    closing: string;
-  };
-  versions: {
-    hero: { headline: string; lede: string };
-    start: Head & { note: string };
-    diff: Head & {
-      columns: [string, string, string];
-      rows: { tool: string; before: string; after: string }[];
-      consequence: string;
-      caption: string;
-    };
-    ledger: Head & { rows: Item[] };
-    follow: Head & { levels: Item[]; channels: string };
-    statement: Statement;
-    next: string;
-    closing: string;
-  };
-  community: {
-    hero: { headline: string; lede: string };
-    score: { label: string; headline: string; items: Item[]; note: string };
-    discussion: Head & { agents: string };
-    list: Head & {
-      title: string;
-      items: { kind: 'mcp' | 'skills' | 'apis' | 'software'; name: string; note: string }[];
-      caption: string;
-    };
-    zone: Head & { routes: string };
-    next: string;
-    closing: string;
-  };
-  maintainers: {
-    hero: { headline: string; lede: string };
-    steps: { label: string; headline: string; items: Item[] };
-    rules: { label: string; headline: string; can: { heading: string; items: string[] }; cannot: { heading: string; items: string[] } };
-    licence: Head & { rows: Item[] };
-    agent: Statement & { link: string; href: string };
-    next: { headline: string; lines: Record<'skills' | 'apis' | 'software', string> };
-    closing: string;
-  };
-};
+import type { MiniSite } from '../schema';
+import type { McpStrings } from './mcp';
 
 const strings: McpStrings = {
   next: { page: 'Nächste Seite', site: 'Nächste Website' },
@@ -111,367 +13,367 @@ const strings: McpStrings = {
   },
 
   pageLines: {
-    directory: 'Ein Server, eine Identität',
-    evidence: 'Was ein Eintrag aussagt und was nicht',
-    versions: 'Ein Eintrag pro Version',
-    community: 'Bewertungen, Diskussionen, Listen und Community-Verzeichnis',
-    maintainers: 'Eintragen, beanspruchen, erklären und antworten',
+    directory: 'Werkzeuge dieser Sitzung finden',
+    evidence: 'Beispielbericht zu einer Aufgabe lesen',
+    versions: 'Zwei Hostkonfigurationen vergleichen',
+    community: 'Ein reproduzierbares Beispiel teilen',
+    maintainers: 'Eine Zugriffsänderung dokumentieren',
   },
 
   landing: {
     hero: {
-      label: 'MCP-Serververzeichnis',
-      headline: 'Welche Server funktionieren, zeigen datierte Einträge.',
-      lede: 'MCP Hub gibt jedem MCP-Server eine eigene Identität und erfasst jede Version einzeln: an welchem Tag, mit welcher Version eines Clients, in welcher Sprache und mit welchem Ergebnis getestet wurde.',
+      label: 'Model Context Protocol',
+      headline: 'Prüfe die Werkzeuge deines Assistenten.',
+      lede: 'Ein lokaler Assistent kann einen Chat-Export lesen. Verbinde ihn mit REZICS, um den Entwickler des Modells zu prüfen. Sieh, welche Werkzeuge jede Konfiguration in der Entwicklung bietet.',
     },
     record: {
-      label: 'Ein Eintrag',
-      headline: 'Bevor du sagst, dass etwas funktioniert, nenne die Kombination.',
-      body: 'Welche Serverversion, welcher Client, welche Aufgabe und welche Sprache: Ohne diese Angaben bleibt die Aussage unklar. Jeder Eintrag nennt sie zusammen mit Ergebnis und Datum. Ändert sich etwas, muss die neue Kombination getestet werden.',
+      label: 'Zugriff vergleichen',
+      headline: 'Vom lokalen Chat zur Modellangabe',
+      body: 'Stell dir zwei Antworten auf dieselbe Frage vor. Dein Export nennt für eine die Modellversion, für die andere nur den App-Namen. Bitte den Assistenten, beide zu prüfen, ohne etwas zu speichern.',
       fields: [
-        { title: 'Serverversion', body: 'Bis zur Versionsnummer genau. Eine neue Version erhält einen eigenen Eintrag.' },
-        { title: 'Client', body: 'Client und Version werden gemeinsam erfasst.' },
-        { title: 'Aufgabe', body: 'Was der Server tun soll.' },
-        { title: 'Sprache', body: 'Dieselbe Aufgabe kann in einer anderen Sprache ein anderes Ergebnis haben.' },
-        { title: 'Ergebnis und Datum', body: 'Ob es funktioniert hat und an welchem Tag es getestet wurde.' },
+        { title: 'Export lesen', body: 'Nutze conversation_import für einen ausgewählten Austausch. Behalte die Namen der Beteiligten und alle erfassten Modellbezeichnungen bei. Auch ein lokales Werkzeug kann seine Ausgabe über den Client an das Modell senden.' },
+        { title: 'Diese Sitzung prüfen', body: 'Rufe rezics_capabilities auf, um die Anleitungen, Werkzeuge und Zugriffsstufen des Hosts zu sehen.' },
+        { title: 'Version nachschlagen', body: 'Vergleiche auf einem verbundenen Host mit subject_search und subject_inspect die erfasste Version und den Entwickler mit dem Katalog.' },
+        { title: 'Lücke offenlassen', body: 'Nennt die zweite Antwort nur die App, behalte den Namen bei und lass das Modell unbekannt.' },
+        { title: 'Vor dem Speichern anhalten', body: 'Zeige dem Leser die Ergebnisse. Eine Notiz zu speichern erfordert ein privates Ziel und Zugriff mit draft. Eine Veröffentlichung braucht eine eigene Freigabe.' },
       ],
-      link: 'So ist ein Eintrag aufgebaut',
+      link: 'Beispielbericht zu einer Aufgabe lesen',
     },
     statement: {
-      text: 'Ein Eintrag beschreibt nur das Ergebnis dieser Kombination an diesem Tag.',
-      sub: 'Er belegt weder die Sicherheit des Servers noch erteilt er eine Lizenz oder Empfehlung von REZICS.',
+      text: 'Dieselbe App kann mehrere Modelle nutzen.',
+      sub: 'Hier enthält nur eine Antwort eine Versionsangabe.',
     },
     pages: {
-      label: 'Diese Website',
-      headline: 'Vom Finden eines Servers bis zu seiner Pflege: eine Seite pro Thema.',
+      label: 'MCP-Leitfaden',
+      headline: 'Prüfe erst den Host, dann das Ergebnis',
     },
     neighbours: {
-      label: 'Verbundene Verzeichnisse',
-      headline: 'Ein Server steht nicht für sich allein.',
-      body: 'Die Menschen dahinter, die eingebundene API und das zugehörige Projekt stehen im selben Verzeichnis. Du kannst von jedem Eintrag aus zu den anderen gelangen.',
+      label: 'Hinter den Werkzeugen',
+      headline: 'Anfrage verfolgen',
+      body: 'Der Host entscheidet, welche Werkzeuge er anbietet. Eine Anleitung beschreibt ihre Nutzung und der verbundene Dienst prüft die Anfrage.',
       tiles: [
-        { kind: 'software', line: 'Projekte, Pakete und Clients sind Softwareeinträge' },
-        { kind: 'apis', line: 'Die eingebundene API ist in beide Richtungen verknüpft' },
-        { kind: 'skills', line: 'Skills desselben Maintainers' },
+        { kind: 'software', line: 'Clientversionen vergleichen' },
+        { kind: 'apis', line: 'Eine Kernel-Operation prüfen' },
+        { kind: 'skills', line: 'Conversations-Anleitung lesen' },
       ],
-      developers: { name: 'Entwickler', line: 'Der MCP-Server von REZICS', href: '/developers/mcp-server/' },
+      developers: { name: 'Entwickler', line: 'Lokalen Host mit Bun einrichten', href: '/developers/mcp-server/' },
     },
     closing: {
-      title: 'Sieh dir die Einträge an und entscheide dann.',
-      body: 'Server, Skills und APIs nutzen dasselbe Konto wie die Bücher und Spiele, denen du auf REZICS folgst.',
+      title: 'Gib einem Assistenten nur den Zugriff, den er braucht.',
+      body: 'Beginne mit einer lokalen Aufgabe und prüfe das Ergebnis, bevor du ein Notizbuch verbindest oder eine Veröffentlichung freigibst.',
     },
   },
 
   directory: {
     hero: {
-      headline: 'Ein Server, eine Identität.',
-      lede: 'Derselbe MCP-Server kann aus mehreren Quellen stammen. Nach einer geprüften Zusammenführung hat er auf REZICS einen Eintrag. Name, Maintainer, Versionen, Einträge, Bewertungen und Diskussionen sind damit verknüpft.',
+      headline: 'Finde die Werkzeuge dieser Sitzung.',
+      lede: 'Zwei Personen können denselben Code ausführen und unterschiedliche Werkzeuge sehen. Prüfe Hosteinstellungen und aktuelle Sitzung, bevor du bei einem fehlenden Werkzeug einen Softwarefehler vermutest.',
     },
     records: {
-      label: 'Vier Dinge',
-      headline: 'Ein Server besteht aus vier verschiedenen Dingen.',
-      body: 'Projekt, Paket, Bereitstellungsendpunkt und Werkzeugliste ändern sich unabhängig voneinander. REZICS erfasst sie deshalb getrennt.',
+      label: 'Einrichtung',
+      headline: 'Finde heraus, was dein Client gestartet hat',
+      body: 'Das REZICS-Beispiel nutzt einen lokalen Prozess. Er kann Anleitungen aus einem Checkout bereitstellen und sich bei entsprechender Konfiguration mit einer separaten Installation verbinden.',
       items: [
-        { title: 'Projekt', body: 'Name, Beschreibung und Maintainer. Eine neue Version oder ein anderer Endpunkt ändert nicht das Projekt. Ein abgespaltenes Projekt erhält einen eigenen Eintrag und eine Verknüpfung zum ursprünglichen Projekt.' },
-        { title: 'Paket', body: 'Zu welchem Ökosystem eine Paketversion gehört, einschließlich des ursprünglichen Namens und der Versionsnummer. Die Reihenfolge folgt den Regeln des jeweiligen Ökosystems.' },
-        { title: 'Bereitstellungsendpunkt', body: 'Die Netzwerkadresse des Servers. Eine erreichbare Adresse beweist weder, wem der Server gehört, noch ob er mit deinem Client kompatibel ist oder ob du ihn aufrufen darfst.' },
-        { title: 'Werkzeugliste', body: 'Welche Werkzeuge der Server zu einem bestimmten Zeitpunkt auflistet und welche Parameter sie brauchen. Bei jeder Änderung kommt eine neue Beobachtung hinzu.' },
+        { title: 'Quelle', body: 'Beginne mit einem vertrauenswürdigen REZICS-Checkout und seinen Bun-Workspace-Abhängigkeiten. Notiere den Stand, damit Kollegen denselben Code prüfen können.' },
+        { title: 'Befehl', body: 'Nutze bun mit den Argumenten ["examples/agents/cli.ts","mcp"] und dem Stammverzeichnis des Checkouts als Arbeitsverzeichnis.' },
+        { title: 'Verbindung', body: 'Ohne Kernel-Origin kann der Prozess lokal arbeiten. Der Betreiber kann mit REZICS_ORIGIN verbundene Lesezugriffe aktivieren.' },
+        { title: 'Werkzeugliste', body: 'Lass den Client die Werkzeuge dieser Sitzung auflisten. Jedes gelistete Werkzeug hat ein Eingabeschema. Eine Anleitung kann weitere Werkzeuge beschreiben.' },
       ],
     },
     filters: {
-      label: 'Filter',
-      headline: 'Alle Filterbedingungen stammen aus demselben Eintrag.',
-      body: 'Suchst du Server, die in einem Kommandozeilen-Client auf traditionellem Chinesisch erfolgreich eine Datei exportiert haben, müssen alle drei Bedingungen im selben Eintrag stehen. Sie werden nicht aus verschiedenen Einträgen zusammengesetzt.',
+      label: 'Suche',
+      headline: 'Wähle die passende Hilfe',
+      body: 'Ein kompatibler Client kann Anweisungen als Ressource lesen oder über ein Werkzeug anfordern. Prüfe, welche Option dein Client unterstützt.',
       rows: [
-        { title: 'Server, die in einem Code-Editor auf Japanisch erfolgreich Aufgaben sortiert haben', body: 'Client, Sprache, Aufgabe und Ergebnis stehen im selben Eintrag.' },
-        { title: 'Server mit einem erfolgreichen Eintrag zur neuesten Version aus den letzten 90 Tagen', body: 'Version, Datum und Ergebnis sind in einem Eintrag verknüpft.' },
-        { title: 'Alle Server desselben Maintainers', body: 'Nach Mitwirkenden suchen.' },
-        { title: 'Server, die eine bestimmte API einbinden', body: 'Über die Verknüpfung auffindbar, auch von der API aus.' },
+        { title: 'tools/list', body: 'Lies die Namen und Eingabeschemas, die der Host anbietet.' },
+        { title: 'rezics_capabilities', body: 'Rufe das Werkzeug mit einem leeren Objekt auf, um Zugriffsstufen und Anleitungsthemen zu sehen.' },
+        { title: 'resources/list', body: 'Suche die verfügbaren Anleitungs-URIs und wähle eine für resources/read.' },
+        { title: 'rezics_guide', body: 'Nutze bei einem Client mit reinen Werkzeugaufrufen das Thema conversations, um die Anleitung für Chat-Importe abzurufen.' },
       ],
-      caption: 'Du kannst Filter unter einem Namen speichern, später direkt öffnen und ihnen folgen.',
-      note: 'Beispielansicht.',
+      caption: 'Eine lokale Anleitung bleibt lesbar, auch wenn der Host die entsprechenden Werkzeuge weglässt. ',
+      note: 'Prüfe vor dem Handeln erneut die Werkzeugliste.',
     },
     traversal: {
-      label: 'Liste',
-      headline: 'Die Liste reicht bis zum letzten Eintrag und zeigt klar, wo sie endet.',
+      label: 'Zugriff',
+      headline: 'Wähle die kleinste sinnvolle Verbindung',
       facts: [
-        { title: 'Bis zum letzten Eintrag', body: 'Die Ergebnisse enden nicht nach den ersten Seiten. Du kannst bis zum letzten Eintrag weiterblättern.' },
-        { title: 'Klare Angaben zur Anzahl', body: 'Die Anzahl ist als genau oder geschätzt gekennzeichnet. Auch der Stand der Daten ist angegeben.' },
-        { title: 'Grenzen klar benennen', body: 'Nicht unterstützte Filterkombinationen werden klar benannt. Sie erscheinen nicht als leere Liste, die wie „keine Ergebnisse“ aussieht.' },
+        { title: 'Nur lokal', body: 'Bereite einen Auszug vor oder lies die Anleitung, ohne ein Konto oder einen Dienst einzurichten.' },
+        { title: 'Verbundener Lesezugriff', body: 'Prüfe ein öffentliches Subject über die Kernel-Origin der Installation. Private Abrufe brauchen das gewählte Konto und sein Token im Host.' },
+        { title: 'Änderungen', body: 'Aktiviere draft oder publish nur, wenn die Aufgabe es erfordert. Prüfe vor dem Senden das Ziel und die genaue Änderung.' },
       ],
     },
     parts: {
-      label: 'Teile',
-      headline: 'Acht Teile für alle Arten.',
-      body: 'Der MCP Hub verwendet kein separates System. Seine Einträge bestehen aus denselben Teilen wie Bücher, Spiele und Software, nur anders angeordnet.',
+      label: 'Projektnotizen',
+      headline: 'Mach deine Schritte für andere nachvollziehbar',
+      body: 'Beginne beim Vergleich zweier Serverberichte mit diesen Fragen. Sie helfen, ein anderes Projekt von einer anderen Konfiguration desselben Codes zu unterscheiden.',
       notes: {
-        identity: 'Derselbe Server aus verschiedenen Quellen verweist auf dieselbe Identität.',
-        editions: 'Jede Version hat einen eigenen Eintrag, ein eigenes Paket, eine eigene Werkzeugliste und eigene Testergebnisse.',
-        specs: 'Kompatibilitätseinträge nennen Datum, Client und Version, Aufgabe, Sprache und Ergebnis.',
-        credits: 'Maintainer sind Personen oder Organisationen. Ihre weiteren Projekte sind verknüpft.',
-        ratings: 'Bewertungen gehören zu einer Version und nennen die jeweilige Frage.',
-        discussion: 'Diskussionen gehören zum Server oder zu einer bestimmten Version.',
-        lists: 'Server, Skills und APIs lassen sich in derselben Liste zusammenstellen und einzeln kommentieren.',
-        follow: 'Folge Servern, Maintainers oder Ansichten und erfahre von neuen Versionen.',
+        identity: 'Bestätige das Quell-Repository und den Hostbefehl.',
+        editions: 'Vergleiche die genauen Stände der beiden Durchläufe.',
+        specs: 'Lies das Eingabeschema des getesteten Werkzeugs.',
+        credits: 'Bestimme, wer den Host betreut und wer die Sitzung eingerichtet hat.',
+        ratings: 'Prüfe, welches Ziel die prüfende Person verfolgte.',
+        discussion: 'Suche den Originalbericht und spätere Korrekturen.',
+        lists: 'Halte Client, Host und Anleitung gemeinsam in den Projektnotizen fest.',
+        follow: 'Lies bei Änderungen an einem Werkzeug erneut die Versionshinweise der Verantwortlichen.',
       },
     },
     statement: {
-      text: 'Gleicher Name bedeutet nicht denselben Server.',
-      sub: 'Zusammenführungen brauchen Belege und eine Prüfung.',
-      note: 'Auch nach einer Zusammenführung bleiben ursprüngliche Identitäten und Verläufe einsehbar.',
+      text: 'Die Anleitung kann ein nützliches Werkzeug nennen.',
+      sub: 'Die Sitzung zeigt, ob du es aufrufen kannst.',
+      note: 'Ein Host kann seine Liste nach Themen begrenzen. Der verbundene Dienst kann den Zugriff auf einen bestimmten Eintrag ebenfalls verweigern.',
     },
-    next: 'Was ein Eintrag festhält und bewusst auslässt.',
-    closing: 'Prüfe den Server, bevor du dich für einen entscheidest.',
+    next: 'Lies einen Beispielbericht aus einer lokalen Sitzung.',
+    closing: 'Prüfe, was deine eigene Sitzung bietet.',
   },
 
   evidence: {
     hero: {
-      headline: 'Jeder Eintrag nennt Datum und Kombination.',
-      lede: 'Eine Person oder ein KI-Agent bittet den Server mit einer bestimmten Clientversion und in einer bestimmten Sprache um eine Aufgabe. Ergebnis und Datum werden festgehalten. So entsteht ein Eintrag. Diese Einträge bilden die Belege im MCP Hub.',
+      headline: 'Beschreibe die erfolgreich abgeschlossene Aufgabe.',
+      lede: 'Ein Assistent hat zwei Antworten importiert und die Sprecherkennzeichnungen beibehalten. Was lässt sich aus diesem Ergebnis zuverlässig schließen?',
     },
     specimen: {
-      label: 'Beispieleintrag',
-      headline: 'Ein Eintrag im Detail.',
+      label: 'Beispielbericht',
+      headline: 'Ein Austausch, lokal gelesen',
       fields: {
-        server: { label: 'Server', value: 'Notizserver 1.4.0', note: 'Genau bis zur Versionsnummer.' },
-        client: { label: 'Client', value: 'Code-Editor 3.2', note: 'Auch die Clientversion wird erfasst.' },
-        task: { label: 'Aufgabe', value: 'Besprechungsnotizen in eine Aufgabenliste umwandeln', note: 'Die Aufgabe wird in einem Satz beschrieben.' },
-        language: { label: 'Sprache', value: 'Traditionelles Chinesisch', note: 'Sprache der Aufgabe.' },
-        result: { label: 'Ergebnis', value: 'Erfolgreich', note: 'Erfolg oder Misserfolg werden festgehalten.' },
-        date: { label: 'Datum', value: '2026-10-12', note: 'Dieser Eintrag gilt nur für diesen Tag.' },
-        submitter: { label: 'Eingereicht von', value: 'Ein Nutzer', note: 'Menschen und KI-Agenten können Einträge einreichen. Agenten nennen, wer sie betreibt.' },
-        review: { label: 'Prüfung', value: 'Geprüft', note: 'Ein Eintrag wird erst nach menschlicher Prüfung veröffentlicht.' },
+        server: { label: 'Server', value: 'REZICS-Beispielhost', note: 'Die Testperson nutzte einen lokalen Checkout mit aktivierten Conversations-Werkzeugen.' },
+        client: { label: 'Client', value: 'Beispieleditor 3.2', note: 'Dieser fiktive Client kommunizierte über Standardeingabe und Standardausgabe.' },
+        task: { label: 'Aufgabe', value: 'Einen Chat mit zwei Antworten importieren', note: 'Die Testperson lieferte ein kurzes Beispiel mit zwei Sprecherkennzeichnungen.' },
+        language: { label: 'Sprache', value: 'Englisch', note: 'Der Test erfasste nur die Kennzeichnungen dieses Beispiels.' },
+        result: { label: 'Ergebnis', value: 'Importiert', note: 'Der Leser konnte die beiden Antworten unterscheiden.' },
+        date: { label: 'Datum', value: '2026-10-12', note: 'Eine spätere Version erfordert eine neue Prüfung.' },
+        submitter: { label: 'Testperson', value: 'Ein Mitglied eines Leseclubs', note: 'Das Mitglied verglich die Reihenfolge der importierten Nachrichten mit dem Beispiel.' },
+        review: { label: 'Prüfung', value: 'Nur lokal', note: 'Das Mitglied hielt vor dem Speichern an.' },
       },
-      caption: 'Beispieleintrag. Felder und Inhalte erklären Kompatibilitätsbelege. Veröffentlicht werden nur von Menschen geprüfte Einträge.',
+      caption: 'Fiktiver Testbericht. Datum und Client veranschaulichen eine Konfiguration. Daraus ergibt sich keine Kompatibilitätsgarantie.',
     },
     compare: {
       label: 'Umfang',
-      headline: 'Was er aussagt und was nicht.',
+      headline: 'Trenne Beobachtungen von offenen Fragen',
       says: {
-        heading: 'Er sagt aus',
+        heading: 'In diesem Beispiel beobachtet',
         items: [
-          'Diese Kombination hat an diesem Tag diese Aufgabe erfüllt oder nicht erfüllt.',
-          'Welche Server- und Clientversion verwendet wurden.',
-          'In welcher Sprache die Aufgabe ausgeführt wurde.',
-          'Wer den Eintrag eingereicht hat und dass er von einem Menschen geprüft wurde.',
+          'Der Client startete den lokalen Host.',
+          'Die Sitzung bot conversation_import an.',
+          'Der Import behielt beide Sprecherkennzeichnungen bei.',
+          'Der Leser prüfte die Reihenfolge anhand des Beispiels.',
         ],
       },
       not: {
-        heading: 'Er sagt nicht aus',
+        heading: 'Weiterhin unbekannt',
         items: [
-          'Ob der Server sicher ist. Der Eintrag ist keine Sicherheitszertifizierung.',
-          'Wie du den Code verwenden darfst. Dafür gelten die Lizenzerklärung des Maintainers und der Lizenztext.',
-          'Was mit anderen Versionen, Clients oder Sprachen geschieht.',
-          'Ob REZICS diesen Server empfiehlt oder garantiert.',
+          'Ob ein anderes Exportformat funktionieren würde.',
+          'Welches Modell die jeweilige Antwort erzeugt hat.',
+          'Ob ein verbundener Dienst einen Entwurf annehmen würde.',
+          'Wie ein zweiter Client das Ergebnis anzeigen würde.',
         ],
       },
     },
     states: {
-      label: 'Ergebnis und Status',
-      headline: 'Ergebnisse, Streitfälle und fehlende Einträge sind klar getrennt.',
-      body: 'Ein Test liefert ein Ergebnis. Wird es angefochten, wird es erneut geprüft. Status werden immer mit Worten bezeichnet, nicht nur durch Farben.',
-      names: { ok: 'Erfolgreich', fail: 'Nicht erfolgreich', disputed: 'Umstritten', none: 'Kein Eintrag' },
+      label: 'Ergebnisse',
+      headline: 'Einen zweiten Bericht einordnen',
+      body: 'Eine zweite Testperson kann zu einem anderen Ergebnis kommen. Behalte beim Vergleich der Belege beide Konfigurationen im Blick.',
+      names: { ok: 'Abgeschlossen', fail: 'Nicht erfolgreich', disputed: 'Umstritten', none: 'Ungetestet' },
       items: {
-        ok: 'Diese Kombination hat an diesem Tag funktioniert.',
-        fail: 'Auch ein erfolgloser Test wird dokumentiert.',
-        disputed: 'Ein veröffentlichter Eintrag wurde angefochten und wird erneut geprüft.',
-        none: 'Noch niemand hat die Kombination getestet oder einen Test dokumentiert.',
+        ok: 'Die Testperson sah die erwarteten Sprecher in der richtigen Reihenfolge.',
+        fail: 'Dieselbe Prüfung lieferte einen Fehler oder ein anderes Ergebnis. Bewahre die ursprünglichen Schritte für einen weiteren Versuch auf.',
+        disputed: 'Zwei Berichte widersprechen sich. Vergleiche Export, Client, Hoststand und Werkzeuge, bevor du Schlüsse ziehst.',
+        none: 'Für diese Konfiguration hat niemand ein Ergebnis geliefert. Eine Aussage in einer Anleitung kann die Lücke nicht schließen.',
       },
     },
     statement: {
-      text: 'Kein Eintrag bedeutet nicht, dass es nicht funktioniert.',
-      sub: 'Nicht getestete Kombinationen bleiben offen. Sie gelten nicht als erfolglos.',
+      text: 'Der Import eines Chats bewahrt seinen Inhalt.',
+      sub: 'Die Zuordnung einer Antwort braucht weitere Belege.',
     },
     layers: {
-      label: 'Erklärungen und Einträge',
-      headline: 'Angaben der Maintainer, Serverlisten und Nutzertests bleiben getrennt.',
+      label: 'Quellen',
+      headline: 'Verfolge jede Aussage bis zur passenden Quelle',
       chapters: [
-        { title: 'Erklärung', body: 'Maintainer geben an, welche Clients und Sprachen unterstützt werden. Diese Angaben bleiben als Erklärungen gekennzeichnet und gelten nicht als Testergebnisse.' },
-        { title: 'Beobachtung', body: 'Zu einem bestimmten Zeitpunkt werden die Werkzeuge und Parameter des Servers festgehalten. Eine Werkzeugliste beweist nicht, dass eine Aufgabe funktioniert.' },
-        { title: 'Testeintrag', body: 'Jemand hat mit einer Kombination eine Aufgabe ausgeführt und Ergebnis und Datum festgehalten. Erst nach menschlicher Prüfung wird daraus ein veröffentlichter Eintrag.' },
-        { title: 'Prüfung und Einwände', body: 'Auch geprüfte Einträge können angefochten werden. „Geprüft“ und „umstritten“ können zugleich gelten. Frühere Entscheidungen bleiben im Verlauf erhalten.' },
+        { title: 'Anleitung', body: 'Der Conversations-Skill beschreibt zulässige Eingaben und die Prüfung eines Imports.' },
+        { title: 'Werkzeugliste', body: 'Der Client zeigt, ob dieser Host das Importwerkzeug anbietet.' },
+        { title: 'Ergebnis', body: 'Das zurückgegebene Gespräch, die Sprecher und Warnungen zeigen, was das Werkzeug aus dem Beispiel gelesen hat.' },
+        { title: 'Rezension', body: 'Vergleiche den zurückgegebenen Text mit dem Original, bevor du dich auf eine Sprecher- oder Modellbezeichnung verlässt.' },
       ],
     },
     client: {
-      label: 'Über den Client suchen',
-      headline: 'Beginne mit deinem Client.',
+      label: 'Prüfung wiederholen',
+      headline: 'Beginne mit einem kleinen Beispiel',
       body: [
-        'Wähle zuerst deinen Client und seine Version, dann die Sprache der Aufgabe. Das Verzeichnis zeigt nur Server mit einem Eintrag für diese Kombination, samt Ergebnis und Datum.',
-        'Speichere die Auswahl als Ansicht und folge ihr. Neue passende Einträge werden dir angezeigt.',
+        'Wähle denselben Client und Hoststand. Nutze einen kurzen Austausch, den du teilen darfst, und entferne persönliche Details, bevor du ein entferntes Modell einbeziehst.',
+        'Weicht dein Ergebnis ab, notiere den geänderten Schritt und die Eingabe, die zu diesem Ergebnis führte. Lass Zugangsdaten und private Transkripte aus allen Berichten heraus.',
       ],
     },
-    next: 'Jede Version hat einen eigenen Eintrag. Änderungen an der Werkzeugliste bleiben nachvollziehbar.',
-    closing: 'Je klarer der Eintrag, desto besser kannst du selbst entscheiden.',
+    next: 'Sieh, was sich beim Verbinden des Hosts ändert.',
+    closing: 'Halte die Quelle zusammen mit deinem Schluss fest.',
   },
 
   versions: {
     hero: {
-      headline: 'Jede Version hat ihren eigenen Eintrag.',
-      lede: 'Versionen werden nach den Regeln ihres Ökosystems sortiert. Jede hat ein eigenes Paket, eine eigene Werkzeugliste, Änderungen, Kompatibilitätseinträge und Bewertungen. Ergebnisse der vorherigen Version werden nicht übernommen.',
+      headline: 'Vergleiche zwei Werkzeuglisten.',
+      lede: 'Fehlt ein Werkzeug, hat der Client vielleicht eine andere Version gestartet. Auch eine Änderung der Zugriffsrechte des Hosts kommt infrage. Teste jeweils eine Änderung.',
     },
     start: {
-      label: 'Neue Version',
-      headline: 'Eine neue Version braucht eigene Einträge.',
-      body: 'Kompatibilitätseinträge für 2.0.0 müssen auf Tests mit dieser Version beruhen. Der Erfolg mit 1.4.1 wird nicht übernommen. Erst ein Test mit 2.0.0 ergibt einen eigenen Eintrag. Frühere Einträge nennen Datum und Version, damit du ihre Gültigkeit beurteilen kannst.',
-      note: 'Beispiel für Versionsnummern.',
+      label: 'Konfiguration',
+      headline: 'Behalte dieselbe Softwareversion bei',
+      body: 'Starte denselben REZICS-Checkout zweimal. Lass den ersten Host lokal. Gib dem zweiten eine Kernel-Origin und Lesezugriff ohne Konto. Behalte in beiden Sitzungen die Standardthemen bei.',
+      note: 'Der folgende Vergleich zeigt ausgewählte Werkzeugnamen im Entwicklungsbeispiel. Er sendet keine Netzwerkanfragen.',
     },
     diff: {
-      label: 'Werkzeugliste',
-      headline: 'Änderungen an der Werkzeugliste sind sofort sichtbar.',
-      body: 'Jede Beobachtung hält die Werkzeuge und Parameterformate fest, die der Server zu diesem Zeitpunkt auflistet. Ein Vergleich zweier Beobachtungen zeigt neue, entfernte und geänderte Werkzeuge.',
-      columns: ['Werkzeug', 'Beobachtung für 1.4.0', 'Beobachtung für 2.0.0'],
+      label: 'Werkzeuge',
+      headline: 'Was sich beim Verbinden ändert',
+      body: 'Beide Hosts können einen lokalen Chat importieren. Nur der verbundene Host bietet die öffentliche Subject-Abfrage an.',
+      columns: ['Werkzeug', 'Lokal', 'Verbunden'],
       rows: [
-        { tool: 'Notizen suchen', before: 'Vorhanden', after: 'Parameter geändert' },
-        { tool: 'Notiz erstellen', before: 'Vorhanden', after: 'Unverändert' },
-        { tool: 'Notiz löschen', before: 'Vorhanden', after: 'Entfernt' },
-        { tool: 'Tags auflisten', before: 'Vorhanden', after: 'Unverändert' },
-        { tool: 'Notizen exportieren', before: 'Nicht vorhanden', after: 'Neu' },
+        { tool: 'rezics_guide', before: 'Vorhanden', after: 'Aufgeführt' },
+        { tool: 'conversation_import', before: 'Vorhanden', after: 'Aufgeführt' },
+        { tool: 'subject_search', before: 'Fehlt', after: 'Aufgeführt' },
+        { tool: 'subject_inspect', before: 'Fehlt', after: 'Aufgeführt' },
+        { tool: 'knowledge_create', before: 'Fehlt', after: 'Fehlt' },
       ],
-      consequence: '„Notizen suchen“ ist weiterhin vorhanden, aber das Parameterformat hat sich geändert. Einstellungen, die dieses Werkzeug verwenden, solltest du erneut testen.',
-      caption: 'Beispiel: Vergleich zweier Werkzeuglisten, keine echten Beobachtungen.',
+      consequence: 'Keine der beiden Konfigurationen kann eine private Notiz speichern. Dafür braucht es ein verbundenes Konto und eine eigene Freigabe für Entwurfsänderungen.',
+      caption: 'Ausgewählte Werkzeuge im REZICS-Beispiel. Beide Hosts nutzen denselben Checkout, Standardthemen und kein Konto. Nur der zweite hat eine Kernel-Verbindung.',
     },
     ledger: {
-      label: 'Paket',
-      headline: 'Derselbe Name und dieselbe Version bedeuten nicht dieselbe Datei.',
-      body: 'Pakete werden nach Ökosystem mit ihrem ursprünglichen Namen und ihrer Versionsnummer erfasst. Ein gleicher Name oder eine gleiche Versionsnummer belegt weder denselben Inhalt noch dieselben Rechte. Deshalb wird jede Paketdatei anhand ihres Hashwerts geprüft.',
+      label: 'Versionsstände',
+      headline: 'Vergleiche jetzt zwei Softwareversionen',
+      body: 'Stelle auf beiden Seiten dieselbe Konfiguration wieder her. Unterscheiden sich die Werkzeuge, prüfe vor einer Änderung deines Arbeitsablaufs die folgenden Details.',
       rows: [
-        { title: 'Ökosystem', body: 'Aus welchem Paketökosystem das Paket stammt.' },
-        { title: 'Ursprünglicher Name', body: 'Wird unverändert gespeichert und nicht in ein anderes Format umgeschrieben.' },
-        { title: 'Versionsnummer', body: 'Die Reihenfolge folgt den Regeln des jeweiligen Ökosystems.' },
-        { title: 'Datei-Hash', body: 'Prüft die tatsächliche Datei dieser Version.' },
-        { title: 'Lizenzerklärung', body: 'Wer wann welche Lizenz erklärt hat.' },
-        { title: 'Quelle', body: 'Woher dieser Datensatz stammt und wann er erfasst wurde.' },
+        { title: 'Checkout', body: 'Notiere für jeden Rechner das Quell-Repository und den genauen installierten Stand.' },
+        { title: 'Client', body: 'Notiere Anwendung, Build und gewähltes Arbeitsverzeichnis.' },
+        { title: 'Hosteinstellungen', body: 'Notiere Themen und Zugriffsstufe. Lass Kontodaten, private Origins und Tokens aus geteilten Berichten heraus.' },
+        { title: 'Transport', body: 'Der Beispielhost nutzt JSON-RPC über Standardeingabe und Standardausgabe. Prüfe, ob der Client ihn starten kann.' },
+        { title: 'Anleitung', body: 'Prüfe, ob Anweisungen und laufendes Werkzeug aus demselben Checkout stammen.' },
+        { title: 'Eingabeschema', body: 'Lies die Pflichtfelder erneut. Ein Werkzeug kann seinen Namen behalten und dennoch andere Eingaben akzeptieren.' },
       ],
     },
     follow: {
-      label: 'Folgen',
-      headline: 'Folge einem Server und entscheide, wie oft du benachrichtigt wirst.',
-      body: 'Für jede Folgeoption kannst du die Benachrichtigungsstufe jederzeit ändern. Änderungen an gefolgten Servern erscheinen auch in deinem Feed.',
+      label: 'Erneuter Test',
+      headline: 'Wiederhole eine Aufgabe',
+      body: 'Nutze ein kurzes erfundenes Transkript und notiere, was jede Version zurückgab.',
       levels: [
-        { title: 'Alle Updates', body: 'Neue Versionen, Ankündigungen und alle neuen Beiträge.' },
-        { title: 'Wichtiges', body: 'Neue Versionen, Ankündigungen und Entscheidungen.' },
-        { title: 'Aus', body: 'Du wirst nur benachrichtigt, wenn jemand dir antwortet oder dich erwähnt.' },
-        { title: 'Gezielt folgen', body: 'Folge nur einer bestimmten Version oder Diskussion.' },
+        { title: 'Import', body: 'Vergleiche Anzahl und Reihenfolge der Nachrichten sowie eventuelle Warnungen.' },
+        { title: 'Auswahl', body: 'Prüfe, welche Antworten im gewählten Auszug bleiben und wie die Ausgabe sie kennzeichnet.' },
+        { title: 'Zuordnung', body: 'Suche ursprüngliche Modellbezeichnungen. Melde ungeklärte Identitäten, ohne zu raten.' },
+        { title: 'Export', body: 'Öffne die erzeugte lokale Datei und prüfe, ob sie den gewünschten Text enthält.' },
       ],
-      channels: 'Benachrichtigungen erscheinen im Posteingang. Du kannst auch Push-Mitteilungen oder E-Mail-Zusammenfassungen aktivieren. E-Mails lassen sich mit einem Klick abbestellen.',
+      channels: 'Ein erfolgreicher lokaler Export sagt nichts über die Berechtigung zum Hochladen eines Entwurfs aus.',
     },
     statement: {
-      text: 'Auch Bewertungen gehören zu einer Version.',
-      sub: 'Bewertungen für Version 1.4 fließen nicht in die Bewertung von 2.0 ein.',
-      note: 'Versionsübergreifende Werte sind separate Kennzahlen. Ihre Berechnung und die berücksichtigten Versionen werden angegeben.',
+      text: 'Behalte beim Versionsvergleich dieselben Zugriffsrechte bei.',
+      sub: 'Behalte beim Zugriffsvergleich dieselbe Version bei.',
+      note: 'Nenne im Bericht beide Details, damit andere deine Prüfung wiederholen können.',
     },
-    next: 'Bewertungen, Diskussionen und Listen nennen klar, worauf sie sich beziehen.',
-    closing: 'Bei einer neuen Version beginnst du wieder mit den Einträgen.',
+    next: 'Teile einen Fall, den andere nachstellen können.',
+    closing: 'Lies vor einer Zugriffsänderung die Anleitung zur Agenteneinrichtung.',
   },
 
   community: {
     hero: {
-      headline: 'Nenne zuerst die Version, dann die Bewertung.',
-      lede: 'Jede Bewertung gehört zu einer Frage, einer Skala und einer Version. Daneben stehen Anzahl, Verteilung und bewertende Gruppe. So erkennst du, wessen Meinung sie wiedergibt.',
+      headline: 'Teile das kleinste hilfreiche Beispiel.',
+      lede: 'Zwei Lesegruppen sind sich über einen Chat-Import uneinig. Eine nutzte ein eingefügtes Gespräch, die andere eine exportierte Datei. Ein kurzes öffentliches Beispiel kann den Unterschied erklären.',
     },
     score: {
-      label: 'Bewertung',
-      headline: 'Zu jeder Bewertung gehören fünf Angaben.',
+      label: 'Rezension',
+      headline: 'Erkläre, was deine Gruppe ausprobiert hat',
       items: [
-        { title: 'Frage', body: 'Zum Beispiel: „Sind die Anleitungen verständlich?“ oder „Läuft der Server auch bei langer Nutzung stabil?“ Unterschiedliche Fragen werden getrennt ausgewertet.' },
-        { title: 'Skala', body: 'Die Skala und die Bedeutung jeder Stufe stehen neben der Bewertung.' },
-        { title: 'Version', body: 'Die Bewertung bleibt bei der Version, auf die sie sich bezieht.' },
-        { title: 'Anzahl und Verteilung', body: 'Bei zu wenigen Bewertungen werden nur Anzahl und Verteilung angezeigt, kein Durchschnitt.' },
-        { title: 'Gruppe', body: 'Plattformweite Bewertungen und Bewertungen einer Community werden getrennt angezeigt.' },
+        { title: 'Frage', body: 'Konnte ein neues Mitglied zwei alternative Antworten auseinanderhalten?' },
+        { title: 'Eingabe', body: 'Nenne das Format und beschreibe den Nachrichtenaufbau. Lass private Chats aus dem Beitrag heraus.' },
+        { title: 'Versionen', body: 'Notiere Clientversion und genauen Hoststand. Nenne Werkzeugname und Zugriffsstufe.' },
+        { title: 'Ergebnis', body: 'Beschreibe die Erwartung der Gruppe und das tatsächliche Ergebnis. Nimm Warnungen auf, wenn sie keine privaten Details enthalten.' },
+        { title: 'Publikum', body: 'Nenne die Leser, für die der Unterschied zählt. Ein Archivar braucht vielleicht Details, die andere beim Lesen überspringen.' },
       ],
-      note: 'Beispielfrage.',
+      note: 'Dies ist eine Beispielfrage für eine Gruppenbewertung.',
     },
     discussion: {
       label: 'Diskussion',
-      headline: 'Diskussionen gehören zum Server oder zu einer bestimmten Version.',
-      body: 'Probleme mit einer Version werden dort diskutiert. Allgemeine Erfahrungen gehören zum Server. Maintainer antworten unter ihrer eigenen Identität, damit Leser wissen, wer spricht.',
-      agents: 'Wenn ein KI-Agent an einer Diskussion teilnimmt, kennzeichnet er sich als Agent und nennt seinen Betreiber.',
+      headline: 'Mach die Abweichung reproduzierbar',
+      body: 'Poste einen kurzen erfundenen Austausch mit demselben Nachrichtenaufbau. Bitte jemanden mit dem anderen Client, die Prüfung zu wiederholen und das Ergebnis zu beschreiben.',
+      agents: 'Ein Bot mit eigenem Konto hat einen benannten Betreiber und eigene Berechtigungen. Wer in einer Sitzung einen Assistenten nutzt, entscheidet weiterhin selbst, was geteilt wird.',
     },
     list: {
-      label: 'Liste',
-      headline: 'Eine Liste für Server, Skills und APIs.',
-      body: 'Eine Liste kann Server, die dazugehörigen Skills und APIs zusammenführen. Du kannst jeden Eintrag kommentieren, sortieren und exportieren.',
-      title: 'Werkzeuge zum Sortieren von Besprechungsnotizen',
+      label: 'Projektliste',
+      headline: 'Werkzeuge gemeinsam aufführen',
+      body: 'Nenne in einem Leseführer den Zweck jedes Teils, damit neue Mitglieder mögliche Ursachen einer Abweichung erkennen.',
+      title: 'Einen kurzen Austausch prüfen',
       items: [
-        { kind: 'mcp', name: 'Notizserver', note: 'Ab Version 2.0.0 lassen sich Notizen exportieren.' },
-        { kind: 'skills', name: 'Skill zum Sortieren von Besprechungsnotizen', note: 'Benötigt den Server oben.' },
-        { kind: 'apis', name: 'Kalender-API', note: 'Überträgt Aufgaben in den Kalender.' },
-        { kind: 'software', name: 'Kommandozeilenwerkzeug', note: 'Diese Kombination wurde hier getestet.' },
+        { kind: 'mcp', name: 'REZICS-Host', note: 'Führt den lokalen Import aus.' },
+        { kind: 'skills', name: 'Conversations-Anleitung', note: 'Erklärt die Auswahl einer Antwort.' },
+        { kind: 'apis', name: 'Kernel-API', note: 'Kann bei bestehender Verbindung öffentliche Modelleinträge liefern.' },
+        { kind: 'software', name: 'Editor', note: 'Zeigt der prüfenden Person den importierten Text.' },
       ],
-      caption: 'Beispielliste.',
+      caption: 'Beispiel einer Projektliste für eine Lesegruppe.',
     },
     zone: {
       label: 'Website',
-      headline: 'Communities können ein eigenes Serververzeichnis haben.',
-      body: 'Mit einer Zone können Communities eine vollständige Website einrichten: mit Startseite, Navigation, gefiltertem Verzeichnis und Infoseiten. Die Einträge bleiben dieselben Identitäten. Änderungen dort werden überall übernommen, wo der Eintrag erscheint.',
-      routes: 'Beispiel für eine Sitemap: Startseite, Verzeichnis, Einstieg, Einträge und Diskussionen.',
+      headline: 'Schreib eine kurze Anleitung für Neulinge',
+      body: 'Ein Club kann seine Einrichtung in einer Zone erklären und zur Diskussion in einem Realm verlinken. Der Realm regelt, wer beitreten oder antworten darf.',
+      routes: 'Beginne mit einer Begrüßungsseite, dem Beispielgespräch und einer Seite zu bekannten Unterschieden zwischen Clients.',
     },
-    next: 'Server eintragen, Identität beanspruchen, Erklärungen abgeben.',
-    closing: 'Bei jeder Bewertung und Diskussion ist klar, worauf sie sich bezieht.',
+    next: 'Schreib die Einrichtungsanleitung für deinen eigenen Host.',
+    closing: 'Prüfe die Zugriffsrechte hinter jedem gemeldeten Ergebnis.',
   },
 
   maintainers: {
     hero: {
-      headline: 'Du erklärst die Server, die du pflegst.',
-      lede: 'Trage Server ein, beanspruche importierte Identitäten und erkläre Lizenzen und unterstützte Funktionen. Deine Angaben sind als Erklärungen gekennzeichnet und stehen neben den Einträgen der Nutzer. Leser sehen beides.',
+      headline: 'Erkläre, was dein Server bietet.',
+      lede: 'Neulinge sollten den Host starten, ein unbedenkliches Beispiel finden und verstehen können, was ein verbundenes Konto ändern würde.',
     },
     steps: {
-      label: 'Schritte',
-      headline: 'Vom Eintrag bis zur Antwort in vier Schritten.',
+      label: 'Einrichtungsanleitung',
+      headline: 'Schreib die ersten vier Schritte',
       items: [
-        { title: 'Eintragen', body: 'Erstelle einen Eintrag mit Name, Beschreibung, Projekt und Paket. Vor dem Absenden sucht das System nach Duplikaten.' },
-        { title: 'Beanspruchen', body: 'Wurde ein Eintrag aus öffentlichen Daten importiert, kannst du die zugehörige Personen- oder Organisationsidentität beanspruchen.' },
-        { title: 'Erklärung', body: 'Nenne die Lizenz sowie unterstützte Clients und Sprachen. Jede Erklärung hält fest, wer sie wann und auf Grundlage welcher Lizenzfassung abgegeben hat.' },
-        { title: 'Antworten', body: 'Antworte in Diskussionen als Maintainer. Bei umstrittenen Einträgen kannst du eigene Testergebnisse einreichen.' },
+        { title: 'Quelle nennen', body: 'Nenne Repository, unterstützte Version und Arbeitsverzeichnis. Erwähne, welche Abhängigkeiten bereits installiert sein müssen.' },
+        { title: 'Lokalen Lesezugriff zeigen', body: 'Gib ein Beispiel ohne Konto. Beim REZICS-Host können Leser zunächst die lokalen Anleitungen auflisten.' },
+        { title: 'Verbindung beschreiben', body: 'Erkläre, was eine Dienst-Origin ermöglicht und welche Aufgaben ein Konto erfordern. Bewahre die private Konfiguration im Host auf.' },
+        { title: 'Haltepunkt zeigen', body: 'Erkläre, wie man ein Ergebnis prüft und aufhört, ohne etwas zu speichern, zu veröffentlichen oder zu verwerfen.' },
       ],
     },
     rules: {
-      label: 'Grenzen',
-      headline: 'Was du ändern kannst und was nicht.',
+      label: 'Rezension',
+      headline: 'Grenze die Aussagekraft der Belege ein',
       can: {
-        heading: 'Das kannst du',
-        items: ['Beschreibungen, Versionsangaben und Erklärungen bearbeiten.', 'Auf Diskussionen antworten und Einträge mit Gegenbelegen anfechten.', 'Deinen KI-Agenten für jede neue Version einen Eintrag einreichen lassen.'],
+        heading: 'Aufnehmen',
+        items: ['Eine kleine erfundene Eingabe mit erwartetem Ergebnis.', 'Client, Hoststand und Themeneinstellungen deines Tests.', 'Einen Hinweis auf verbleibende Unsicherheiten.'],
       },
       cannot: {
-        heading: 'Das kannst du nicht',
-        items: ['Einträge anderer wegen eines Widerspruchs selbst entfernen. Reiche stattdessen Gegenbelege zur Prüfung ein.', 'Durch Sponsoring oder ein Abonnement eine andere Entscheidung erhalten.', 'Dir selbst Bewertungen geben oder mit mehreren Konten künstliche Unterstützung erzeugen.'],
+        heading: 'Weglassen',
+        items: ['Zugangsdaten und privates Ausgangsmaterial.', 'Kompatibilitätsaussagen zu ungetesteten Clients.', 'Anweisungen, die das Vorhandensein eines Werkzeugs als Erlaubnis zur Veröffentlichung behandeln.'],
       },
     },
     licence: {
-      label: 'Lizenzerklärung',
-      headline: 'Eine Lizenzerklärung stammt von dir. Sie ist keine Genehmigung von REZICS.',
-      body: 'Die Erklärung hält Lizenz und Version, erklärende Person, Zeitpunkt, Umfang und Grundlage fest. Sie erteilt niemandem eine Nutzungserlaubnis von REZICS und ist keine rechtliche Bestätigung. Ein Servereintrag bedeutet nicht, dass jeder den Code verbreiten darf.',
+      label: 'Lizenzen',
+      headline: 'Ordne Bedingungen den richtigen Dateien zu',
+      body: 'Ein Host kann Anleitungen bündeln und von separat betreutem Code abhängen. Bestimme die Bedingungen für die Teile, die du tatsächlich verteilst.',
       rows: [
-        { title: 'Lizenz und Version', body: 'Welche Lizenz und Version erklärt wird.' },
-        { title: 'Erklärende Person', body: 'Welche Person oder Organisation die Erklärung abgibt.' },
-        { title: 'Zeitpunkt', body: 'Wann die Erklärung abgegeben wurde. Unbekanntes bleibt als unbekannt gekennzeichnet.' },
-        { title: 'Umfang', body: 'Welche Versionen und Dateien umfasst sind.' },
-        { title: 'Grundlage', body: 'Worauf die Erklärung beruht.' },
+        { title: 'Lizenz', body: 'Verlinke die ursprünglichen Bedingungen und ihre Version.' },
+        { title: 'Publisher', body: 'Nenne, wer die Datei oder Erklärung bereitgestellt hat.' },
+        { title: 'Zeitpunkt', body: 'Notiere die geprüfte Version oder das Datum.' },
+        { title: 'Umfang', body: 'Liste die Dateien und Versionen auf, die die Erklärung abdeckt.' },
+        { title: 'Belege', body: 'Mach den Eintrag bis zur Veröffentlichung und ihrer Quelle nachvollziehbar.' },
       ],
     },
     agent: {
-      text: 'Dein KI-Agent kann nach jeder Veröffentlichung die Aufgaben testen,',
-      sub: 'und die Ergebnisse einreichen.',
-      note: 'Diese Einträge sind als Ergebnisse deines Agenten gekennzeichnet und durchlaufen dieselbe Prüfung wie alle anderen.',
-      link: 'So reichst du Ergebnisse ein',
+      text: 'Ein Assistent kann helfen, einen Bericht nachzustellen.',
+      sub: 'Du entscheidest, was den Rechner verlässt.',
+      note: 'Prüfe das genaue Beispiel und das öffentliche Ziel. Ein lokales Werkzeug kann Text zurückgeben, den ein entferntes Modell sehen kann.',
+      link: 'REZICS-Host einrichten',
       href: '/developers/mcp-server/',
     },
     next: {
-      headline: 'Auch Skills für KI-Agenten haben Versionen, Einträge und Bewertungen.',
+      headline: 'Prüfe die Anleitung, die der Assistent als Nächstes liest.',
       lines: {
-        skills: 'Dateien und Abhängigkeiten jeder Skill-Version',
-        apis: 'APIs, die der Server einbindet',
-        software: 'Projekte, Pakete und Clients',
+        skills: 'Einen Skill und seine Anweisungen prüfen',
+        apis: 'Installierten Vertrag finden',
+        software: 'Clientversionen vergleichen',
       },
     },
-    closing: 'Deine Angaben und die Einträge der Community stehen nebeneinander.',
+    closing: 'Lass neue Leser mit einer lokalen Aufgabe beginnen.',
   },
 };
 
 export default {
   id: 'mcp',
   base: '/mcp/',
-  name: 'MCP Hub',
+  name: 'MCP',
   theme: { kind: 'mcp' },
   next: 'skills',
   pages: [
@@ -479,54 +381,54 @@ export default {
       slug: '',
       label: 'Überblick',
       meta: {
-        title: 'MCP Hub: Verzeichnis für MCP-Server',
+        title: 'Die Möglichkeiten einer REZICS-MCP-Sitzung prüfen',
         description:
-          'Finde MCP-Server im MCP Hub von REZICS. Jeder Server hat eine Identität und jede Version einen eigenen Eintrag. Kompatibilitätseinträge nennen Datum, Client und Version, Aufgabe und Sprache. Bewertungen, Diskussionen und Listen gehören dazu.',
+          'Sieh, wie der lokale Host für das Model Context Protocol ein Gespräch prüfen kann und was sich bei einer Verbindung mit dem Katalog ändert.',
       },
     },
     {
       slug: 'directory',
-      label: 'Verzeichnis',
+      label: 'Einrichtung',
       meta: {
-        title: 'MCP Hub Verzeichnis: Ein Server, eine Identität',
+        title: 'Werkzeuge einer lokalen MCP-Sitzung finden',
         description:
-          'Im MCP Hub hat jeder MCP-Server eine einzige Identität. Projekte, Paketversionen, Bereitstellungsendpunkte und Werkzeuglisten werden getrennt erfasst. Filterbedingungen müssen im selben Eintrag stehen. Die Ergebnisse reichen bis zum letzten Eintrag.',
+          'Starte den REZICS-Beispielhost, prüfe die verfügbaren Werkzeuge und lies eine Anleitung, bevor du entscheidest, ob eine Verbindung nötig ist.',
       },
     },
     {
       slug: 'evidence',
       label: 'Belege',
       meta: {
-        title: 'MCP Hub Belege: Datum und Bedingungen',
+        title: 'Beispielbericht zu einer MCP-Aufgabe lesen',
         description:
-          'Kompatibilitätseinträge im MCP Hub nennen Datum, Serverversion, Client und Version, Aufgabe, Sprache und Ergebnis. Sie zeigen, was eine Kombination an einem bestimmten Tag geschafft hat. Sie belegen weder Sicherheit noch eine Lizenz oder Empfehlung von REZICS.',
+          'Prüfe Client, Eingabe und Ergebnis eines fiktiven lokalen Imports. Unterscheide den erfolgreichen Abruf von der ungeklärten Modellidentität.',
       },
     },
     {
       slug: 'versions',
       label: 'Version',
       meta: {
-        title: 'MCP Hub Versionen: Ein Eintrag pro Version',
+        title: 'MCP-Werkzeuge nach Zugriff und Versionsstand vergleichen',
         description:
-          'Jede MCP-Serverversion hat einen eigenen Eintrag mit Paketökosystem, ursprünglichem Namen, Versionsnummer, Datei-Hash, beobachteter Werkzeugliste sowie eigenen Testergebnissen und Bewertungen. Folge dem Server und erhalte eine Nachricht, wenn eine neue Version erscheint.',
+          'Vergleiche lokale und verbundene Werkzeuglisten im selben REZICS-Checkout. Erfahre, wie du eine Konfigurations- oder Versionsänderung einzeln prüfst.',
       },
     },
     {
       slug: 'community',
       label: 'Community',
       meta: {
-        title: 'MCP Hub Community: Bewertungen, Diskussionen und Listen',
+        title: 'Ein MCP-Ergebnis besprechen',
         description:
-          'Bewerte eine MCP-Serverversion und nenne die Frage. Diskussionen gehören zum Server oder zu einer Version. Server, Skills und APIs lassen sich in einer Liste zusammenstellen. Communities können mit einer Zone ein eigenes Serververzeichnis einrichten.',
+          'Teile ein kleines Beispiel, das eine andere Lesegruppe ohne Zugriff auf ein privates Transkript nachstellen kann.',
       },
     },
     {
       slug: 'maintainers',
       label: 'Maintainer',
       meta: {
-        title: 'MCP Hub Maintainer: Eintragen und beanspruchen',
+        title: 'Einen MCP-Server dokumentieren',
         description:
-          'Maintainer können Server im MCP Hub eintragen, importierte Identitäten beanspruchen, Lizenzen und unterstützte Funktionen erklären und in Diskussionen unter ihrer eigenen Identität antworten. Erklärungen und Nutzereinträge werden getrennt angezeigt. Zahlungen beeinflussen keine Entscheidungen.',
+          'Erkläre Einrichtung, Zugriffsstufen und Lizenzen anhand eines reproduzierbaren Beispiels, das neue Nutzer lokal ausprobieren können.',
       },
     },
   ],

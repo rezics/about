@@ -1,0 +1,46 @@
+---
+import Arrow from '../../kit/components/Arrow.astro';
+import { moduleHref } from '../../kit/content';
+import site from '../../content/sites/roadmap';
+
+const destinations = [
+  moduleHref('universal-index') + '#chapters',
+  moduleHref('create') + '#create-world',
+  '/books/library/',
+  moduleHref('community') + '#community-lead',
+  moduleHref('create') + '#create-editions',
+];
+---
+<ol role="list">
+  {site.strings.order.steps.map(({ title, body }, i) => (
+    <li>
+      <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3><a data-astro-reload={destinations[i]?.includes('#') ? true : undefined} href={destinations[i]}>{title}<Arrow /></a></h3>
+      <p>{body}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { border-top: 1px solid var(--c-line-strong); }
+  li {
+    display: grid;
+    position: relative;
+    grid-template-columns: auto minmax(0, 3fr) minmax(0, 5fr);
+    align-items: baseline;
+    gap: 6px var(--gutter);
+    border-bottom: 1px solid var(--c-line);
+    padding: 24px 0;
+  }
+  .number { color: var(--c-muted); font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
+  h3 { font-size: var(--t-h3); line-height: 1.45; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:focus-visible { outline: none; }
+  a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 3px; }
+  a:is(:hover, :focus-visible) { color: var(--c-link); }
+  p { max-width: 34em; font-size: 16px; color: var(--c-text); line-height: 1.75; }
+  @media (max-width: 959px) {
+    li { grid-template-columns: auto minmax(0, 1fr); padding: 18px 0; }
+    p { grid-column: 2; }
+    a { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  }
+</style>

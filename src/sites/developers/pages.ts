@@ -1,9 +1,9 @@
 // The site's own pages as tiles (landing) and as an index of the other pages (inner pages), and the
-// neighbouring hubs. Tile colours are papers of the developers slate (SITE.md "Theme"): dark and
-// light alternate across the masonry on wide screens and along the rows on phones.
+// neighbouring guides. Tiles use the developers slate palette, alternating dark and
+// light across the masonry on wide screens and along the rows on phones.
 import type { MasonryItem, MasonryPlace, MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
-import { kindById, kindHref } from '../../kit/content';
-import { pageHref } from '../../kit/sites';
+import { kindHref } from '../../kit/content';
+import { pageHref, siteById } from '../../kit/sites';
 import { kindFields, type OnField } from '../../kit/theme';
 import site from '../../content/sites/developers';
 
@@ -42,7 +42,7 @@ export const pagePhone: MasonryRowPlace[][] = [
 const hubIds = site.strings.landing.hubs.items;
 export const hubTiles: MasonryItem[] = hubIds.map(({ kind, line }) => ({
   id: kind,
-  name: kindById(kind).name,
+  name: siteById(kind)!.name,
   line,
   href: kindHref(kind),
   bg: kindFields[kind].field,
@@ -55,8 +55,8 @@ export const hubPhone: MasonryRowPlace[][] = [[{ id: hubIds[0]!.kind }, { id: hu
 export function otherPages(slug: string): { name: string; desc: string; href: string }[] {
   const rows = inner.filter((p) => p.slug !== slug).map((p) => ({ name: p.label, desc: lines[p.slug]!, href: pageHref(site, p) }));
   if (slug === inner[inner.length - 1]!.slug) {
-    const next = kindById('books');
-    rows.push({ name: next.name, desc: `${site.strings.common.nextSite}：${next.summary}`, href: kindHref(next.id) });
+    const next = siteById('books')!;
+    rows.push({ name: next.name, desc: `${site.strings.common.nextSite} · ${next.pages[0]!.meta.title}`, href: next.base });
   }
   return rows;
 }

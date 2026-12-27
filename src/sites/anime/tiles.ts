@@ -3,6 +3,7 @@
 import type { MasonryItem } from '../../kit/components/TileMasonry.astro';
 import { accentRamp } from '../../kit/color';
 import { kindById, kindHref } from '../../kit/content';
+import { guideEntry } from '../../kit/handbook';
 import { kindFields } from '../../kit/theme';
 import type { KindId } from '../../content/schema';
 import site from '../../content/sites/anime';
@@ -28,6 +29,6 @@ const neighbourLines = new Map(site.strings.landing.neighbours.tiles.map((t) => 
  * landing's neighbour labels), not the kind's summary, which the header's panel already shows.
  */
 export function kindTile(id: KindId, line?: string): MasonryItem {
-  const k = kindById(id);
+  const k = guideEntry(kindById(id));
   return { id, name: k.name, line: line ?? neighbourLines.get(id) ?? k.summary, href: kindHref(id), bg: kindFields[id].field, on: kindFields[id].on };
 }
