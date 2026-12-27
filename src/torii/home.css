@@ -101,12 +101,28 @@ body:has(.voyage[data-deep]) .header:has(:focus-visible) {
   position: absolute;
   inset: auto 0 0;
   height: max(146px, 21dvh);
-  background: linear-gradient(transparent, rgb(var(--mist) / .42) 70%, rgb(var(--mist) / .57));
+  background: linear-gradient(transparent, rgb(var(--mist) / .63) 70%, rgb(var(--mist) / .78));
   pointer-events: none;
   opacity: var(--controls, 1);
 }
 .voyage[data-light="dusk"] .scene { background-color: #ecb694; }
 .voyage[data-light="night"] .scene { background-color: #101d38; }
+.voyage[data-inside] {
+  --lake-ink: #fff5de;
+  --lake-accent: #ffe094;
+  --mist: 6 19 40;
+}
+.voyage[data-inside] .scene::after {
+  background: linear-gradient(transparent, rgb(4 12 32 / .52) 68%, rgb(3 12 23 / .7));
+}
+.voyage[data-inside] .toward {
+  text-shadow: 0 1px 3px #041023, 0 0 9px #06122f;
+}
+.voyage[data-inside] .toward svg { filter: drop-shadow(0 1px 2px #041023); }
+.treatment { opacity: var(--treatments, 1); }
+.voyage[data-inside] .treatment { visibility: hidden; }
+.voyage[data-inside] .instruments { color: var(--lake-ink); }
+.voyage[data-inside] .stillness:not(:hover, :focus-visible) { background: rgb(5 14 31 / .56); }
 .prologue {
   position: absolute;
   left: var(--copy-edge);
@@ -120,6 +136,7 @@ body:has(.voyage[data-deep]) .header:has(:focus-visible) {
 }
 .prologue h1 span { display: block; }
 .prologue p {
+  text-wrap: balance;
   margin-top: clamp(18px, 2.6vh, 40px);
   font-size: clamp(14px, 1.07vw, 21px);
   line-height: 1.85;
@@ -268,6 +285,10 @@ body:has(.voyage[data-deep]) .header:has(:focus-visible) {
 .print:nth-child(n+6) .print-name { font-size: clamp(18px, 1.9vw, 48px); }
 .print:nth-child(n+7) .print-name { font-family: var(--f-body); letter-spacing: -.025em; font-weight: 550; }
 .print-arrow { position: absolute; top: 2vw; right: 2vw; width: 1.7vw; height: 1.7vw; }
+@media (aspect-ratio >= 1/1) {
+  .print:nth-child(n+6) .print-art { left: 10%; width: 62%; }
+  .print:nth-child(n+6) .print-arrow { top: 1.45vw; right: 1.16vw; }
+}
 .print[data-print="visual-novels"] .print-arrow,
 .print[data-print="manga"] .print-arrow { top: auto; bottom: clamp(16px, 2vw, 58px); }
 .print:is([data-print="manga"], [data-print="visual-novels"]) .print-copy { max-width: 88%; }
@@ -319,6 +340,13 @@ html:not(.js) .treatments, .voyage[data-fallback] .stillness { display: none; }
   }
   .js .voyage[data-landing]:not([data-fallback]) .atlas { visibility: visible; }
   .js .voyage[data-atlas]:not([data-fallback]) .atlas { pointer-events: auto; }
+  /* In the moving version the print and its folded paper remain in the 3D
+     world. Keep real links, selectable copy and focus rings above the ink. */
+  .voyage[data-ready]:not([data-fallback]) .atlas[data-ink],
+  .voyage[data-ready]:not([data-fallback]) .atlas[data-ink] .print { background: none; }
+  .voyage[data-ready]:not([data-fallback]) .atlas[data-ink] .print-art { opacity: 0; }
+  .voyage[data-ready]:not([data-fallback]) .atlas[data-ink]::after { display: none; }
+  .voyage .print-copy { text-wrap: pretty; }
   .js .voyage:not([data-fallback]) .prologue {
     opacity: var(--intro, 1);
     transform: translateY(var(--rise, 0));

@@ -1,6 +1,6 @@
 // Paint a cylindrical view once per lighting setup. Coordinates are azimuth
 // and sine of elevation. The lake reads this same sky along reflected rays.
-export const sky = /* glsl */ `
+const atmosphere = /* glsl */ `
 varying vec2 vUv;
 uniform sampler2D field;
 uniform vec2 sun;
@@ -45,8 +45,11 @@ float ridge(float x, float h, float key, float base, float size) {
   return mask * mix(0.33, 1.0, valley) * (0.936 + 0.064*trees);
 }
 
+`;
+
+export const sky = /* glsl */ `${atmosphere}
 void main() {
-  vec2 p = vec2(vUv.x * 3.7 - 1.97, vUv.y * 0.43);
+  vec2 p = vec2(vUv.x * 3.7 - 1.97, vUv.y * .72);
   float x = p.x;
   float h = p.y;
   vec2 delta = p - sun;
@@ -92,3 +95,62 @@ void main() {
   gl_FragColor = vec4(sky, 1.0 - moon - 0.025*vapour);
 }
 `;
+
+// A second panorama stays fixed behind the gate for the whole crossing.
+// Leave enough headroom for the upward look toward the distant islands.
+export const inkSky = /* glsl */ `${atmosphere}
+void main() {
+  vec2 p = vec2((vUv.x - .5) * 3.2, vUv.y * .72);
+  float h = p.y;
+  float azimuth = p.x - .07;
+  vec3 high = vec3(.017, .019, .129);
+  vec3 blue = vec3(.037, .138, .391);
+  vec3 peacock = vec3(.012, .493, .647);
+  float wash = clouds(p * vec2(3.1, 7.4) + 17.1);
+  vec3 colour = mix(high, blue, exp(-4.8 * max(.0, h - .135 + .1 * wash)));
+  colour = mix(colour, peacock, .91 * exp(-9.8*h) * (.56 + .87*wash));
+
+  // Sweep broken strokes from either shore. The warm undersides fade
+  // with height, revealing a second layer of finer strands behind.
+  float curl = wash * .078 + .027*cos(azimuth*7.0) - .168*sqrt(azimuth*azimuth + .045);
+  vec2 q = vec2(p.x, h + curl);
+  float bank = clouds(q * vec2(4.3, 22.) + vec2(17.,4.1));
+  float veil = clouds(q * vec2(12., 67.) + vec2(wash*4.5,bank*1.84));
+  float silk = clouds(q * vec2(35., 210.) + veil*3.2);
+  float brush = .54*bank + .34*veil + .12*silk;
+  float cloud = smoothstep(.48,.725,brush);
+  float lower = smoothstep(.42,.61,brush) * (1.-smoothstep(.56,.69,brush));
+  float duskGlow = exp(-3.8*abs(azimuth));
+  vec3 gold = vec3(1.,.662,.307);
+  vec3 jade = vec3(.060,.59,.739);
+  vec3 edge = mix(jade, gold, exp(-8.6*h) * (.52 + .6*duskGlow));
+  colour = mix(colour, vec3(.043,.064,.208), cloud*.72);
+  colour = mix(colour, edge, lower*(.18+.76*silk) * exp(-3.8*h));
+
+  // A narrow line of gilt remains where the last light meets the sea.
+  float horizon = exp(-h * (25. + 16.*wash));
+  colour = mix(colour, vec3(.722,.394,.357), exp(-10.*h) * (.14+.37*duskGlow));
+  colour = mix(colour, gold, horizon*(.38+.64*duskGlow));
+  float shores = smoothstep(.05, .55, abs(azimuth));
+  vec3 spur = vec3(.015,.062,.199);
+  colour = mix(colour, spur, .77*ridge(p.x,h,141.,.008+.037*shores,.175));
+  colour = mix(colour, jade, .42*silk*exp(-32.*h));
+  colour = mix(colour, spur*.54, .94*ridge(p.x,h,67.,.003+.023*shores,.129));
+  // Distant lights collect at the foot of the islands. Preserve a
+  // dark band of water on the horizon between the lights and their wakes.
+  float haven = exp(-38.*abs(p.x+.67)) + .72*exp(-27.*abs(p.x+.452))
+              + .56*exp(-31.*abs(p.x-.54));
+  vec3 fog = mix(vec3(.111,.495,.593),gold,min(1.,.28 + duskGlow + haven));
+  float mist = noise(vec2(p.x*13., h*118.));
+  colour += fog * horizon * (.22 + .32*haven) * (.65+.79*mist);
+  float pier = floor(p.x*98.);
+  vec4 lot = textureLod(field, vec2(pier+.5,68.5)/256.,0.);
+  float road = .0028 + .006*lot.b;
+  vec2 light = vec2(fract(p.x*98.)-.16-.68*lot.r, (h-road)*71.);
+  float lights = smoothstep(.707, .985, lot.a + .73*haven) * smoothstep(.11,.29,abs(azimuth));
+  lights *= exp(-83.*dot(light,light)) + .27*exp(-18.*dot(light,light));
+  colour += lights*vec3(1.,.75,.324)*(.44+.705*lot.g);
+  float pinpoints = stars(p*41.) + .66*stars(p*93.) + .4*stars(p*146.);
+  float clear = (1.-.78*cloud)*(1.-smoothstep(.60,.72,h));
+  gl_FragColor = vec4(colour, pinpoints*clear);
+}`;

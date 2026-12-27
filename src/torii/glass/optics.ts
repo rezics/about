@@ -2,24 +2,9 @@ import { MeshPhysicalMaterial, MeshStandardMaterial, Vector3 } from 'three';
 
 const surface = /* glsl */ `
   varying vec3 vCut;
-  uniform float progress;
   uniform float clock;
   uniform float night;
 
-  // The crack runs out from the keystone and down both uprights.
-  float fracture(vec3 p) {
-    float edge = 0.46 + 0.052*abs(p.x)/3.95 + 0.072*(1.0-p.y/6.0);
-    vec2 cell = p.xy * vec2(4.5,6.2);
-    cell.x += 0.56*cell.y;
-    float fault = fract(cell.x) + fract(cell.y) > 1.0 ? 1.0 : 0.0;
-    return edge + (fault - 0.5) * 0.007 - progress;
-  }
-`;
-
-const cut = /* glsl */ `
-  float distanceToCut = fracture(vCut);
-  if (distanceToCut < 0.0) discard;
-  outgoingLight += vec3(0.25,0.84,1.0) * (1.0 - smoothstep(0.0,0.014,distanceToCut));
 `;
 
 const lens = /* glsl */ `
@@ -71,7 +56,7 @@ const lens = /* glsl */ `
 `;
 
 export function makeOptics() {
-  const uniforms = { clock: { value: 0 }, progress: { value: 0 }, night: { value: 0 } };
+  const uniforms = { clock: { value: 0 }, night: { value: 0 } };
   function cast(y: number, height: number, shape: number, smoked = false) {
     const material = new MeshPhysicalMaterial({
       transmission: 1, roughness: .078, ior: 1.49, specularIntensity: 1,
@@ -84,21 +69,12 @@ export function makeOptics() {
       shader.vertexShader = 'varying vec3 vCut;\n' + shader.vertexShader
         .replace('#include <begin_vertex>', '#include <begin_vertex>\n vCut = position;');
       shader.fragmentShader = surface + 'uniform vec3 profile; uniform float smoke;\n' + shader.fragmentShader
-        .replace('#include <transmission_fragment>', lens)
-        .replace('#include <opaque_fragment>', cut + '\n#include <opaque_fragment>');
+        .replace('#include <transmission_fragment>', lens);
     };
     return material;
   }
   const gold = new MeshStandardMaterial({
     color: '#f3be7b', metalness: .86, roughness: .175, emissive: '#663818',
   });
-  gold.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'varying vec3 vCut;\n' + shader.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vCut = position;');
-    shader.fragmentShader = surface + shader.fragmentShader
-      .replace('#include <opaque_fragment>', cut + '\n#include <opaque_fragment>');
-  };
-
   return { cast, gold, uniforms };
 }

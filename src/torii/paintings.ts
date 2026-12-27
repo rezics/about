@@ -1,4 +1,3 @@
-import carp from './carp.svg?inline';
 import type { Frame, Painting } from './types';
 
 /** Read the real link layout once per size. Only the drawings cross into WebGL.
@@ -7,35 +6,22 @@ export function paintings(index: HTMLElement, send: (name: Painting, image: Imag
   const paper = document.createElement('canvas');
   const brush = paper.getContext('2d');
   if (!brush) return;
-  const art = [...index.querySelectorAll<HTMLImageElement>('.print-art')];
-  let width = 0, height = 0, loading = false;
+  const art = [...index.querySelectorAll<HTMLImageElement>('.print-art:not(.glider)')];
+  let width = 0, height = 0;
   const capture = (canvas: HTMLCanvasElement) =>
     createImageBitmap(canvas, { imageOrientation: 'flipY', premultiplyAlpha: 'none' });
 
-  function paintDish() {
-    loading = true;
-    const koi = new Image();
-    koi.src = carp;
-    koi.decode().then(() => {
-      const plate = document.createElement('canvas');
-      plate.width = plate.height = koi.naturalWidth;
-      plate.getContext('2d')!.drawImage(koi, 0, 0);
-      return capture(plate);
-    }).then(image => send('koi', image)).catch(() => { loading = false; });
-  }
-
-  return ({ material, progress, width: w, height: h }: Frame) => {
-    if (material === 'porcelain' && !loading) paintDish();
+  return ({ progress, width: w, height: h }: Frame) => {
     if (progress < .29 || (width === w && height === h)) return;
     if (art.some(img => !img.complete)) return;
     width = w;
     height = h;
-    const scale = Math.min(1.5, 1920 / Math.max(w, h));
+    const scale = Math.min(2, 2880 / Math.max(w, h));
     paper.width = Math.round(w * scale);
     paper.height = Math.round(h * scale);
     brush.scale(paper.width / w, paper.height / h);
     for (const img of art) {
-      if (!img.naturalWidth) continue;
+      if (!img.naturalWidth || img.parentElement!.dataset.print === 'books') continue;
       const link = img.parentElement!;
       const x = link.offsetLeft + img.offsetLeft, y = link.offsetTop + img.offsetTop;
       const fit = getComputedStyle(img).objectFit === 'cover' ? Math.max : Math.min;

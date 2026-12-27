@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['好きな物語に', '出会う。'],
-  lead: '本、アニメ、ゲームをリストにまとめて、仲間と語り合おう。',
+  title: ['好きな物語の', '中へ。'],
+  lead: '原作を本棚に加えて、アニメの感想を一話ずつ語り合おう。',
   lights: { dawn: '朝霧', dusk: '夕暮れ', night: '月夜' },
   finishes: { lacquer: '朱漆', raden: '螺鈿', porcelain: '染付', blocks: '立方体', particles: '粒子', glass: '瑠璃' },
   light: '光',
   finish: '質感',
   scroll: '作品とツールを見る',
   hints: {
-    anime: '各話と放送予定', manga: '単行本と翻訳',
+    anime: '放送予定と各話の感想', manga: '単行本と翻訳',
     games: '対応機種と評価', 'visual-novels': '言語と翻訳者',
     software: '動作環境と入手先', mcp: 'サーバーと版',
     skills: 'スキルと依存関係', apis: 'APIの仕様',
@@ -17,5 +17,5 @@ export const torii = {
   play: '動きを再生',
   index: '作品とツール',
   browse: '目次',
-  alt: '水面に立つ鳥居。さざ波にその影が揺れる。',
+  alt: '紙の舟が海上の鳥居をくぐり、月明かりの山々へ。舟が紙飛行機に変わると、海と山が飛び出す絵本になり、作品とツールの目次が開く。',
 };

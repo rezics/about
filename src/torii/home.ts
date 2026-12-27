@@ -71,7 +71,7 @@ export function mountVoyage(root: HTMLElement) {
   // the actual water plane after the camera moves, so the rings stay put.
   let lastTouch = -1, touchId = 0;
   function wake(event: PointerEvent) {
-    if (!scene || paused || frame.reduced || frame.progress > .46) return;
+    if (!scene || paused || frame.reduced || frame.progress > .59) return;
     const press = event.type === 'pointerdown';
     const x = event.clientX / frame.width * 2 - 1;
     const y = 1 - event.clientY / frame.height * 2;
@@ -85,32 +85,73 @@ export function mountVoyage(root: HTMLElement) {
   canvas.addEventListener('pointermove', wake, { signal, passive: true });
   canvas.addEventListener('pointerdown', wake, { signal, passive: true });
 
+  const entries = [...atlas.querySelectorAll<HTMLElement>('.print')];
+  let active = -1, lookX = 0, lookY = 0;
+  for (const [index, entry] of entries.entries()) {
+    entry.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const r = entry.getBoundingClientRect();
+      active = index;
+      lookX = 2 * (event.clientX - r.left) / r.width - 1;
+      lookY = 2 * (event.clientY - r.top) / r.height - 1;
+    }, { signal, passive: true });
+    entry.addEventListener('focus', () => {
+      active = index;
+      lookX = lookY = 0;
+    }, { signal });
+    const leave = () => { if (active === index) active = -1; };
+    entry.addEventListener('pointerleave', leave, { signal });
+    entry.addEventListener('blur', leave, { signal });
+  }
+
+  function inspectPrint(elapsed: number) {
+    if (frame.progress < .94 || frame.reduced || paused) {
+      if (frame.focus) dirty = 2;
+      frame.focus = undefined;
+      return;
+    }
+    if (!frame.focus && active < 0) return;
+    const current = frame.focus ??= { index: active, x: 0, y: 0, amount: 0 };
+    const leaving = active !== current.index;
+    const move = (from: number, to: number) => {
+      if (Math.abs(to - from) < .001) return to;
+      dirty = 2;
+      return to + (from - to) * Math.exp(-elapsed / (leaving ? 42 : 102));
+    };
+    current.x = move(current.x, lookX);
+    current.y = move(current.y, lookY);
+    current.amount = move(current.amount, leaving ? 0 : 1);
+    if (leaving && !current.amount) {
+      frame.focus = undefined;
+      dirty = 2;
+    }
+  }
+
   function sync() {
     const hold = !frame.reduced && !root.hasAttribute('data-fallback');
     position = Math.min(1, Math.max(0, scrollY / span));
     const p = hold ? position : 0;
-    const vanish = step(.075, .14, p);
-    const reveal = step(.875, .96, p);
+    const vanish = step(.018, .078, p);
+    const reveal = step(.941, .976, p);
     intro.inert = vanish > .5;
-    controls.inert = p >= .749;
-    atlas.inert = hold && p < .925;
-    root.toggleAttribute('data-deep', hold ? p > .105 : scrollY > innerHeight * .45);
+    light.inert = material.inert = p >= .091;
+    const landed = p >= .947;
+    controls.inert = landed;
+    atlas.inert = hold && !landed;
+    root.toggleAttribute('data-deep', hold ? p > .039 : scrollY > innerHeight * .45);
+    root.toggleAttribute('data-inside', hold && p > .17);
+    root.style.setProperty('--treatments', String(1 - step(.044, .121, p)));
     root.toggleAttribute('data-landing', reveal > 0);
     root.toggleAttribute('data-atlas', !atlas.inert);
     root.style.setProperty('--rise', (-34 * vanish) + 'px');
     root.style.setProperty('--intro', String(1 - vanish));
-    root.style.setProperty('--controls', String(1 - step(.728, .765, p)));
+    root.style.setProperty('--controls', String(1 - step(.911, .948, p)));
     root.style.setProperty('--atlas', String(reveal));
-    // Let the first turn reveal the unfolding picture. Give the complete
-    // fan, dish or crystal a slower beat before the pieces disperse.
-    const turn = .105 * step(.08, .4, p) * (1 - step(.4, .68, p));
-    const landing = .038 * step(.68, .815, p) * (1 - step(.815, .948, p));
-    const progress = p + turn + landing;
-    if (frame.progress !== progress) {
+    if (frame.progress !== p) {
       lastMove = performance.now();
       dirty = 2;
     }
-    frame.progress = progress;
+    frame.progress = p;
     if (focusAtEnd === 'index' && scrollY >= span - 1) {
       atlas.querySelector<HTMLElement>('.print')!.focus({ preventScroll: true });
       focusAtEnd = undefined;
@@ -163,8 +204,10 @@ export function mountVoyage(root: HTMLElement) {
   observer.observe(canvas);
   resize();
   window.addEventListener('scroll', () => {
-    // A shorter orientation can clamp the scroll position before ResizeObserver.
-    if (frame.width === canvas.clientWidth && frame.height === canvas.clientHeight) sync();
+    // When the page shortens, a clamped scroll can arrive before resize
+    // or the media query change. Keep the position in the old coordinates.
+    if (frame.reduced === reduced.matches &&
+        frame.width === canvas.clientWidth && frame.height === canvas.clientHeight) sync();
   }, { signal, passive: true });
   atlas.addEventListener('load', () => { dirty = 2; }, { signal, capture: true });
   reduced.addEventListener('change', resize, { signal });
@@ -194,9 +237,10 @@ export function mountVoyage(root: HTMLElement) {
   }
   function tick(_time: number, elapsed: number) {
     if (!scene || document.hidden) return;
-    if (graphics?.compact && frame.progress < .96) {
+    inspectPrint(elapsed);
+    if (graphics?.compact) {
       // On software rendering, spend the full pixel budget on held poses.
-      const moving = !frame.reduced && performance.now() - lastMove < 220;
+      const moving = frame.progress < .96 && !frame.reduced && performance.now() - lastMove < 220;
       const dpr = moving ? Math.min(baseRatio, Math.sqrt(445_000 / (frame.width * frame.height))) : baseRatio;
       if (dpr !== frame.dpr) {
         frame.quality = moving ? .83 : 1;

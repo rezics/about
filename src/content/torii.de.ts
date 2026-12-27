@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['Entdecke deine', 'Lieblingsgeschichten.'],
-  lead: 'Sammle Bücher, Anime und Spiele in Listen und tausche dich mit anderen Fans aus.',
+  title: ['Tauch ein in', 'deine Geschichten.'],
+  lead: 'Merk dir das Buch, folge dem Anime und sprich mit anderen Fans über jede Folge.',
   lights: { dawn: 'Morgen', dusk: 'Abend', night: 'Nacht' },
   finishes: { lacquer: 'Lack', raden: 'Perlmutt', porcelain: 'Porzellan', blocks: 'Würfel', particles: 'Partikel', glass: 'Glas' },
   light: 'Licht',
   finish: 'Material',
   scroll: 'Werke und Tools',
   hints: {
-    anime: 'Folgen und Sendetermine', manga: 'Bände und Kapitel',
+    anime: 'Sendetermine und Gespräche zu den Folgen', manga: 'Bände und Kapitel',
     games: 'Plattformen', 'visual-novels': 'Sprachen und Ausgaben',
     software: 'Systemanforderungen', mcp: 'Serverversionen',
     skills: 'Abhängigkeiten', apis: 'Spezifikationen',
@@ -17,5 +17,5 @@ export const torii = {
   play: 'Bewegung abspielen',
   index: 'Werke und Tools',
   browse: 'Index',
-  alt: 'Ein Torii steht im See. Kleine Wellen bewegen sein Spiegelbild.',
+  alt: 'Ein Papierboot fährt durch ein Torii in eine Bergwelt im Mondlicht. Es wird zum Papierflieger. Das Meer und die Berge entfalten sich zu einem Pop-up-Buch mit einem illustrierten Verzeichnis.',
 };

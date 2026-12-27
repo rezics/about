@@ -17,10 +17,12 @@ export interface Frame {
   dpr: number;
   quality: number;
   reduced: boolean;
+  boat?: { x: number; z: number; heading: number; size: number };
+  focus?: { index: number; x: number; y: number; amount: number };
   touch?: { id: number; x: number; y: number; strength: number };
 }
 
-export type Painting = 'paper' | 'koi';
+export type Painting = 'paper';
 export type SceneMessage =
   | { canvas: OffscreenCanvas; compact: boolean }
   | { painting: Painting; image: ImageBitmap }

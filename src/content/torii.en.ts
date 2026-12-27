@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['Find stories', 'you love.'],
-  lead: 'Keep lists of books, anime and games. Talk about them with other fans.',
+  title: ['Step into stories', 'you love.'],
+  lead: 'Save the book, follow the anime and discuss each episode with other fans.',
   lights: { dawn: 'Dawn', dusk: 'Dusk', night: 'Night' },
   finishes: { lacquer: 'Lacquer', raden: 'Nacre', porcelain: 'Porcelain', blocks: 'Cubes', particles: 'Particles', glass: 'Glass' },
   light: 'Light',
   finish: 'Material',
   scroll: 'Explore the index',
   hints: {
-    anime: 'Episodes and air dates', manga: 'Chapters and editions',
+    anime: 'Air dates and episode discussions', manga: 'Chapters and editions',
     games: 'Platforms and ratings', 'visual-novels': 'Languages and translators',
     software: 'Downloads and compatibility', mcp: 'Server versions',
     skills: 'Files and dependencies', apis: 'API specifications',
@@ -17,5 +17,5 @@ export const torii = {
   play: 'Play motion',
   index: 'Works and tools',
   browse: 'Index',
-  alt: 'A torii gate rises from the lake, its reflection rippling in the water.',
+  alt: 'A paper boat sails through a torii into moonlit mountains. It unfolds into a plane as the sea rises into a pop-up book and an illustrated index.',
 };

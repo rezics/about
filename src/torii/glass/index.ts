@@ -1,7 +1,6 @@
 import { Group, Mesh, MeshStandardMaterial, type Scene } from 'three';
 import { roof, tie } from '../architecture';
 import { GLASS_REFLECTION, GLASS_SURFACE, type GatePart, type Sculpture } from '../types';
-import { createFacets } from './facets';
 import { makeOptics } from './optics';
 
 export function createGlass(scene: Scene, model: GatePart[]): Sculpture {
@@ -31,17 +30,13 @@ export function createGlass(scene: Scene, model: GatePart[]): Sculpture {
     }
   }
   scene.add(root);
-  const facets = createFacets(scene);
   return {
     update(frame) {
-      facets.update(frame);
-      root.visible = frame.progress < .61;
+      root.visible = frame.progress < .266;
       uniforms.clock.value = frame.reduced ? 0 : frame.time;
-      uniforms.progress.value = frame.progress;
       uniforms.night.value = frame.light === 'night' ? 1 : 0;
     },
     dispose() {
-      facets.dispose();
       root.removeFromParent();
       [pillar, smoked, tieBar, gold, ...beams.values(), turquoise, ink].forEach(m => m.dispose());
     },

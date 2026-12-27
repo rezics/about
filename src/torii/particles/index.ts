@@ -1,38 +1,17 @@
 import {
-  BufferAttribute, BufferGeometry, Color, DataTexture, Group, Mesh, Points, ShaderMaterial, Triangle, Vector3,
+  BufferAttribute, BufferGeometry, Group, Mesh, Points, ShaderMaterial, Triangle, Vector3,
   type Scene,
 } from 'three';
-import { plateAt, plateStart } from '../mosaic';
 import type { Frame, GatePart, Sculpture } from '../types';
 import { coreVertex, coreFragment, sparkVertex, sparkFragment } from './shaders';
 
-const columns = 24;
-const rows = 16;
-const perTile = 256;
-const count = columns * rows * perTile;
-
-/** A tiny texture shares the final pigments and the timing of each tile with the vertex shader. */
-function palette(portrait: boolean) {
-  const width = portrait ? 12 : columns;
-  const height = portrait ? 24 : rows;
-  const data = new Uint8Array(width * height * 4);
-  const colour = new Color();
-  for (let i = 0; i < width * height; i++) {
-    const x = i % width;
-    const y = Math.floor(i / width);
-    colour.set(plateAt(x, y, portrait).color).multiplyScalar(255).toArray(data, i * 4);
-    data[4 * i + 3] = Math.round(plateStart((x + .5) / width, (y + .5) / height) * 255);
-  }
-  const texture = new DataTexture(data, width, height);
-  texture.needsUpdate = true;
-  return texture;
-}
+const count = 98_304;
 
 /** Stratify by area, interleaving every part so lower budgets keep the complete gate. */
 function sampleSurface(model: GatePart[]) {
   const points = new Float32Array(count * 3);
   const surface = new Int16Array(count * 4);
-  const seeds = new Uint16Array(count * 4);
+  const seeds = new Uint16Array(count * 2);
   const triangle = new Triangle();
   const direction = new Vector3();
   const sample = new Vector3();
@@ -71,14 +50,8 @@ function sampleSurface(model: GatePart[]) {
             .addScaledVector(sample.fromBufferAttribute(normal, c), w)
             .normalize().multiplyScalar(32767).toArray(surface, k * 4);
           surface[k * 4 + 3] = coverage * 32767;
-          // Adjacent patches of the sculpture travel together to neighbouring tiles.
-          const tile = Math.floor(i / perTile);
-          const row = Math.floor(tile / columns);
-          const x = (tile % columns + random()) / columns;
-          seeds[k * 4] = 65535 * (row % 2 ? 1 - x : x);
-          seeds[k * 4 + 1] = 65535 * (row + random()) / rows;
-          seeds[k * 4 + 2] = 65535 * random();
-          seeds[k * 4 + 3] = 65535 * random();
+          seeds[k * 2] = 65535 * random();
+          seeds[k * 2 + 1] = 65535 * random();
           i++;
         }
       }
@@ -90,18 +63,16 @@ function sampleSurface(model: GatePart[]) {
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new BufferAttribute(points, 3));
   geometry.setAttribute('surface', new BufferAttribute(surface, 4, true));
-  geometry.setAttribute('seed', new BufferAttribute(seeds, 4, true));
+  geometry.setAttribute('seed', new BufferAttribute(seeds, 2, true));
   return geometry;
 }
 
 export function createParticles(scene: Scene, model: GatePart[]): Sculpture {
   const root = new Group();
   const core = new Group();
-  const wide = palette(false);
-  const tall = palette(true);
   const uniforms = {
     clock: { value: 0 }, scroll: { value: 0 }, night: { value: 0 },
-    deck: { value: wide }, aspect: { value: 1 }, pixels: { value: 1 },
+    pixels: { value: 1 },
   };
   const surface = (metal: number) => new ShaderMaterial({
     vertexShader: coreVertex, fragmentShader: coreFragment,
@@ -127,21 +98,16 @@ export function createParticles(scene: Scene, model: GatePart[]): Sculpture {
   root.add(core, grains);
   scene.add(root);
   return {
-    update({ time, progress, light, width, height, quality, reduced }: Frame) {
-      root.visible = progress < .93;
-      core.visible = progress < .66;
+    update({ time, progress, light, width, quality, reduced }: Frame) {
+      root.visible = progress < .32;
       uniforms.clock.value = reduced ? 0 : time;
       uniforms.scroll.value = progress;
       uniforms.night.value = light === 'night' ? 1 : light === 'dusk' ? .46 : 0;
-      uniforms.aspect.value = width / height;
-      uniforms.deck.value = width < height ? tall : wide;
       budget = count * Math.min(1, width / 760) * quality * (.2 + .8 * quality);
       scale = 1 + .26 * (1 - quality);
     },
     dispose() {
       root.removeFromParent();
-      wide.dispose();
-      tall.dispose();
       grains.geometry.dispose();
       grains.material.dispose();
       for (const material of Object.values(surfaces)) material.dispose();

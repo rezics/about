@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['遇见', '你爱的故事。'],
-  lead: '把书、动画和游戏收进清单，和同好聊剧情。',
+  title: ['走进', '你爱的故事。'],
+  lead: '收藏原著，追改编动画，和同好聊每一集。',
   lights: { dawn: '晨雾', dusk: '暮色', night: '玄夜' },
   finishes: { lacquer: '朱漆', raden: '螺钿', porcelain: '青花瓷', blocks: '立方体', particles: '粒子', glass: '琉璃' },
   light: '光景',
   finish: '材质',
   scroll: '浏览作品与工具',
   hints: {
-    anime: '集数与播出日程', manga: '单行本与译本',
+    anime: '播出日程与分集讨论', manga: '单行本与译本',
     games: '平台与评价', 'visual-novels': '语言与译者',
     software: '下载与兼容性', mcp: '服务器与版本',
     skills: '技能与依赖', apis: '接口与规范',
@@ -17,5 +17,5 @@ export const torii = {
   play: '播放动画',
   index: '作品与工具',
   browse: '分类',
-  alt: '湖面上的鸟居，倒影随着涟漪轻晃。',
+  alt: '一艘纸船穿过海上的鸟居，驶入月下的群山。纸船展翼飞起，海与山随着书页展开，变成作品与工具的目录。',
 };

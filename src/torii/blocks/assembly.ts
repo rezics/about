@@ -1,6 +1,6 @@
-import { Color, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry } from 'three';
+import { Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry } from 'three';
 import { plaque, postRadius, postX, roof, sweep, tie } from '../architecture';
-import { plateAt, plateStart } from '../mosaic';
+import { sleeveRadius, sleeveZ, stays } from '../joinery';
 import type { GatePart } from '../types';
 
 type Point = [number, number];
@@ -17,9 +17,8 @@ interface Course {
   z?: number;
 }
 
-// 768 blocks in each of three interlocked layers. This divides evenly
-// into both mosaics (six pieces per landscape tile, eight per portrait tile).
-const faceCount = 768;
+// Divide the swept eaves to match the scale of the pillar blocks.
+const faceCount = 1068;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 function courses() {
@@ -52,6 +51,25 @@ function courses() {
     post(4.66, 4.705, 1, 'gold', .307);
     post(4.705, 4.785, 1, 'black', .325);
     post(4.785, 4.90, 1, 'red', .31);
+  }
+
+  for (const sign of [-1, 1]) {
+    for (const z of [-sleeveZ, sleeveZ]) {
+      const ring = (y: number): Profile => u => [sign * postX(y) + sleeveRadius(y) * (2*u - 1), y];
+      for (let j = 0; j < 18; j++) {
+        const bottom = j * .14;
+        const finish = j < 2 || j === 17 ? 'black' : j === 16 ? 'gold' : 'red';
+        rows.push({ top: ring(bottom + .14), bottom: ring(bottom), count: 3,
+          depth: 2 * sleeveRadius(bottom), finish, round: true, z });
+      }
+      const x = sign * postX(2.5);
+      band(x-.207,x+.207,2.51,2.61,.413,'black',3,1,z);
+    }
+    for (const y of stays) {
+      const x = sign * postX(y);
+      band(x-.082,x+.082,y-.09,y+.09,2.82,'red',1,2);
+      for (const z of [-1.44,1.44]) band(x-.09,x+.09,y-.1,y+.1,.075,'black',1,1,z);
+    }
   }
 
   // Seat the tie in the two posts, with projecting, capped tenons.
@@ -107,53 +125,6 @@ function courses() {
   return rows;
 }
 
-interface Block {
-  x: number;
-  y: number;
-  layer: number;
-  index: number;
-}
-
-// Recursive spatial partitioning keeps adjacent blocks together in transit.
-function destinations(blocks: Block[], portrait: boolean) {
-  const columns = portrait ? 24 : 72;
-  const rows = portrait ? 96 : 32;
-  const result = new Float32Array(blocks.length * 3);
-  const colors = new Float32Array(blocks.length * 3);
-  const color = new Color();
-  function assign(start: number, x: number, y: number, w: number, h: number) {
-    if (w * h === 1) {
-      const index = blocks[start]!.index * 3;
-      const col = Math.floor(x / (portrait ? 2 : 3));
-      const row = Math.floor(y / (portrait ? 4 : 2));
-      const plate = plateAt(col, row, portrait);
-      color.set(plate.color).toArray(colors, index);
-      result[index + 2] = plateStart((col + .5) / (portrait ? 12 : 24), (row + .5) / (portrait ? 24 : 16));
-      result[index] = (x + .5) / columns;
-      result[index + 1] = (y + .5) / rows;
-      return;
-    }
-    const horizontal = w > h;
-    const first = Math.floor((horizontal ? w : h) / 2);
-    const next = blocks.slice(start, start + w * h);
-    next.sort(horizontal ? (a, b) => a.x - b.x : (a, b) => b.y - a.y);
-    for (let i = 0; i < next.length; i++) blocks[start + i] = next[i]!;
-    if (horizontal) {
-      assign(start, x, y, first, h);
-      assign(start + first * h, x + first, y, w - first, h);
-    } else {
-      assign(start, x, y, w, first);
-      assign(start + w * first, x, y + first, w, h - first);
-    }
-  }
-  blocks.sort((a, b) => a.layer - b.layer);
-  for (let i = 0; i < 3; i++) {
-    if (portrait) assign(i * faceCount, 0, i * rows / 3, columns, rows / 3);
-    else assign(i * faceCount, i * columns / 3, 0, columns / 3, rows);
-  }
-  return { grid: new InstancedBufferAttribute(result, 3), color: new InstancedBufferAttribute(colors, 3) };
-}
-
 // Each corner has one vertex per face. The vertex shader insets these by
 // a fixed physical bevel width. Bridge adjacent faces and cap the corners.
 function chamferedBox() {
@@ -199,7 +170,7 @@ function chamferedBox() {
 
 export function assembly() {
   const rows = courses();
-  const top: number[] = [], bottom: number[] = [], body: number[] = [], blocks: Block[] = [];
+  const top: number[] = [], bottom: number[] = [], body: number[] = [];
   let seed = 1937;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   const section: number[] = [];
@@ -218,27 +189,16 @@ export function assembly() {
         const finish = row.finish === 'black' ? 1 : row.finish === 'gold' ? 2 : 0;
         body.push(depth, layer, finish, random());
         section.push(u * 2 - 1, v * 2 - 1, row.z ?? 0, row.round ? 1 : 0);
-        blocks.push({
-          x: (a[0] + b[0] + c[0] + d[0]) * .25,
-          y: (a[1] + b[1] + c[1] + d[1]) * .25,
-          layer,
-          index: blocks.length,
-        });
         u = v;
       }
     }
   }
 
   const geometry = chamferedBox();
-  geometry.instanceCount = blocks.length;
+  geometry.instanceCount = body.length / 4;
   geometry.setAttribute('aTop', new InstancedBufferAttribute(new Float32Array(top), 4));
   geometry.setAttribute('aBottom', new InstancedBufferAttribute(new Float32Array(bottom), 4));
   geometry.setAttribute('aSection', new InstancedBufferAttribute(new Float32Array(section), 4));
   geometry.setAttribute('aBody', new InstancedBufferAttribute(new Float32Array(body), 4));
-  const wide = destinations(blocks, false), tall = destinations(blocks, true);
-  geometry.setAttribute('aWide', wide.grid);
-  geometry.setAttribute('aTall', tall.grid);
-  geometry.setAttribute('aWideColor', wide.color);
-  geometry.setAttribute('aTallColor', tall.color);
   return geometry;
 }

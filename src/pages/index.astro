@@ -68,9 +68,10 @@ import '../torii/home.css';
               '--paper': color, '--ink': ink,
             }}>
               <img class="print-art" width={size[0]} height={size[1]} src={`/images/home/prints/${id}.svg`} alt="" decoding="async" fetchpriority="low" />
+              {id === 'anime' && <img class="print-art glider" width="480" height="274" src="/images/home/prints/plane.svg" alt="" decoding="async" fetchpriority="low" />}
               <span class="print-copy">
                 <span class="print-name serif">{k.name}</span>
-                <span class="print-line" id={`summary-${id}`}>{k.summary}</span>
+                <span class="print-line" id={`summary-${id}`}>{id === 'anime' ? torii.hints.anime : k.summary}</span>
                 {id !== 'books' && <span class="print-hint">{torii.hints[id]}</span>}
               </span>
               <svg class="print-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">

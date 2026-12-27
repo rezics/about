@@ -28,64 +28,44 @@ skill differ, this file wins and says why.
 - **Out of scope.** Legal policy pages (they live with the product, not here; the footer
   links nowhere for them yet), other locales, deployment.
 
-## Homepage study on `site/torii-home`
+## Homepage on `site/torii-home`
 
-This branch explores a new homepage. The v3 brief below still governs the interior pages.
-The homepage uses the REZICS mark as a flat signature in the header. A separate, asymmetric
-view of a gate standing in water anchors the first scene. Its curved roof, tapered columns,
-bronze fittings, tied rope and folded paper are modelled in metres. The mark never defines
-the geometry. The [Itsukushima Shrine photographs](https://www.itsukushimajinja.jp/en/index.html) informed the silhouette and waterline.
+A paper boat crosses a gate at sea. The reader follows it into a moonlit landscape, where the boat opens its folds and takes flight. Rise above the islands and the same sea is the open page of a book. A coloured sheet unfolds beneath it. The book and the glider come to rest on the links to books and anime. The other seven links fill the remaining space.
 
-Read the gate as a way into the collection. The opening pairs one short invitation with
-the route into REZICS. Push past it and the edges of the building become a picture.
-Watch the picture divide into the surfaces of the nine links. Their flat illustrations
-return to the same sun, mountains, birds, folds and ripples. At the end every pixel of
-the viewport belongs to the index. The book takes the largest field, with the other
-media and tools beside it. The overview ends there. Use the return link or scroll back.
+### Direction
 
-### Materials and movement
+- The [approach to a shrine](https://www.jinjahoncho.or.jp/omairi/sandou/) starts at a boundary. [Miyajima's account of the sea crossing](https://www.miyajima.or.jp/sightseeing/ss_daiganji.html) suggested water as the route into the picture. The viewer sees a different sky through the opening from the first frame and crosses slightly off the centre line.
+- [The great gate at Miyajima](https://www.miyajima.or.jp/sightseeing/ss_ootorii.html) informed the four bracing posts, the tide marks and the two small sun and crescent reliefs. This is an original model. The REZICS mark stays on the flat surface of the navigation.
+- The [handscroll](https://www.metmuseum.org/essays/japanese-illustrated-handscrolls) suggested giving the reader direct control over the length of each scene. The route through an illustrated landscape draws on [San Rita's map](https://tympanus.net/codrops/2026/03/24/digital-craft-wild-soul-building-san-ritas-topographic-web-experience/) and the camera choreography of [Ten Years Away](https://tympanus.net/codrops/2026/07/08/ten-years-away-designing-an-interactive-comic-for-studio375s-tenth-anniversary/). The paper boat, changing light, second hinge and pop-up book are our own inventions for REZICS.
+- A work can lead to a translation, a manga, an adaptation or a game. Reusing one piece of paper across media gives the journey its subject. Keep the central passage free of intertitles. The short invitation, product link and direct index shortcut belong in the opening shot.
 
-| Query value | Surface and transformation |
+### Art direction
+
+The opening pairs vermilion lacquer with the haze of dawn. The other outer lights are `dusk` and `night`. Six finishes use one route. Choose them at the waterline or use a link such as `/zh-Hant/?material=raden&light=dusk`.
+
+| Material | Surface |
 | --- | --- |
-| `lacquer` | Vermilion clearcoat with wave incisions and flecks of gold. The columns hinge into a fan with a gilded landscape. |
-| `raden` | Black lacquer and inlaid shell. The hue shifts with the camera angle and reappears as a pearl moon on dark silk. |
-| `porcelain` | Cobalt under white glaze. The eaves form the lip of a dish painted with two carp. Gilded seams separate as concentric rings open. |
-| `blocks` | Bevelled metal blocks separate into three gates, turn over and settle as flat coloured fields. |
-| `particles` | Grains of pigment leave the beams in a spiral. The eddies stretch into a lattice and deposit their colour on the grid. |
-| `glass` | Blue-green transmission with warm caustics and a tinted reflection. The pieces form an eight-point crystal before landing. |
+| `lacquer` | Clearcoat, deep vermilion, bronze fasteners and worn waterline |
+| `raden` | Shifting strips of shell set into dark lacquer |
+| `porcelain` | Cobalt brushwork beneath a clear white glaze |
+| `blocks` | Bevelled metal pieces fitted to the round posts and curved beams |
+| `particles` | Pigment and warm metal grains that lift as the eye approaches |
+| `glass` | Blue-green glass, refracted depth and a tinted reflection |
 
 The [Met overview of East Asian lacquer](https://www.metmuseum.org/essays/lacquerware-of-east-asia) and
 [Shibata Zeshin's tiered box](https://www.metmuseum.org/art/collection/search/40491) informed the contrast between
 gloss and scattered metal. [Okada Yūji's wave tray](https://www.metmuseum.org/art/collection/search/77015)
-suggested following a curve with narrow strips of shell. The blue lines and coloured
-decoration in an [Arita vase](https://www.metmuseum.org/art/collection/search/48709) suggested the porcelain finish.
-The motion studies draw on [teamLab's Flow Reaches Far](https://www.teamlab.art/ew/flow-reachesfar-asm/artsciencemuseum/)
-and the [Codrops glass study](https://tympanus.net/codrops/2026/08/31/volatile-nexus-tinkering-with-glass-caustics-cubes-and-sound-in-three-js/).
-All geometry, shaders and illustrations live here. The experience fetches no artwork
-from the reference sites.
+suggested following a curve with narrow strips of shell. The lines on an
+[Arita vase](https://www.metmuseum.org/art/collection/search/48709) informed the porcelain.
+The geometry, materials and illustrations are local. No reference artwork is served.
 
-### Review and maintenance
+### Motion and verification
 
-- Use the bottom controls or the `light` and `material` query parameters. For example,
-  `/zh-Hans/?light=dusk&material=porcelain`. Choose `dawn`, `dusk` or `night`.
-  Dawn and lacquer are the opening pair. Changes replace the current URL.
-- The camera and assembly follow the scroll position in both directions. A stationary
-  camera still sees wind and wakes. Pause freezes ambient movement. The category
-  shortcut goes to the links and `#products` remains a direct route to them.
-- The main thread owns navigation, scrolling, text and hit areas. When available,
-  an OffscreenCanvas worker renders a single Three.js scene. The lake reuses the
-  reflected sculpture between camera moves. The compositor keeps the opening still
-  until a frame is ready. Only the selected sculpture is mounted.
-- The grid in `src/torii/mosaic.ts` defines the HTML links and the landing positions
-  of the moving pieces. Portrait and landscape each cover one complete screen.
-  Check the intermediate poses, the final corners, keyboard return, rotation and
-  history restoration whenever the camera or geometry changes.
-- Reduced motion gives two ordinary screens. Missing WebGL, a lost context or disabled
-  JavaScript also leaves an illustrated homepage and native links. Regenerate the
-  three still crops per light and material with `task torii:stills` after changing
-  the opening shot. The homepage social card uses the same dawn image.
-- Copy lives in `src/content/torii.ts` and its seven translations. Use `task check`
-  for the build and geometry tests and `task e2e -- torii.e2e.ts` for the homepage flow.
+- Normalized scroll position drives a single perspective camera in metres. The primary gate is at the origin, the water plane at y = 0 and the binding centred at z = −22. The camera crosses the gate at one quarter of the scroll distance. Check the clipping of both the opening and the mirror at this point. A reverse scroll retraces the flight and every fold.
+- The painted mountain sheets, trees, lanterns and second gate rise on the same curved surface as the page block. The final 10-unit printed sheet matches the native links defined by `src/torii/mosaic.ts`. The book and plane retain their depth and respond to the pointer. Verify the edges in portrait and landscape, after rotation and after history restoration.
+- The main thread owns the links and headings. An OffscreenCanvas worker renders the 3D scene where available. Limit rendering to one outstanding frame, with one replaceable pending pose. Pause freezes wind, lamps and waves while keeping the reader in control of the route.
+- Reduced motion, unavailable WebGL, a lost context or disabled JavaScript leave two ordinary screens with illustrated links. Regenerate the three still crops per light and material with `task torii:stills` after changing the opening. The homepage social image uses the same view.
+- Copy lives in `src/content/torii.ts` and its seven translations. Run `task check`, `task e2e -- torii.e2e.ts` and `task qa -- /zh-Hant/` when reviewing the homepage.
 
 ## v3: paper, serif and one focal point (interior pages on this branch)
 

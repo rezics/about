@@ -60,6 +60,7 @@ export async function openStage(canvas: HTMLCanvasElement, atlas: HTMLElement, c
 
   const paint = paintings(atlas, (painting, image) => {
     if (closed) return image.close();
+    atlas.setAttribute('data-ink', '');
     if (worker) send({ painting, image }, [image]);
     else local!.paint(painting, image);
     invalidate();

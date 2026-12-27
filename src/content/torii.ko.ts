@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['좋아하는 이야기를', '만나세요.'],
-  lead: '책과 애니메이션, 게임을 목록에 담고 다른 팬들과 이야기해 보세요.',
+  title: ['좋아하는 이야기', '속으로.'],
+  lead: '원작을 책장에 담고 애니메이션을 한 편씩 보며 다른 팬들과 감상을 나눠 보세요.',
   lights: { dawn: '새벽안개', dusk: '황혼', night: '밤' },
   finishes: { lacquer: '옻칠', raden: '나전', porcelain: '청화백자', blocks: '큐브', particles: '입자', glass: '유리' },
   light: '빛',
   finish: '재질',
   scroll: '작품과 도구 보기',
   hints: {
-    anime: '회차와 방영 일정', manga: '단행본과 번역본',
+    anime: '방영 일정과 회차별 토론', manga: '단행본과 번역본',
     games: '플랫폼과 평점', 'visual-novels': '언어와 번역자',
     software: '다운로드와 호환성', mcp: '서버 버전',
     skills: '스킬과 의존 항목', apis: 'API 사양',
@@ -17,5 +17,5 @@ export const torii = {
   play: '움직임 재생',
   index: '작품과 도구',
   browse: '목록',
-  alt: '호수 위에 서 있는 도리이의 그림자가 잔물결에 흔들립니다.',
+  alt: '종이배가 바다 위 도리이를 지나 달빛 어린 산으로 향합니다. 배가 종이비행기로 변하면 바다와 산이 입체 그림책으로 펼쳐지고 작품과 도구 목록이 나타납니다.',
 };

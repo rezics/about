@@ -1,13 +1,13 @@
 export const torii = {
-  title: ['Descubre historias', 'que te apasionen.'],
-  lead: 'Crea listas de libros, anime y juegos y compártelas con otros fans.',
+  title: ['Entra en tus', 'historias favoritas.'],
+  lead: 'Guarda el libro, sigue el anime y comenta cada episodio con otros fans.',
   lights: { dawn: 'Alba', dusk: 'Ocaso', night: 'Noche' },
   finishes: { lacquer: 'Laca', raden: 'Nácar', porcelain: 'Porcelana', blocks: 'Cubos', particles: 'Partículas', glass: 'Vidrio' },
   light: 'Luz',
   finish: 'Material',
   scroll: 'Ver el índice',
   hints: {
-    anime: 'Episodios y estrenos', manga: 'Tomos y capítulos',
+    anime: 'Emisiones y debates por episodio', manga: 'Tomos y capítulos',
     games: 'Plataformas', 'visual-novels': 'Idiomas y traducciones',
     software: 'Descargas y requisitos', mcp: 'Versiones del servidor',
     skills: 'Dependencias', apis: 'Especificaciones',
@@ -17,5 +17,5 @@ export const torii = {
   play: 'Reproducir animación',
   index: 'Obras y herramientas',
   browse: 'Índice',
-  alt: 'Un torii se alza en el lago. Su reflejo se mece con las olas.',
+  alt: 'Un barco de papel cruza un torii y navega entre montañas a la luz de la luna. El barco se pliega en forma de avión y el paisaje se abre como un libro desplegable con un índice ilustrado.',
 };
