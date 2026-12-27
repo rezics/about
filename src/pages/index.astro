@@ -15,6 +15,7 @@ const chapters = [
   { id:'library', label:kindById('books').name, name:'book' },
   { id:'observatory', label:torii.star, name:'star' },
 ];
+const coverAlt = [torii.alt.gate, ...torii.title].join(' ');
 const crops = [
   ['tall','(aspect-ratio < 2/3)'], ['square','(2/3 <= aspect-ratio < 27/25)'],
   ['classic','(27/25 <= aspect-ratio < 7/5)'], ['wide','(7/5 <= aspect-ratio < 2/1)'],
@@ -33,23 +34,15 @@ const directory = {
 ---
 <BaseLayout description={torii.description}>
   <Fragment slot="head">
-    <meta property="og:image:alt" content={torii.title.join(' ')} />
-    <meta name="twitter:image:alt" content={torii.title.join(' ')} />
+    <meta property="og:image:alt" content={coverAlt} />
+    <meta name="twitter:image:alt" content={coverAlt} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(directory)} />
     {crops.map(([crop,media]) => <link rel="preload" as="image" type="image/webp" media={media} href={poster('gate',crop)} fetchpriority="high" />)}
     {['normal','italic'].map(style => <link rel="preload" as="font" type="font/woff2" crossorigin href={'/fonts/cormorant-garamond-latin-500-' + style + '.woff2'} />)}
   </Fragment>
   <div class="voyage" data-voyage>
-    <script is:inline>
-      // Reserve the exact scroll range before first paint, even on a deep link.
-      {
-        const choice = new URLSearchParams(location.search).get('motion');
-        const play = choice === 'on' || (choice !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
-        document.currentScript.parentElement.toggleAttribute('data-live', play);
-      }
-    </script>
     <div class="vista">
-      <div class="sr-only" role="img" aria-label={torii.alt}></div>
+      <div class="sr-only" role="img" aria-label={[torii.alt.gate, torii.alt.journey].join(' ')}></div>
       <div class="scene">
         <canvas aria-hidden="true"></canvas>
       </div>
@@ -94,7 +87,7 @@ const directory = {
             </>}
           </div>
           {i === 0 && <div class="static-tools">
-            <a href="#products" class="toward">{torii.more}<Arrow direction="down" /></a>
+            <a href="#products" class="toward"><span class="full-label">{torii.more}</span><span class="short-label">{site.nav.products}</span><Arrow direction="down" /></a>
             <button class="enable-motion" type="button">
               <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5.8 3.3 17 10 5.8 16.7Z" /></svg>
               {torii.enable}
@@ -110,16 +103,18 @@ const directory = {
               <path class="play-mark" d="M5.8 3.3 17 10 5.8 16.7Z" />
             </svg>
           </button>
-          <nav class="track" aria-label={torii.index}>
+          <nav class="track" aria-label={torii.chapters}>
             {chapters.map(({ id, label }) => <a href={'#' + id} title={label} aria-label={label}><span></span></a>)}
           </nav>
           <button type="button" class="disable-motion" aria-label={torii.disable} title={torii.disable}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2 4h20v16H2zM2 17l7-7 6 6 3-3 4 4" /><circle cx="16" cy="9" r="1.5" />
+              <path stroke-linejoin="round" d="M12 6C9 4 5 3.5 2 4.5v14c3-1 7-.5 10 1.5 3-2 7-2.5 10-1.5v-14C19 3.5 15 4 12 6Zm0 0v14" />
+              <path d="M5 9q2-.5 4 .4m-4 3q2-.5 4 .4M19 9q-2-.5-4 .4m4 3q-2-.5-4 .4" />
             </svg>
+            <span>{torii.disable}</span>
           </button>
         </div>
-        <a class="toward" href="#products">{torii.more}<Arrow direction="down" /></a>
+        <a class="toward" href="#products"><span class="full-label">{torii.more}</span><span class="short-label">{site.nav.products}</span><Arrow direction="down" /></a>
       </div>
     </div>
   </div>
@@ -129,7 +124,7 @@ const directory = {
         {band.map(({ id, color, ink, title, description, href, src }) =>
           <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}
             style={{'--paper':color,'--ink':ink}}>
-            <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={i < 2 ? 'eager' : 'lazy'} />
+            <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading={i === 0 ? 'eager' : 'lazy'} />
             {id === 'developers' && <pre class="request-example" dir="ltr"><code><b>{endpoint}</b>{'\n' + request}</code></pre>}
             <div class="print-copy"><span class="print-name">{title}</span><span class="print-line">{description}</span></div>
             <Arrow />

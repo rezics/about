@@ -46,7 +46,7 @@ try {
   for (const [chapter, progress] of Object.entries(chapters)) {
     for (const [crop, [width, height]] of Object.entries(size)) {
       const source = await page.evaluate(
-        async (frame) => {
+        async ({ frame, quality }) => {
           const canvas = document.querySelector('canvas');
           const gl = canvas.getContext('webgl2');
           window.scene.render(frame);
@@ -54,16 +54,20 @@ try {
           window.scene.render(frame);
           gl.finish();
           if (gl.getError() || gl.isContextLost()) throw new Error('WebGL capture failed');
-          return canvas.toDataURL('image/webp', 0.89).split(',')[1];
+          return canvas.toDataURL('image/webp', quality).split(',')[1];
         },
         {
-          width,
-          height,
-          progress,
-          time: 2.41,
-          quality: 1,
-          dpr: crop === 'tall' ? 2 : 1,
-          pointer: { x: 0, y: 0, pressure: 0 },
+          // Paper grain compresses more readily than the individual glyphs.
+          quality: chapter === 'book' ? 0.76 : 0.81,
+          frame: {
+            width,
+            height,
+            progress,
+            time: 2.41,
+            quality: 1,
+            dpr: crop === 'tall' ? 2 : 1,
+            pointer: { x: 0, y: 0, pressure: 0 },
+          },
         },
       );
       if (errors.length) throw new Error(errors.join('\n'));

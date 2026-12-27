@@ -80,17 +80,38 @@ test('a rotation and a change of motion preference preserve the chosen chapter',
   await expect(page.locator('.track a[href="#library"]')).toHaveAttribute('aria-current', 'step');
 });
 
+test('stopping between scenes never strands a live reading link at partial contrast', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/zh-Hant/');
+  await waitForArt(page);
+  // Stop while the camera is already moving towards the paper stars.
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.getElementById('products')!.offsetTop * 0.498, behavior: 'instant' }),
+  );
+  const reading = page.locator('#library');
+  await expect(reading).not.toHaveAttribute('inert');
+  await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
+  await expect(reading.locator('.editions a').first()).toBeInViewport();
+  await expect(page.getByRole('navigation', { name: '故事章節' })).toBeVisible();
+});
+
 test('without WebGL a small screen can still read, browse and follow links', async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null }),
   );
   await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/de/?motion=on');
   await expect(page.locator('[data-voyage]')).toHaveAttribute('data-fallback', 'webgl');
   await expect(page.locator('.stillness')).toBeHidden();
   await expect(page.locator('.enable-motion')).toBeHidden();
   await expect(page.locator('h1')).toBeInViewport();
   await expect(page.locator('.plate img').first()).toHaveJSProperty('complete', true);
+  // A software fallback must not need another compositor tick to reveal the text.
+  await expect(page.locator('#library .plate')).toHaveCSS('transition-property', 'none');
+  await expect(page.locator('#observatory .plate img')).toHaveJSProperty('loading', 'eager');
+  await expect(page.locator('[data-print="apis"] img')).toHaveJSProperty('loading', 'eager');
+  await expect(page.locator('#library .chapter-text')).toHaveCSS('visibility', 'visible');
   await page.locator('.chapter-gate .journey-link').click();
   await expect(page.locator('.editions')).toBeInViewport();
   await page.locator('[data-print="anime"]').click();
@@ -114,6 +135,28 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
   await expect(page.locator('.enable-motion')).toBeVisible();
   await page.goto('/zh-Hans/#products');
   await checkSpread(page);
+});
+
+test('the story link works before the page scripts arrive and keeps its place after startup', async ({ page }) => {
+  let resume!: () => void;
+  const held = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto('/zh-Hant/', { waitUntil: 'commit' });
+    await page.locator('.chapter-gate .journey-link').click();
+    await expect(page.locator('.editions')).toBeInViewport();
+    await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
+  } finally {
+    resume();
+  }
+  await waitForArt(page);
+  await expect(page.locator('.editions')).toBeInViewport();
+  await expect(page.locator('#library')).not.toHaveAttribute('inert');
 });
 
 test('script-free pages link the editorial chapters, the mural and the footer', async ({ browser, baseURL }) => {

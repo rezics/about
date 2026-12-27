@@ -53,7 +53,9 @@ body:has(.voyage) .header .header__lang svg { width: 18px; height: 18px; }
 body:has(.voyage) .header .header__lang:is(:hover, :focus-visible) svg { rotate: -28deg; scale: 1.1; }
 body:has(.voyage) .header .header__lang { width: 36px; justify-content: center; }
 body:has(.voyage) .header .header__tabs ul { gap: clamp(26px, 3vw, 64px); }
-html:not(.js) body:has(.voyage) .header { position: absolute; }
+html:not(.js) body:has(.voyage) .header,
+body:has(.voyage[data-fallback="webgl"]) .header,
+body:has(.voyage:not([data-live], [data-fallback])) .header { position: absolute; }
 
 body:has(.voyage[data-deep]) .header:not(:focus-within,:has([aria-expanded="true"],:popover-open)) {
   translate: 0 -103%;
@@ -98,6 +100,14 @@ body:has(.voyage) .header {
   overflow: clip;
 }
 .plate img { width: 100%; height: 100%; object-fit: cover; }
+/* On context loss the static chapters must paint even if the browser has
+   stopped its animation clock. The global reduced-motion duration is nonzero. */
+@media (prefers-reduced-motion: reduce) {
+  .voyage:not([data-live]) .chapter * { transition-property: none; }
+}
+/* Before the controller arrives, native links work immediately and the
+   three chapters together reserve the final scroll range. */
+html.js .voyage:not([data-live], [data-fallback]) .chapter:not(.chapter-gate) { min-height: 103svh; }
 .static-tools {
   position: absolute;
   inset: auto var(--gutter) max(3.7svh, 18px);
@@ -108,7 +118,7 @@ body:has(.voyage) .header {
   gap: 7px;
 }
 [data-live] .static-tools { display: none; }
-.js .static-tools .enable-motion:not([hidden]) {
+.voyage[data-fallback="static"] .static-tools .enable-motion:not([hidden]) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -141,13 +151,19 @@ body:has(.voyage) .header {
 [data-live][data-ready] .scene { opacity: 1; transition: opacity .29s; }
 [data-live] .chapter { isolation: auto; }
 [data-live] .chapter:not(:first-of-type) { --show: 0; }
-[data-live] .plate { opacity: var(--show,1); }
+/* Hold one complete illustration through each turn while the GPU warms. */
+[data-live] .plate { opacity: 0; }
+[data-live][data-chapter="0"] .chapter-gate .plate,
+[data-live][data-chapter="1"] .chapter-book .plate,
+[data-live]:is([data-chapter="2"],[data-chapter="3"]) .chapter-star .plate { opacity: 1; }
+.chapter-book .plate { background: #f3e9d7; }
 [data-live][data-ready] .plate { visibility: hidden; transition: visibility 0s .35s; }
 [data-live] .chapter-text {
   position: relative;
   z-index: 2;
   opacity: var(--show,1);
   translate: 0 var(--slide,0);
+  transition: opacity .19s var(--ease-snap);
 }
 [data-live] .chapter:not([inert]) .chapter-text { pointer-events: auto; }
 [data-live] .chapter[data-concealed] .chapter-text { visibility: hidden; }
@@ -187,8 +203,8 @@ body:has(.voyage) .header {
 }
 .rubric a { padding-block: 4px; }
 .rubric a:hover { text-decoration: underline; text-underline-offset: .32em; }
-.rubric span { display: flex; align-items: center; }
-.rubric span::before { content: ''; width: 3em; height: 1px; margin-inline: 1em; background: currentColor; }
+.rubric > span { display: flex; align-items: center; }
+.rubric > span::before { content: ''; width: 3em; height: 1px; margin-inline: 1em; background: currentColor; }
 .chapter { --accent: var(--amber); }
 .chapter-book { --accent: #952e20; }
 .chapter-book h2 {
@@ -220,7 +236,7 @@ body:has(.voyage) .header {
 }
 .editions a span:first-child { font-size: .8em; font-weight: 550; }
 .editions .serif { font-family: var(--f-serif); white-space: nowrap; }
-.editions mark { color: var(--accent); background: #bc392514; border-bottom: 1px solid; padding-inline: .08em; }
+.editions mark { font-size: 1.12em; line-height: 1; font-weight: 600; color: var(--accent); background: #bc392514; border-bottom: 1px solid; padding-inline: .08em; }
 .editions svg { width: .8em; }
 .editions a:hover { color: var(--accent); }
 .journey-link {
@@ -239,7 +255,7 @@ body:has(.voyage) .header {
 .journey-link svg { width: 1.1em; height: 1.1em; }
 .journey-link:hover { color: var(--accent); }
 .route-arrow { flex: none; transition: translate .4s var(--ease-snap); }
-.journey-link:hover svg, .editions a:hover svg, .print:hover > svg { translate: 3px -3px; }
+.journey-link:hover svg, .editions a:hover svg { translate: 3px -3px; }
 .chapter-gate .journey-link:hover svg, .toward:hover svg { translate: 0 4px; }
 .citations { display: flex; align-items: center; gap: 2.22em; }
 .citations .journey-link { gap: .84em; font-size: .87em; }
@@ -254,7 +270,10 @@ body:has(.voyage) .header {
   pointer-events: none;
   color: var(--ivory);
   text-shadow: 0 1px 4px #08132e;
+  transition: opacity .16s;
 }
+[data-live] .instruments[inert] { opacity: 0; visibility: hidden; transition: opacity .16s, visibility 0s .16s; }
+.toward .short-label { display: none; }
 .instruments[data-ink] { --focus:#922f27; color: #452f24; text-shadow: none; }
 .instruments a, .instruments button {
   display: inline-flex;
@@ -286,9 +305,27 @@ body:has(.voyage) .header {
 .stillness:not([data-still]) .play-mark, .stillness[data-still] .pause-lines { display: none; }
 .track { display: flex; }
 .track a { width: clamp(36px, 3vw, 72px); padding: 0 3px; }
+.track a::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  rotate: 45deg;
+  scale: .66;
+  transition: scale .35s var(--ease-snap);
+}
+.track a[aria-current]::after { scale: 1.12; }
+.track a:is(:hover,:focus-visible)::after { scale: 1.65; }
 .track a span { width: 100%; height: 1px; background: currentColor; opacity: .5; }
-.track a[aria-current] span, .track a:hover span { height: 3px; opacity: 1; }
+.track a[aria-current] span, .track a:is(:hover,:focus-visible) span { height: 2px; opacity: 1; }
 .disable-motion { width: 36px; }
+.disable-motion span { display: none; }
+@media (min-width:1024px) {
+  .instruments .disable-motion { width: auto; gap: .6em; padding-inline: .8em 1em; font-size: clamp(12px,.9vw,16px); }
+  .instruments .disable-motion span { display: inline; }
+  .instruments .disable-motion::before { display: none; }
+}
 .toward {
   display: inline-flex;
   align-items: center;
@@ -361,11 +398,15 @@ body:has(.voyage) .header {
   min-width: 0;
   min-height: 0;
   --pad: 3.1vw;
+  --arrow-size: clamp(20px,2.3vw,66px);
+  --arrow-ink: var(--ink);
+  --arrow-paper: var(--paper);
   padding: var(--pad);
 }
 .print:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: -8px;
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 10px var(--ink);
 }
 .print-art {
   position: absolute;
@@ -377,13 +418,28 @@ body:has(.voyage) .header {
   pointer-events: none;
   object-fit: fill;
 }
-.print > .route-arrow {
+.print > .route-arrow, .print::after {
   position: absolute;
   right: var(--pad);
   top: var(--pad);
-  width: clamp(20px,2.3vw,66px);
-  height: auto;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  pointer-events: none;
 }
+.print > .route-arrow {
+  z-index: 1;
+  color: var(--arrow-ink);
+  transition: color .22s, translate .4s var(--ease-snap);
+}
+.print::after {
+  content: '';
+  border-radius: 50%;
+  background: var(--arrow-ink);
+  scale: 0;
+  transition: scale .44s var(--ease-snap);
+}
+.print:is(:hover, :focus-visible)::after { scale: 1.78; }
+.print:is(:hover, :focus-visible) > .route-arrow { color: var(--arrow-paper); translate: 2px -2px; }
 .print-copy { max-width: 95%; display: flex; flex-direction: column; }
 .print-name {
   display: block;
@@ -404,22 +460,23 @@ body:has(.voyage) .header {
 }
 [data-print="books"] .print-name { font-size: 6.7vw; }
 [data-print="atlas"] .print-copy { max-width: 74%; }
-[data-print="atlas"] > svg { color: var(--ivory); }
+[data-print="atlas"] { --arrow-ink: var(--ivory); --arrow-paper: var(--ink); }
 .band:not([data-band="0"]) .print { --pad: 2.55vw; }
 .band[data-band="1"] .print-name { font-size: 4.65vw; }
 .band[data-band="1"] .print-line { font-size: clamp(13px,1vw,24px); }
 [data-print="studio"] .print-copy { max-width: 74%; }
 [data-print="wiki"] .print-copy { max-width: 87%; }
-.band:is([data-band="2"],[data-band="3"]) .route-arrow { top: auto; bottom: var(--pad); }
+.band:is([data-band="2"],[data-band="3"]) .route-arrow, .band:is([data-band="2"],[data-band="3"]) .print::after { top: auto; bottom: var(--pad); }
 .band:is([data-band="2"],[data-band="3"]) .print-copy { max-width: 85%; }
 .band:is([data-band="4"],[data-band="5"]) .print-name { font-size: 3.55vw; }
 .band:is([data-band="4"],[data-band="5"]) .print-line { font-size: clamp(13px,1vw,22px); }
 .band:is([data-band="4"],[data-band="5"]) .print:not([data-print="developers"]) .print-art { top: 11%; left: 15%; width: 70%; height: 44%; object-fit: contain; }
-.band:is([data-band="4"],[data-band="5"]) .route-arrow { width: clamp(18px,1.65vw,50px); }
+.band:is([data-band="4"],[data-band="5"]) .print { --arrow-size: clamp(18px,1.65vw,50px); }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .print .print-art, .print-copy { transition: scale .77s var(--ease-snap), translate .8s var(--ease-snap), rotate .84s var(--ease-snap); }
-  .print:is(:hover,:focus-visible) .print-copy { translate: 0 -.45vw; }
-  .band:is([data-band="4"],[data-band="5"]) .print:not([data-print="developers"]):hover .print-art { scale: 1.055; rotate: -6deg; }
+  .print-copy { transform-origin: bottom left; }
+  .print:is(:hover,:focus-visible) .print-copy { translate: 0 -.65vw; scale: 1.024; }
+  .band:is([data-band="4"],[data-band="5"]) .print:not([data-print="developers"]):is(:hover,:focus-visible) .print-art { scale: 1.055; rotate: -6deg; }
 }
 
 /* The same title can be looked up from the catalogue API. */
@@ -459,8 +516,6 @@ body:has(.voyage) .header {
   mask-image: radial-gradient(circle closest-side, transparent 55%,black 67%);
   z-index: -1;
 }
-.band[data-band="4"] .print-art,
-.band[data-band="5"] .print-art { transition: scale .77s var(--ease-snap); }
 
 /* Colophon and the last six characters. */
 .colophon {
@@ -578,11 +633,13 @@ body:has(.voyage) .header {
   body:has(.voyage) .header .logo__word { font-size: 13px; }
   [data-live] .instruments { gap: 7px; }
   .track a { width: 29px; }
+  .instruments .track a:first-child::before { left: calc(50% + 1.8em); }
   .stillness { width: 38px; }
   .instruments a,.instruments button { min-height: 38px; }
   .toward { gap: 7px; font-size: 12px; padding-inline: 1em; }
   .instruments .disable-motion::before { max-width: 57vw; white-space: normal; }
   .band:is([data-band="4"],[data-band="5"]) .print:not([data-print="developers"]) .print-line { min-height: 2.72em; }
+  .band[data-band="5"]:lang(zh) .print-line { word-break: keep-all; }
   .toward svg { width: 15px; }
   .band[data-band="0"] { grid-template-columns: 1fr; height: auto; grid-template-rows: 75vw 88vw; }
   .band[data-band="1"] { grid-template-columns: 1fr 1fr; height: auto; grid-template-rows: 76vw 72vw; }
@@ -620,6 +677,16 @@ body:has(.voyage) .header {
 @media (min-aspect-ratio:27/25) and (max-height:420px) {
   .chapter { padding-block: 14px 46px; }
   .chapter-gate { padding-block: var(--header-h) 42px; }
+  /* At this height the opening link sits directly over the brightest wave. */
+  .chapter-gate .chapter-text { position: relative; isolation: isolate; }
+  .chapter-gate .chapter-text::before {
+    content: '';
+    position: absolute;
+    inset: 30% -3vw -28px -6vw;
+    background: radial-gradient(ellipse at 22% 67%, #040b1fbf, transparent 73%);
+    pointer-events: none;
+    z-index: -1;
+  }
   .chapter .chapter-text { width: 41vw; font-size: 12px; line-height: 1.4; }
   .chapter-gate .chapter-text { width: 46vw; }
   .chapter .chapter-text p:not(.rubric) { margin-top:.55em; }
@@ -647,13 +714,17 @@ body:has(.voyage) .header {
 }
 @media (max-width: 370px) {
   .chapter .chapter-text { font-size: 13px; line-height: 1.42; }
+  .chapter-star { padding-top: 3.2svh; }
+  .chapter-star h2 { font-size: min(14vw,7.34svh); }
+  .toward .short-label { display: inline; }
+  .toward .full-label { display: none; }
   .chapter-text .rubric { margin-bottom: .2em; }
   .chapter-text .editions { margin-top: .5em; }
   .chapter-text p { margin-top: .52em; }
   .disable-motion { width: 28px; }
   .instruments .toward, .static-tools .toward { padding-inline: .75em; }
   [data-live] .instruments { gap: 4px; }
-  .js .static-tools .enable-motion:not([hidden]) { padding-inline: .7em; line-height: 1.22; }
+  .voyage[data-fallback="static"] .static-tools .enable-motion:not([hidden]) { padding-inline: .7em; line-height: 1.22; }
   .track a { width: 24px; }
   .band[data-band="4"] { height: 135vw; }
   .band[data-band="5"] { grid-template-rows: 100vw 67vw 67vw; }

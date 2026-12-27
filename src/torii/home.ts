@@ -84,21 +84,23 @@ export function mountVoyage(root: HTMLElement) {
       frame.progress = p;
       const reveal = [
         1 - step(0.031, 0.106, p),
-        step(0.273, 0.323, p) - step(0.471, 0.525, p),
+        step(0.273, 0.323, p) - step(0.49, 0.532, p),
         step(0.622, 0.67, p) - step(0.79, 0.847, p),
       ];
       chapters.forEach((el, i) => {
         const ink = reveal[i]!;
         const side = p > stops[i]! ? -1 : 1;
-        el.style.setProperty('--show', String(ink));
+        // Let the ink finish appearing even if the reader stops mid-turn.
+        // Keep the position tied to the scroll, including on the return trip.
+        const readable = ink >= 0.5;
+        el.style.setProperty('--show', readable ? '1' : '0');
         el.style.setProperty('--slide', side * (1 - ink) * 40 + 'px');
-        el.inert = ink < 0.38;
+        el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
       const reading = p > 0.228 && p < 0.534;
       tools.toggleAttribute('data-ink', reading);
-      tools.style.opacity = String(1 - step(0.808, 0.889, p));
-      tools.inert = p > 0.866;
+      tools.inert = p > 0.846;
       book.position(p, top + span - lastY);
     }
     finishFocus();
@@ -184,7 +186,13 @@ export function mountVoyage(root: HTMLElement) {
       delete root.dataset.fallback;
       if (!scene && !pending) void connect();
     }
-    if (unavailable) play.hidden = true;
+    if (unavailable) {
+      play.hidden = true;
+      // A failed compositor may also stop reporting image intersections.
+      for (const section of [root, mural]) {
+        for (const image of section.querySelectorAll('img')) image.loading = 'eager';
+      }
+    }
     resize(true);
     if (changing) {
       scrollToTarget(past >= -1 ? top + span + past : locate(section), true, 0);
