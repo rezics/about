@@ -76,6 +76,11 @@ tasks:
     cmds:
       - scripts/slot.sh node scripts/torii-stills.mjs
 
+  railway:stills:
+    desc: Render the seven English railway illustrations for first paint and still reading
+    cmds:
+      - scripts/slot.sh node scripts/torii-stills.mjs --railway
+
   fonts:latin:
     desc: Regenerate the committed Latin font subset (Martian Mono, for code)
     cmds:

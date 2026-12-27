@@ -1,0 +1,82 @@
+---
+import { railway as copy } from '../content/railway.en';
+import { torii } from '../content/torii';
+import { kindHref } from '../kit/content';
+import Arrow from '../torii/Arrow.astro';
+import { guideHref } from '../torii/mosaic';
+import { stations } from './layout';
+
+const scenes = [
+  { id:'threshold', image:'gate' },
+  { id:'library', image:'books', about:copy.books, href:kindHref('books') },
+  { id:'reader', image:'train', about:copy.reader, href:guideHref('reader') },
+  { id:'atlas', image:'atlas', about:copy.atlas, href:guideHref('atlas') },
+  { id:'adaptations', image:'film', about:copy.adaptations, href:kindHref('anime') },
+  { id:'realms', image:'realms', about:copy.realms, href:guideHref('realms') },
+  { id:'studio', image:'studio', about:copy.studio, href:guideHref('studio') },
+];
+const poster = (name: string, shape: string) => '/images/home/railway/' + name + '-' + shape + '.webp';
+---
+<div class="voyage railway" data-voyage data-railway>
+  <div class="vista">
+    <div role="img" class="sr-only" aria-label={copy.alt}></div>
+    <div class="scene"><canvas aria-hidden="true"></canvas></div>
+    {scenes.map(({id,image,about,href},i) =>
+      <section id={id} class={'chapter passage-' + image + (i === 0 ? ' chapter-gate' : '')}
+        data-hour={i >= 2 && i <= 5 ? 'night' : 'day'} aria-labelledby={id+'-title'}>
+        <picture class="plate" aria-hidden="true">
+          <source media="(aspect-ratio < 2/3)" srcset={poster(image,'tall')}/>
+          <source media="(2/3 <= aspect-ratio < 27/25)" srcset={poster(image,'square')}/>
+          <source media="(27/25 <= aspect-ratio < 7/5)" srcset={poster(image,'classic')}/>
+          <source media="(aspect-ratio >= 2/1)" srcset={poster(image,'panorama')}/>
+          <img alt="" width="1600" height="1000" src={poster(image,'wide')} fetchpriority={i===0?'high':'low'} loading={i===0?'eager':'lazy'} />
+        </picture>
+        <div class="chapter-text">
+          {about ? <>
+            <p class="stop-name">{copy.labels[i]}</p>
+            <h2 id={id+'-title'}>{about.heading[0]}{' '}<em>{about.heading[1]}</em></h2>
+            <p class="synopsis">{about.text}</p>
+            {i===1 && <ul class="editions" role="list">
+              {copy.books.titles.map(([title,edition,url]) =>
+                <li><a href={url}><i>{title}</i><span>{edition}</span><Arrow/></a></li>)}
+            </ul>}
+            {i===4 && <dl>{copy.adaptations.credits.map(([role,name]) => <div><dt>{role}</dt><dd>{name}</dd></div>)}</dl>}
+            <a href={href} class="journey-link" hreflang={href?.startsWith('https:')?'en':undefined}>{about.action}<Arrow/></a>
+          </> : <>
+            <h1 id={id+'-title'} aria-describedby="rail-intro">{copy.title[0]}{' '}<em>{copy.title[1]}</em></h1>
+            <p id="rail-intro">{copy.intro}</p>
+            <a class="journey-link" href="#library">{copy.start}<Arrow direction="down"/></a>
+          </>}
+        </div>
+        {i === 3 && <ol role="list" class="stops">
+          {stations.map(([x,y],k)=><li style={{left:50*(1+x)+'%',top:50*(1-y)+'%'}}>{copy.atlas.stops[k]}</li>)}
+        </ol>}
+        {i === 0 && <div class="static-tools">
+          <a class="toward" href="#products">{copy.jump}<Arrow direction="down"/></a>
+          <button type="button" class="enable-motion">{copy.again}</button>
+        </div>}
+      </section>
+    )}
+    <div class="instruments">
+      <div class="reader-controls">
+        <button type="button" class="stillness" title={torii.pause} aria-label={torii.pause} data-pause={torii.pause} data-play={torii.play}>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="pause-lines" d="M5 4h3v12H5zm7 0h3v12h-3z" />
+            <path class="play-mark" d="M5.8 3.3 17 10 5.8 16.7Z" />
+          </svg>
+        </button>
+        <button type="button" class="disable-motion" aria-label={copy.calm} title={copy.calm}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+            <path d="M12 5.5c-3.5-2-6.8-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1v-14c-3.2-1-6.5-1-10 1v14"/>
+          </svg>
+          <span>{copy.calm}</span>
+        </button>
+      </div>
+      <span class="now-reading" aria-hidden="true">{copy.labels[0]}</span>
+      <nav class="track" aria-label={torii.chapters}>
+        {scenes.map(({id},i) => <a href={'#'+id} aria-label={copy.labels[i]}><span></span></a>)}
+      </nav>
+      <a class="toward" href="#products">{copy.jump}<Arrow direction="down"/></a>
+    </div>
+  </div>
+</div>

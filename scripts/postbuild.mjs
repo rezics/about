@@ -54,7 +54,15 @@ function nameBlock(name, color) {
 // The homepage shares its first frame, mark and two-line heading with the site.
 const homeArt = path.join(root, 'public/images/home');
 const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(homeArt, 'rezics.svg')).toString('base64');
-function coverCard(lines) {
+function coverCard(lines, railway) {
+  if (railway) return h('div', {
+    width: 1200, height: 630, display: 'flex', flexDirection: 'column',
+    justifyContent: 'center', alignItems: 'center', color: '#102440', fontFamily: 'Cormorant Garamond', fontWeight: 500,
+  }, [
+    h('div', { fontSize: 78, letterSpacing: -3.7, lineHeight: .92 }, lines[0]),
+    h('div', { fontStyle: 'italic', fontSize: 84, letterSpacing: -3.8, lineHeight: 1 }, lines[1]),
+    h('div', { marginTop: 24, fontFamily: 'Archivo', fontWeight: 900, fontSize: 14, letterSpacing: 4 }, 'REZICS'),
+  ]);
   return h('div', {
     width: 1200, height: 630, padding: '0 76px', display: 'flex', flexDirection: 'column',
     justifyContent: 'center', color: '#fff8e9', fontFamily: 'Cormorant Garamond', fontWeight: 500,
@@ -136,10 +144,10 @@ async function og(dir = dist, locale = 'zh-Hant') {
   for (const p of list) {
     if (!p.out) continue;
     const home = p.route === '/';
-    const svg = await satori(home ? coverCard(torii.title) : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
+    const svg = await satori(home ? coverCard(torii.title, locale === 'en') : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
     const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
     const png = home
-      ? await sharp(path.join(homeArt, 'stills/gate-wide.webp'))
+      ? await sharp(path.join(homeArt, locale === 'en' ? 'railway' : 'stills', 'gate-wide.webp'))
         .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer()
       : artwork;
     const file = path.join(dist, p.out);

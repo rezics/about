@@ -33,7 +33,38 @@ skill differ, this file wins and says why.
 **Meet the story you love.** Start with a sea of characters. End with six big letters.
 Following one work from its name to an edition, a passage and the sky makes the index tangible.
 
-### A passage in three materials
+### English demo on this branch
+
+The English homepage tests a different reading of the same line. Keep the other locales intact for review.
+Work in Astro, GSAP and Three.js so HTML and the 3D view follow a single scroll position.
+
+**Brief.** Introduce the index to readers through one journey from a title they might recognise to an edition, a route, an adaptation, other readers and finally their own writing. Keep the long illustrated catalogue and six-letter ending.
+
+| Approach | Anchor, moment and image | Originality | Fit | Feasibility | Portability |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Compositor's landscape | Giovanni picks up metal type at the printer. Cross the torii to watch a sentence become a railway under a tiny steam locomotive. Wonder. | 5 | 5 | 5 | 1 |
+| Unfolding chart | Campanella turns his luminous map. Visit the stations in any order. Curiosity. | 4 | 3 | 4 | 3 |
+| Two names | Begin by aligning the two English editions in a typographic concordance. Recognition. | 4 | 4 | 5 | 2 |
+
+**Concept.** Travel through an index made of type, where each stop reveals another part of the same story. Use the first approach and keep the other two as views on this continuous line. Tracks form from rows of print. A character near the camera looks like a letter and the same fleck far away seems to be a star. Anchor the composition with the small train below a monumental point-cloud gate. As the viewer crosses it the locomotive fills the frame. The shift in scale should feel like boarding.
+
+**System.** Air #fafbfc, ink #102443, mist #97adc1, vermilion #d33e32, night #08172e and lamp #ffd789. Cormorant Garamond for titles and Manrope for navigational text. Use broad daylight, then a dusk crossing, a stellar middle passage and a return to daylight. Keep the controls quiet and the corners of the prints square. Use circular points for the stops. Use smooth cubic transitions between poses with short, legible holds. In the English demo scrolling is linear. The map appears in the course of the journey. On desktop use a centred gate, a low horizontal landscape, a close three-quarter train and text facing the point studies across a 12-column page. Compose the portrait crops separately. Match the poster crops to the camera.
+
+```
+|     carved opening     |   |  work  /  edition names   |
+|   title over viaduct   |   |   two tracks into one    |
+| reader     /    engine |   |   atlas / station map     |
+| film         /    reel |   |  realms / crossing paths  |
+| studio       /   quill |   | full bleed product prints |
+```
+
+The [Sunniva Dahl study](https://screeneryui.com/templates/poet/) informs the shifting density of lines of text. [Penderecki's Garden](https://pendereckisgarden.pl/en) informs the sense of depth in the points. Use original geometry and writing. The train, the two titles from [Stone Bridge Press](https://www.stonebridge.com/catalog/milky-way-railroad) and [New York Review Books](https://www.nyrb.com/products/night-on-the-galactic-railroad), and the names on [Miyazawa's chart](https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi60) give these landscapes a particular reason to exist.
+
+**Reading.** The journey has seven stops. Each takes one viewport of scroll before the next, with a direct link to the full product spread. Keep the gate free of ornament so the distance to the tiny train carries its scale. Give each station on the star map a name as the light reaches it. Reuse Swan Station in the writing prompt. On narrow screens put chapter links on a separate line above the reading controls. Pause holds the idle motion and leaves scroll available in both directions.
+
+**Rendering.** Both the motion and still editions use the same HTML. The WebGL worker renders only the active geometry. The still edition also works with script or WebGL unavailable. Regenerate its five crops per stop with `task railway:stills` whenever the renderer changes. Review `/en/?motion=on` and `/en/?motion=off` on a production build. To run the English dev server from this checkout, set `ABOUT_LOCALE=en` for `task dev` and visit the root.
+
+### A passage in three materials in the other locales
 
 - The [approach to a shrine](https://www.jinjahoncho.or.jp/omairi/sandou/) suggested a threshold. The six posts, curved lintel and metal end plates draw on [Miyajima's gate](https://www.miyajima.or.jp/sightseeing/ss_ootorii.html). Our original model stands at a slight angle. Its surface, the scattered type and the waves share a glyph atlas. A fragment of the final search request is already visible here. The red V34 logo belongs to the flat navigation.
 - As the eye crosses the gate, loose type registers in vertical columns. A bound book opens onto Kenji Miyazawa's *Night on the Galactic Railroad*. The first lines of chapter nine in [the Iwanami text](https://www.aozora.gr.jp/cards/000081/files/46322_24347.html#midashi90) and [the Shincho text](https://www.aozora.gr.jp/cards/000081/files/456_15050.html#midashi90) differ in the character for observation. Link each spelling to its own reading. Keep the excerpts in Japanese in every locale.

@@ -4,17 +4,24 @@ import { step } from './framing';
 import { detectGraphics, openStage } from './stage';
 import { unfold } from './unfold';
 import type { Frame } from './types';
+import { stops as railStops, currentStop, visibility, nightAt, stationAt } from '../railway/layout';
 
-const stops = [0, 0.412, 0.735, 1];
-const nearest = (p: number) => (p < 0.211 ? 0 : p < 0.569 ? 1 : p < 0.9 ? 2 : 3);
+const bookStops = [0, 0.412, 0.735, 1];
+const closestPage = (p: number) => (p < 0.211 ? 0 : p < 0.569 ? 1 : p < 0.9 ? 2 : 3);
 
 export function mountVoyage(root: HTMLElement) {
+  const rail = root.hasAttribute('data-railway');
+  const stops = rail ? railStops : bookStops;
+  const nearest = rail ? currentStop : closestPage;
+  const stations = rail ? [...root.querySelectorAll<HTMLLIElement>('.stops li')] : [];
   const canvas = root.querySelector('canvas')!;
   const mural = document.getElementById('products')!;
   const book = unfold(mural);
   const chapters = [...root.querySelectorAll<HTMLElement>('.chapter')];
+  const hashes = [...chapters.map((el) => '#' + el.id), '#products'];
   const tools = root.querySelector<HTMLElement>('.instruments')!;
   const track = [...tools.querySelectorAll<HTMLAnchorElement>('.track a')];
+  const label = tools.querySelector<HTMLElement>('.now-reading');
   const play = root.querySelector<HTMLButtonElement>('.enable-motion')!;
   const stop = root.querySelector<HTMLButtonElement>('.disable-motion')!;
   const still = root.querySelector<HTMLButtonElement>('.stillness')!;
@@ -73,7 +80,17 @@ export function mountVoyage(root: HTMLElement) {
         if (j === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      if (theme) theme.content = j === 1 ? '#f7efde' : j === 3 ? '#111c3b' : '#060b1b';
+      if (label) label.textContent = track[j]?.getAttribute('aria-label') ?? '';
+      if (theme)
+        theme.content = rail
+          ? j > 1 && j < 6
+            ? '#08172e'
+            : '#fafbfc'
+          : j === 1
+            ? '#f7efde'
+            : j === 3
+              ? '#111c3b'
+              : '#060b1b';
     }
     root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
     if (live) {
@@ -82,11 +99,14 @@ export function mountVoyage(root: HTMLElement) {
         inMotion = performance.now();
       }
       frame.progress = p;
-      const reveal = [
-        1 - step(0.031, 0.106, p),
-        step(0.273, 0.323, p) - step(0.49, 0.532, p),
-        step(0.587, 0.613, p) - step(0.79, 0.847, p),
-      ];
+      const t = p * 7;
+      const reveal = rail
+        ? visibility(t)
+        : [
+            1 - step(0.031, 0.106, p),
+            step(0.273, 0.323, p) - step(0.49, 0.532, p),
+            step(0.587, 0.613, p) - step(0.79, 0.847, p),
+          ];
       chapters.forEach((el, i) => {
         const ink = reveal[i]!;
         const side = p > stops[i]! ? -1 : 1;
@@ -98,15 +118,28 @@ export function mountVoyage(root: HTMLElement) {
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
-      // The name appears in the empty space beneath the blue star, then
-      // rises into place as the two stars cross to the right of the page.
-      const star = chapters[2]!;
-      star.style.setProperty('--approach', String(1 - step(0.626, 0.664, p)));
-      star.toggleAttribute('data-naming', p < 0.646);
-      const reading = p > 0.228 && p < 0.534;
-      tools.toggleAttribute('data-ink', reading);
-      tools.inert = p > 0.846;
-      book.position(p, top + span - lastY);
+      if (rail) {
+        root.toggleAttribute('data-night', nightAt(t) > 0.49);
+        tools.inert = t > 6.47;
+        if (t > 2.44 && t < 3.56) {
+          const focus = stationAt(t);
+          stations.forEach((el, i) => {
+            el.toggleAttribute('data-current', Math.abs(i - focus) <= 0.5);
+            el.toggleAttribute('data-seen', i <= focus + 0.2);
+          });
+        }
+        // The quill scatters into print as the surface of the first two
+        // covers turns to face the reader. Unpin when their edges touch.
+        book.position(Math.max(0, 1 - (7 - t) * 0.36), top + span - lastY);
+      } else {
+        // The name appears beneath the blue star and follows it up the page.
+        const star = chapters[2]!;
+        star.style.setProperty('--approach', String(1 - step(0.626, 0.664, p)));
+        star.toggleAttribute('data-naming', p < 0.646);
+        tools.toggleAttribute('data-ink', p > 0.228 && p < 0.534);
+        tools.inert = p > 0.846;
+        book.position(p, top + span - lastY);
+      }
     }
     finishFocus();
   }
@@ -143,7 +176,7 @@ export function mountVoyage(root: HTMLElement) {
   function jump(event: MouseEvent) {
     if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const a = event.currentTarget as HTMLAnchorElement;
-    const index = ['#threshold', '#library', '#observatory', '#products'].indexOf(a.hash);
+    const index = hashes.indexOf(a.hash);
     if (index < 0 && a.hash !== '#main') return;
     event.preventDefault();
     // The shared navigation uses an inset for ordinary anchors. The timeline
@@ -185,6 +218,7 @@ export function mountVoyage(root: HTMLElement) {
       for (const el of chapters) {
         el.inert = false;
         el.removeAttribute('data-concealed');
+        el.removeAttribute('data-naming');
       }
       book.position(1, 0);
     } else {
@@ -334,7 +368,7 @@ export function mountVoyage(root: HTMLElement) {
   root.toggleAttribute('data-live', live);
   resize(true);
   updateMotion(live);
-  const deep = ['#threshold', '#library', '#observatory', '#products'].indexOf(location.hash);
+  const deep = hashes.indexOf(location.hash);
   if (deep > 0) {
     scrollToTarget(locate(deep), true, 0);
     sync();

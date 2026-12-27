@@ -1,0 +1,334 @@
+/* The same type changes from landscape to readable copy, then back to ink.
+   The two aspect breakpoints match printArea() and the camera in scene.ts. */
+html[data-site="railway"], body[data-site="railway"]:has(.railway) {
+  --blue: #102440;
+  --vermilion: #ae311e;
+  --snow: #fafbfd;
+  background: var(--snow);
+}
+body[data-site="railway"]:has(.railway) .header {
+  --c-fg: var(--blue);
+  --c-link: var(--vermilion);
+  --link-on: var(--vermilion);
+  --focus: var(--vermilion);
+  color: var(--blue);
+  background: linear-gradient(var(--snow),#fafbfdcf 45%,transparent);
+}
+body[data-site="railway"]:has(.railway[data-deep]) .header:is(:focus-within,:has([aria-expanded="true"],:popover-open)) {
+  background: var(--snow);
+}
+.voyage.railway {
+  --accent: var(--vermilion);
+  --focus: var(--vermilion);
+  --inset: 8vw;
+  --foot: max(2.6svh,env(safe-area-inset-bottom));
+  color: var(--blue);
+  background: var(--snow);
+}
+.railway[data-live] { height: calc(100dvh + 700svh); }
+.railway .chapter { padding: 0; --accent: var(--vermilion); }
+.railway .chapter[data-hour="night"], .railway[data-night] .instruments {
+  --accent: var(--amber);
+  --focus: var(--amber);
+  color: #fdf8ee;
+}
+.railway:not([data-live]) .chapter[data-hour="night"] { background: var(--midnight); }
+html.js .voyage.railway:not([data-live],[data-fallback]) .chapter { min-height: 100svh; }
+.railway .plate img { object-fit: fill; }
+.railway[data-live] .chapter:not([inert]) .plate { opacity: 1; }
+html.js .railway:not([data-live],[data-fallback]) .chapter:not(.chapter-gate,:target) .plate,
+.railway[data-live] .chapter[inert] .plate { display: none; }
+
+.railway .chapter .chapter-text {
+  position: absolute;
+  left: var(--inset);
+  top: 47%;
+  transform: translateY(-50%);
+  margin: 0;
+  width: min(32.8vw, 31em);
+  max-width: none;
+  font-size: clamp(16px, min(1.31vw, 2.23svh), 26px);
+  line-height: 1.68;
+  letter-spacing: .006em;
+}
+.railway .chapter-gate .chapter-text {
+  left: 50%;
+  top: 49.7%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  width: max-content;
+}
+.railway .chapter-gate .chapter-text::before { content: none; }
+.railway .chapter-gate h1 {
+  white-space: nowrap;
+  font: 500 min(6.96vw,10.33svh)/.92 var(--title);
+  letter-spacing: -.052em;
+  margin: 0;
+}
+.railway .chapter-gate h1 em {
+  font-size: 1.08em;
+  color: inherit;
+  letter-spacing: -.048em;
+  padding-right: .075em;
+}
+.railway .chapter-gate #rail-intro {
+  color: #1a3553;
+  margin: clamp(12px,2.9svh,30px) auto 0;
+  max-width: 42vw;
+  font-size: clamp(13px,min(1.18vw,2.15svh),22px);
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+.railway .chapter-text .stop-name {
+  display: flex;
+  gap: 1.15em;
+  align-items: center;
+  font-size: clamp(13px, .76em, 18px);
+  line-height: 1.3;
+  letter-spacing: .115em;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0 0 min(3.2svh,2em);
+  color: var(--accent);
+}
+.railway .stop-name::before {
+  content: '';
+  width: 2.65em;
+  height: 1px;
+  background: currentColor;
+}
+.railway .chapter .chapter-text h2 {
+  font: 500 min(6.21vw, 10.55svh)/.94 var(--title);
+  margin-left: -.035em;
+  letter-spacing: -.044em;
+}
+.railway h2 em { display: block; }
+.railway .chapter-text .synopsis { max-width: 25em; text-wrap: pretty; margin-top: min(3.4svh, 1.6em); }
+.railway .chapter .journey-link {
+  font-size: clamp(14px, .92em, 23px);
+  min-height: 40px;
+  margin-top: min(3svh, 1.5em);
+  font-weight: 570;
+  letter-spacing: .02em;
+  gap: 1.17em;
+}
+.railway .chapter-gate .journey-link {
+  font-size: clamp(14px, min(1.065vw,2.03svh),22px);
+  margin-top: 1.2svh;
+}
+.railway :is(.passage-books,.passage-train) .chapter-text {
+  width: min(41vw,39em);
+  top: 6.4%;
+  transform: none;
+}
+.railway :is(.passage-books,.passage-train) h2 em { display: inline; }
+.railway .passage-books .chapter-text h2#library-title { font-size: min(5vw,8.75svh); }
+.railway :is(.passage-books,.passage-train) .chapter-text .synopsis {
+  margin-top: min(2.7svh,1.24em);
+  max-width: 30em;
+}
+.railway :is(.passage-books,.passage-train) .journey-link { margin-top: min(2.5svh,1.12em); }
+.railway .editions {
+  position: absolute;
+  left: 47vw;
+  top: 5.3svh;
+  width: 36vw;
+  margin: 0;
+  max-width: none;
+  border-color: #263d6440;
+}
+.railway .editions li { border-color: #263d6440; }
+.railway .editions a {
+  grid-template-columns: 1fr auto;
+  gap: .28em;
+  padding: min(1.64svh,.72em) 0;
+  font-size: .82em;
+  line-height: 1.42;
+  letter-spacing: .02em;
+}
+.railway .editions a i { font: italic 500 min(2.36vw,4.2svh)/1.12 var(--title); letter-spacing: -.026em; }
+.railway .editions a span { grid-column: 1; }
+.railway .editions a svg { grid-column: 2; grid-row: 1 / 3; width: 1.25em; }
+.railway .editions a:is(:hover,:focus-visible) { color: var(--accent); background: transparent; }
+
+.railway .stops {
+  position: absolute;
+  left: 70.5%;
+  top: 47.9%;
+  width: min(53vw,94dvh);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+  pointer-events: none;
+  font: 500 clamp(17px, min(1.66vw,2.85svh),36px)/1.16 var(--title);
+  letter-spacing: -.015em;
+  text-shadow: 0 0 .25em #061027,0 0 .125em #061027,0 0 .8em #061027,0 0 .8em #061027;
+}
+.railway[data-live] .stops { opacity: var(--show,0); transition: opacity .24s; }
+.railway[data-live] [data-concealed] .stops { visibility: hidden; }
+.railway .stops li {
+  position: absolute;
+  transform: translate(.9em,-50%);
+  white-space: nowrap;
+  transition: opacity .4s, color .4s, translate .4s;
+}
+.railway .stops li:nth-child(odd) { transform: translate(calc(-100% - .9em),-50%); }
+.railway[data-live] .stops li:not([data-seen]) { opacity: 0; translate: 0 .6em; }
+.railway[data-live] .stops li[data-current] { color: #ffd198; }
+.railway .passage-film dl { display: flex; gap: 2.3em; margin-top: 1.35em; }
+.railway .passage-film dt { color: #d0d8e6; font-size: .74em; }
+.railway .passage-film dd { font: 500 1.32em/1.25 var(--title); letter-spacing: -.01em; }
+@media (min-aspect-ratio: 13/10) {
+  .railway .passage-realms .chapter-text { left: 60.2%; }
+}
+
+/* The timeline floats over the last rows of type and reverses in the night sky. */
+html.js .railway.voyage:not([data-fallback]) .instruments {
+  bottom: var(--foot);
+  color: var(--blue);
+  text-shadow: none;
+  justify-content: space-between;
+  transition: color .4s, opacity .2s;
+}
+html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: var(--ivory); }
+.railway :is(.static-tools,.instruments)::after {
+  content: '';
+  position: absolute;
+  inset: -125% calc(-1 * var(--gutter)) calc(-1 * var(--foot) - 2px);
+  background: linear-gradient(transparent, #fafbfded 61%, #fafbfd);
+  z-index: -1;
+  transition: opacity .4s;
+}
+.railway .instruments::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -110% calc(-1 * var(--gutter)) calc(-1 * var(--foot) - 2px);
+  background: linear-gradient(transparent, #081428e0 61%, #081428);
+  transition: opacity .4s;
+  opacity: 0;
+}
+.railway[data-night] .instruments::after { opacity: 0; }
+.railway[data-night] .instruments::before { opacity: 1; }
+.railway .now-reading { display: none; }
+.railway .static-tools { isolation: isolate; bottom: var(--foot); }
+.railway :is(.reader-controls,.toward),
+.voyage.railway[data-fallback="static"] .enable-motion:not([hidden]) {
+  gap: 12px;
+  color: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.railway .instruments .track { position: absolute; left: 50%; transform: translateX(-50%); }
+.railway .track a { padding: 0; width: clamp(25px,3.4vw,70px); }
+.railway .track a span { opacity: .32; height: 1px; }
+.railway .track a:first-child span { margin-left: 50%; }
+.railway .track a:last-child span { margin-right: 50%; }
+.railway .track a::after { width: 7px; height: 7px; border-radius: 50%; scale: .74; }
+.railway .track a[aria-current]::after { color: var(--accent); border-radius: 0; scale: 1.26; }
+.railway .instruments :is(.toward,.disable-motion,button):is(:hover,:focus-visible),
+.railway .static-tools :is(a,button):is(:hover,:focus-visible),
+.railway .track a:is(:hover,:focus-visible)::after { color: var(--accent); background-color: transparent; }
+.railway .track a:is(:hover,:focus-visible)::after { background-color: currentColor; }
+.railway .instruments .disable-motion { padding-inline: .35em; }
+.railway .toward { font-size: clamp(13px,1vw,18px); }
+.railway .toward svg { width: 1.18em; }
+.railway .static-tools::after { bottom: calc(-1 * var(--foot)); }
+@media (aspect-ratio < 27/25) {
+  .railway .chapter:not(.chapter-gate) .chapter-text {
+    top: 5.5%;
+    left: 7.4%;
+    width: 85.2%;
+    transform: none;
+    font-size: clamp(14px,min(3.8vw,1.97svh),21px);
+    line-height: 1.52;
+  }
+  .railway .chapter-gate h1 { font-size: min(10.8vw, 8.9svh); }
+  .railway .chapter-gate #rail-intro { max-width: 56vw; font-size: clamp(13px,3.6vw,18px); }
+  .railway .chapter-text .stop-name { margin-bottom: 1.8svh; font-size: .8em; }
+  .railway .chapter .chapter-text h2, .railway .passage-books .chapter-text h2#library-title {
+    font-size: min(10.26vw,6.4svh);
+    line-height: 1;
+  }
+  .railway h2 em { display: inline; }
+  .railway .passage-books .chapter-text h2#library-title { font-size: min(8.42vw, 5.96svh); }
+  .railway .chapter .chapter-text .synopsis { margin-top: 1.85svh; max-width: 32em; }
+  .railway .chapter .journey-link { min-height: 36px; margin-top: 1.4svh; }
+  .railway .editions { position: static; width: 100%; max-width: 32em; margin-top: 1.67svh; }
+  .railway .editions a { font-size: .84em; gap: .12em; padding: .88svh 0; }
+  .railway .editions a i { font-size: min(5.43vw, 2.84svh); }
+  .railway .chapter .stops {
+    left: 50%;
+    top: 65.3%;
+    width: min(94vw,58.3dvh);
+    font-size: clamp(14px,min(3.96vw, 2.2svh),27px);
+  }
+  .railway .stops li:last-child { white-space: normal; width: 6em; }
+  .railway .passage-film dl { margin-top: 1.65svh; }
+}
+@media (min-aspect-ratio:27/25) and (max-height:760px) {
+  .railway .chapter .chapter-text { font-size: clamp(13px,2.16svh,16px); line-height: 1.48; }
+  .railway .chapter-text .stop-name { margin-bottom: 2.1svh; font-size: .82em; }
+  .railway .chapter .chapter-text .synopsis { margin-top: 2svh; }
+  .railway .chapter .journey-link { min-height: 34px; margin-top: 1.52svh; font-size: .94em; }
+  .railway .passage-film dl { margin-top: 1em; }
+}
+@media (max-width:650px) {
+  .voyage.railway { --foot:max(1.9svh, env(safe-area-inset-bottom)); }
+  .railway .track a { width: clamp(24px,6.36vw,32px); }
+  .railway .instruments .reader-controls { gap: 4px; }
+  .railway .instruments .stillness { width: 34px; min-height: 34px; }
+  .railway .instruments .disable-motion { width: 32px; padding: 0; }
+  .railway .instruments .toward { font-size: 12px; letter-spacing: 0; gap: 4px; padding: 0; }
+  .railway .toward svg { width: 1em; }
+  .railway .instruments .disable-motion::before { left: 2em; }
+}
+@media (max-width: 540px) {
+  .voyage.railway { --foot: max(1.3svh,env(safe-area-inset-bottom)); }
+  .railway .instruments:has(.track)::before,
+  .railway .instruments:has(.track)::after { top: -165%; }
+  .railway .instruments .track { width: 100%; bottom: calc(100% - 1px); }
+  .railway .instruments .track a { flex: 1; min-height: clamp(30px,4.68svh,44px); }
+  .railway .instruments .track a:last-child::before { left: calc(50% - 1.2em); }
+  .railway .now-reading {
+    display: inline;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    letter-spacing: .035em;
+    font: 500 17px/1 var(--title);
+  }
+  .railway .instruments .reader-controls { gap: 7px; }
+  .railway .instruments .disable-motion { width: 38px; }
+  .railway .instruments .toward { font-size: 13px; gap: 7px; }
+}
+@media (max-width: 370px) {
+  html:has(.railway.voyage) { --gutter: 4vw; }
+  .railway .instruments .reader-controls { gap: 0; }
+  .railway .instruments .toward svg { display: none; }
+  .railway .now-reading { font-size: 15px; }
+}
+@media (aspect-ratio < 27/25) and (max-height:730px) {
+  .railway .chapter:not(.chapter-gate) .chapter-text { top: 4%; font-size: 13.5px; line-height: 1.4; }
+  .railway .chapter .chapter-text .synopsis { margin-top: 1.2svh; }
+  .railway .passage-film dl { margin-top: 1svh; }
+  .railway .chapter .journey-link { margin-top: 1svh; min-height: 30px; }
+}
+@media (min-aspect-ratio:27/25) and (max-height:530px) {
+  .voyage.railway { --foot: 4px; }
+  .railway .chapter .chapter-text { font-size: 12px; line-height: 1.36; width: 36vw; }
+  .railway .chapter .chapter-text h2 { font-size: min(6.2vw, 9svh); }
+  .railway :is(.passage-books,.passage-train) .chapter-text { top: 3%; width: 44vw; }
+  .railway .chapter .journey-link { min-height: 26px; margin-top: .5svh; font-size: 12px; }
+  .railway .chapter .chapter-text .synopsis { margin-top: 1.1svh; }
+  .railway .chapter-text .stop-name { margin-bottom: 1.3svh; }
+  .railway .passage-film dl { margin-top: .7em; }
+  .railway .passage-film dd { font-size: 1.2em; }
+  .railway .chapter-gate #rail-intro { max-width: 48vw; margin-top: .57em; font-size: clamp(11px,1.9vw,12px); }
+}
+@media (min-aspect-ratio:27/25) and (max-height:410px) {
+  .railway .chapter-gate h1 { font-size: min(6.7vw,9.55svh); }
+}

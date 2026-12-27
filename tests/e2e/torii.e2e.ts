@@ -178,3 +178,40 @@ test('script-free pages link the editorial chapters, the mural and the footer', 
   await expect(page.locator('h1')).toBeInViewport();
   await page.close();
 });
+
+test('the English railway reaches every stop by scroll and returns from the printed index', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/en/?motion=on');
+  await waitForArt(page);
+  const stops = ['threshold', 'library', 'reader', 'atlas', 'adaptations', 'realms', 'studio'];
+  const current = page.locator('.track [aria-current=step]');
+  for (const [n, stop] of stops.entries()) {
+    await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
+    await expect(current).toHaveAttribute('href', '#' + stop);
+    await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
+    await expect(page.locator('#' + stop + ' .journey-link')).toBeInViewport();
+    if (stop === 'atlas') await expect(page.locator('.stops li[data-seen]')).toHaveCount(4);
+  }
+  await page.locator('.stillness').click();
+  await page.locator('.track [href="#library"]').press('Enter');
+  await expect(page.locator('.editions a').first()).toBeFocused();
+  await page.locator('.instruments .toward').press('Enter');
+  await checkSpread(page);
+  await page.locator('.return').press('Enter');
+  await expect(page.locator('.chapter-gate .journey-link')).toBeFocused();
+});
+
+test('the English static route opens the requested chapter and keeps it when motion starts', async ({ page }) => {
+  await page.goto('/en/?motion=off#realms');
+  await expect(page.locator('[data-railway]')).toHaveAttribute('data-fallback', 'static');
+  await expect(page.locator('#realms-title')).toBeInViewport();
+  await expect(page.locator('#realms img')).toHaveJSProperty('complete', true);
+  await expect
+    .poll(() => page.locator('#realms img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await waitForArt(page);
+  await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('#realms .journey-link')).toBeInViewport();
+});

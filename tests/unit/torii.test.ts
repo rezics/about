@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
+import { currentStop, nightAt, stationAt, stops, visibility } from '../../src/railway/layout';
 import { contrast } from '../../src/kit/color';
 import { positionCamera } from '../../src/torii/camera';
 import { bands, subjects } from '../../src/torii/mosaic';
@@ -72,4 +73,21 @@ describe.each([
       expect(Math.hypot(dx, dy)).toBeLessThan(0.018);
     }
   });
+});
+
+test('each readable railway stop has a single matching marker and a contrasting sky', () => {
+  for (let n = 0; n <= 700; n++) {
+    const t = n / 100;
+    const visible = visibility(t).flatMap((opacity, i) => (opacity >= 0.5 ? [i] : []));
+    if (!visible.length) continue;
+    const current = currentStop(t / 7);
+    expect(visible, 'at ' + t).toEqual([current]);
+    expect(nightAt(t) > 0.5, 'at ' + t).toBe(current >= 2 && current <= 5);
+  }
+  for (const [i, stop] of stops.entries()) {
+    expect(currentStop(stop)).toBe(i);
+    if (i < stops.length - 1) expect(visibility(stop * 7)[i]).toBe(1);
+  }
+  // The last station must already be visible when navigating directly to the map.
+  expect(stationAt(3)).toBeGreaterThan(2.8);
 });

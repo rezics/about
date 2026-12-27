@@ -24,6 +24,7 @@ export async function openStage(
   drawn: (ms: number) => void,
   lost: () => void,
 ) {
+  const rail = !!canvas.closest('[data-railway]');
   let worker: Worker | undefined;
   let local: ReturnType<typeof import('./scene').createScene> | undefined;
   let closed = false,
@@ -45,7 +46,9 @@ export async function openStage(
     }
   }
   if (typeof Worker !== 'undefined' && canvas.transferControlToOffscreen) {
-    worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    worker = rail
+      ? new Worker(new URL('../railway/worker.ts', import.meta.url), { type: 'module' })
+      : new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => {
       if (closed) return;
       if (data === 'lost') return lost();
@@ -60,7 +63,7 @@ export async function openStage(
     const surface = canvas.transferControlToOffscreen();
     send({ canvas: surface, compact }, [surface]);
   } else {
-    const { createScene } = await import('./scene');
+    const { createScene } = rail ? await import('../railway/scene') : await import('./scene');
     local = createScene(canvas, compact);
   }
 

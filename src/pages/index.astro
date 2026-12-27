@@ -1,13 +1,17 @@
 ---
 import BaseLayout from '../kit/layouts/BaseLayout.astro';
 import { kindById, kindHref, site } from '../kit/content';
-import { localized } from '../kit/locale';
+import Journey from '../railway/Journey.astro';
+import { railway } from '../content/railway.en';
+import { locale, localized } from '../kit/locale';
 import { torii } from '../content/torii';
 import Arrow from '../torii/Arrow.astro';
 import Colophon from '../torii/Colophon.astro';
 import { bands, guideHref } from '../torii/mosaic';
 import '../torii/home.css';
+import '../railway/journey.css';
 
+const rail = locale === 'en';
 const {path: endpoint, ...body} = torii.query;
 const request = JSON.stringify(body,null,2).replace(/\[\s+"ja"\s+\]/,'["ja"]');
 const chapters = [
@@ -21,7 +25,7 @@ const crops = [
   ['classic','(27/25 <= aspect-ratio < 7/5)'], ['wide','(7/5 <= aspect-ratio < 2/1)'],
   ['panorama','(aspect-ratio >= 2/1)'],
 ] as const;
-const poster = (name: string, crop: string) => '/images/home/stills/' + name + '-' + crop + '.webp';
+const poster = (name: string, crop: string) => (rail ? '/images/home/railway/' : '/images/home/stills/') + name + '-' + crop + '.webp';
 const directory = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -32,15 +36,15 @@ const directory = {
   })),
 };
 ---
-<BaseLayout description={torii.description}>
+<BaseLayout description={rail ? railway.description : torii.description} siteId={rail ? 'railway' : undefined}>
   <Fragment slot="head">
-    <meta property="og:image:alt" content={coverAlt} />
-    <meta name="twitter:image:alt" content={coverAlt} />
+    <meta property="og:image:alt" content={rail ? railway.alt : coverAlt} />
+    <meta name="twitter:image:alt" content={rail ? railway.alt : coverAlt} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(directory)} />
     {crops.map(([crop,media]) => <link rel="preload" as="image" type="image/webp" media={media} href={poster('gate',crop)} fetchpriority="high" />)}
     {['normal','italic'].map(style => <link rel="preload" as="font" type="font/woff2" crossorigin href={'/fonts/cormorant-garamond-latin-500-' + style + '.woff2'} />)}
   </Fragment>
-  <div class="voyage" data-voyage>
+  {rail ? <Journey /> : <div class="voyage" data-voyage>
     <div class="vista">
       <div class="sr-only" role="img" aria-label={[torii.alt.gate, torii.alt.journey].join(' ')}></div>
       <div class="scene">
@@ -117,7 +121,7 @@ const directory = {
         <a class="toward" href="#products"><span class="full-label">{torii.more}</span><span class="short-label">{site.nav.products}</span><Arrow direction="down" /></a>
       </div>
     </div>
-  </div>
+  </div>}
   <nav class="mural" id="products" aria-label={torii.index} tabindex="-1">
     {bands.map((band, i) => (
       <div class="band" data-band={i}>

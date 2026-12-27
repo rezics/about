@@ -1,4 +1,4 @@
-// Render all three chapter illustrations offline for first paint, disabled WebGL and lost contexts.
+// Render the chapter illustrations offline for first paint, disabled WebGL and lost contexts.
 // A review build only needs the checked-in stills. No dev server is needed for capture.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
@@ -12,20 +12,28 @@ const size = {
   tall: [430, 900],
   square: [920, 1120],
 };
-const chapters = { gate: 0, book: 0.411, star: 0.743 };
-const directory = 'public/images/home/stills';
-const mark = 'public/images/home/rezics.svg';
-await sharp(mark).resize(32).png().toFile('public/images/home/icon.png');
-await sharp(mark)
-  .resize(132)
-  .extend({ top: 24, left: 24, right: 24, bottom: 24, background: '#eef4f5' })
-  .flatten({ background: '#eef4f5' })
-  .png()
-  .toFile('public/images/home/touch.png');
+const railway = process.argv.includes('--railway');
+const chapters = railway
+  ? { gate: 0, books: 1 / 7, train: 2 / 7, atlas: 3 / 7, film: 4 / 7, realms: 5 / 7, studio: 6 / 7 }
+  : { gate: 0, book: 0.411, star: 0.743 };
+const directory = railway ? 'public/images/home/railway' : 'public/images/home/stills';
+if (!railway) {
+  const mark = 'public/images/home/rezics.svg';
+  await sharp(mark).resize(32).png().toFile('public/images/home/icon.png');
+  await sharp(mark)
+    .resize(132)
+    .extend({ top: 24, left: 24, right: 24, bottom: 24, background: '#eef4f5' })
+    .flatten({ background: '#eef4f5' })
+    .png()
+    .toFile('public/images/home/touch.png');
+}
 const [bundle] = await build({
   configFile: false,
   logLevel: 'silent',
-  build: { write: false, lib: { entry: 'src/torii/scene.ts', name: 'Torii', formats: ['iife'] } },
+  build: {
+    write: false,
+    lib: { entry: railway ? 'src/railway/scene.ts' : 'src/torii/scene.ts', name: 'Torii', formats: ['iife'] },
+  },
 });
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL,
@@ -58,7 +66,7 @@ try {
         },
         {
           // Paper grain compresses more readily than the individual glyphs.
-          quality: chapter === 'book' ? 0.76 : 0.81,
+          quality: chapter === 'book' ? 0.76 : railway ? 0.88 : 0.81,
           frame: {
             width,
             height,
