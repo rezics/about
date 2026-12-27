@@ -240,6 +240,34 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await expect(page.locator('.chapter-gate .journey-link')).toBeFocused();
 });
 
+test('shared chapter links retarget an open journey and follow browser history', async ({ page }) => {
+  const home = '/en/?motion=on';
+  await page.goto(home + '#catalogue');
+  await waitForArt(page);
+  await page.getByRole('radio', { name: 'A place' }).check();
+  const chapter = page.locator('.railway .chapter:not([inert])');
+  await page.goto(home + '#compare');
+  await expect(chapter).toHaveId('compare');
+  await expect(page.locator('#compare-title .place')).toBeInViewport();
+  await page.goto(home + '#sources');
+  await expect(chapter).toHaveId('sources');
+  await page.goBack();
+  await expect(chapter).toHaveId('compare');
+  await page.goForward();
+  await expect(page.locator('#sources .synopsis .place')).toBeInViewport();
+  await page.goto(home + '#products');
+  await checkSpread(page);
+  await page.locator('[data-print="books"]').click();
+  await expect(page).toHaveURL(/\/en\/books\/$/);
+  await page.goBack();
+  await waitForArt(page);
+  await checkSpread(page);
+  await page.goto(home + '#return');
+  await expect(page.locator('#return-title .place')).toBeInViewport();
+  await page.goto(home + '#threshold');
+  await expect(chapter).toHaveId('threshold');
+});
+
 test('the English static route opens the requested chapter and keeps it when motion starts', async ({ page }) => {
   await page.goto('/en/?motion=off#realms');
   await expect(page.locator('[data-railway]')).toHaveAttribute('data-fallback', 'static');

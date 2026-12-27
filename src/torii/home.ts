@@ -31,6 +31,7 @@ export function mountVoyage(root: HTMLElement) {
   const abort = new AbortController();
   const { signal } = abort;
   const request = new URLSearchParams(location.search).get('motion');
+  const entry = history.state;
   const frame: Frame = {
     time: 2.41,
     width: 1,
@@ -63,12 +64,17 @@ export function mountVoyage(root: HTMLElement) {
 
   if (rail) {
     const choice = root.querySelector<HTMLInputElement>('.paths input[value="place"]')!;
-    const choose = () => {
-      frame.place = choice.checked;
-      dirty = 2;
-    };
-    choice.closest('fieldset')!.addEventListener('change', choose, { signal });
-    choose();
+    if (entry?.railwayPlace) choice.checked = true;
+    frame.place = choice.checked;
+    choice.closest('fieldset')!.addEventListener(
+      'change',
+      () => {
+        frame.place = choice.checked;
+        history.replaceState({ ...history.state, railwayPlace: frame.place }, '');
+        dirty = 2;
+      },
+      { signal },
+    );
   }
 
   function finishFocus() {
@@ -374,11 +380,22 @@ export function mountVoyage(root: HTMLElement) {
   root.toggleAttribute('data-live', live);
   resize(true);
   updateMotion(live);
-  const deep = hashes.indexOf(location.hash);
-  if (deep > 0) {
-    scrollToTarget(locate(deep), true, 0);
+  // The live chapters share one sticky viewport. Native fragment navigation
+  // cannot infer their positions on the scroll track, even after first load.
+  function seekChapter() {
+    const index = hashes.indexOf(location.hash);
+    if (index < 0) return;
+    focus = undefined;
+    scrollToTarget(locate(index), true, 0);
     sync();
+    // A fragment typed into the address bar creates a stateless entry.
+    // Keep the router's state so Back from an inner page can restore it.
+    if (history.state === null && entry) {
+      history.replaceState({ ...entry, scrollX, scrollY, railwayPlace: frame.place }, '');
+    }
   }
+  seekChapter();
+  window.addEventListener('hashchange', seekChapter, { signal });
   return () => {
     abort.abort();
     observer.disconnect();

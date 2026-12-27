@@ -57,7 +57,11 @@ export function resetScroll() {
 export function scrollToTarget(target: string | HTMLElement | number, immediate = false, offset = -80) {
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (el === null) return;
-  if (lenis) lenis.scrollTo(el, { immediate, force: true, offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else if (typeof el === 'number') scrollTo({ top: el, behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' });
+  if (lenis) {
+    // Page swaps and still/live switches can change the scroll limit before
+    // the resize observer runs. Never clamp a jump to the previous page.
+    if (immediate) lenis.resize();
+    lenis.scrollTo(el, { immediate, force: true, offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  } else if (typeof el === 'number') scrollTo({ top: el, behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' });
   else el.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' });
 }
