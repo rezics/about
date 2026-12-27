@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 106" fill="none" stroke-width="6.2">
+  <defs><path id="branch" d="M53 7 12 50 55 97M69 7 28 50 71 97M85 7 44 50 87 97"/></defs>
+  <use href="#branch" stroke="#294caf"/>
+  <use href="#branch" stroke="#192a44" transform="rotate(180 70 52)"/>
+</svg>

@@ -45,8 +45,8 @@ function runPageFn(fn: PageFn) {
 }
 
 // Flags on <html>. Re-applied on every page because the router swaps root attributes.
-export function syncFlags() {
-  const h = document.documentElement.classList;
+export function syncFlags(root = document.documentElement) {
+  const h = root.classList;
   h.add('js', 'is-booted');
   h.toggle('motion', !prefersReducedMotion());
 }

@@ -1,0 +1,21 @@
+export const torii = {
+  title: ['好きな物語に', '出会う。'],
+  lead: '本、アニメ、ゲームをリストにまとめて、仲間と語り合おう。',
+  lights: { dawn: '朝霧', dusk: '夕暮れ', night: '月夜' },
+  finishes: { lacquer: '朱漆', raden: '螺鈿', porcelain: '染付', blocks: '立方体', particles: '粒子', glass: '瑠璃' },
+  light: '光',
+  finish: '質感',
+  scroll: '作品とツールを見る',
+  hints: {
+    anime: '各話と放送予定', manga: '単行本と翻訳',
+    games: '対応機種と評価', 'visual-novels': '言語と翻訳者',
+    software: '動作環境と入手先', mcp: 'サーバーと版',
+    skills: 'スキルと依存関係', apis: 'APIの仕様',
+  },
+  top: '水辺に戻る',
+  pause: '動きを止める',
+  play: '動きを再生',
+  index: '作品とツール',
+  browse: '目次',
+  alt: '水面に立つ鳥居。さざ波にその影が揺れる。',
+};

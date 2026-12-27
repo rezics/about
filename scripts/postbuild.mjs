@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import satori from 'satori';
+import sharp from 'sharp';
 import { Resvg } from '@resvg/resvg-js';
 import subsetFont from 'subset-font';
 import { cjk, faceKeys, pages, source } from './fonts.mjs';
@@ -50,6 +51,24 @@ function nameBlock(name, color) {
   return h('div', { color, fontFamily: 'Noto Serif TC', fontSize: chars.length <= 2 ? 120 : chars.length <= 4 ? 76 : 56, fontWeight: 600, lineHeight: 1.15, display: 'flex', flexWrap: 'wrap', width: 360, alignSelf: 'flex-end' }, name);
 }
 
+// The homepage shares its dawn frame, mark and two-line heading with the site.
+const homeArt = path.join(root, 'public/images/home');
+const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(homeArt, 'rezics.svg')).toString('base64');
+function lakeCard(lines) {
+  const length = Math.max(...lines.map(line => [...line].length));
+  const fontSize = LATIN ? Math.min(68, 810 / length) : Math.min(76, 470 / length);
+  return h('div', {
+    width: 1200, height: 630, padding: '0 76px', display: 'flex', flexDirection: 'column',
+    justifyContent: 'center', color: '#162634', fontFamily: 'Noto Serif TC', fontWeight: 600,
+  }, [
+    h('div', { display: 'flex', alignItems: 'center', marginBottom: 36 }, [
+      { type: 'img', props: { width: 48, height: 48, src: mark } },
+      h('div', { marginLeft: 14, fontFamily: 'Archivo', fontWeight: 900, fontSize: 23, letterSpacing: 5 }, 'REZICS'),
+    ]),
+    ...lines.map(line => h('div', { fontSize, letterSpacing: LATIN ? -1 : 2, lineHeight: 1.27 }, line)),
+  ]);
+}
+
 function card({ title, description, name, field, onField }) {
   const square = field
     ? h('div', { width: 440, height: 440, background: field, display: 'flex', padding: 30 }, [
@@ -57,7 +76,7 @@ function card({ title, description, name, field, onField }) {
       ])
     : h('div', { width: 440, height: 440, display: 'flex', flexWrap: 'wrap', gap: 3 }, KIND_FIELDS.map((c) => h('div', { width: 144, height: 144, background: c }, [])));
   const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-  // A page with its own square states its description large; the home page leads with its title.
+  // A page with its own square states its description large.
   const text = field
     ? [h('div', { fontFamily: 'Noto Serif TC', fontSize: 40, fontWeight: 600, lineHeight: 1.45, color: INK }, clip(description, LATIN ? 96 : 46))]
     : [
@@ -86,6 +105,7 @@ function card({ title, description, name, field, onField }) {
 
 async function og(dir = dist, locale = 'zh-Hant') {
   LATIN = !/^(zh|ja|ko)/.test(locale);
+  const { torii } = await import('../src/content/torii' + (locale === 'zh-Hant' ? '' : '.' + locale) + '.ts');
   const list = pages(dir).map(([route, file]) => {
     const html = fs.readFileSync(file, 'utf8');
     const image = meta(html, 'og:image');
@@ -97,7 +117,7 @@ async function og(dir = dist, locale = 'zh-Hant') {
     const onField = body.match(/--on-field:(#[0-9a-f]{3,8})/i)?.[1] ?? PAPER;
     return { route, out: image ? new URL(image).pathname : null, title, description: meta(html, 'og:description'), name: title, field, onField };
   });
-  const text = list.map((p) => p.title + p.description).join('') + 'REZICS…';
+  const text = list.map((p) => p.title + p.description).join('') + torii.title.join('') + 'REZICS…';
   const [serif600, noto400, archivo900] = await Promise.all([
     subsetFont(await source(faceKeys(locale)[1]), text, { targetFormat: 'truetype', variationAxes: { wght: 600 } }),
     subsetFont(await source(faceKeys(locale)[0]), text, { targetFormat: 'truetype', variationAxes: { wght: 400 } }),
@@ -111,8 +131,13 @@ async function og(dir = dist, locale = 'zh-Hant') {
   let n = 0;
   for (const p of list) {
     if (!p.out) continue;
-    const svg = await satori(card(p), { width: 1200, height: 630, fonts });
-    const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+    const home = p.route === '/';
+    const svg = await satori(home ? lakeCard(torii.title) : card(p), { width: 1200, height: 630, fonts });
+    const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+    const png = home
+      ? await sharp(path.join(homeArt, 'stills/lacquer-dawn-wide.webp'))
+        .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer()
+      : artwork;
     const file = path.join(dist, p.out);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, png);

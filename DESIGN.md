@@ -28,7 +28,66 @@ skill differ, this file wins and says why.
 - **Out of scope.** Legal policy pages (they live with the product, not here; the footer
   links nowhere for them yet), other locales, deployment.
 
-## v3: paper, serif and one focal point (the current language)
+## Homepage study on `site/torii-home`
+
+This branch explores a new homepage. The v3 brief below still governs the interior pages.
+The homepage uses the REZICS mark as a flat signature in the header. A separate, asymmetric
+view of a gate standing in water anchors the first scene. Its curved roof, tapered columns,
+bronze fittings, tied rope and folded paper are modelled in metres. The mark never defines
+the geometry. The [Itsukushima Shrine photographs](https://www.itsukushimajinja.jp/en/index.html) informed the silhouette and waterline.
+
+Read the gate as a way into the collection. The opening pairs one short invitation with
+the route into REZICS. Push past it and the edges of the building become a picture.
+Watch the picture divide into the surfaces of the nine links. Their flat illustrations
+return to the same sun, mountains, birds, folds and ripples. At the end every pixel of
+the viewport belongs to the index. The book takes the largest field, with the other
+media and tools beside it. The overview ends there. Use the return link or scroll back.
+
+### Materials and movement
+
+| Query value | Surface and transformation |
+| --- | --- |
+| `lacquer` | Vermilion clearcoat with wave incisions and flecks of gold. The columns hinge into a fan with a gilded landscape. |
+| `raden` | Black lacquer and inlaid shell. The hue shifts with the camera angle and reappears as a pearl moon on dark silk. |
+| `porcelain` | Cobalt under white glaze. The eaves form the lip of a dish painted with two carp. Gilded seams separate as concentric rings open. |
+| `blocks` | Bevelled metal blocks separate into three gates, turn over and settle as flat coloured fields. |
+| `particles` | Grains of pigment leave the beams in a spiral. The eddies stretch into a lattice and deposit their colour on the grid. |
+| `glass` | Blue-green transmission with warm caustics and a tinted reflection. The pieces form an eight-point crystal before landing. |
+
+The [Met overview of East Asian lacquer](https://www.metmuseum.org/essays/lacquerware-of-east-asia) and
+[Shibata Zeshin's tiered box](https://www.metmuseum.org/art/collection/search/40491) informed the contrast between
+gloss and scattered metal. [Okada Yūji's wave tray](https://www.metmuseum.org/art/collection/search/77015)
+suggested following a curve with narrow strips of shell. The blue lines and coloured
+decoration in an [Arita vase](https://www.metmuseum.org/art/collection/search/48709) suggested the porcelain finish.
+The motion studies draw on [teamLab's Flow Reaches Far](https://www.teamlab.art/ew/flow-reachesfar-asm/artsciencemuseum/)
+and the [Codrops glass study](https://tympanus.net/codrops/2026/08/31/volatile-nexus-tinkering-with-glass-caustics-cubes-and-sound-in-three-js/).
+All geometry, shaders and illustrations live here. The experience fetches no artwork
+from the reference sites.
+
+### Review and maintenance
+
+- Use the bottom controls or the `light` and `material` query parameters. For example,
+  `/zh-Hans/?light=dusk&material=porcelain`. Choose `dawn`, `dusk` or `night`.
+  Dawn and lacquer are the opening pair. Changes replace the current URL.
+- The camera and assembly follow the scroll position in both directions. A stationary
+  camera still sees wind and wakes. Pause freezes ambient movement. The category
+  shortcut goes to the links and `#products` remains a direct route to them.
+- The main thread owns navigation, scrolling, text and hit areas. When available,
+  an OffscreenCanvas worker renders a single Three.js scene. The lake reuses the
+  reflected sculpture between camera moves. The compositor keeps the opening still
+  until a frame is ready. Only the selected sculpture is mounted.
+- The grid in `src/torii/mosaic.ts` defines the HTML links and the landing positions
+  of the moving pieces. Portrait and landscape each cover one complete screen.
+  Check the intermediate poses, the final corners, keyboard return, rotation and
+  history restoration whenever the camera or geometry changes.
+- Reduced motion gives two ordinary screens. Missing WebGL, a lost context or disabled
+  JavaScript also leaves an illustrated homepage and native links. Regenerate the
+  three still crops per light and material with `task torii:stills` after changing
+  the opening shot. The homepage social card uses the same dawn image.
+- Copy lives in `src/content/torii.ts` and its seven translations. Use `task check`
+  for the build and geometry tests and `task e2e -- torii.e2e.ts` for the homepage flow.
+
+## v3: paper, serif and one focal point (interior pages on this branch)
 
 **Approved by the maintainer on 2026-10-19 from the mock `.temp/sites/v3-home-mock.html`** (its
 screenshots `v3-home-mock-desktop.png` and `v3-home-mock-phone.png`, the reference photograph

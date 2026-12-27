@@ -7,7 +7,7 @@ export const site: Site = {
   meta: {
     title: 'REZICS | Index universel et communauté',
     description:
-      'Livres, anime, manga, jeux, logiciels, romans visuels, serveurs MCP, compétences et API : chaque élément a une identité sur REZICS. Les communautés en discutent, les notent, en font des listes et rédigent des Wiki+.',
+      'Explorez livres, animés, mangas, jeux, romans visuels, logiciels, serveurs MCP, compétences et API sur REZICS. Créez des listes et discutez entre fans.',
   },
   nav: {
     products: 'Produits',

@@ -20,7 +20,7 @@ describe.skipIf(!built)('shared photograph options', () => {
   });
 
   test('rows without priority keep lazy loading', () => {
-    const image = attrs(firstRow(html('/')).match(/<img\b[^>]*>/)?.[0] ?? '');
+    const image = attrs(firstRow(html('/visual-novels/')).match(/<img\b[^>]*>/)?.[0] ?? '');
     expect(image.loading).toBe('lazy');
     expect(image.fetchpriority).toBeUndefined();
   });
@@ -76,7 +76,7 @@ describe.skipIf(!built)('shared module family', () => {
     for (const other of ['universal-index', 'community', 'zones', 'create', 'trust'].filter(id => id !== current)) expect(ring).toContain(`href="/zh-Hant/engine/${other}/"`);
   });
   test('footer retains the privacy sentence without the type colophon', () => {
-    const footer = html('/').match(/<footer[\s\S]*?<\/footer>/)![0];
+    const footer = html('/engine/').match(/<footer[\s\S]*?<\/footer>/)![0];
     expect(footer).toContain('本站不做流量分析');
     expect(footer).not.toMatch(/Noto|Manrope/);
   });

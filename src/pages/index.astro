@@ -1,111 +1,101 @@
 ---
-// Home (v3, .temp/sites/V3-SPEC.md; the reference mock .temp/sites/v3-home-mock.html): one idea
-// per section, slow rhythm. The photograph hero, the nine kinds as a tile masonry, the
-// statement, one identity across kinds and languages, community and Zones, the five modules,
-// developers and AI agents with one real request, the principles, the closing. It names no work.
 import PageLayout from '../kit/layouts/PageLayout.astro';
-import PhotoHero from '../kit/components/PhotoHero.astro';
-import Section from '../kit/components/Section.astro';
-import TileMasonry, { type MasonryPlace, type MasonryRowPlace } from '../kit/components/TileMasonry.astro';
-import Statement from '../kit/components/Statement.astro';
-import PhotoRow from '../kit/components/PhotoRow.astro';
-import IndexRows from '../kit/components/IndexRows.astro';
-import CodeTile from '../kit/components/CodeTile.astro';
-import FactList from '../kit/components/FactList.astro';
-import Closing from '../kit/components/Closing.astro';
-import ProductCall from '../kit/components/ProductCall.astro';
-import { kinds, modules, site, moduleHref } from '../kit/content';
-import { kindTiles } from '../kit/tiles';
-
-const h = site.home;
-const tiles = kindTiles(kinds.map((k) => k.id), h.kinds.lines);
-// The mock's masonry: four columns that end level, the larger kinds taller; the three hubs are
-// small and carry no line.
-const columns: MasonryPlace[][] = [
-  [{ id: 'books', h: 5 }, { id: 'mcp', h: 2, line: false }],
-  [{ id: 'anime', h: 3 }, { id: 'software', h: 4 }],
-  [{ id: 'manga', h: 4 }, { id: 'visual-novels', h: 3 }],
-  [{ id: 'games', h: 4 }, { id: 'skills', h: 1.5, line: false }, { id: 'apis', h: 1.5, line: false }],
-];
-const phone: MasonryRowPlace[][] = [
-  [{ id: 'books' }, { id: 'anime' }],
-  [{ id: 'mcp', line: false }, { id: 'software' }],
-  [{ id: 'manga' }, { id: 'visual-novels' }],
-  [{ id: 'games', w: 2 }, { id: 'skills', line: false }, { id: 'apis', line: false }],
-];
-const moduleRows = modules.map((m) => ({ name: m.name, desc: h.platform.modules[m.id], href: moduleHref(m.id) }));
+import { kindById, kindHref, productHref, site } from '../kit/content';
+import { locale } from '../kit/locale';
+import { torii } from '../content/torii';
+import { prints } from '../torii/mosaic';
+import '../torii/home.css';
 ---
 <PageLayout meta={site.meta} home action={false}>
-  <PhotoHero
-    class="home-hero"
-    copyMax="min(32vw, 470px)"
-    title={h.hero.headline}
-    lede={h.hero.lede}
-    image={{
-      src: '/images/home/hero',
-      widths: [960, 1920],
-      width: 1920,
-      height: 1280,
-      alt: h.hero.imageAlt,
-      position: '0% 50%',
-      phone: { src: '/images/home/hero-phone', widths: [640, 960], width: 960, height: 640, position: '50% 50%' },
-    }}
-  >
-    <ProductCall label={h.hero.primary} />
-  </PhotoHero>
+  <div class="voyage" data-voyage data-light="dawn" data-material="lacquer">
+    <div class="vista">
+      <div class="scene" role="img" aria-label={torii.alt}>
+        <canvas aria-hidden="true"></canvas>
+      </div>
 
-  <Section id="products" class="home-kinds" eyebrow={h.kinds.eyebrow} title={h.kinds.headline}>
-    <TileMasonry slot="wide" items={tiles} columns={columns} phone={phone} height={560} label={h.kinds.eyebrow} />
-  </Section>
+      <div class="prologue">
+        <h1><span>{torii.title[0]}</span>{/^(zh|ja)/.test(locale) ? '' : ' '}<span>{torii.title[1]}</span></h1>
+        <p>{torii.lead}</p>
+        <a href={productHref} class="journey-link">
+          {site.nav.action}
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" />
+          </svg>
+        </a>
+      </div>
 
-  <Statement text={h.statement.text} sub={h.statement.sub} />
+      <div class="instruments">
+        <a class="toward" href="#products" aria-label={`${torii.scroll} · ${torii.browse}`}>
+          <svg viewBox="0 0 18 28" width="18" height="28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <path d="M9 1v24M1.5 17.5 9 25l7.5-7.5" />
+          </svg>
+          <span class="scroll-label">{torii.scroll}</span>
+          <span class="index-label">{torii.browse}</span>
+        </a>
+        <div class="treatments">
+          <label class="treatment sky-picker">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.45" aria-hidden="true">
+              <path d="M1 16h22M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 8l2 2M21 8l-2 2" />
+            </svg>
+            <select data-light-select aria-label={torii.light}>
+              {Object.entries(torii.lights).map(([key, name]) => <option value={key}>{name}</option>)}
+            </select>
+          </label>
+          <label class="treatment surface-picker">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5" />
+            </svg>
+            <select data-material-select aria-label={torii.finish}>
+              {Object.entries(torii.finishes).map(([key, name]) => <option value={key}>{name}</option>)}
+            </select>
+          </label>
+          <button class="stillness" type="button" aria-label={torii.pause} data-pause={torii.pause} data-play={torii.play}>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path class="pause-lines" d="M5 4h3v12H5zm7 0h3v12h-3z" />
+              <path class="play-mark" d="M5.8 3.3 17 10 5.8 16.7Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-  <PhotoRow
-    side="left"
-    eyebrow={h.identity.eyebrow}
-    title={h.identity.headline}
-    body={h.identity.body}
-    link={{ href: '/engine/universal-index/', text: h.identity.link }}
-    image={{ src: '/images/home/identity', widths: [640, 1200], width: 1200, height: 800, alt: h.identity.imageAlt }}
-  />
-
-  <PhotoRow
-    side="right"
-    eyebrow={h.community.eyebrow}
-    title={h.community.headline}
-    body={h.community.body}
-    link={{ href: '/engine/community/', text: h.community.link }}
-    image={{ src: '/images/home/zones', widths: [640, 1200], width: 1200, height: 800, alt: h.community.imageAlt }}
-  />
-
-  <Section eyebrow={h.platform.eyebrow} title={h.platform.headline} lead={h.platform.lead}>
-    <IndexRows rows={moduleRows} />
-  </Section>
-
-  <Section eyebrow={h.agents.eyebrow} title={h.agents.headline} lead={h.agents.lead} link={{ href: '/developers/', text: h.agents.link }}>
-    <CodeTile code={h.agents.code} caption={h.agents.caption} label={h.agents.codeLabel} class="home-code" />
-  </Section>
-
-  <Section eyebrow={h.principles.eyebrow} title={h.principles.headline}>
-    <FactList items={h.principles.items} />
-  </Section>
-
-  <Closing title={h.finale.headline} body={h.finale.body} />
+      <nav class="atlas" aria-label={torii.index}>
+        {prints.map(({ id, size, wide, tall, color, ink }) => {
+          const k = kindById(id);
+          return (
+            <a class="print" data-print={id} href={kindHref(id)} aria-describedby={`summary-${id}`} style={{
+              '--x': wide[0] + 1, '--y': wide[1] + 1, '--w': wide[2], '--h': wide[3],
+              '--px': tall[0] + 1, '--py': tall[1] + 1, '--pw': tall[2], '--ph': tall[3],
+              '--paper': color, '--ink': ink,
+            }}>
+              <img class="print-art" width={size[0]} height={size[1]} src={`/images/home/prints/${id}.svg`} alt="" decoding="async" fetchpriority="low" />
+              <span class="print-copy">
+                <span class="print-name serif">{k.name}</span>
+                <span class="print-line" id={`summary-${id}`}>{k.summary}</span>
+                {id !== 'books' && <span class="print-hint">{torii.hints[id]}</span>}
+              </span>
+              <svg class="print-arrow" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M4 20 20 4M4 4h16v16" />
+              </svg>
+            </a>
+          );
+        })}
+        <a class="return" href="#main">
+          <svg viewBox="0 0 18 26" width="16" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M9 25V2M1.5 9.5 9 2l7.5 7.5" />
+          </svg>
+          {torii.top}
+        </a>
+      </nav>
+    </div>
+    <div id="products" aria-hidden="true"></div>
+  </div>
 </PageLayout>
 
-<style>
-  /* The approved mock's copy measure and two-line headline. At narrow desktop aspect ratios,
-     keep the empty left paper in view rather than cropping into it from the right. */
-  :global(.home-hero .phero__title) { font-size: clamp(34px, 3.6vw, 56px); }
-  :global(.home-hero .phero__title .clause) { display: block; width: max-content; white-space: nowrap; }
-  :global(.home-code) { max-width: 620px; }
-  @media (max-width: 767px) {
-    :global(.home-hero .phero__title) { font-size: 30px; }
-    :global(.home-hero .phero__lede) { margin-top: 24px; }
-    :global(.home-hero .phero__act) { margin-top: 32px; }
-  }
-  @media (max-width: 359px) {
-    :global(.home-kinds .tile) { --pad: 12px; }
-    :global(.home-kinds .tile__name--latin) { --tile-name: 20px; }
-  }
-</style>
+<script>
+  import { onPage } from '../engine';
+  import { mountVoyage } from '../torii/home';
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('[data-voyage]');
+    if (root) return mountVoyage(root);
+  });
+</script>

@@ -34,7 +34,7 @@ const section = kinds.some((k) => path.startsWith(kindHref(k.id)))
 ---
 <header class="header" data-header>
   <div class="header__bar">
-    <div class="header__logo"><Logo label={site.name} /></div>
+    <div class="header__logo"><Logo label={site.name} gate={path === '/'} /></div>
     <nav class="header__tabs" data-tabs>
       <ul role="list">
         <li>

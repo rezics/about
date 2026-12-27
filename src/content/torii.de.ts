@@ -1,0 +1,21 @@
+export const torii = {
+  title: ['Entdecke deine', 'Lieblingsgeschichten.'],
+  lead: 'Sammle Bücher, Anime und Spiele in Listen und tausche dich mit anderen Fans aus.',
+  lights: { dawn: 'Morgen', dusk: 'Abend', night: 'Nacht' },
+  finishes: { lacquer: 'Lack', raden: 'Perlmutt', porcelain: 'Porzellan', blocks: 'Würfel', particles: 'Partikel', glass: 'Glas' },
+  light: 'Licht',
+  finish: 'Material',
+  scroll: 'Werke und Tools',
+  hints: {
+    anime: 'Folgen und Sendetermine', manga: 'Bände und Kapitel',
+    games: 'Plattformen', 'visual-novels': 'Sprachen und Ausgaben',
+    software: 'Systemanforderungen', mcp: 'Serverversionen',
+    skills: 'Abhängigkeiten', apis: 'Spezifikationen',
+  },
+  top: 'Zurück zum See',
+  pause: 'Bewegung anhalten',
+  play: 'Bewegung abspielen',
+  index: 'Werke und Tools',
+  browse: 'Index',
+  alt: 'Ein Torii steht im See. Kleine Wellen bewegen sein Spiegelbild.',
+};

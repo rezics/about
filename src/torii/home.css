@@ -1,0 +1,458 @@
+/* The lake touches all four edges, including behind the shared navigation. */
+html:has(.voyage) {
+  --gutter: clamp(24px, 4.35vw, 116px);
+  --header-h: clamp(78px, 10.5svh, 112px);
+  --lake-ink: #162634;
+  --lake-accent: #8c2017;
+  --mist: 218 236 241;
+  --shore: clamp(24px, 5.5svh, 68px);
+  background: #cee1e6;
+  scroll-padding: 0;
+}
+html:has(.voyage[data-light="night"]) {
+  --lake-ink: #fff8e9;
+  --lake-accent: #ffbc8b;
+  --mist: 9 19 39;
+  background: #0c182f;
+}
+html:has(.voyage[data-light="dusk"]) {
+  --lake-ink: #271a2c;
+  --lake-accent: #661609;
+  --mist: 244 208 185;
+  background: #d3bac2;
+}
+body:has(.voyage) .header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: transparent;
+  color: var(--lake-ink);
+  --c-fg: var(--lake-ink);
+  --c-link: var(--lake-accent);
+  --link-on: var(--lake-accent);
+  --focus: var(--lake-accent);
+}
+body:has(.voyage) .header:focus-within,
+body:has(.voyage) .header:has(.tab[aria-expanded="true"]),
+body:has(.voyage) .header:has(:popover-open) { translate: none; }
+body:has(.voyage) .lang-menu {
+  --c-fg: #26292d;
+  color: #26292d;
+  background: var(--c-bg);
+}
+body:has(.voyage) .header .logo { gap: 12px; }
+body:has(.voyage) .header .logo__word { font-size: 15px; letter-spacing: .205em; }
+body:has(.voyage) .header .header__end { gap: 26px; }
+body:has(.voyage) .header .header__go { border-bottom: 0; white-space: nowrap; }
+body:has(.voyage) .header .header__go::before { opacity: 1; translate: -5px 0; }
+body:has(.voyage) .header .header__go::after { display: none; }
+body:has(.voyage) .tab { font-size: 14px; font-weight: 550; }
+body:has(.voyage) .header .header__lang span { display: none; }
+body:has(.voyage) .header .header__lang svg { width: 18px; height: 18px; }
+body:has(.voyage) .header .header__lang:is(:hover, :focus-visible) svg { rotate: -28deg; scale: 1.1; }
+body:has(.voyage) .header .header__lang { width: 36px; justify-content: center; }
+body:has(.voyage) .header .header__tabs ul { gap: clamp(26px, 3vw, 64px); }
+html:not(.js) body:has(.voyage) .header { position: absolute; }
+
+.voyage {
+  --focus: var(--lake-accent);
+  --shore-side: max(var(--gutter), env(safe-area-inset-left));
+  --copy-edge: 7.35vw;
+  position: relative;
+  color: var(--lake-ink);
+}
+.vista {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+}
+.scene {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: #d9e6ea 66% center / cover no-repeat;
+}
+.voyage:not([data-ready]) .scene {
+  background-image: var(--wide, url("/images/home/stills/lacquer-dawn-wide.webp"));
+}
+@media (aspect-ratio < 11/10) {
+  .voyage:not([data-ready]) .scene {
+    background-position: 50% 44%;
+    background-image: var(--square, url("/images/home/stills/lacquer-dawn-square.webp"));
+  }
+}
+@media (aspect-ratio < 2/3) {
+  .voyage:not([data-ready]) .scene {
+    background-position: 50% 34%;
+    background-image: var(--tall, url("/images/home/stills/lacquer-dawn-tall.webp"));
+  }
+}
+.voyage:not([data-ready]) canvas { visibility: hidden; }
+body:has(.voyage[data-deep]) .header:not(:has(:focus-visible, :popover-open, [aria-expanded="true"])) {
+  translate: 0 -100%;
+}
+body:has(.voyage[data-deep]) .header:has(:focus-visible) {
+  --c-fg: #26292d;
+  color: #26292d;
+  background: var(--c-bg);
+}
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: max(146px, 21dvh);
+  background: linear-gradient(transparent, rgb(var(--mist) / .42) 70%, rgb(var(--mist) / .57));
+  pointer-events: none;
+  opacity: var(--controls, 1);
+}
+.voyage[data-light="dusk"] .scene { background-color: #ecb694; }
+.voyage[data-light="night"] .scene { background-color: #101d38; }
+.prologue {
+  position: absolute;
+  left: var(--copy-edge);
+  top: 45dvh;
+  max-width: 36%;
+  translate: 0 -50%;
+}
+.prologue h1 {
+  font: 500 clamp(38px, min(5.1vw, 9.6svh), 146px)/1.27 var(--f-serif);
+  letter-spacing: .045em;
+}
+.prologue h1 span { display: block; }
+.prologue p {
+  margin-top: clamp(18px, 2.6vh, 40px);
+  font-size: clamp(14px, 1.07vw, 21px);
+  line-height: 1.85;
+  font-weight: 500;
+  letter-spacing: .055em;
+}
+.journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 45px;
+  margin-top: clamp(18px, 3.8vh, 52px);
+  font-size: clamp(14px, 1vw, 20px);
+  font-weight: 650;
+  letter-spacing: .065em;
+  position: relative;
+}
+.journey-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: scale .32s;
+}
+.journey-link svg, .toward svg, .return svg { transition: translate .4s var(--ease-snap); }
+.journey-link:is(:hover,:focus-visible)::after { scale: .2 1; }
+.journey-link:is(:hover,:focus-visible) svg { translate: 3px -3px; }
+
+.instruments {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  inset: calc(100dvh - 44px - var(--shore) - env(safe-area-inset-bottom)) var(--shore-side) auto;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: .065em;
+}
+.toward, .return {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 14px;
+}
+.toward:is(:hover,:focus-visible) svg { translate: 0 5px; }
+.index-label { display: none; }
+.return:is(:hover,:focus-visible) svg { translate: 0 -5px; }
+.treatments { display: flex; align-items: center; gap: clamp(16px, 2vw, 42px); }
+.treatment {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  min-height: 44px;
+}
+.treatment svg { position: absolute; left: 0; pointer-events: none; }
+.treatment select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  appearance: none;
+  padding: 0 18px 0 29px;
+  height: 44px;
+  cursor: pointer;
+  letter-spacing: .07em;
+  field-sizing: content;
+}
+.treatment option { background: #f9f6ee; color: #1e2128; }
+.treatment::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  width: 5px; height: 5px;
+  rotate: 45deg;
+  border-bottom: 1.4px solid;
+  border-right: 1.4px solid;
+  pointer-events: none;
+  translate: 0 -2px;
+}
+.treatment:is(:hover,:focus-within) { color: var(--lake-accent); }
+.stillness {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+  border-radius: 50%;
+  transition: background .25s, color .25s, scale .25s;
+}
+.stillness:is(:hover,:focus-visible) {
+  background: var(--lake-ink);
+  color: rgb(var(--mist));
+  scale: 1.05;
+}
+.stillness .play-mark, .stillness[data-still] .pause-lines { display: none; }
+.stillness[data-still] .play-mark { display: block; }
+
+.atlas {
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  background: #162739;
+}
+.print {
+  --focus: var(--ink);
+  grid-column: var(--x) / span var(--w);
+  grid-row: var(--y) / span var(--h);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(16px, 2vw, 58px);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  color: var(--ink);
+  background: var(--paper);
+  container-type: size;
+}
+.print-art {
+  position: absolute;
+  width: 100%;
+  height: 73%;
+  inset: 0 0 auto;
+  pointer-events: none;
+  object-fit: contain;
+  transform-origin: 53% 59%;
+}
+.print[data-print="books"] .print-art { height: 74%; top: 7%; }
+.print[data-print="anime"] .print-art, .print[data-print="manga"] .print-art,
+.print[data-print="visual-novels"] .print-art { object-fit: cover; }
+.print[data-print="manga"] .print-art { height: 70%; }
+.print[data-print="games"] .print-art { top: 1%; height: 67%; }
+.print[data-print="visual-novels"] .print-art { height: 71%; mask-image: linear-gradient(black 79%, transparent); }
+.print[data-print="visual-novels"] { background: linear-gradient(#d6adc2 70%,#cd9ab4); }
+.print:nth-child(n+6) .print-art { height: 53%; top: 11%; width: 68%; left: 16%; }
+.print-copy { position: relative; max-width: 95%; }
+.print-name { display: block; font-size: clamp(22px, 2.58vw, 68px); line-height: 1.15; }
+.print[data-print="books"] .print-name { font-size: clamp(32px, 4.3vw, 144px); }
+.print-line { display: block; font-size: clamp(13px, 1vw, 19px); margin-top: .85em; }
+.print:nth-child(n+6) .print-line, .print-hint { display: none; }
+.print-hint { margin-top: .37em; font-size: clamp(12px, .91vw, 17px); line-height: 1.38; }
+.print:nth-child(n+6) .print-name { font-size: clamp(18px, 1.9vw, 48px); }
+.print:nth-child(n+7) .print-name { font-family: var(--f-body); letter-spacing: -.025em; font-weight: 550; }
+.print-arrow { position: absolute; top: 2vw; right: 2vw; width: 1.7vw; height: 1.7vw; }
+.print[data-print="visual-novels"] .print-arrow,
+.print[data-print="manga"] .print-arrow { top: auto; bottom: clamp(16px, 2vw, 58px); }
+.print:is([data-print="manga"], [data-print="visual-novels"]) .print-copy { max-width: 88%; }
+.atlas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 175 175' width='175' height='175' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' opacity='.96' d='M0 0h175v175H0z'/%3E%3C/svg%3E");
+}
+.print:is(:hover,:focus-visible) .print-arrow { translate: 4px -4px; }
+.print:is(:hover,:focus-visible) .print-art { scale: 1.065; }
+.print:nth-child(n+6):is(:hover,:focus-visible) .print-art { rotate: 12deg; }
+.print:is(:hover,:focus-visible) .print-copy { translate: 0 -3px; }
+.print:focus-visible { outline-offset: -6px; }
+.return {
+  position: absolute;
+  left: var(--shore-side);
+  top: max(20px, 4vh);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+#products { position: absolute; bottom: 0; height: 100dvh; pointer-events: none; }
+html:not(.js) .treatments, .voyage[data-fallback] .stillness { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.voyage) .header .header__lang svg { transition: rotate .45s var(--ease-snap), scale .35s; }
+  .print-art { transition: scale .7s var(--ease-snap), rotate .75s var(--ease-snap); }
+  .print-copy, .print-arrow { transition: translate .4s var(--ease-snap); }
+  .js .voyage:not([data-fallback]) { height: 565svh; }
+  @media (aspect-ratio < 1/1) {
+    .js .voyage:not([data-fallback]) { height: 457svh; }
+  }
+  .js .voyage:not([data-fallback]) .vista {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .js .voyage:not([data-fallback]) .atlas {
+    position: absolute;
+    inset: 0;
+    opacity: var(--atlas, 0);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .js .voyage[data-landing]:not([data-fallback]) .atlas { visibility: visible; }
+  .js .voyage[data-atlas]:not([data-fallback]) .atlas { pointer-events: auto; }
+  .js .voyage:not([data-fallback]) .prologue {
+    opacity: var(--intro, 1);
+    transform: translateY(var(--rise, 0));
+  }
+  .js .voyage:not([data-fallback]) .instruments { opacity: var(--controls, 1); }
+  /* Focusing a control inside the pinned scene must not advance the camera. */
+  .js .voyage:not([data-fallback]) .instruments :is(a,button,select) { scroll-margin-block-start: 100dvh; }
+  .js .voyage:not([data-fallback]) .journey-link { scroll-margin-block-start: 48dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stillness { display: none; }
+}
+
+:where(html:not(:lang(zh),:lang(ja),:lang(ko))) .prologue h1 {
+  font-size: clamp(34px, min(4vw, 8svh), 112px);
+  letter-spacing: -.04em;
+  line-height: 1.14;
+}
+html:lang(de) .prologue h1, html:lang(fr) .prologue h1, html:lang(es) .prologue h1 { font-size: min(3.3vw, 7svh); }
+html:lang(ko) .prologue h1 { font-size: min(4vw, 7svh); }
+
+@media (aspect-ratio < 1/1) {
+  .atlas { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(24, minmax(0, 1fr)); }
+  .print { grid-column: var(--px) / span var(--pw); grid-row: var(--py) / span var(--ph); }
+}
+@media (aspect-ratio < 11/10) {
+  .prologue {
+    width: 92%;
+    max-width: none;
+    height: calc(35dvh - var(--header-h));
+    top: var(--header-h);
+    left: 4%;
+    translate: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .prologue h1 span { display: inline; }
+  .prologue h1 { font-size: clamp(26px, 6.7vw, 6.6svh); line-height: 1.25; }
+  .prologue p { margin: 10px auto 0; max-width: 84%; font-size: clamp(13px, 2.8vw, 16px); line-height: 1.7; }
+  .journey-link { margin-top: 8px; font-size: 13px; min-height: 38px; gap: 12px; }
+  .journey-link svg { width: 15px; height: 15px; }
+  html:not(:lang(zh), :lang(ja), :lang(ko)) .prologue h1 { font-size: clamp(26px, 6vw, 44px); }
+  html:not(:lang(zh), :lang(ja), :lang(ko)) .prologue h1 span { display: block; }
+  html:lang(ko) .prologue h1 { font-size: clamp(20px, 5.3vw, 38px); }
+  .instruments { font-size: 13px; --shore: 26px; }
+}
+@media (max-width: 700px) {
+  html:has(.voyage) { --header-h: 68px; --gutter: 20px; }
+  body:has(.voyage) .header .header__end { gap: 14px; }
+  body:has(.voyage) .header .logo__word { font-size: 13px; }
+  body:has(.voyage) .header .logo img { width: 29px; height: 29px; }
+  .scroll-label, .print-line { display: none; }
+  .index-label { display: inline; }
+  .toward { justify-content: center; gap: 6px; min-width: 44px; }
+  .toward svg { width: 15px; height: 24px; }
+  .treatment select { padding-inline: 23px 13px; }
+  .treatment svg { width: 17px; height: 17px; }
+  .print-arrow { top: 16px; right: 15px; width: 16px; height: 16px; }
+  .print .print-name { font-size: clamp(18px, 5.5vw, 28px); }
+  .print[data-print="books"] .print-art { height: 71%; top: 10%; }
+  .print:nth-child(n+6) .print-art { height: 48%; }
+  .return { top: 10px; font-size: 12px; gap: 6px; }
+  .return svg { height: 18px; }
+}
+@media (min-width: 900px) and (max-width: 1060px) {
+  body:has(.voyage) .header .header__bar { gap: 22px; }
+  body:has(.voyage) .header .header__tabs ul { gap: 20px; }
+  body:has(.voyage) .header .header__end { gap: 14px; }
+}
+@media (max-width: 700px) and (min-height: 750px) {
+  .print[data-print="books"] .print-line { display: block; margin-top: 6px; font-size: 12px; }
+  .print[data-print="books"] .print-art { top: 6%; height: 64%; }
+  .print:nth-child(-n+5) .print-hint { display: block; }
+  .print[data-print="games"] .print-art { top: 0; height: 56%; }
+  .print[data-print="manga"] .print-art { height: 60%; }
+  .print[data-print="anime"] .print-art { height: 63%; }
+  .print[data-print="visual-novels"] .print-art { height: 65%; }
+}
+@container (min-height: 137px) and (min-width: 108px) {
+  .print:nth-child(n+6) .print-hint { display: block; }
+  .print:nth-child(n+6) .print-art { top: 7%; height: 43%; }
+}
+@media (max-width: 700px) and (min-height: 810px) {
+  .print:nth-child(n+6) { padding-bottom: 10px; }
+  .print:nth-child(n+6) .print-name { font-size: clamp(16px,4.5vw,21px); }
+  .print:nth-child(n+6) .print-art { top: 8%; height: 38%; }
+  .print:nth-child(n+6) .print-hint { display: block; }
+  html:not(:lang(zh), :lang(ja), :lang(ko)) .print:nth-child(n+6) .print-hint { display: none; }
+}
+@media (aspect-ratio < 11/10) and (max-height: 735px) {
+  html:has(.voyage) { --header-h: 58px; }
+  html:has(.voyage) .prologue h1 { font-size: clamp(20px, 3.88svh, 27px); line-height: 1.14; }
+  .prologue p { max-width: 98%; margin-top: 6px; font-size: 12px; line-height: 1.5; }
+  .journey-link { margin-top: 2px; min-height: 34px; font-size: 12px; }
+  .print:nth-child(n+6) .print-art { height: 40%; top: 9%; }
+  .print:nth-child(n+6) { padding-bottom: 10px; }
+  .print:nth-child(n+6) .print-name { font-size: 16px; }
+}
+@media (max-width: 434px) {
+  .treatments { gap: 12px; }
+  html:not(:lang(zh), :lang(ja), :lang(ko)) .treatment svg { display: none; }
+  html:not(:lang(zh), :lang(ja), :lang(ko)) .treatment select { padding-inline-start: 0; }
+}
+@media (max-width: 350px) {
+  .instruments { --shore-side: 15px; font-size: 12px; }
+  .treatments { gap: 10px; }
+  .treatment svg { display: none; }
+  .treatment select { padding-inline-start: 0; letter-spacing: 0; }
+  .toward { gap: 4px; }
+  .toward svg { width: 12px; }
+  .print[data-print="visual-novels"] .print-name { font-size: 16px; }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  html:has(.voyage) { --shore: 10px; --header-h: 52px; }
+  .prologue h1 { font-size: 7.5svh; }
+  .prologue p { margin-top: 10px; font-size: 12px; line-height: 1.5; }
+  .journey-link { margin-top: 5px; min-height: 36px; font-size: 12px; }
+  .instruments { font-size: 12px; }
+  .print { padding: 12px; }
+  .print .print-name, .print:nth-child(n+6) .print-name { font-size: 16px; }
+  .print[data-print="books"] .print-name { font-size: clamp(20px, 4.1vw, 32px); }
+  .print-line { display: none; }
+  .print-arrow { width: 14px; height: 14px; }
+  .return { top: 12px; left: 16px; font-size: 12px; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .prologue { top: 46dvh; }
+  .prologue p { margin-top: 8px; }
+  .print:nth-child(n+6) { padding: 7px; }
+  .print:nth-child(n+6) .print-name { font-size: clamp(12px, 2vw, 15px); }
+  .print:nth-child(n+6) .print-arrow { top: 8px; right: 8px; width: 11px; height: 11px; }
+  .print[data-print="visual-novels"] .print-name { font-size: 14px; }
+  .return { top: 2px; }
+}

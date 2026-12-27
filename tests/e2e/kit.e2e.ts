@@ -48,7 +48,7 @@ test('keyboard leaves the strip on the active tab; resizing, navigation and hist
 test('tablet heroes put wide copy before the photograph, including pages with a desktop copy cap', async ({ page }) => {
   for (const width of [768, 1024, 1199]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/', '/missing/', '/anime/', '/apis/', '/books/', '/developers/', '/engine/', '/engine/community/', '/engine/create/', '/engine/trust/', '/engine/universal-index/', '/engine/zones/', '/games/', '/manga/', '/mcp/', '/skills/', '/software/', '/visual-novels/', '/roadmap/']) {
+    for (const route of ['/missing/', '/anime/', '/apis/', '/books/', '/developers/', '/engine/', '/engine/community/', '/engine/create/', '/engine/trust/', '/engine/universal-index/', '/engine/zones/', '/games/', '/manga/', '/mcp/', '/skills/', '/software/', '/visual-novels/', '/roadmap/']) {
       await page.goto(route);
       const geometry = await page.locator('.phero').evaluate(hero => {
         const copy = hero.querySelector('.phero__copy')!.getBoundingClientRect();

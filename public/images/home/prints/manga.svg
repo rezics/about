@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 320" fill="#1b2027" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="2.5" cy="2.5" r="1.36"/></pattern>
+    <pattern id="tip" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="3" cy="3" r=".82"/></pattern>
+    <clipPath id="eye"><path d="M70 187Q179 53 332 145 250 255 124 206Z"/></clipPath>
+  </defs>
+  <path fill="#fffaf0" d="M-3 32 364 0 470 120 470 239-3 350Z"/>
+  <path fill="url(#screen)" d="M-3 32 420 0 468 128 467 193Q252 122-3 254Z"/>
+  <path fill="url(#tip)" d="M-4 195Q216 279 477 158V320H-4Z"/>
+  <path d="M-3 18 419-6 257 55 306 21 2 177 69 104-5 130ZM31 271Q93 193 201 199 120 218 31 271Z"/>
+  <path fill="#fffaf0" d="M68 190Q165 54 334 145 251 256 121 207Z"/>
+  <g clip-path="url(#eye)">
+    <ellipse cx="221" cy="146" rx="78" ry="84"/>
+    <ellipse cx="222" cy="154" rx="69" ry="74" fill="#97abb6"/>
+    <ellipse cx="222" cy="154" rx="69" ry="74" fill="url(#screen)"/>
+    <path d="M143 120Q158 177 182 192L175 161 211 222 217 185 251 215 247 182 274 193 264 169 291 149 293 84 166 92Z"/>
+    <ellipse cx="222" cy="154" rx="36" ry="48"/>
+    <g fill="#fffaf0">
+      <path d="M240 122Q258 116 265 128 272 143 248 155 225 141 240 122Z"/>
+      <circle cx="272" cy="155" r="5"/><circle cx="182" cy="186" r="10"/><circle cx="195" cy="202" r="4"/>
+      <path d="m245 207 16-24-7 20 16-9-17 18-14 3Z"/>
+    </g>
+  </g>
+  <path d="M68 196Q167 51 344 152L330 132Q256 52 99 119L127 121Q92 141 77 161L35 155 65 171 26 182 77 181Z"/>
+  <path d="M88 207Q150 68 360 166 185 47 88 207ZM116 208Q213 251 288 191 245 248 116 208ZM102 117Q203 47 327 107 189 31 102 117ZM83 105Q195 8 327 82 222 12 83 105Z"/>
+  <path d="M-20 339 478 216 478 330Z"/>
+  <path d="M15 315Q70 255 107 147 39 249 0 268L-9 308Q80 203 77 176L-12 265-8 100Q126 93 238-19 184 66 115 155L147 78Q75 267 15 315ZM146 188Q254 39 310-21H245Q225 94 146 188ZM367 284Q332 152 292 69L354 181Q321 58 253-19H462L469 187 397 99 447 226 370 109Z"/>
+  <path fill="#fffaf0" d="M8 196Q92 120 127 89L56 154ZM6 156 162 27 93 101ZM350 18 427 134 374 70ZM251 277 471 212 378 249Z"/>
+  <g fill="none" stroke="#1b2027" stroke-width="2">
+    <path d="M-2 288 110 147M-2 237 104 131M5 324 98 180M390 214 325 97M286 230 340 201M282 226 296 216M310 229 339 215M285 248 318 228M98 277 221 245M0 318 166 264M192 35 101 187M287 33 181 156"/>
+  </g>
+</svg>

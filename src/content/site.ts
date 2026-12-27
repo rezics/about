@@ -7,7 +7,7 @@ export const site: Site = {
   meta: {
     title: 'REZICS｜開放的通用索引與社群',
     description:
-      '書、動畫、漫畫、遊戲、軟體、視覺小說、MCP 伺服器、技能與 API，在 REZICS 各有一個身分，人們圍著它們討論、評分、整理清單、編寫 Wiki+。',
+      '在 REZICS 探索書籍、動畫、漫畫、遊戲、視覺小說和軟體，也能查找 MCP 伺服器、技能與 API。整理清單、評分、參與討論，和同好一起編寫 Wiki+。',
   },
   nav: {
     products: '產品',

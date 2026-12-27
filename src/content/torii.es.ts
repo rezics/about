@@ -1,0 +1,21 @@
+export const torii = {
+  title: ['Descubre historias', 'que te apasionen.'],
+  lead: 'Crea listas de libros, anime y juegos y compártelas con otros fans.',
+  lights: { dawn: 'Alba', dusk: 'Ocaso', night: 'Noche' },
+  finishes: { lacquer: 'Laca', raden: 'Nácar', porcelain: 'Porcelana', blocks: 'Cubos', particles: 'Partículas', glass: 'Vidrio' },
+  light: 'Luz',
+  finish: 'Material',
+  scroll: 'Ver el índice',
+  hints: {
+    anime: 'Episodios y estrenos', manga: 'Tomos y capítulos',
+    games: 'Plataformas', 'visual-novels': 'Idiomas y traducciones',
+    software: 'Descargas y requisitos', mcp: 'Versiones del servidor',
+    skills: 'Dependencias', apis: 'Especificaciones',
+  },
+  top: 'Volver al lago',
+  pause: 'Pausar animación',
+  play: 'Reproducir animación',
+  index: 'Obras y herramientas',
+  browse: 'Índice',
+  alt: 'Un torii se alza en el lago. Su reflejo se mece con las olas.',
+};

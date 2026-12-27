@@ -1,0 +1,21 @@
+export const torii = {
+  title: ['Découvrez les récits', 'qui vous plaisent.'],
+  lead: 'Créez des listes de livres, d’animés et de jeux et discutez-en entre fans.',
+  lights: { dawn: 'Aube', dusk: 'Crépuscule', night: 'Nuit' },
+  finishes: { lacquer: 'Laque', raden: 'Nacre', porcelain: 'Porcelaine', blocks: 'Cubes', particles: 'Particules', glass: 'Verre' },
+  light: 'Lumière',
+  finish: 'Matière',
+  scroll: 'Œuvres et outils',
+  hints: {
+    anime: 'Épisodes et diffusion', manga: 'Tomes et chapitres',
+    games: 'Plateformes', 'visual-novels': 'Langues et éditions',
+    software: 'Téléchargements', mcp: 'Versions des serveurs',
+    skills: 'Dépendances', apis: 'Spécifications',
+  },
+  top: 'Retour au lac',
+  pause: 'Suspendre les animations',
+  play: 'Activer les animations',
+  index: 'Œuvres et outils',
+  browse: 'Index',
+  alt: 'Un torii se dresse dans le lac. Son reflet ondule au gré des vaguelettes.',
+};

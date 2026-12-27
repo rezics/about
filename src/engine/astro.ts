@@ -14,8 +14,12 @@ export function start(setup?: () => void) {
       await Promise.all([leave(), load()]);
     };
   });
-  document.addEventListener('astro:before-swap', () => cleanup());
-  document.addEventListener('astro:after-swap', () => syncFlags());
+  document.addEventListener('astro:before-swap', (event) => {
+    cleanup();
+    // The router restores scroll before after-swap. Measure the incoming
+    // page with its JS layout already in place, including the sticky lake.
+    syncFlags(event.newDocument.documentElement);
+  });
   document.addEventListener('astro:page-load', () => {
     if (!navigating) return void boot(setup);
     navigating = false;

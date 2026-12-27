@@ -59,7 +59,7 @@ const nav = site.nav;
 
   <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu>
     <div class="sheet__top">
-      <Logo label={site.name} />
+      <Logo label={site.name} gate={path === '/'} />
       <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close>{nav.close}</button>
     </div>
     <div class="sheet__body">

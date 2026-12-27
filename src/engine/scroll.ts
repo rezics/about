@@ -54,10 +54,10 @@ export function resetScroll() {
   state.y = 0;
   state.velocity = 0;
 }
-export function scrollToTarget(target: string | HTMLElement | number, immediate = false) {
+export function scrollToTarget(target: string | HTMLElement | number, immediate = false, offset = -80) {
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (el === null) return;
-  if (lenis) lenis.scrollTo(el, { immediate, force: true, offset: -80, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  else if (typeof el === 'number') scrollTo({ top: el });
+  if (lenis) lenis.scrollTo(el, { immediate, force: true, offset, duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  else if (typeof el === 'number') scrollTo({ top: el, behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' });
   else el.scrollIntoView({ behavior: immediate || prefersReducedMotion() ? 'instant' : 'smooth' });
 }

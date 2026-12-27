@@ -1,0 +1,21 @@
+export const torii = {
+  title: ['遇見', '你愛的故事。'],
+  lead: '把書、動畫和遊戲收進清單，和同好聊劇情。',
+  lights: { dawn: '晨霧', dusk: '暮色', night: '玄夜' },
+  finishes: { lacquer: '朱漆', raden: '螺鈿', porcelain: '青花瓷', blocks: '立方體', particles: '粒子', glass: '琉璃' },
+  light: '光景',
+  finish: '材質',
+  scroll: '瀏覽作品與工具',
+  hints: {
+    anime: '集數與播出日程', manga: '單行本與譯本',
+    games: '平台與評價', 'visual-novels': '語言與譯者',
+    software: '下載與相容性', mcp: '伺服器與版本',
+    skills: '技能與依賴', apis: '介面與規格',
+  },
+  top: '回到水面',
+  pause: '暫停動態',
+  play: '播放動態',
+  index: '作品與工具',
+  browse: '分類',
+  alt: '湖面上的鳥居，倒影隨著漣漪輕晃。',
+};

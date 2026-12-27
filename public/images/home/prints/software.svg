@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 106" stroke="#173d35" stroke-width="2.5" fill="#cad796">
+  <defs><path id="sheet" d="M10 31 82 9 130 28 58 51Z"/></defs>
+  <use href="#sheet" y="42" fill="#173d35"/>
+  <use href="#sheet" y="33"/><use href="#sheet" y="24"/><use href="#sheet" y="15"/><use href="#sheet" y="6"/>
+  <use href="#sheet" fill="#173d35" y="-2"/>
+  <path d="m58 36 27-9-15-6-27 9Z" stroke="none" fill="#cad796"/>
+</svg>

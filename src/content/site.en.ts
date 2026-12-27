@@ -7,7 +7,7 @@ export const site: Site = {
   meta: {
     title: 'REZICS: An open universal index and community',
     description:
-      'Books, anime, manga, games, software, visual novels, MCP servers, skills, and APIs each have one identity on REZICS. People discuss them, rate them, make lists, and write Wiki+ pages about them.',
+      'Find books, anime, manga, games, visual novels, software, MCP servers, skills and APIs on REZICS. Make lists, rate works and write Wiki+ pages together.',
   },
   nav: {
     products: 'Products',

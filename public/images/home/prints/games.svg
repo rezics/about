@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 285">
+  <defs>
+    <g id="step">
+      <path fill="#102f75" d="M-27 0 0 13V44L-27 31Z"/>
+      <path fill="#6486db" d="M0 13 27 0V31L0 44Z"/>
+      <path fill="#c7e4f0" d="M0-13 27 0 0 13-27 0Z"/>
+    </g>
+    <path id="star" d="M0-13Q1-1 10 0 1 1 0 13-1 1-10 0-1-1 0-13Z" fill="#f9dda2"/>
+    <g id="spire">
+      <path fill="#f1c476" d="M0-45 26-4 0 11-26-4Z"/>
+      <path fill="#fff1c9" d="M0-45 0 11-26-4Z"/>
+      <path fill="#f27c53" d="M0 42 26-4 0 11-26-4Z"/>
+      <path fill="#e2482e" d="M0 42 26-4 0 11Z"/>
+    </g>
+  </defs>
+  <g stroke="#6789d7" fill="none">
+    <ellipse cx="251" cy="152" rx="168" ry="53" transform="rotate(-16 251 152)"/>
+    <ellipse cx="251" cy="152" rx="171" ry="62" transform="rotate(-16 251 152)"/>
+    <path d="m20 199 130-64m201 24 91-44M53 211 284 97"/>
+  </g>
+  <use href="#star" transform="translate(152 91)"/>
+  <use href="#star" transform="translate(178 53) scale(.46)"/>
+  <use href="#star" transform="translate(373 124) scale(.77)"/>
+  <use href="#star" transform="translate(304 45) scale(.6)"/>
+  <use href="#star" transform="translate(93 173) scale(.53)"/>
+  <use href="#step" transform="translate(101 112) scale(.34)"/>
+  <use href="#step" transform="translate(151 147) scale(.47)"/>
+  <use href="#step" transform="translate(350 65) scale(.47)"/>
+  <use href="#step" transform="translate(417 173) scale(.42)"/>
+  <use href="#step" transform="translate(210 245) scale(.32)"/>
+  <g transform="translate(243 137)">
+    <path fill="#11317d" d="M-81 40 0-1 108 51 26 103 0 116Z"/>
+    <path fill="#7297e6" d="M0 116 0 82 108 26 108 59Z"/>
+    <use href="#step"/>
+    <use href="#step" transform="translate(-27 22)"/>
+    <use href="#step" transform="translate(-54 44)"/>
+    <use href="#step" transform="translate(-81 66)"/>
+    <use href="#step" transform="translate(-54 83)"/>
+    <use href="#step" transform="translate(-27 98)"/>
+    <use href="#step" transform="translate(27 18)"/>
+    <use href="#step" transform="translate(54 36)"/>
+    <use href="#step" transform="translate(81 54)"/>
+    <use href="#step" transform="translate(54 72)"/>
+    <use href="#step" transform="translate(27 90)"/>
+    <use href="#step" transform="translate(0 108)"/>
+  </g>
+  <use href="#spire" transform="translate(243 72)"/>
+</svg>
