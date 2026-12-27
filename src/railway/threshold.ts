@@ -1,4 +1,5 @@
 import { Group } from 'three';
+import { inscription } from '../content/railway.en';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { gateAt } from './flight';
@@ -65,7 +66,7 @@ export function createThreshold(ink: Ink, compact: boolean) {
     grains: number[] = [],
     runs: number[] = [];
   const density = compact ? 0.54 : 1;
-  const text = 'Night on the Galactic Railroad  ·  REZICS  ·  Kenji Miyazawa  ·  ';
+  const text = inscription;
   const grain = (
     x: number,
     y: number,

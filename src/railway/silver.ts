@@ -1,21 +1,19 @@
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial, type Vector3 } from 'three';
-import { halfGauge, trackHeight, trackX } from './flight';
+import { crest, halfGauge, trackHeight, trackX } from './flight';
 import type { Ink } from './ink';
 
 // Project the cross-section normal before widening the rails. This preserves a
 // hairline at astronomical distances without widening the gauge in world space.
 export const distanceFade = /* glsl */ `
   float distanceFade(vec4 clip,float s, float depth) {
-    float flatness = progress.y;
     float falloff = 1.-smoothstep(progress.z-mix(8.,31.,sky),progress.z,s);
-    float edge = smoothstep(1.,37.,s)*(1.-smoothstep(422.,474.,s));
-    float off=1.-smoothstep(2.169,2.525,page);
+    falloff *= 1.-smoothstep(2.,2.15,page)*smoothstep(${crest-3}.,${crest+1}.,s);
     float a=screenPx.x/screenPx.y;
     vec2 screen=clip.xy/max(.01,clip.w)*.5+.5;
     float title=mix(.55,.43,step(1.08,a));
     float reserve=(1.-smoothstep(.39,.56,screen.x)*step(1.08,a))*smoothstep(1.-title-.14,1.-title+.05,screen.y);
-    reserve *= smoothstep(1.46,1.74,page)*(1.-smoothstep(2.31,2.47,page));
-    return (1.-reserve) * falloff * off * mix(1.,edge,flatness) * smoothstep(.33,2.,depth);
+    reserve *= smoothstep(1.46,1.74,page);
+    return (1.-reserve) * falloff * smoothstep(.33,2.,depth);
   }
 `;
 
@@ -35,18 +33,15 @@ const vertexShader = /* glsl */ `
     float part=across.z;
     float tie=step(2.5,part);
     float brace=step(1.5,part)*(1.-tie);
-    float stamped=smoothstep(2.19,2.54,page);
     float delta=progress.x-s;
     vec3 normal=normalize(vec3(-tangent.z,0.,tangent.x));
     vec3 p=position + normal*hand;
     p.y-=.11*brace+.102*tie;
-    p.y*=1.-progress.y;
     vec4 eye=modelViewMatrix*vec4(p,1.);
     vec4 clip=projectionMatrix*eye;
     float depth=max(.02,-eye.z);
     float px=.5*screenPx.y*projectionMatrix[1][1]/depth;
     vec3 direction=mix(tangent,normal,tie);
-    direction.y*=1.-progress.y;
     vec4 axis=projectionMatrix*modelViewMatrix*vec4(direction,0.);
     vec2 along=(axis.xy*clip.w-clip.xy*axis.w)*screenPx.xy;
     vec2 face=vec2(-along.y,along.x)/max(.0001,length(along));
@@ -55,7 +50,6 @@ const vertexShader = /* glsl */ `
     if(tie>.5) width=clamp(.015*px,.37,4.8);
     float pad=width*2.2+(1.-tie)*(1.7+sky*4.);
     float aa=distanceFade(clip,s,depth);
-    if(tie>.5||brace>.5) aa*=1.-stamped;
     clip.xy+=face*edge*pad*2.*clip.w/screenPx.xy;
     gl_Position=clip;
     strip=vec4(edge*pad,width,part,aa);
@@ -64,6 +58,7 @@ const vertexShader = /* glsl */ `
 `;
 const fragmentShader = /* glsl */ `
   uniform float sky,page,clock;
+  uniform vec3 progress;
   varying vec4 strip;
   varying vec4 run;
   float grain(vec2 uv){
@@ -84,6 +79,10 @@ const fragmentShader = /* glsl */ `
     float fine=grain(gl_FragCoord.xy);
     float edge=1.-smoothstep(w*.66,w+.68,r);
     float haze=exp(-2.42*r/(w+1.6));
+    // Give the entire surface back to the point samples. The etched
+    // profile never bends, rotates or survives as an isolated hairline.
+    float erode=.016+.12*fine+.054*(.5+.5*sin(s*3.71+hand*1.4));
+    float metal=1.-smoothstep(erode,erode+.118,progress.y);
     float graininess=mix(.31,.61,smoothstep(31.,126.,px));
     float grainAlpha=mix(1.,.11+1.05*fine,graininess);
     vec3 tint=vec3(.066,.155,.254);
@@ -118,7 +117,7 @@ const fragmentShader = /* glsl */ `
       alpha*=smoothstep(2.,18.,px);
       base=mix(base,amber,max(.61*plate,joint));
     }
-    gl_FragColor=vec4(base,clamp(alpha*strip.w,0.,1.));
+    gl_FragColor=vec4(base,clamp(alpha*strip.w*metal,0.,1.));
   }
 `;
 
@@ -130,7 +129,7 @@ export function engrave(ink: Ink, progress: { value: Vector3 }) {
   const places: number[] = [];
   const sleepers: number[] = [];
   let gap = 0;
-  for (let s = -3; s < 480;) {
+  for (let s = -3; s < crest + 7;) {
     const run = Math.hypot(1, (trackX(s + 0.01) - trackX(s - 0.01)) * 50);
     places.push(s);
     if (gap <= 0) {
@@ -184,6 +183,7 @@ export function engrave(ink: Ink, progress: { value: Vector3 }) {
   line.renderOrder = 1;
   return {
     line,
+    sleepers,
     dispose() {
       geo.dispose();
       material.dispose();

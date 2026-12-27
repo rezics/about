@@ -17,7 +17,6 @@ const railway = process.argv.includes('--railway');
 const chapters = railway
   ? Object.fromEntries(itinerary.map((id, i) => [illustration(id), i / itinerary.length]))
   : { gate: 0, book: 0.411, star: 0.743 };
-if (railway) chapters['sources-place'] = chapters.sources;
 const directory = railway ? 'public/images/home/railway' : 'public/images/home/stills';
 if (!railway) {
   const mark = 'public/favicon.svg';
@@ -73,7 +72,6 @@ try {
             width,
             height,
             progress,
-            place: chapter === 'sources-place' ? true : undefined,
             time: 2.41,
             quality: 1,
             dpr: crop === 'tall' ? 2 : 1,

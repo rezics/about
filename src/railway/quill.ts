@@ -1,5 +1,5 @@
 import { Group, PerspectiveCamera } from 'three';
-import { lines, openings } from '../content/railway.en';
+import { lines, starts } from '../content/railway.en';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
@@ -107,7 +107,7 @@ const vertex = /* glsl */ `
   void main() {
     vec3 p=position;
     float seed=nib.w;
-    // The grooves flatten into type and lift again as the page turns.
+    // Starlight leaves the station arches as type and lifts again as the page turns.
     float arrival=1.-smoothstep(-.484,-.097,phase+.066*p.y-.026*seed);
     float departure=smoothstep(.182,.493,phase+.065*p.y+.015*seed);
     float s=arrival+departure;
@@ -154,10 +154,9 @@ const vertex = /* glsl */ `
 `;
 
 export function* createQuill(compact: boolean, ink: Ink) {
-  const first = typeset(ink, openings[0]!);
-  const second = typeset(ink, openings[1]!);
+  const openings = starts.map(({ opening }) => typeset(ink, opening));
   const still = typeset(ink, lines[1].split('.')[0] + '.');
-  const capacity = Math.max(first.length, second.length, still.length);
+  const capacity = Math.max(still.length, ...openings.map((line) => line.length));
   const count = compact ? 35_000 : 78_000;
   const pos: number[] = [],
     nib: number[] = [];
@@ -205,7 +204,7 @@ export function* createQuill(compact: boolean, ink: Ink) {
       const { width, height, pointer, time } = frame;
       const { x, y, span } = printArea(width, height);
       const end = step(0.15, 0.71, at);
-      write(frame.place === undefined ? still : frame.place ? second : first);
+      write(openings[frame.start ?? -1] ?? still);
       camera.setViewOffset(width, height, (width / 2 - x) * (1 - end), height / 2 - y, width, height);
       root.scale.setScalar(((2.67 * span) / (height * focal)) * (1 + end * 0.31));
       root.rotation.set(

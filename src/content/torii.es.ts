@@ -44,7 +44,7 @@ export const torii = {
   develop: 'Busca una obra por título desde tu aplicación',
   query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
   products: {
-    atlas: ['Atlas', 'Del plano de la ciudad al andén del relato'],
+    atlas: ['Worlds', 'Del plano de la ciudad al andén del relato'],
     studio: ['Studio', 'Escribe un capítulo y elige qué versión publicar'],
     wiki: ['Wiki', 'Verifica un dato y añade la fuente'],
     realms: ['Realms', 'Leer a Miyazawa en grupo'],

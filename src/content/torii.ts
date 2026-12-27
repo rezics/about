@@ -44,7 +44,7 @@ export const torii = {
   develop: '用書名搜尋作品，把結果帶進你的應用程式',
   query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
   products: {
-    atlas: ['Atlas', '從一座城，走到故事裡的月台'],
+    atlas: ['Worlds', '從一座城，走到故事裡的月台'],
     studio: ['Studio', '寫下第一章，選定出版的版本'],
     wiki: ['Wiki', '查證一條記載，補上一份出處'],
     realms: ['Realms', '一起讀《銀河鐵道之夜》'],

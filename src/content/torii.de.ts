@@ -44,7 +44,7 @@ export const torii = {
   develop: 'Werke in deiner App nach Titel suchen',
   query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
   products: {
-    atlas: ['Atlas', 'Vom Stadtplan zum Bahnsteig der Geschichte'],
+    atlas: ['Worlds', 'Vom Stadtplan zum Bahnsteig der Geschichte'],
     studio: ['Studio', 'Ein Kapitel schreiben und die Fassung wählen'],
     wiki: ['Wiki', 'Einen Eintrag prüfen und die Quelle ergänzen'],
     realms: ['Realms', 'Miyazawa im Lesekreis'],

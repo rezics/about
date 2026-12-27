@@ -146,7 +146,7 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
 
 for (const [locale, marker, landing, content] of [
   ['zh-Hant', '#observatory', '#library', '.editions'],
-  ['en', '#atlas', '#catalogue', '#catalogue-title'],
+  ['en', '#compare', '#catalogue', '#catalogue-title'],
 ] as const) {
   test(`the ${locale} story link keeps its place when scripts arrive late`, async ({ page }) => {
     let resume!: () => void;
@@ -194,11 +194,9 @@ test('the English railway reaches every stop by scroll and returns from the prin
     'threshold',
     'catalogue',
     'compare',
-    'atlas',
     'wiki',
     'library',
     'realms',
-    'sources',
     'studio',
     'return',
   ];
@@ -210,32 +208,37 @@ test('the English railway reaches every stop by scroll and returns from the prin
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
     for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
     if (stop === 'catalogue') {
-      await expect(page.getByRole('radio', { name: 'A melody' })).toBeChecked();
-      await page.getByRole('radio', { name: 'A place' }).check();
-      await expect(page.locator('#catalogue .synopsis')).toHaveText(/station in a film/);
+      await expect(page.getByRole('radio', { name: 'A work' })).toBeChecked();
+      await page.getByRole('radio', { name: 'A person' }).check();
+      await expect(page.locator('#catalogue [data-reading="person"]')).toBeVisible();
     }
-    if (stop === 'atlas') {
-      await expect(page.locator('[data-place] .place')).toHaveText(['Old town', 'Station', 'Platform 3']);
-      await expect(page.locator('[data-place] .place').first()).toBeVisible();
+    if (stop === 'compare') {
+      await expect(page.locator('#compare [data-reading="person"]')).toBeVisible();
+      await expect(page.locator('#compare .synopsis :visible')).toHaveCount(1);
+      await page.evaluate(() => scrollTo({ top: innerHeight * 2.53, behavior: 'instant' }));
+      await expect(page.locator('[data-place]').nth(1)).toHaveText('Worlds');
+      await expect(page.locator('[data-place]').nth(1)).toHaveCSS('opacity', '1');
+      await expect(page.locator('.railway .chapter:not([inert])')).toHaveCount(0);
     }
     if (stop === 'library')
       await expect(page.locator('#library .journey-link')).toHaveAttribute(
         'href',
         'https://docs.rezics.com/personal/library/',
       );
-    if (stop === 'studio') await expect(page.locator('#studio .synopsis .place')).toBeVisible();
-    if (stop === 'return') await expect(page.locator('#return .synopsis .place')).toHaveText(/walking tour/);
+    if (stop === 'return') await expect(page.locator('#return [data-reading="person"]')).toBeVisible();
   }
   await page.locator('.stillness').click();
   await page.locator('.track [href="#library"]').press('Enter');
   await expect(page.locator('#library .journey-link')).toBeFocused();
-  await expect(page.locator('#library .synopsis .place')).toBeVisible();
+  await expect(page.locator('[data-place]').nth(1)).toHaveCSS('opacity', '0');
   await page.locator('.track [href="#catalogue"]').press('Enter');
-  await expect(page.getByRole('radio', { name: 'A place' })).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'A person' })).toBeFocused();
   await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('radio', { name: 'A melody' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'A work' })).toBeChecked();
   await page.locator('.instruments .toward').press('Enter');
   await checkSpread(page);
+  await expect(page.locator('[data-band="0"] [data-print]')).toHaveCount(7);
+  await expect(page.locator('[data-print="realms"]')).toBeInViewport();
   await page.locator('.return').press('Enter');
   await expect(page.locator('.chapter-gate .journey-link')).toBeFocused();
 });
@@ -244,26 +247,26 @@ test('shared chapter links retarget an open journey and follow browser history',
   const home = '/en/?motion=on';
   await page.goto(home + '#catalogue');
   await waitForArt(page);
-  await page.getByRole('radio', { name: 'A place' }).check();
+  await page.getByRole('radio', { name: 'A question' }).check();
   const chapter = page.locator('.railway .chapter:not([inert])');
   await page.goto(home + '#compare');
   await expect(chapter).toHaveId('compare');
-  await expect(page.locator('#compare-title .place')).toBeInViewport();
-  await page.goto(home + '#sources');
-  await expect(chapter).toHaveId('sources');
+  await expect(page.locator('#compare-title')).toBeInViewport();
+  await page.goto(home + '#return');
+  await expect(chapter).toHaveId('return');
   await page.goBack();
   await expect(chapter).toHaveId('compare');
   await page.goForward();
-  await expect(page.locator('#sources .synopsis .place')).toBeInViewport();
+  await expect(page.locator('#return [data-reading="question"]')).toBeInViewport();
   await page.goto(home + '#products');
   await checkSpread(page);
   await page.locator('[data-print="books"]').click();
-  await expect(page).toHaveURL(/\/en\/books\/$/);
+  await expect(page).toHaveURL(/\/en\/books\/library\/$/);
   await page.goBack();
   await waitForArt(page);
   await checkSpread(page);
   await page.goto(home + '#return');
-  await expect(page.locator('#return-title .place')).toBeInViewport();
+  await expect(page.locator('#return [data-reading="question"]')).toBeInViewport();
   await page.goto(home + '#threshold');
   await expect(chapter).toHaveId('threshold');
 });
@@ -283,7 +286,7 @@ test('the English static route opens the requested chapter and keeps it when mot
   await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
   await page.locator('.track [href="#studio"]').press('Enter');
   await expect(page.locator('#studio .journey-link')).toBeFocused();
-  await expect(page.locator('#studio .synopsis .melody')).toBeVisible();
+  await expect(page.locator('#studio .synopsis')).toBeVisible();
 });
 
 test('the English clue carries through still reading without scripts', async ({ browser, baseURL }) => {
@@ -292,16 +295,13 @@ test('the English clue carries through still reading without scripts', async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.getByRole('link', { name: 'Follow the light' }).click();
   await expect(page.locator('#catalogue-title')).toBeInViewport();
-  await page.getByRole('radio', { name: 'A place' }).check();
-  await page.getByRole('link', { name: 'Follow the clue' }).click();
-  await expect(page.locator('#compare-title .place')).toBeInViewport();
-  await expect(page.locator('#compare-title .melody')).toBeHidden();
-  await expect(page.locator('#sources .plate.place img')).toBeVisible();
-  await expect(page.locator('#sources .plate.melody img')).toBeHidden();
-  await expect(page.locator('#sources .synopsis .place')).toContainText('Platform 3');
-  await expect(page.locator('#return-title .melody')).toBeHidden();
-  await expect(page.locator('#return-title .place')).toBeVisible();
-  await expect(page.locator('#return .synopsis .melody')).toBeHidden();
-  await expect(page.locator('#return .synopsis .place')).toBeVisible();
+  await page.getByRole('radio', { name: 'A question' }).check();
+  await expect(page.locator('#catalogue [data-reading="question"]')).toBeVisible();
+  await page.getByRole('link', { name: 'Follow the connection' }).click();
+  await expect(page.locator('#compare-title')).toBeInViewport();
+  await expect(page.locator('#compare [data-reading="question"]')).toBeInViewport();
+  await expect(page.locator('#return [data-reading="work"]')).toBeHidden();
+  await expect(page.locator('#return [data-reading="question"]')).toBeVisible();
+  await expect(page.locator('#return .synopsis :visible')).toHaveCount(1);
   await page.close();
 });

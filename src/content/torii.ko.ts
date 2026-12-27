@@ -44,7 +44,7 @@ export const torii = {
   develop: '내 앱에서 책 제목으로 작품 검색하기',
   query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
   products: {
-    atlas: ['Atlas', '도시 지도에서 이야기 속 승강장까지'],
+    atlas: ['Worlds', '도시 지도에서 이야기 속 승강장까지'],
     studio: ['Studio', '첫 장을 쓰고 출간할 판본 선택하기'],
     wiki: ['Wiki', '사실을 확인하고 출처 남기기'],
     realms: ['Realms', '은하철도의 밤 함께 읽기'],

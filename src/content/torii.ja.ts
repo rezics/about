@@ -44,7 +44,7 @@ export const torii = {
   develop: 'アプリから書名で作品を検索',
   query: { path: 'POST /v1/subjects:search', text: '銀河鉄道の夜', languages: ['ja'], limit: 5 },
   products: {
-    atlas: ['Atlas', '街の地図から物語のホームまで'],
+    atlas: ['Worlds', '街の地図から物語のホームまで'],
     studio: ['Studio', '最初の章を書き、公開する版を選ぶ'],
     wiki: ['Wiki', '記述を確かめて出典を添える'],
     realms: ['Realms', '『銀河鉄道の夜』を一緒に読む'],

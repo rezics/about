@@ -1,9 +1,10 @@
-import { Group, PerspectiveCamera, Vector4 } from 'three';
-import { lastLines, lines } from '../content/railway.en';
-import { coverOrigin, portrait, step } from '../torii/framing';
+import { Group, PerspectiveCamera } from 'three';
+import { lines, starts } from '../content/railway.en';
+import { portrait, step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
 import { ribbon } from './ribbon';
+import { coverPoints, covers as coverCount } from './spread';
 
 // The fore-edge of each leaf follows an arc of fixed length. Alter the
 // angle at the binding and the curvature, keeping the type on the paper.
@@ -11,7 +12,7 @@ const leaf = /* glsl */ `
   ${ribbon}
   attribute vec4 mark;
   attribute vec3 sort;
-  uniform vec4 covers;
+  uniform vec2 covers[${coverCount}];
   uniform float phase, opacity, bulk, story;
   vec3 openPage(float u, float v, float lift, float side) {
     float turning=max(0.,lift);
@@ -61,8 +62,8 @@ const leaf = /* glsl */ `
     float spread=.5+(.413*u+.041*v)*side;
     vec2 wave=manuscript(1.+phase,spread,seed);
     vec2 px=mix(clip.xy/clip.w,wave,gather);
-    vec2 cover=side<0.?covers.xy:covers.zw;
-    // The page numbers open to the two covers at the top of the directory.
+    // Each fleck meets its matching cloud before the illustrated page opens.
+    vec2 cover=covers[int(fract(seed*41.113)*${coverCount}.)];
     vec2 landing=cover+vec2((u-.51)*side*.63,.38*v)*(1.-.69*leave);
     vec2 billow=vec2(.216*u*side+.257*sin(v*2.4+u*2.),.126+.44*max(0.,lift)+.23*seed);
     billow+=vec2(.124*sin(131.*seed),.142*cos(44.*seed))*fine;
@@ -175,7 +176,7 @@ export function* createVolume(compact: boolean, ink: Ink) {
         }
       }
       if (first && side === 1)
-        for (const [m, sentence] of lastLines.entries()) {
+        for (const [m, { line: sentence }] of starts.entries()) {
           let x = 0.097;
           for (const c of sentence) {
             const type = ink.type.get(c)!;
@@ -219,7 +220,7 @@ export function* createVolume(compact: boolean, ink: Ink) {
   const phase = { value: 0 },
     opacity = { value: 1 },
     story = { value: 0 },
-    covers = { value: new Vector4() };
+    covers = coverPoints();
   volume.material.uniforms = { ...ink.uniforms, phase, opacity, story, covers, bulk: { value: compact ? 1.36 : 1 } };
   root.add(volume);
   const camera = new PerspectiveCamera(36, 1, 0.09, 86);
@@ -247,10 +248,8 @@ export function* createVolume(compact: boolean, ink: Ink) {
       );
       phase.value = at;
       opacity.value = alpha;
-      story.value = frame.place ? 1 : 0;
-      const a = coverOrigin(aspect, true, -1),
-        b = coverOrigin(aspect, true, 1);
-      covers.value.set(2 * a.x - 1, 1 - 2 * a.y, 2 * b.x - 1, 1 - 2 * b.y);
+      story.value = frame.start ?? -1;
+      covers.resize(width);
     },
     dispose() {
       root.clear();

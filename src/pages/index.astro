@@ -7,11 +7,13 @@ import { locale, localized } from '../kit/locale';
 import { torii } from '../content/torii';
 import Arrow from '../torii/Arrow.astro';
 import Colophon from '../torii/Colophon.astro';
-import { bands, guideHref } from '../torii/mosaic';
+import { bands, subjects } from '../torii/mosaic';
 import homeStyles from '../torii/home.css?inline';
 import railwayStyles from '../railway/journey.css?inline';
 
 const rail = locale === 'en';
+const prints = bands.map((band, i) => ({ band, i }));
+if (rail) prints.splice(0, 3, { band: bands.slice(0, 3).flat(), i: 0 });
 const {path: endpoint, ...body} = torii.query;
 const request = JSON.stringify(body,null,2).replace(/\[\s+("[a-z]+")\s+\]/,'[$1]');
 const chapters = [
@@ -81,7 +83,7 @@ const directory = {
               <a href={kindHref('books')} class="journey-link">{torii.library}<Arrow /></a>
             </>}
             {i === 2 && <>
-              <p class="rubric"><a href={guideHref('wiki')}>{torii.products.wiki[0]}</a><span>{torii.cygnus}</span></p>
+              <p class="rubric"><a href={subjects.wiki}>{torii.products.wiki[0]}</a><span>{torii.cygnus}</span></p>
               <h2 id="observatory-title" lang="la">{torii.star}</h2>
               <p>{torii.fiction}</p>
               <p>{torii.sky}</p>
@@ -124,7 +126,7 @@ const directory = {
     </div>
   </div>}
   <nav class="mural" id="products" aria-label={torii.index} tabindex="-1">
-    {bands.map((band, i) => (
+    {prints.map(({ band, i }) => (
       <div class="band" data-band={i}>
         {band.map(({ id, color, ink, title, description, href, src }) =>
           <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}

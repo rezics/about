@@ -1,6 +1,5 @@
-import { MathUtils } from 'three';
-
-export const ease = (from: number, to: number, value: number) => MathUtils.smoothstep(value, from, to);
+// Captions share this timeline with the worker. Keep it independent of the renderer.
+export { step as ease } from './framing';
 
 /** Shape-preserving cubic interpolation through beats at unequal scroll distances.
  * Both sides share the velocity at a beat. A change of direction has a zero tangent. */
@@ -18,10 +17,11 @@ export function course(stops: number[], values: number[][]) {
     let i = 0;
     while (i < stops.length - 2 && p > stops[i + 1]!) i++;
     const span = stops[i + 1]! - stops[i]!;
-    const t = MathUtils.clamp((p - stops[i]!) / span, 0, 1);
+    const t = Math.max(0, Math.min(1, (p - stops[i]!) / span));
+    const weight = t * t * (3 - 2 * t);
     for (let k = 0; k < curves.length; ++k) {
       const { track, tangent } = curves[k]!;
-      output[k] = MathUtils.lerp(track[i]!, track[i + 1]!, t * t * (3 - 2 * t))
+      output[k] = (1 - weight) * track[i]! + weight * track[i + 1]!
         + span * t * (1 - t) * ((1 - t) * tangent[i]! - t * tangent[i + 1]!);
     }
     return output;

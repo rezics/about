@@ -1,39 +1,40 @@
+import { guideEntry, handbook, handbookUrl } from '../kit/handbook';
+import { locale } from '../kit/locale';
+import { railway } from '../content/railway.en';
 import { torii } from '../content/torii';
 import { kindById, kindHref, site } from '../kit/content';
 import type { KindId } from '../content/schema';
 
-const guide = 'https://docs.rezics.com/';
-export const handbook = guide + 'products/';
 export const subjects = {
-  atlas: 'knowledge/atlas',
-  wiki: 'knowledge/wiki',
-  studio: 'creation/studio',
-  realms: 'community/realms',
-  reader: 'applications/reader',
-  browser: 'applications/browser',
-  launcher: 'applications/launcher',
-  vault: 'applications/vault',
+  atlas: handbookUrl('knowledge/atlas/'),
+  wiki: handbook('wiki').href,
+  studio: handbook('studio').href,
+  realms: handbookUrl('community/realms/'),
+  reader: handbookUrl('applications/reader/'),
+  browser: handbookUrl('applications/browser/'),
+  launcher: handbook('launcher').href,
+  vault: handbookUrl('applications/vault/'),
 } as const;
 type Product = keyof typeof subjects;
-const destinations = { ...subjects, catalogue: 'knowledge/catalogue', library: 'personal/library' };
-export function guideHref(id: keyof typeof destinations | 'compare' | 'sources') {
-  if (id === 'compare') return guide + 'knowledge/analytics/#compare-two-entries';
-  if (id === 'sources') return guide + 'knowledge/sources/#check-the-support-for-a-claim';
-  return guide + destinations[id] + '/';
-}
-
-function guideEntry(id: KindId | Product): id is Product {
+function isProduct(id: KindId | Product): id is Product {
   return Object.hasOwn(subjects, id);
 }
+
+function details(id: KindId | Product) {
+  if (isProduct(id)) return [...torii.products[id], subjects[id]] as const;
+  if (id === 'books' && locale === 'en') {
+    return [railway.library.label, railway.library.summary, '/books/library/'] as const;
+  }
+  const item = guideEntry(kindById(id));
+  return [item.name, item.summary, kindHref(item.id)] as const;
+}
 function print(id: KindId | Product, color: string, ink: string, art = 'prints/' + id) {
-  const [title, description, href] = guideEntry(id)
-    ? ([...torii.products[id], guideHref(id)] as const)
-    : ([kindById(id).name, kindById(id).summary, kindHref(id)] as const);
+  const [title, description, href] = details(id);
   return { id, color, ink, title, description, href, src: '/images/home/' + art + '.svg' };
 }
 
-// A pair of plates cut from one continuous illustration belong to the same band.
-// They also share a transform, so the printed strokes meet even mid-turn.
+// Adjacent plates share an illustration. In the long reading the first
+// three bands fly out independently and meet at the end of the turn.
 export const bands = [
   [print('books', '#0b193b', '#fff3d0', 'editions/rail'), print('atlas', '#bbd5ad', '#102f31', 'editions/atlas')],
   [

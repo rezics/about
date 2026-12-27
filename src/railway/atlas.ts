@@ -17,6 +17,7 @@ import {
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
+import { bend } from './layout';
 import { relief } from './relief';
 import { landmarks, type ChartView } from './route';
 
@@ -90,14 +91,14 @@ function* survey(compact: boolean) {
     if (rare > 0.917) point(x, s, 9 + random() * 23, 0.97, 0.6, 2);
     if (rare > 0.973) point(x, s, 42 + random() * 53, 0.73, 0.087, 3);
   }
-  // Flecks of warm sand travel with the water. Each shoal has a slightly
-  // different depth and speed. No continuous stroke joins them.
+  // Gold and ice travel separately before they settle on the same river.
+  // Keep the grains independent, even at the moment the pulses align.
   for (let i = 0; i < (compact ? 6400 : 14_300); i++) {
     if (i % 768 === 0) yield;
     const s = 38 + random() * 387;
     const lane = noise() * (random() < 0.67 ? 1.25 : 5.8);
     const grain = random();
-    point(lane, s, 1.25 + grain ** 3 * 2.26, 1.16, 0.23 + 0.74 * grain, -1, random());
+    point(lane, s, 1.25 + grain ** 3 * 2.26, 1.16, 0.23 + 0.74 * grain, i % 2 ? -1 : -2, random());
   }
   // The three lights have the same projection as the labels in the page.
   for (const [i, pt] of landmarks.entries()) {
@@ -127,7 +128,8 @@ const common = /* glsl */ `
     float page=(1.-smoothstep(.31,.51,st.x))*(1.-smoothstep(.57,.733,st.y));
     float narrow=1.-smoothstep(.26,.529,st.y);
     float cover=mix(page,narrow,paper.z);
-    return 1.-cover*.83;
+    float openMap=smoothstep(2.55,2.96,phase)-smoothstep(3.21,3.66,phase);
+    return 1.-cover*.83*(1.-openMap);
   }
 `;
 
@@ -189,6 +191,7 @@ const chart = /* glsl */ `
 const points = /* glsl */ `
   ${common}
   attribute vec4 etch;
+  uniform float slip;
   varying vec4 tone;
   varying float kind;
   void main(){
@@ -197,6 +200,8 @@ const points = /* glsl */ `
     kind=etch.w;
     float fixedSize=step(4.,kind);
     float chart=smoothstep(2.26,2.89,phase);
+    float merge=smoothstep(2.17,2.83,phase);
+    float beat=1.;
     if(kind<-.5) {
       float v=position.y;
       // Fade out at both edges of the survey before wrapping.
@@ -207,16 +212,33 @@ const points = /* glsl */ `
     vec2 delta=vec2(x,s)-lens.zw;
     vec2 px=lens.xy+vec2(dot(scale,delta),dot(vec2(scale.y,-scale.x),delta));
     if(kind<-.5) {
-      float stow=smoothstep(1.26,1.85,phase+.13*(position.y-.5));
+      float stow=smoothstep(1.35,1.83,phase+.13*(position.y-.5));
       float w=(s-244.)/231.;
       float tide=paper.z*.085+.31-.61*w+.028*sin(w*11.+1.9)+.021*sin(w*6.87)+.008*x;
       vec2 galaxy=paper.xy*vec2(.60+w,tide);
-      px=mix(galaxy,px,stow);
+
+      // Two performances of the same phrase. On the sight line through
+      // Cygnus both the crests and the waves of light land on the same beat.
+      float side=kind< -1.5?1.:-1.;
+      float apart=abs(slip);
+      float u=.5+(s-233.)/223.;
+      float rhythm=side*slip;
+      float h=u+.071*rhythm;
+      float wave=.029*sin(12.5*h+.24*clock)+.016*sin(18.2*h+1.16-.32*clock);
+      float lane=.018+apart*.027;
+      float bank=.81-.064*(u-.47)+.026*sin(5.3*u-.73);
+      float drift=.0021*position.x+.005*(position.y-.5);
+      float y=bank+wave+side*lane+drift;
+      y=mix(y,.842+.59*(y-.81),paper.z);
+      vec2 current=paper.xy*vec2(u,y);
+      float glint=.5+.5*cos(24.1*u-1.74*clock+3.4*rhythm);
+      beat=mix(.55+.85*glint*glint+.16*(1.-apart),1.,merge);
+      px=mix(galaxy,mix(current,px,merge),stow);
     }
     vec2 st=px/paper.xy;
     float brightness=etch.z;
     if(kind>=0.) brightness*=mix(kind==1.?.21:.09,1.,chart);
-    if(kind<0.)brightness*=(1.26-.68*chart)*smoothstep(1.15,1.53,phase-.16*abs((s-244.)/175.));
+    if(kind<0.)brightness*=beat*(1.19-.61*chart)*smoothstep(1.32,1.65,phase-.16*abs((s-244.)/175.));
     if(kind>=0.&&etch.y>1.1)brightness*=chart;
     if(kind==7.){
       float height=position.y;
@@ -238,7 +260,10 @@ const points = /* glsl */ `
       float seed=fract(s*18.79+x*13.);
       float wave=sin(clock*1.02+seed*6.28);
       if(kind==1.)px.y+=sin(clock*.63+x*.85+s*.43)*.98;
-      if(kind<=1.)px.y+=(1.-chart)*wave*(.004+.018*seed)*paper.y;
+      if(kind<=1.) {
+        float width=kind<0.?mix(.004+.019*seed,.003+.011*seed,paper.z):.004+.018*seed;
+        px.y+=(1.-chart)*wave*width*paper.y;
+      }
       brightness*=.85+.15*wave;
     }
     float fade=smoothstep(39.,91.,s)*(1.-smoothstep(390.,424.,s));
@@ -246,9 +271,14 @@ const points = /* glsl */ `
     float v=brightness*fade*alpha;
     float w=etch.x*mix(factor,1.,fixedSize);
     vec3 color=etch.y>1.?vec3(1.,.686,.281):mix(vec3(.139,.487,.98),vec3(.91,.99,1.),etch.y);
-    if(kind<0.) color=mix(vec3(1.,.325,.099),vec3(1.,.91,.49),position.y);
+    if(kind<0.) {
+      vec3 honey=mix(vec3(1.,.325,.099),vec3(1.,.91,.49),position.y);
+      vec3 ice=mix(vec3(.164,.542,1.),vec3(.46,1.,.936),position.y);
+      color=kind< -1.5?mix(ice,honey,merge):honey;
+    }
     gl_PointSize=max(1.,dpr*w);
-    tone=vec4(color,v*quiet(st));
+    float compact=smoothstep(.81,1.8,paper.y/paper.x);
+    tone=vec4(color,v*quiet(st)*(1.-.32*compact*chart));
     gl_Position=vec4((px/paper.xy-.5)*vec2(2.,-2.),0.,1.);
   }
 `;
@@ -281,6 +311,7 @@ export function* createAtlas(compact = false) {
     paper: { value: new Vector3() },
     focus: { value: new Vector2() },
     phase: { value: 0 },
+    slip: { value: 0 },
     alpha: { value: 0 },
     clock: { value: 0 },
     dpr: { value: 1 },
@@ -310,7 +341,8 @@ export function* createAtlas(compact = false) {
       uniforms.paper.value.set(width, height, Number(view.portrait));
       uniforms.focus.value.set(view.portrait ? 0.5 : 0.7, view.portrait ? 0.64 : 0.47);
       uniforms.phase.value = q;
-      uniforms.alpha.value = (step(1.195, 1.57, q) - step(4.26, 5.04, q)) * (1 - 0.81 * step(3.47, 4.1, q));
+      uniforms.slip.value = Math.tanh((q - 2) * 7.5);
+      uniforms.alpha.value = (step(bend.gone, 1.63, q) - step(4.26, 5.04, q)) * (1 - 0.81 * step(3.47, 4.1, q));
       uniforms.clock.value = time;
       uniforms.dpr.value = dpr;
     },

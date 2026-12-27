@@ -16,11 +16,11 @@ export function composition(aspect: number) {
   };
 }
 
-// A particle cluster and its emerging cover share an optical centre.
-export function coverOrigin(aspect: number, railway: boolean, side: number) {
+// The two stars in the short reading open onto the first pair of prints.
+export function coverOrigin(aspect: number, side: number) {
   const { x, y, span } = composition(aspect);
   return {
-    x: railway ? 0.5 + side * 0.22 : x + (side * span * 0.225) / aspect,
+    x: x + (side * span * 0.225) / aspect,
     y: y + side * span * 0.09,
   };
 }

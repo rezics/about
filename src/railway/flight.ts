@@ -2,12 +2,16 @@ import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 import { course } from '../torii/course';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
-import { north, junction, lens, type ChartView } from './route';
+import { north, junction, lens } from './route';
+import { bend } from './layout';
 import type { Ink } from './ink';
 
 const { lerp, degToRad } = MathUtils;
 export const gateAt = 16;
 export const halfGauge = 0.8;
+// The last sleeper visible against the Milky Way. Farther track turns
+// downhill and would project back towards the viewer.
+export const crest = 179;
 
 // Metres down the track run along -Z. These knots describe the same curve
 // at ground level and at chart scale.
@@ -76,36 +80,27 @@ const rise = course(
 export const trackX = (s: number) => plan(s)[0]!;
 export const trackHeight = (s: number) => rise(s)[0]!;
 
-// As we leave the track the focus passes from a moving light to the survey.
+// Distance to the focus, distance to the eye, lateral offset and eye height.
 const journey = course(
-  [0, 0.19, 0.42, 0.7, 1, 1.26, 1.58, 1.82, 2, 2.18, 2.32, 2.51, 2.76, 2.89, 3, 3.27],
+  [0, 0.19, 0.42, 0.7, 1, 1.26, 1.58, 1.82, 2, 2.18, 2.32, 2.51],
   [
-    [16, 19.5, 26.2, 39, 55, 69, 97, 117, 136, 144, 148, 151, 158, 158, 158, 158],
-    [0, 4.5, 12, 24.5, 40.5, 56, 82, 103.2, 121, 128.1, 132.5, 137, 144, 169, 200, 220],
-    [0.32, 0, -0.36, -0.8, -0.52, 0.15, 0.03, -0.42, -0.03, 0.5, 0.8, 0, 0, 0, 0, 0],
-    [1.46, 1.45, 1.53, 1.86, 2.13, 1.77, 1.45, 1.73, 2.68, 2.9, 4, 5, 6, 10, 18, 24],
+    [16, 19.5, 26.2, 39, 55, 69, 97, 117, 136, 144, 148, 151],
+    [0, 4.5, 12, 24.5, 40.5, 56, 82, 103.2, 121, 128.1, 132.5, 137],
+    [0.32, 0, -0.36, -0.8, -0.52, 0.15, 0.03, -0.42, -0.03, 0.5, 0.8, 0],
+    [1.46, 1.45, 1.53, 1.86, 2.13, 1.77, 1.45, 1.73, 2.68, 2.9, 4, 5],
   ],
 );
 const framing = course(
-  [0, 0.22, 0.48, 0.76, 1, 1.24, 1.52, 1.76, 2, 2.19, 2.42, 2.64, 2.82],
+  [0, 0.22, 0.48, 0.76, 1, 1.24, 1.52, 1.76, 2, 2.19, 2.42],
   [
-    [0.5, 0.49, 0.5, 0.535, 0.54, 0.47, 0.48, 0.572, 0.573, 0.558, 0.477, 0.65, 0.705],
-    [0.749, 0.716, 0.635, 0.566, 0.567, 0.564, 0.537, 0.573, 0.55, 0.57, 0.485, 0.49, 0.479],
-    [0, 0.009, 0.021, -0.026, -0.022, 0.043, -0.032, -0.046, 0.052, 0.031, -0.136, -0.061, 0],
-  ],
-);
-const overhead = course(
-  [2.08, 2.24, 2.43, 2.56, 2.69, 2.769],
-  [
-    [-0.46, -0.45, -0.44, -0.25, -0.096, 0],
-    [0.12, 0.22, 0.55, 0.86, 1.304, Math.PI / 2],
-    [13, 25, 103, 143, 185, 211],
+    [0.5, 0.49, 0.5, 0.535, 0.54, 0.47, 0.48, 0.572, 0.573, 0.558, 0.477],
+    [0.749, 0.716, 0.635, 0.566, 0.567, 0.564, 0.537, 0.573, 0.55, 0.57, 0.485],
+    [0, 0.009, 0.021, -0.026, -0.022, 0.043, -0.032, -0.046, 0.052, 0.031, -0.136],
   ],
 );
 
 export function createFlight() {
   const camera = new PerspectiveCamera(48, 1, 0.045, 1300);
-  const aim = new Vector3();
   const origin = new Vector3();
   const lift = new Vector3();
   const light = new Vector3();
@@ -114,70 +109,52 @@ export function createFlight() {
   const end = new Vector3();
   const screen = new Vector3();
   const sample = [0.55, 0.7, 0.85, 1];
-  const field = { s: 0, flatten: 0, horizon: 0, fov: 0 };
-  function pose(frame: Frame, q: number, chart: ChartView) {
+  const field = { s: 0, release: 0, horizon: 0, fov: 0 };
+  function pose(frame: Frame, q: number) {
     const { width, height, pointer, time } = frame;
-    const aspect = width / height;
-    const t = frame.progress * 7;
-    const portrait = 1 - step(0.62, 1.27, aspect);
-    const takeoff = step(2.09, 2.44, t);
-    const birdsEye = step(2.285, 2.77, t);
-    const flatten = step(2.35, 2.765, t);
-    const [approach, behind, shift, eye] = journey(t) as unknown as [number, number, number, number];
-    const s =
-      Math.min(north.s, approach) +
-      (junction.s - north.s) * step(3.04, 3.38, q) +
-      (lens.s - junction.s) * step(3.38, 3.93, q);
+    const t = Math.min(bend.page, frame.progress * 7);
+    const portrait = 1 - step(0.62, 1.27, width / height);
+    const [s, behind, shift, eye] = journey(t) as unknown as [number, number, number, number];
     const [x, y, roll] = framing(t) as unknown as [number, number, number];
-    const [bearing, angle, span] = overhead(t) as unknown as [number, number, number];
-    const wander = (0.055 + 0.098 * step(0.4, 1, t)) * (1 - takeoff);
-    const bob = Math.sin(time * 0.81) * 0.049;
-    const fov = lerp(48 + 12 * portrait + step(1, 1.7, t) * 5, 38, birdsEye);
+    const settle = step(1.04, bend.hold, q);
+    const wander = (0.055 + 0.098 * step(0.4, 1, t)) * (1 - settle);
+    const bob = Math.sin(time * 0.81) * 0.049 * (1 - settle);
+    const fov = 48 + 12 * portrait + step(1, 1.7, t) * 5;
     const focal = 0.5 / Math.tan(degToRad(fov / 2));
-    const elevation = (0.336 - 0.092 * step(0.35, 1, t) + bob * 0.68) * (1 - flatten);
-    light.set(trackX(s), trackHeight(s) * (1 - flatten) + elevation, -s);
+    const elevation = 0.336 - 0.092 * step(0.35, 1, t) + bob * 0.68;
+    light.set(trackX(s), trackHeight(s) + elevation, -s);
     origin.set(
       trackX(behind) + shift * (1 - 0.7 * portrait) + wander * (Math.cos(time * 0.26) + pointer.x * 1.72),
-      trackHeight(behind) * (1 - flatten) + eye * (1 + 0.32 * portrait) + (pointer.y * 0.4 + bob) * wander,
+      trackHeight(behind) + eye * (1 + 0.32 * portrait) + (pointer.y * 0.4 + bob) * wander,
       -behind,
     );
     lift.subVectors(origin, light);
-    const yaw = lerp(
-      Math.atan2(lift.x, lift.z),
-      bearing * (1 - portrait * 0.365) + chart.angle * step(2.355, 2.767, t),
-      takeoff,
-    );
-    const altitude = lerp(Math.atan2(lift.y, Math.hypot(lift.x, lift.z)), angle, takeoff);
-    const total = height / chart.scale;
-    const view = span * (1 + 0.29 * portrait) + (total - 211 * (1 + 0.29 * portrait)) * birdsEye;
-    const distance = lerp(lift.length(), view * focal, takeoff);
-    aim.copy(light).lerp(node.set(chart.ox, 0, -chart.os), step(2.32, 2.77, t));
+    const lean = 0.192 * step(2.073, bend.page, t);
+    const yaw = lerp(Math.atan2(lift.x, lift.z), -0.453 * (1 - portrait * 0.365), lean);
+    const altitude = lerp(Math.atan2(lift.y, Math.hypot(lift.x, lift.z)), 0.178, lean);
+    const distance = lerp(lift.length(), 20.6 * (1 + 0.29 * portrait) * focal, lean);
     // Translate the optical centre instead of turning the lens to make room
     // for copy. Even on a phone the reader looks straight through the gate.
-    const cx = lerp(lerp(x, 0.5, portrait * 0.86), chart.x / width, birdsEye);
-    const cy = lerp(y + portrait * (0.019 + 0.082 * step(0.39, 0.84, t)), chart.y / height, birdsEye);
+    const cx = lerp(x, 0.5, portrait * 0.86);
+    const cy = y + portrait * (0.019 + 0.082 * step(0.39, 0.84, t));
     camera.fov = fov;
-    camera.rotation.set(-altitude, yaw, roll * (1 - 0.31 * portrait) * (1 - birdsEye), 'YXZ');
-    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(aim);
+    camera.rotation.set(-altitude, yaw, roll * (1 - 0.31 * portrait), 'YXZ');
+    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(light);
     camera.setViewOffset(width, height, width * (0.5 - cx), height * (0.5 - cy), width, height);
     camera.updateMatrixWorld();
-    screen.copy(light).project(camera);
-    // Keep the camera looking at the nearer bend while the ember travels on
-    // into the bright part of the Milky Way. The sleepers catch its light.
-    const ahead = 20 * step(0.955, 1.25, q) * (1 - step(1.68, 2.3, q));
-    if (ahead > 0) {
-      const far = s + ahead;
-      screen.set(trackX(far), (trackHeight(far) + elevation) * (1 - flatten), -far).project(camera);
-    }
-    field.s = s + ahead;
-    field.flatten = flatten;
-    field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) - 17 * step(2.12, 2.49, t);
+    // The ember passes beyond the camera's focus to the last visible tie.
+    const along = s + 20 * step(0.955, bend.hold, q);
+    const far = lerp(along, crest, step(1.174, bend.arrival, q));
+    screen.set(trackX(far), trackHeight(far) + elevation, -far).project(camera);
+    field.s = far;
+    field.release = MathUtils.clamp((q - bend.gone) / (bend.clear - bend.gone), 0, 1);
+    field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) - 1.4 * settle;
     field.fov = focal;
     return behind;
   }
 
-  function update(frame: Frame, ink: Ink, q: number, chart: ChartView) {
-    const behind = pose(frame, q, chart);
+  function update(frame: Frame, ink: Ink, q: number) {
+    const behind = pose(frame, q);
     if (frame.progress * 7 > 1.98) return;
     const { trackBend, trackWidth } = ink.uniforms;
     let i = sample.length - 1;

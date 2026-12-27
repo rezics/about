@@ -8,84 +8,79 @@ import {
   Vector3,
   Vector4,
 } from 'three';
-import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
 import type { ChartView } from './route';
 
-// Only the stars are fixed. Two banks of dust briefly align on the way
-// overhead, then slide past one another and become the river on the chart.
+// At the crossing the two clouds line up on the same viewing rays.
+// A tracking shot, with the focus plane held fixed, separates them again.
 const vertex = /* glsl */ `
   attribute vec4 grain;
   uniform vec4 sky, sheet;
   uniform vec3 screenPx;
   uniform vec2 basis, hand;
-  uniform float t, angle, clock, bulk;
+  uniform float t, clock, bulk;
   varying vec4 colour;
   varying float kind;
-  mat2 turn(float a) {
-    float c=cos(a), s=sin(a);
-    return mat2(c,s,-s,c);
-  }
+
   void main() {
     kind=grain.w;
-    float a=grain.x;
     float seed=grain.y;
     float mass=grain.z;
-    float onto=smoothstep(-.79,-.12,t);
-    float past=smoothstep(.07,.95,t);
-    float depth=position.z;
-    float phi=seed*41.3;
-    vec3 p=position;
-    float breeze=sin(clock*.38+p.x*8.+p.y*7.+6.*depth);
-    float beat=cos(clock*.55-p.x*10.+depth*3.);
-    float loose=(1.-step(1.5,kind))*(.58+2.4*abs(depth));
-    p.xy+=loose*(vec2(.007*breeze,.009*beat)+.0021*vec2(sin(clock*.64+phi),cos(.39*clock+phi)));
-    p.xz=turn(angle-.084*hand.x)*p.xz;
-    p.yz=turn(.59*(1.-onto)+.12*hand.y+.48*past)*p.yz;
-    p.xy=turn(.27*(1.-onto)-.16*past)*p.xy;
-    vec2 star=sky.xy+sky.z*vec2(1.,-1.)*(p.xy/(1.-.54*p.z)+hand*.043*depth);
-    // The same horizontal co-ordinate becomes distance upstream. Clusters
-    // reach the map at different depths, with the near bank arriving last.
-    float along=225.+position.x*289.+depth*111.;
+    float d=position.z;
+    float farBank=smoothstep(.36,3.1,d);
+    float phase=seed*31.42;
+    float arrive=1.-smoothstep(-.524,.0,t);
+    // The nearest tips lead the move. Hold the distant bank for a
+    // fraction of the crossing before bringing it down to the river.
+    float depart=smoothstep(.117*farBank,.524+.057*farBank,t);
+    vec2 camera=vec2(.47,-.105)*(depart-arrive)+.031*hand*(arrive+depart);
+    vec2 p=(position.xy-camera)/d+camera*.62;
+    vec2 field=position.xy/d;
+    float wave=sin(clock*.46+field.x*15.+field.y*13.+5.*d);
+    float beat=cos(clock*.55-field.x*10.+d*3.);
+    float loose=(1.-step(1.5,kind))*(.003+.013*(arrive+depart));
+    p+=loose*(vec2(wave,beat)+.26*vec2(sin(clock*.64+phase),cos(.39*clock+phase)));
+    vec2 star=sky.xy+sky.z*vec2(p.x,-p.y);
+
+    // In the crossing view each abscissa corresponds to a distance upstream.
+    float along=225.+field.x*267.+(farBank-.5)*104.;
     float bank=9.*sin((along-186.)*.045)-6.*cos((along-197.)*.098)+2.*cos(.234*along)+4.+2.8*sin(along*.012);
-    float cross=bank+position.y*59.+6.*sin(position.z*16.);
+    float cross=bank+field.y*63.+8.*sin(d*6.);
     vec2 ground=vec2(cross,along)-sheet.zw;
     vec2 pin=sheet.xy+vec2(dot(basis,ground),dot(vec2(basis.y,-basis.x),ground));
-    float land=smoothstep(.115,.92,t+.45*depth-.11*position.x);
-    float gather=1.-smoothstep(-.89,-.21,t-depth*.21-.13*position.x);
-    vec2 px=mix(star,pin,land);
-    vec2 st=px/screenPx.xy;
-    vec2 river=vec2(.61+.93*position.x+.44*depth,
-      .29-.49*position.x+.25*position.y+.16*depth+.044*beat);
+    float land=smoothstep(.21,.86,t+.111-.204*farBank-.06*field.x);
+    float gather=1.-smoothstep(-.633,-.162,t+.091-.17*farBank-.105*field.x);
+    vec2 st=mix(star,pin,land)/screenPx.xy;
+    vec2 river=vec2(.61+.86*field.x+.21*(farBank-.5),
+      .29-.44*field.x+.28*field.y+.09*(farBank-.5)+.041*beat);
     st=mix(st,river,gather);
     gl_Position=vec4((st-.5)*vec2(2.,-2.),0.,1.);
-    float near=clamp(pow(sky.z/900.,.66),.66,1.28)/(1.-.49*p.z);
-    float reveal=smoothstep(-.762,-.298,t+.22*position.x+.23*depth);
-    float fall=1.-smoothstep(.23,.928,t+.59*depth+.1*seed);
-    float quiet=1.-smoothstep(.04,.42,st.x);
-    quiet=mix(quiet*(1.-smoothstep(.59,.81,st.y)),1.-smoothstep(.285,.485,st.y),sky.w);
-    float value=a*reveal*fall*(1.-.88*quiet)*(1.+.32*(1.-step(1.5,kind)));
-    float flake=.5+.5*sin(clock*(.51+seed*.84)+3.*phi);
-    float radius=(.99+1.23*mass+1.11*pow(flake,12.))*bulk;
-    float light=.72+.24*flake+.13*beat;
-    vec3 hue=mix(vec3(.17,.41,.97),vec3(.61,.922,1.),mass);
-    hue=mix(hue,vec3(.53,.39,.98),smoothstep(.02,.23,depth)*.83);
-    if(seed<.077)hue=vec3(1.,.73,.41);
-    else if(seed>.93)hue=vec3(.96,.96,1.);
+
+    float near=clamp(pow(sky.z/900.,.66),.52,1.35)*mix(1.16,.82,farBank);
+    float reveal=smoothstep(-.741,-.269,t+.17*field.x+.15*(farBank-.5));
+    float fall=1.-smoothstep(.32,.898,t+.127-.20*farBank+.064*seed);
+    float quiet=1.-smoothstep(.20,.44,st.x);
+    quiet=mix(quiet*(1.-smoothstep(.58,.81,st.y)),1.-smoothstep(.28,.474,st.y),sky.w);
+    float value=grain.x*reveal*fall*(1.-.95*quiet);
+    float flake=.5+.5*sin(clock*(.51+seed*.84)+3.*phase);
+    float radius=(.87+1.12*mass+1.7*pow(flake,10.))*bulk;
+    float light=.681+.317*flake+.099*beat;
+    vec3 hue=mix(vec3(.11,.408,.971),vec3(.78,.955,1.),mass);
+    hue=mix(hue,vec3(.529,.437,.99),farBank*.54);
+    if(seed<.059)hue=vec3(1.,.744,.51);
+    else if(seed>.929)hue=vec3(.96,.96,1.);
     if(kind>.5){
       radius=mass;
       if(kind>1.5) {
-        light=.93+.07*breeze;
-        value*=smoothstep(-.56,-.06,t)*(1.-smoothstep(.08,.49,t));
-        hue=seed<.1?vec3(1.,.616,.234):vec3(.68,.88,1.);
+        light=.93+.07*wave;
+        value*=smoothstep(-.58,-.10,t)*(1.-smoothstep(.132,.51,t-.115*farBank));
+        hue=seed<.1?vec3(1.,.563,.219):vec3(.681,.864,1.);
       } else {
-        hue=mix(vec3(.16,.25,.93),vec3(.42,.87,.98),.52+.47*beat);
+        hue=mix(vec3(.07,.24,.96),vec3(.46,.79,1.),.52+.47*beat);
       }
     }
-    float size=max(1.,radius*near*screenPx.z);
-    if(kind==2.)size*=1.+.11*beat;
-    gl_PointSize=min(240.,size);
+    gl_PointSize=min(240.,max(1.,radius*near*screenPx.z));
     colour=vec4(hue,value*light);
   }
 `;
@@ -109,143 +104,285 @@ const fragment = /* glsl */ `
   }
 `;
 
+// Each cloud follows a twisted ribbon. Coordinates and spread are in
+// thousandths of the frame span. Depth is distance from the crossing.
+type Knot = [x: number, y: number, depth: number, spread: number];
+const currents: [strands: number, light: number, path: Knot[]][] = [
+  // The distant wing rises behind the shoulder in a haze of violet.
+  [
+    90,
+    1.04,
+    [
+      [-117, -111, 1.8, 41],
+      [-68, -17, 2.08, 42],
+      [-109, 87, 2.29, 52],
+      [-115, 193, 2.7, 44],
+      [-82, 286, 3.1, 41],
+      [-93, 361, 3.4, 63],
+    ],
+  ],
+  [
+    48,
+    1.22,
+    [
+      [-97, -113, 1.4, 27],
+      [-101, -43, 1.73, 22],
+      [-131, 49, 2.54, 17],
+      [-143, 154, 2.86, 16],
+      [-130, 260, 3.5, 39],
+      [-165, 346, 3.7, 77],
+    ],
+  ],
+  [
+    39,
+    0.67,
+    [
+      [-116, -122, 1.68, 26],
+      [-67, 11, 1.73, 38],
+      [-58, 147, 2.34, 57],
+      [-45, 215, 3.06, 59],
+      [-7, 310, 3.7, 67],
+    ],
+  ],
+  // As the closer bank lifts, several eddies catch light at different depths.
+  [
+    75,
+    1.36,
+    [
+      [-93, -127, 1.18, 44],
+      [-1, -48, 0.906, 41],
+      [18, 71, 0.78, 22],
+      [53, 178, 0.653, 19],
+      [116, 223, 0.55, 23],
+      [157, 317, 0.408, 29],
+      [154, 388, 0.476, 73],
+    ],
+  ],
+  [
+    49,
+    1.09,
+    [
+      [-96, -138, 1.27, 41],
+      [-31, -91, 0.977, 19],
+      [23, 21, 0.88, 16],
+      [33, 157, 0.731, 23],
+      [74, 233, 0.6, 17],
+      [55, 305, 0.44, 37],
+      [49, 360, 0.38, 62],
+    ],
+  ],
+  [
+    88,
+    1.05,
+    [
+      [-91, -142, 1.1, 41],
+      [38, -72, 0.816, 52],
+      [115, 24, 0.721, 61],
+      [101, 121, 0.614, 74],
+      [135, 212, 0.638, 71],
+      [221, 320, 0.43, 87],
+    ],
+  ],
+  [
+    51,
+    0.99,
+    [
+      [-64, -134, 0.91, 39],
+      [41, -68, 0.88, 41],
+      [98, 38, 0.66, 31],
+      [106, 113, 0.61, 24],
+      [148, 179, 0.525, 31],
+      [272, 278, 0.43, 79],
+    ],
+  ],
+  [
+    60,
+    1.14,
+    [
+      [-49, -124, 0.95, 36],
+      [61, -74, 0.82, 19],
+      [164, 27, 0.706, 26],
+      [177, 103, 0.635, 21],
+      [248, 158, 0.498, 44],
+      [347, 238, 0.43, 88],
+    ],
+  ],
+  [
+    46,
+    0.96,
+    [
+      [6, -113, 1.23, 52],
+      [141, -57, 0.88, 26],
+      [245, 1, 0.771, 42],
+      [326, 48, 0.679, 55],
+      [395, 139, 0.619, 91],
+    ],
+  ],
+  // The lower S of the flight, from an amber star to a thinning blue wake.
+  [
+    115,
+    1.11,
+    [
+      [-468, 75, 1.83, 13],
+      [-413, 94, 1.13, 18],
+      [-366, 116, 0.87, 26],
+      [-296, 93, 1.24, 14],
+      [-257, 32, 1.63, 12],
+      [-222, -40, 1.33, 16],
+      [-160, -108, 0.79, 27],
+      [-27, -142, 1.34, 48],
+      [93, -112, 1.63, 57],
+      [265, -90, 1.86, 49],
+      [402, -116, 2.84, 59],
+      [504, -71, 3.31, 104],
+    ],
+  ],
+  [
+    64,
+    0.717,
+    [
+      [-416, 88, 1.18, 21],
+      [-366, 125, 1.31, 21],
+      [-295, 83, 1.02, 14],
+      [-250, -7, 0.85, 13],
+      [-194, -110, 0.843, 16],
+      [-94, -182, 0.8, 21],
+      [25, -191, 1.23, 29],
+      [141, -138, 1.57, 23],
+      [260, -102, 1.88, 34],
+      [382, -59, 2.57, 81],
+    ],
+  ],
+  [
+    41,
+    0.98,
+    [
+      [48, -174, 1.39, 61],
+      [196, -127, 1.44, 19],
+      [335, -103, 1.84, 42],
+      [464, -81, 2.27, 57],
+      [526, -36, 3.07, 107],
+    ],
+  ],
+  [
+    58,
+    0.56,
+    [
+      [-243, 124, 1.38, 54],
+      [-202, -5, 1.45, 62],
+      [-116, -119, 1.14, 88],
+      [68, -113, 1.31, 110],
+      [293, -61, 1.72, 93],
+      [488, 4, 2.81, 142],
+    ],
+  ],
+];
+const stars = [
+  [-0.421, 0.093, 1.34, 69],
+  [-0.041, -0.119, 1.12, 73],
+  [0.336, -0.102, 2.41, 59],
+  [0.047, 0.167, 0.66, 54],
+  [-0.141, 0.148, 2.72, 54],
+  [0.146, 0.312, 0.46, 45],
+  [-0.102, 0.279, 3.42, 31],
+] as const;
+
 export function* createCygnus(compact: boolean) {
   const random = seedRandom(9909);
   const noise = () => random() + random() + random() - 1.5;
-  const { sin, cos, exp, PI } = Math;
-  const xyz: number[] = [];
-  const values: number[] = [];
-  function mark(x: number, y: number, z: number, light: number, hue: number, size: number, kind: number) {
-    xyz.push(x, y, z);
-    values.push(light, hue, size, kind);
-  }
-  const amount = compact ? 0.48 : 1;
-  function dust(x: number, y: number, z: number, width: number, light: number, mist: boolean) {
-    const blur = width * (0.17 + 1.24 * random() ** 2);
-    x += noise() * blur;
-    y += noise() * blur;
-    z += noise() * blur;
-    const mottling =
-      0.69 + 0.18 * sin(69 * x + 94 * y) + 0.15 * cos(104 * x - 71 * y + 24 * z) + 0.14 * sin(296 * x + 88 * y);
-    const energy = (0.35 + 0.86 * random() ** 2) * light * mottling;
-    if (mist) mark(x, y, z, 0.055 * energy, random(), 23 + random() * 81, 1);
-    else mark(x, y, z, energy, random(), random(), 0);
+  const { sin, cos, PI } = Math;
+  const samples = compact ? 109 : 226;
+  const halo = compact ? 291 : 605;
+  const lanes = currents.reduce((sum, [n]) => sum + n, 0);
+  const count = lanes * samples + stars.length * (halo + 2);
+  const xyz = new Float32Array(count * 3);
+  const values = new Float32Array(count * 4);
+  let index = 0;
+  function mark(x: number, y: number, d: number, light: number, hue: number, size: number, kind: number) {
+    const shoulder = Math.max(0, y + 0.1);
+    const sweep = shoulder * (0.59 - 0.71 * cos(6.3 * shoulder));
+    const leaned = x + 0.51 * sweep - 0.026 + 0.06 * y;
+    const raised = y - 0.116 * x - 0.006;
+    // Distance along the viewing ray determines the parallax.
+    const i = index * 3,
+      j = index * 4;
+    xyz[i] = leaned * d;
+    xyz[i + 1] = raised * d;
+    xyz[i + 2] = d;
+    values[j] = light;
+    values[j + 1] = hue;
+    values[j + 2] = size;
+    values[j + 3] = kind;
+    index++;
   }
 
-  // Fold the upper and lower currents around an empty space. The sheets
-  // have no enclosing edges or bilateral feather pattern.
-  for (const side of [-1, 1]) {
-    for (let k = 0; k < 156; k++) {
-      if (k % 8 === 0) yield;
-      const f = random(),
-        h = noise(),
-        ripple = random() * 2 * PI;
-      const depth = 0.105 * noise() + side * (f - 0.47) * 0.26;
-      const reach = (0.38 + 0.21 * random()) * (side === 1 ? 1.07 : 0.99);
-      const gap = k % 4 === 0;
-      const power = (0.155 + 0.74 * random() ** 3) * (gap ? 0.51 : 1);
-      const curl = 0.7 + 0.52 * random();
-      for (let i = 0; i < 345 * amount; i++) {
+  for (const [strands, gain, path] of currents) {
+    const last = path.length - 1;
+    for (let i = 0; i < strands; ++i) {
+      if (!(i % 6)) yield;
+      const stray = random() ** 3;
+      const cross = noise() * (0.69 + 1.87 * stray);
+      const twist = 2 * PI * random();
+      const air = noise();
+      const power = gain * (0.19 + 0.8 * random() ** 2) * (1 - 0.64 * stray);
+      const lag = 0.41 * noise();
+      for (let j = 0; j < samples; ++j) {
         const u = random();
-        const arc = sin(u * PI);
-        const swale = 0.087 * sin(3.9 * u - 0.41) + 0.066 * sin(6.82 * u + 2.1);
-        const fold = 0.077 * sin(u * 4.57 + 2.1 * f + 0.55 * side) + 0.044 * sin(u * 7.2 - 1.63 * f);
-        const x = side * (reach * u + 0.016 + h * 0.029 + 0.032 * arc * sin(f * 5.7 + u * 6.7));
-        const y =
-          0.045 +
-          0.25 * u * u -
-          0.218 * x +
-          swale * curl +
-          0.57 * fold +
-          (0.026 + 0.204 * arc) * (f - 0.57) +
-          0.031 * h +
-          0.011 * sin(18 * u + ripple) -
-          (gap ? 0.104 * arc : 0.0) -
-          0.026 * side;
-        const z = depth + 0.079 * sin(5.4 * u + f * 3) + 0.073 * h + 0.038 * cos(9 * u + ripple);
-        const width = 0.019 + 0.103 * u ** 2 + 0.035 * arc + 0.012 * random();
-        const mass = 0.34 + 0.62 * exp(-22 * (u - 0.367) ** 2) + 0.19 * sin(15 * u + f * 4);
-        dust(x, y, z, width, power * mass * (1 - u ** 2), i % 48 === 0);
+        // Sample the Catmull–Rom spine and its cross-section.
+        const k = Math.floor(u * last);
+        const a = path[Math.max(0, k - 1)]!,
+          b = path[k]!,
+          c = path[k + 1]!,
+          e = path[Math.min(last, k + 2)]!;
+        const g = u * last - k;
+        const curve = (i: number) => {
+          const v = b[i]!,
+            w = c[i]!;
+          return v + (w - v) * (3 - 2 * g) * g * g + 0.5 * g * (1 - g) * ((1 - g) * (w - a[i]!) - g * (e[i]! - v));
+        };
+        const width = curve(3) * 0.001;
+        const slope = (i: number) => {
+          const v = b[i]!,
+            w = c[i]!;
+          return (
+            6 * g * (1 - g) * (w - v) + 0.5 * ((1 - 4 * g + 3 * g * g) * (w - a[i]!) + g * (3 * g - 2) * (e[i]! - v))
+          );
+        };
+        const dx = slope(0),
+          dy = slope(1);
+        const r = 1 / Math.hypot(dx, dy);
+        const tilt = 0.289 * sin(9 * u + twist) + 0.088 * sin(21 * u + 2 * twist);
+        const drift = cross * (0.83 + 0.21 * cos(8.1 * u + twist)) + tilt;
+        const rough = width * (0.077 + 0.66 * stray + 1.02 * random() ** 5);
+        const x = curve(0) * 0.001 - dy * r * width * drift + noise() * rough;
+        const y = curve(1) * 0.001 + dx * r * width * drift + noise() * rough;
+        const d = Math.max(0.347, curve(2) * (1 + 0.16 * air + lag + 0.25 * cos(8.7 * u + twist) + 0.135 * noise()));
+        const ray = sin(u * PI);
+        const mist = j % 71 === 0;
+        const mottling =
+          0.74 + 0.22 * sin(69 * x + 94 * y) + 0.2 * cos(117 * x - 71 * y + 11 * d) + 0.14 * sin(204 * x + 97 * y);
+        const energy = power * (0.23 + 0.84 * random() ** 2) * mottling * ray ** 0.38;
+        if (mist) mark(x, y, d, 0.097 * energy, random(), 23 + random() * 96, 1);
+        else mark(x, y, d, energy, random(), random(), 0);
       }
     }
   }
-  // At a grazing angle a few folds of the mist catch much more light.
-  // Each is a diffuse ribbon; let the long ends fray into space.
-  for (const side of [-1, 1]) {
-    for (let k = 0; k < 63; k++) {
-      if (k % 7 === 0) yield;
-      const v = random(),
-        overlap = sin(v * PI),
-        r = random(),
-        splay = noise();
-      const sweep = 0.358 + 0.161 * random() + 0.017 * side;
-      const strength = (0.31 + 0.64 * random()) * (0.32 + 0.7 * overlap);
-      for (let i = 0; i < 316 * amount; i++) {
-        const u = random();
-        const arc = sin(u * PI);
-        const x = side * (0.016 + u * sweep + 0.028 * splay * arc);
-        const y =
-          0.081 -
-          0.177 * x +
-          0.17 * u ** 2 -
-          0.104 * arc +
-          (0.32 * v - 0.045) * arc +
-          0.047 * sin(2 * PI * u + 3 * v) * arc +
-          0.032 * splay +
-          0.006 * sin(22 * u + 6 * r);
-        const z = 0.084 * sin(5.21 * u + side) + 0.241 * (v - 0.5) + 0.025 * splay;
-        const high = 0.18 + 0.84 * sin(PI * u) ** 0.52;
-        dust(x, y, z, 0.01 + 0.024 * r + 0.034 * u ** 4, strength * high, i % 33 === 0);
-      }
-    }
-  }
-  // A long diagonal rift crosses both banks. Its sparse end at Albireo
-  // has an amber fleck among the blue, just above the warmer river.
-  for (let k = 0; k < 94; k++) {
-    if (k % 5 === 0) yield;
-    const f = noise(),
-      wave = random() * 6.28,
-      power = 0.34 + 0.72 * random() ** 3;
-    for (let i = 0; i < 304 * amount; i++) {
-      const u = random();
-      const y = 0.248 - 0.58 * u;
-      const x =
-        0.077 -
-        0.23 * u +
-        0.051 * sin(7.21 * u - 0.25) +
-        0.013 * sin(u * 11 + wave) +
-        f * (0.013 + 0.052 * sin(PI * u) ** 2);
-      const z = 0.065 * sin(u * 6.283 + wave) + 0.1 * f;
-      const gap = 1 - 0.42 * exp(-94 * (u - 0.575) ** 2);
-      dust(x, y, z, 0.028 + 0.05 * cos(5.4 * u) ** 2, power * gap * (0.24 + 0.78 * sin(PI * u)), i % 52 === 0);
-    }
-  }
-  // Unconnected highlights. The brightest points remain independent as
-  // the visible figure changes, like stars at different distances.
-  for (const [x, y, z, r] of [
-    [0.075, 0.239, 0.025, 61],
-    [0.004, 0.066, 0.005, 74],
-    [-0.161, -0.301, 0.038, 45],
-    [-0.288, 0.15, 0.052, 41],
-    [0.314, 0.016, -0.02, 48],
-    [-0.409, 0.241, -0.08, 22],
-    [0.426, 0.081, 0.075, 31],
-  ] as const) {
-    const hue = y < -0.25 ? 0.04 : 0.64;
-    mark(x, y, z, 0.29, hue, r * 2.8, 3);
-    mark(x, y, z, 1.55, hue, r * 1.23, 2);
-    for (let i = 0; i < 610 * amount; i++) {
+
+  for (const [x, y, d, r] of stars) {
+    const hue = x < -0.3 ? 0.04 : 0.64;
+    mark(x, y, d, 0.26, hue, r * 2.84, 3);
+    mark(x, y, d, 1.56, hue, r * 1.21, 2);
+    for (let i = 0; i < halo; ++i) {
       const a = random() * 2 * PI,
-        d = random() ** 1.38 * 0.065;
-      mark(x + d * cos(a), y + d * sin(a), z + noise() * 0.032, 0.31 * (1 - d / 0.08), random(), random(), 0);
+        s = random() ** 1.39 * 0.061;
+      mark(x + s * cos(a), y + s * sin(a), d * (1 + 0.054 * noise()), 0.35 * (1 - s / 0.073), random(), random(), 0);
     }
   }
   const geometry = new BufferGeometry();
-  geometry.setAttribute('position', new BufferAttribute(new Float32Array(xyz), 3));
-  geometry.setAttribute('grain', new BufferAttribute(new Float32Array(values), 4));
+  geometry.setAttribute('position', new BufferAttribute(xyz, 3));
+  geometry.setAttribute('grain', new BufferAttribute(values, 4));
   const uniforms = {
     t: { value: 0 },
-    angle: { value: 0 },
     clock: { value: 0 },
     bulk: { value: compact ? 1.32 : 1 },
     sky: { value: new Vector4() },
@@ -269,15 +406,14 @@ export function* createCygnus(compact: boolean) {
     root,
     update(frame: Frame, t: number, view: ChartView) {
       const { width, height, dpr, pointer, time } = frame;
-      const span = view.portrait ? Math.min(width * 1.03, height * 0.655) : Math.min(width * 0.648, height * 0.963);
+      const span = view.portrait ? Math.min(width * 0.971, height * 0.678) : Math.min(width * 0.611, height * 1.036);
       uniforms.sky.value.set(
         width * (view.portrait ? 0.5 : 0.697),
-        height * (view.portrait ? 0.619 : 0.406),
+        height * (view.portrait ? 0.62 : 0.421),
         span,
         +view.portrait,
       );
       uniforms.screenPx.value.set(width, height, dpr);
-      uniforms.angle.value = 0.96 * step(-0.08, -0.84, t) - 0.87 * step(0.02, 0.84, t) + 0.073 * Math.sin(0.31 * time);
       uniforms.t.value = t;
       uniforms.clock.value = time;
       uniforms.hand.value.set(pointer.x, pointer.y);
