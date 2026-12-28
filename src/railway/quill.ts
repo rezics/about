@@ -154,17 +154,14 @@ const vertex = /* glsl */ `
 `;
 
 export function* createQuill(compact: boolean, ink: Ink) {
-  const openings = ink.text.starts.map(({ opening }) => typeset(ink, opening));
-  const still = typeset(ink, ink.text.motto);
-  const capacity = Math.max(still.length, ...openings.map((line) => line.length));
+  const manuscript = typeset(ink, ink.text.motto);
   const count = compact ? 35_000 : 78_000;
   const pos: number[] = [],
     nib: number[] = [];
   const r = seedRandom(82639);
-  const blank: Print = [0, 0, 0, 0, 0, 0];
   for (let i = 0; i < count; i++) {
     if (i % 1200 === 0) yield;
-    const p = i < capacity ? (still[i] ?? blank) : feather(r, i);
+    const p = manuscript[i] ?? feather(r, i);
     pos.push(p[0], p[1], p[2]);
     nib.push(p[3], p[4], p[5], r());
   }
@@ -177,21 +174,6 @@ export function* createQuill(compact: boolean, ink: Ink) {
     opacity,
     bulk: { value: compact ? 1.32 : 1 },
   };
-  let written = still;
-  function write(next: Print[]) {
-    if (next === written) return;
-    written = next;
-    const { position, nib } = strokes.geometry.attributes;
-    for (let i = 0; i < capacity; i++) {
-      const p = next[i] ?? blank;
-      position!.setXYZ(i, p[0], p[1], p[2]);
-      nib!.setXYZ(i, p[3], p[4], p[5]);
-    }
-    for (const attr of [position!, nib!]) {
-      if ('addUpdateRange' in attr) attr.addUpdateRange(0, capacity * attr.itemSize);
-      attr.needsUpdate = true;
-    }
-  }
   const root = new Group();
   root.add(strokes);
   const camera = new PerspectiveCamera(38, 1, 0.015, 55);
@@ -204,7 +186,6 @@ export function* createQuill(compact: boolean, ink: Ink) {
       const { width, height, pointer, time } = frame;
       const { x, y, span } = printArea(width, height);
       const end = step(0.15, 0.71, at);
-      write(openings[frame.start ?? -1] ?? still);
       camera.setViewOffset(width, height, (width / 2 - x) * (1 - end), height / 2 - y, width, height);
       root.scale.setScalar(((2.67 * span) / (height * focal)) * (1 + end * 0.31));
       root.rotation.set(

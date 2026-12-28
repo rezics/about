@@ -65,10 +65,10 @@ describe.skipIf(!built)('build output', () => {
     expect(p.html).toMatch(/<a class="skip-link" href="#main">/);
   });
 
-  test.each(builtLocales)('%s: the local cover, story choices and chapter links survive the build', (locale) => {
+  test.each(builtLocales)('%s: the local cover, railway text and chapter links survive the build', (locale) => {
     const home = pages.find((p) => p.route === `/${locale}/`)!.html;
     const suffix = locale === sourceLocale ? '' : '.' + locale;
-    const { railway, starts } = journeys[`../../src/content/railway${suffix}.ts`]!;
+    const { railway } = journeys[`../../src/content/railway${suffix}.ts`]!;
     expect(metaContent(home, 'description')).toBe(railway.description);
     expect(metaContent(home, 'og:image:alt')).toBe(railway.cover);
     const title = attr(home, /<h1\b[^>]*>(.*?)<\/h1>/s)?.replace(/<[^>]+>|\s/g, '');
@@ -86,9 +86,13 @@ describe.skipIf(!built)('build output', () => {
       expect(body).toContain(`id="${id}-title"`);
     }
     for (const i of acts) expect(body).toContain(`href="#${chapters[i]}"`);
-    for (const { id } of starts) {
-      expect(body).toContain(`value="${id}"`);
-      expect(body!.split(`data-reading="${id}"`).length - 1).toBe(5);
+    const type = attr(body!, /<h2 id="catalogue-title"[^>]*>(.*?)<\/h2>/s)?.replace(/<[^>]+>|\s/g, '');
+    expect(type).toBe(railway.catalogue.passages.join('').replace(/\s/g, ''));
+    const chart = attr(body!, /<nav class="constellation"[^>]*>(.*?)<\/nav>/s)!;
+    for (const id of ['books', 'manga', 'anime', 'games', 'visual-novels']) {
+      const href = `/${locale}/${id}/`;
+      expect(chart).toContain(`href="${href}"`);
+      expect(pages.some((p) => p.route === href)).toBe(true);
     }
     expect(body).toContain(`href="/${locale}/books/library/"`);
   });

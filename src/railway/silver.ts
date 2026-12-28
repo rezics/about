@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial, type Vector2 } from 'three';
+import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial, type Vector3 } from 'three';
 import { crest, halfGauge, trackHeight, trackX } from './flight';
 import type { Ink } from './ink';
 
@@ -8,19 +8,19 @@ export const distanceFade = /* glsl */ `
   float distanceFade(vec4 clip,float s, float depth) {
     float falloff = 1.-smoothstep(progress.y-mix(8.,31.,sky),progress.y,s);
     falloff *= 1.-smoothstep(2.,2.15,page)*smoothstep(${crest-3}.,${crest+1}.,s);
-    float a=screenPx.x/screenPx.y;
-    vec2 screen=clip.xy/max(.01,clip.w)*.5+.5;
-    float title=mix(.55,.43,step(1.08,a));
-    float reserve=(1.-smoothstep(.39,.56,screen.x)*step(1.08,a))*smoothstep(1.-title-.14,1.-title+.05,screen.y);
-    reserve *= smoothstep(1.46,1.74,page);
-    return (1.-reserve) * falloff * smoothstep(.33,2.,depth);
+    float horizon=clip.y/max(.01,clip.w);
+    falloff *= 1.-sky*smoothstep(-.11,.022,horizon);
+    vec2 st=clip.xy/max(.01,clip.w);
+    float under=length((st-vec2(0.,-.095))*vec2(.62,1.));
+    falloff *= 1.-progress.z*.944*(1.-smoothstep(.13,.44,under));
+    return falloff * smoothstep(.087,mix(2.,.54,sky),depth);
   }
 `;
 
 const vertexShader = /* glsl */ `
   attribute vec3 across;
   attribute vec3 tangent;
-  uniform vec2 progress;
+  uniform vec3 progress;
   uniform float sky, page;
   uniform vec3 screenPx;
   varying vec4 strip;
@@ -44,9 +44,9 @@ const vertexShader = /* glsl */ `
     vec4 axis=projectionMatrix*modelViewMatrix*vec4(direction,0.);
     vec2 along=(axis.xy*clip.w-clip.xy*axis.w)*screenPx.xy;
     vec2 face=vec2(-along.y,along.x)/max(.0001,length(along));
-    float width=clamp(.027*px,.61,9.);
+    float width=clamp(mix(.027,.0057,sky)*px,.48,6.);
     if(brace>.5) width*=.54;
-    if(tie>.5) width=clamp(.015*px,.37,4.8);
+    if(tie>.5) width=clamp(mix(.015,.002,sky)*px,.37,4.8);
     float pad=width*2.2+(1.-tie)*(1.7+sky*4.);
     float aa=distanceFade(clip,s,depth);
     clip.xy+=face*edge*pad*2.*clip.w/screenPx.xy;
@@ -57,7 +57,7 @@ const vertexShader = /* glsl */ `
 `;
 const fragmentShader = /* glsl */ `
   uniform float sky,page,clock;
-  uniform vec2 progress;
+  uniform vec3 progress;
   varying vec4 strip;
   varying vec3 run;
   float grain(vec2 uv){
@@ -113,11 +113,12 @@ const fragmentShader = /* glsl */ `
       alpha*=smoothstep(2.,18.,px);
       base=mix(base,amber,max(.61*plate,joint));
     }
+    alpha*=mix(1.,strip.z<1.5?.54:strip.z<2.5?.19:.27,sky);
     gl_FragColor=vec4(base,clamp(alpha*strip.w*metal,0.,1.));
   }
 `;
 
-export function engrave(ink: Ink, progress: { value: Vector2 }) {
+export function engrave(ink: Ink, progress: { value: Vector3 }) {
   const pos: number[] = [],
     tangent: number[] = [],
     across: number[] = [],

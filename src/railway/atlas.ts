@@ -19,7 +19,7 @@ import type { Frame } from '../torii/types';
 import { seedRandom } from './ink';
 import { bend } from './layout';
 import { relief } from './relief';
-import { landmarks, type ChartView } from './route';
+import type { ChartView } from './route';
 
 // This river and its banks live in the survey coordinates of the railway.
 // The half-tone stipple is sampled once. The contour plate below is continuous
@@ -99,12 +99,6 @@ function* survey(compact: boolean) {
     const lane = noise() * (random() < 0.67 ? 1.25 : 5.8);
     const grain = random();
     point(lane, s, 1.25 + grain ** 3 * 2.26, 1.16, 0.23 + 0.74 * grain, i % 2 ? -1 : -2, random());
-  }
-  // The three lights have the same projection as the labels in the page.
-  for (const [i, pt] of landmarks.entries()) {
-    point(pt.x, pt.s, 54, 1.2, 0.32, 3);
-    point(pt.x, pt.s, 5.2, 1.2, 1);
-    for (let j = 0; j < 96; j++) point(pt.x, pt.s, 1.25, 1.2, 0.64, 4 + i, j / 96);
   }
   yield* relief(compact, random, point);
   if (count > capacity) throw new Error('Atlas sampling exceeded the point budget');
@@ -198,7 +192,7 @@ const points = /* glsl */ `
     float s=-position.z;
     float x=position.x;
     kind=etch.w;
-    float fixedSize=step(4.,kind);
+    float fixedSize=step(6.5,kind);
     float chart=smoothstep(2.26,2.89,phase);
     float merge=smoothstep(2.17,2.83,phase);
     float beat=1.;
@@ -217,8 +211,7 @@ const points = /* glsl */ `
       float tide=paper.z*.085+.31-.61*w+.028*sin(w*11.+1.9)+.021*sin(w*6.87)+.008*x;
       vec2 galaxy=paper.xy*vec2(.60+w,tide);
 
-      // Two performances of the same phrase. On the sight line through
-      // Cygnus both the crests and the waves of light land on the same beat.
+      // The two banks of dust meet as the railway opens into a map.
       float side=kind< -1.5?1.:-1.;
       float apart=abs(slip);
       float u=.5+(s-233.)/223.;
@@ -244,18 +237,13 @@ const points = /* glsl */ `
       float height=position.y;
       float lift=smoothstep(2.23,2.95,phase-.14*sin(.07*s)-.0018*height);
       float above=1.-smoothstep(3.08,3.65,phase);
-      float factor=clamp(paper.y/paper.x*.72,.85,1.89);
+      float factor=clamp(paper.y/paper.x*.47,.69,1.06);
       vec2 foot=vec2(x+8.,s-281.);
       px.y-=lift*above*((factor-1.)*max(0.,-foot.x)+height*factor)*length(scale);
       px.y-=(1.-lift)*(s-181.)*.00049*paper.y;
       st=px/paper.xy;
-      brightness=etch.z*lift*above*(etch.y>1.?1.52:1.16);
-    }else if(kind>3.5){
-      float past=smoothstep(2.56+(kind-4.)*.11,2.75+(kind-4.)*.11,phase);
-      float radius=7.5+5.*past;
-      float a=position.y*6.28318;
-      px+=radius*vec2(cos(a),sin(a));
-      brightness*=(.41+past*.59)*(1.-smoothstep(3.56,3.9,phase));
+      brightness=etch.z*lift*above*(etch.y>1.?.89:.72);
+      brightness*=mix(.62+.38*smoothstep(.29,.55,st.y), .08+.38*smoothstep(.51,.74,st.y), paper.z);
     }else{
       float seed=fract(s*18.79+x*13.);
       float wave=sin(clock*1.02+seed*6.28);
@@ -342,7 +330,7 @@ export function* createAtlas(compact = false) {
       uniforms.focus.value.set(view.portrait ? 0.5 : 0.7, view.portrait ? 0.64 : 0.47);
       uniforms.phase.value = q;
       uniforms.slip.value = Math.tanh((q - 2) * 7.5);
-      uniforms.alpha.value = (step(bend.gone, 1.63, q) - step(4.26, 5.04, q)) * (1 - 0.81 * step(3.47, 4.1, q));
+      uniforms.alpha.value = (step(bend.release, 2.86, q) - step(4.26, 5.04, q)) * (1 - 0.81 * step(3.47, 4.1, q));
       uniforms.clock.value = time;
       uniforms.dpr.value = dpr;
     },

@@ -3,7 +3,7 @@ import { course } from '../torii/course';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { north, junction, lens } from './route';
-import { bend } from './layout';
+import { bend, crossing } from './layout';
 import type { Ink } from './ink';
 
 const { lerp, degToRad } = MathUtils;
@@ -55,9 +55,9 @@ const plan = course(
       1.4,
       -3.5,
       2.4,
-      0.49,
-      -7.55,
-      -15.3,
+      1.61,
+      0.31,
+      -3.94,
       north.x,
       -5.1,
       0.25,
@@ -75,27 +75,27 @@ const plan = course(
 );
 const rise = course(
   [-12, 16, 28, 43, 57, 73, 88, 103, 117, 126, 145, 159, 179, 198, 223, 242, 265, 282],
-  [[0, 0, 0.29, 0.53, -0.19, 0.19, -0.77, 0.28, 1.47, 1.66, 7.41, 13, 25, 30, 47, 56, 68, 82]],
+  [[0, 0, 0.29, 0.53, -0.19, 0.19, 0.11, 0.63, 1.36, 1.79, 3.12, 4.37, 7.3, 30, 47, 56, 68, 82]],
 );
 export const trackX = (s: number) => plan(s)[0]!;
 export const trackHeight = (s: number) => rise(s)[0]!;
 
 // Distance to the focus, distance to the eye, lateral offset and eye height.
 const journey = course(
-  [0, 0.19, 0.42, 0.7, 1, 1.26, 1.58, 1.82, 2, 2.18, 2.32, 2.51],
+  [0, 0.19, 0.42, 0.7, 1, 1.26, 1.58, 1.82, 2, 2.18, 2.32, bend.page],
   [
-    [16, 19.5, 26.2, 39, 55, 69, 97, 117, 136, 144, 148, 151],
-    [0, 4.5, 12, 24.5, 40.5, 56, 82, 103.2, 121, 128.1, 132.5, 137],
-    [0.32, 0, -0.36, -0.8, -0.52, 0.15, 0.03, -0.42, -0.03, 0.5, 0.8, 0],
-    [1.46, 1.45, 1.53, 1.86, 2.13, 1.77, 1.45, 1.73, 2.68, 2.9, 4, 5],
+    [16, 19.5, 26.2, 39, 55, 69, 95, 110, 123, 135, 145, 159],
+    [0, 4.5, 12, 24.5, 40.5, 56, 82, 97, 110, 122, 132, 146],
+    [0.32, 0, -0.36, -0.8, -0.52, 0.15, 0.03, -0.028, 0, 0.021, 0, 0],
+    [1.46, 1.45, 1.53, 1.86, 2.13, 1.77, 1.23, 0.92, 0.82, 0.8, 0.817, 0.84],
   ],
 );
 const framing = course(
   [0, 0.22, 0.48, 0.76, 1, 1.24, 1.52, 1.76, 2, 2.19, 2.42],
   [
-    [0.5, 0.49, 0.5, 0.535, 0.54, 0.47, 0.48, 0.572, 0.573, 0.558, 0.477],
-    [0.749, 0.716, 0.635, 0.566, 0.567, 0.564, 0.537, 0.573, 0.55, 0.57, 0.485],
-    [0, 0.009, 0.021, -0.026, -0.022, 0.043, -0.032, -0.046, 0.052, 0.031, -0.136],
+    [0.5, 0.49, 0.5, 0.535, 0.54, 0.47, 0.487, 0.5, 0.506, 0.498, 0.5],
+    [0.749, 0.716, 0.635, 0.566, 0.567, 0.564, 0.538, 0.552, 0.553, 0.557, 0.548],
+    [0, 0.009, 0.021, -0.026, -0.022, 0.043, -0.016, -0.009, 0.006, -0.005, 0.008],
   ],
 );
 
@@ -109,43 +109,43 @@ export function createFlight() {
   const end = new Vector3();
   const screen = new Vector3();
   const sample = [0.55, 0.7, 0.85, 1];
-  const field = { release: 0, horizon: 0, fov: 0 };
+  const field = { release: 0, horizon: 0, fov: 0, reading: 0 };
   function pose(frame: Frame, q: number) {
     const { width, height, pointer, time } = frame;
     const t = Math.min(bend.page, frame.progress * 7);
     const portrait = 1 - step(0.62, 1.27, width / height);
     const [s, behind, shift, eye] = journey(t) as unknown as [number, number, number, number];
     const [x, y, roll] = framing(t) as unknown as [number, number, number];
-    const settle = step(1.04, bend.hold, q);
-    const wander = (0.055 + 0.098 * step(0.4, 1, t)) * (1 - settle);
+    const settle = step(1.36, 1.88, t);
+    const wander = lerp(0.055 + 0.098 * step(0.4, 1, t), 0.011, settle) * (1 - step(bend.release, bend.hold, q));
     const bob = Math.sin(time * 0.81) * 0.049 * (1 - settle);
     const fov = 48 + 12 * portrait + step(1, 1.7, t) * 5;
     const focal = 0.5 / Math.tan(degToRad(fov / 2));
     const elevation = 0.336 - 0.092 * step(0.35, 1, t) + bob * 0.68;
     focus.set(trackX(s), trackHeight(s) + elevation, -s);
+    const gauge = MathUtils.clamp(height / width, 0.29, 2.36) * (1 - 0.146 * step(1.57, 2.29, width / height));
     origin.set(
       trackX(behind) + shift * (1 - 0.7 * portrait) + wander * (Math.cos(time * 0.26) + pointer.x * 1.72),
-      trackHeight(behind) + eye * (1 + 0.32 * portrait) + (pointer.y * 0.4 + bob) * wander,
+      trackHeight(behind) + eye * lerp(1 + 0.32 * portrait, gauge, settle) + (pointer.y * 0.4 + bob) * wander,
       -behind,
     );
     lift.subVectors(origin, focus);
-    const lean = 0.192 * step(2.073, bend.page, t);
-    const yaw = lerp(Math.atan2(lift.x, lift.z), -0.453 * (1 - portrait * 0.365), lean);
-    const altitude = lerp(Math.atan2(lift.y, Math.hypot(lift.x, lift.z)), 0.178, lean);
-    const distance = lerp(lift.length(), 20.6 * (1 + 0.29 * portrait) * focal, lean);
-    // Translate the optical centre instead of turning the lens to make room
-    // for copy. Even on a phone the reader looks straight through the gate.
+    // Lower the eye to the gauge at night. A wide screen needs a lower
+    // viewpoint for the rails to reach both near corners of the frame.
+    const yaw = Math.atan2(lift.x, lift.z);
+    const altitude = Math.atan2(lift.y, Math.hypot(lift.x, lift.z));
     const cx = lerp(x, 0.5, portrait * 0.86);
-    const cy = y + portrait * (0.019 + 0.082 * step(0.39, 0.84, t));
+    const cy = y + portrait * (0.019 + 0.082 * step(0.39, 0.84, t) * (1 - settle));
     camera.fov = fov;
     camera.rotation.set(-altitude, yaw, roll * (1 - 0.31 * portrait), 'YXZ');
-    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(focus);
+    camera.position.copy(origin);
     camera.setViewOffset(width, height, width * (0.5 - cx), height * (0.5 - cy), width, height);
     camera.updateMatrixWorld();
     screen.copy(focus).project(camera);
-    field.release = MathUtils.clamp((q - bend.gone) / (bend.clear - bend.gone), 0, 1);
+    field.release = MathUtils.clamp((q - bend.release) / (bend.clear - bend.release), 0, 1);
     field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) - 1.4 * settle;
     field.fov = focal;
+    field.reading = crossing(q);
     return behind;
   }
 

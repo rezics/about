@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { actAt, acts, lengthInScreens, stops } from '../../src/railway/layout';
+import { actAt, acts, lengthInScreens, secondLine, stops } from '../../src/railway/layout';
 import { chapters } from '../../src/railway/stops';
 
 const waitForArt = (page: Page) =>
@@ -24,27 +24,28 @@ async function checkSpread(page: Page) {
     .toBe(true);
 }
 
-test('the chosen starting point survives a visit to its local guide', async ({ page }) => {
+test('the keyboard advances each line and returns to the star chart from its guide', async ({ page }) => {
   await page.goto('/zh-Hant/');
   await waitForArt(page);
-  await page.locator('.chapter-gate .journey-link').press('Enter');
-  const work = page.locator('.paths [value="work"]');
-  await expect(work).toBeFocused();
-  await work.press('ArrowRight');
-  const person = page.locator('.paths [value="person"]');
-  await expect(person).toBeChecked();
-  await page.locator('#catalogue .next').press('Enter');
-  await expect(page.locator('#compare .journey-link')).toBeFocused();
-  await expect(page.locator('#compare [data-reading="person"]')).toBeInViewport();
-  await page.locator('.track a[href="#catalogue"]').press('Enter');
-  await expect(person).toBeFocused();
-  await page.locator('#catalogue .journey-link[href^="/"]').click();
-  await expect(page).toHaveURL(/\/zh-Hant\/engine\/universal-index\/$/);
+  await page.locator('.stillness').click();
+  await page.locator('.departure').press('Enter');
+  const next = page.locator('#catalogue .next');
+  await expect(next).toBeFocused();
+  await next.press('Enter');
+  await expect.poll(() => page.evaluate(() => scrollY / innerHeight)).toBeCloseTo(secondLine * lengthInScreens, 2);
+  await expect(next).toBeFocused();
+  await next.press('Enter');
+  const books = page.locator('.constellation a').first();
+  await expect(books).toBeFocused();
+  await page.keyboard.press('Tab');
+  const manga = page.locator('.constellation [href="/zh-Hant/manga/"]');
+  await expect(manga).toBeFocused();
+  await manga.press('Enter');
+  await expect(page).toHaveURL(/\/zh-Hant\/manga\/$/);
   await page.goBack();
   await waitForArt(page);
-  await expect(page.locator('#catalogue')).not.toHaveAttribute('inert');
-  await expect(person).toBeChecked();
-  await expect(page.locator('#catalogue [data-reading="person"]')).toBeInViewport();
+  await expect(page.locator('#compare')).not.toHaveAttribute('inert');
+  await expect(manga).toBeInViewport();
 });
 
 test('the keyboard can skip to the full-bleed spread, open a title and return', async ({ page }) => {
@@ -88,14 +89,17 @@ test('stopping between scenes never strands a live reading link at partial contr
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/fr/');
   await waitForArt(page);
-  // The book cover and the lens are both part of Discover.
-  for (const [position, id] of [[3.93, 'compare'], [4.62, 'wiki']] as const) {
+  // The chart and the lens are both part of Discover.
+  for (const [position, id] of [
+    [3.43, 'compare'],
+    [4.48, 'wiki'],
+  ] as const) {
     await page.evaluate((q) => window.scrollTo({ top: innerHeight * q, behavior: 'instant' }), position);
     const reading = page.locator('.chapter:not([inert])');
     await expect(reading).toHaveId(id);
     await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
-    await expect(reading.locator('.journey-link').first()).toBeInViewport();
-    await expect(page.locator('.track [aria-current="step"]')).toHaveAttribute('href', '#catalogue');
+    await expect(reading.locator('a').first()).toBeInViewport();
+    await expect(page.locator('.track [aria-current="step"]')).toHaveAttribute('href', '#compare');
   }
 });
 
@@ -117,11 +121,10 @@ test('without WebGL a small screen can still read, browse and follow links', asy
   await expect(page.locator('[data-print="apis"] img')).toHaveJSProperty('loading', 'eager');
   await expect(page.locator('#library .chapter-text')).toHaveCSS('visibility', 'visible');
   await page.locator('.chapter-gate .journey-link').click();
-  await expect(page.locator('#catalogue .paths')).toBeInViewport();
-  await page.locator('.paths [value="question"]').check();
+  await expect(page.locator('#catalogue-title')).toBeInViewport();
   await page.locator('#catalogue .next').click();
-  await expect(page.locator('#compare [data-reading="question"]')).toBeInViewport();
-  await page.locator('[data-print="anime"]').click();
+  await expect(page.locator('#compare-title')).toBeInViewport();
+  await page.locator('.constellation [href="/de/anime/"]').click();
   await expect(page).toHaveURL(/\/de\/anime\/$/);
 });
 
@@ -144,7 +147,7 @@ test('reduced motion skips the 3D download and has an explicit opt-in', async ({
   await checkSpread(page);
 });
 
-test('a chapter and choice made before the scripts arrive survive startup', async ({ page }) => {
+test('a chapter chosen before the scripts arrive survives startup', async ({ page }) => {
   let resume!: () => void;
   const held = new Promise<void>((resolve) => {
     resume = resolve;
@@ -155,17 +158,18 @@ test('a chapter and choice made before the scripts arrive survive startup', asyn
   });
   try {
     await page.goto('/ja/', { waitUntil: 'commit' });
-    await expect(page.locator('.track a[href="#catalogue"]')).toBeInViewport({ timeout: 12000 });
+    await expect(page.locator('.track a[href="#compare"]')).toBeInViewport({ timeout: 12000 });
     await page.locator('.chapter-gate .journey-link').click();
     await expect(page.locator('#catalogue-title')).toBeInViewport();
-    await page.locator('.paths [value="question"]').check();
+    await page.locator('#catalogue .next').click();
+    await expect(page.locator('#compare-title')).toBeInViewport();
     await expect(page.locator('.voyage')).not.toHaveAttribute('data-live');
   } finally {
     resume();
   }
   await waitForArt(page);
-  await expect(page.locator('#catalogue')).not.toHaveAttribute('inert');
-  await expect(page.locator('#catalogue [data-reading="question"]')).toBeInViewport();
+  await expect(page.locator('#compare')).not.toHaveAttribute('inert');
+  await expect(page.locator('.constellation a').last()).toBeInViewport();
 });
 
 test('script-free pages link the chapters, the mural and the footer', async ({ browser, baseURL }) => {
@@ -188,51 +192,23 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await expect(page.locator('.disable-motion')).toHaveAccessibleName('Still view');
   const current = page.locator('.track [aria-current=step]');
   for (const [n, stop] of chapters.entries()) {
-    await page.evaluate((d) => window.scrollTo({ top: d * innerHeight, behavior: 'instant' }), stops[n]! * lengthInScreens);
+    await page.evaluate(
+      (d) => window.scrollTo({ top: d * innerHeight, behavior: 'instant' }),
+      stops[n]! * lengthInScreens,
+    );
     const act = actAt(n);
     await expect(current).toHaveAttribute('href', '#' + chapters[acts[act]!]);
-    await expect(page.locator('.now-reading')).toHaveText(String(act + 1).padStart(2, '0') + ' / ' + acts.length);
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
-    for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
-    if (stop === 'catalogue') {
-      await expect(page.getByRole('radio', { name: 'A work' })).toBeChecked();
-      await page.getByRole('radio', { name: 'A person' }).check();
-      await expect(page.locator('#catalogue [data-reading="person"]')).toBeVisible();
+    for (const link of await page.locator('#' + stop + ' .chapter-text a').all()) await expect(link).toBeInViewport();
+    if (stop === 'library') {
+      await expect(page.locator('#library .journey-link')).toHaveAttribute('href', '/en/books/library/');
     }
-    if (stop === 'compare') {
-      await expect(page.locator('#compare [data-reading="person"]')).toBeVisible();
-      const credit = page.locator('#compare [data-reading="person"] strong').last();
-      await expect(credit).toHaveText('Shen Yu');
-      // Reversing through the common credit must restore the exact intersection.
-      for (const screens of [2.98, 3.96, 2.98]) {
-        await page.evaluate((d) => scrollTo({ top: innerHeight * d, behavior: 'instant' }), screens);
-        if (screens === 3.96) {
-          await expect(page.locator('#compare .thesis')).toHaveCSS('opacity', '1');
-          await expect(page.locator('#compare [data-reading="person"] .binding')).toHaveCSS('opacity', '1');
-        } else {
-          await expect.poll(() => credit.evaluate(el => {
-            const box = el.getBoundingClientRect();
-            const edge = document.querySelector('.paper')!.getBoundingClientRect().top;
-            return Math.abs(edge - box.top - box.height / 2);
-          })).toBeLessThan(1);
-          await expect(page.locator('#compare [data-reading="person"] .match')).toHaveCSS('opacity', '1');
-        }
-      }
-    }
-    if (stop === 'library')
-      await expect(page.locator('#library .journey-link')).toHaveAttribute(
-        'href',
-        'https://docs.rezics.com/personal/library/',
-      );
-    if (stop === 'return') await expect(page.locator('#return [data-reading="person"]')).toBeVisible();
   }
   await page.locator('.stillness').click();
   await page.locator('.track [href="#library"]').press('Enter');
   await expect(page.locator('#library .journey-link')).toBeFocused();
-  await page.locator('.track [href="#catalogue"]').press('Enter');
-  await expect(page.getByRole('radio', { name: 'A person' })).toBeFocused();
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.getByRole('radio', { name: 'A work' })).toBeChecked();
+  await page.locator('.track [href="#compare"]').press('Enter');
+  await expect(page.locator('.constellation').getByRole('link', { name: 'Books', exact: true })).toBeFocused();
   await page.locator('.instruments .toward').press('Enter');
   await checkSpread(page);
   await expect(page.locator('[data-band="0"] [data-print]')).toHaveCount(7);
@@ -245,19 +221,18 @@ test('shared chapter links retarget an open journey and follow browser history',
   const home = '/en/?motion=on';
   await page.goto(home + '#catalogue');
   await waitForArt(page);
-  await page.getByRole('radio', { name: 'A question' }).check();
+  await expect(page.locator('#catalogue .next')).toBeInViewport();
   const chapter = page.locator('.railway .chapter:not([inert])');
   await page.goto(home + '#compare');
   await expect(chapter).toHaveId('compare');
-  await expect(page.locator('#compare')).toHaveAccessibleName('Connections');
-  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toBeInViewport();
-  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toHaveText('Luchuan');
+  await expect(page.locator('#compare')).toHaveAccessibleName('Where to next?');
+  await expect(page.locator('.constellation a')).toHaveCount(5);
   await page.goto(home + '#return');
   await expect(chapter).toHaveId('return');
   await page.goBack();
   await expect(chapter).toHaveId('compare');
   await page.goForward();
-  await expect(page.locator('#return [data-reading="question"]')).toBeInViewport();
+  await expect(page.locator('#return-title')).toBeInViewport();
   await page.goto(home + '#products');
   await checkSpread(page);
   await page.locator('[data-print="books"]').click();
@@ -266,7 +241,7 @@ test('shared chapter links retarget an open journey and follow browser history',
   await waitForArt(page);
   await checkSpread(page);
   await page.goto(home + '#return');
-  await expect(page.locator('#return [data-reading="question"]')).toBeInViewport();
+  await expect(page.locator('#return-title')).toBeInViewport();
   await page.goto(home + '#threshold');
   await expect(chapter).toHaveId('threshold');
 });
@@ -284,21 +259,25 @@ test('the static route retains the requested chapter when motion starts without 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await waitForArt(page);
-  await expect(page.locator('.track a[href="#library"]')).toHaveAttribute('aria-current', 'step');
+  await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
   await page.goto('/es/#studio');
   await expect(page.locator('#studio .journey-link')).toBeInViewport();
-  await expect(page.locator('#studio .annotation:visible')).toHaveCount(1);
+  await expect(page.locator('#studio-title')).toBeInViewport();
 });
 
 test('switching languages replaces the main-thread artwork font', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/ja/?motion=on');
-  const artworkFaces = () => page.evaluate(() => [...document.fonts].filter((face) => face.family.includes('Railway Ink')).length);
+  const artworkFaces = () =>
+    page.evaluate(() => [...document.fonts].filter((face) => face.family.includes('Railway Ink')).length);
   await waitForArt(page);
   expect(await artworkFaces()).toBe(1);
 
-  for (const [locale, count] of [['ko', 1], ['fr', 0]] as const) {
+  for (const [locale, count] of [
+    ['ko', 1],
+    ['fr', 0],
+  ] as const) {
     await page.locator('button[aria-controls="lang-menu"]').click();
     await page.locator(`#lang-menu [data-locale="${locale}"]`).click();
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
@@ -307,38 +286,63 @@ test('switching languages replaces the main-thread artwork font', async ({ page 
   }
 });
 
-test('Chinese quotation marks and the name they enclose share the attribution line', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/zh-Hans/?motion=off#catalogue');
-  for (const id of ['person', 'question']) {
-    await page.locator('.paths [value="' + id + '"]').check();
-    const match = page.locator('#compare .crossing:visible .match');
-    await expect(match).toHaveText(id === 'person' ? '也是作家「雨燕」' : '今名「白水河」');
-    const extent = await match.evaluate(el => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const box = range.getBoundingClientRect();
-      return box.height / parseFloat(getComputedStyle(el).lineHeight);
-    });
-    expect(extent).toBeLessThan(1.3);
+test('the still railway and its five destinations work without scripts', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 568 } });
+  await page.goto('/en/');
+  await page.locator('.departure').click();
+  const lines = page.locator('#catalogue-title > span');
+  await expect(lines).toHaveText(['Turn the last page', 'The story goes on']);
+  for (const line of await lines.all()) await expect(line).toBeInViewport();
+  await page.locator('.next').click();
+  const stars = page.locator('.constellation a');
+  await expect(stars).toHaveCount(5);
+  for (const link of await stars.all()) {
+    await expect(link).toBeInViewport({ ratio: 0.98 });
+    await link.click({ trial: true });
   }
+  await stars.last().click();
+  await expect(page).toHaveURL(/\/en\/visual-novels\/$/);
+  await page.close();
 });
 
-test('the English clue carries through still reading without scripts', async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 360, height: 720 } });
-  await page.goto('/en/');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  await page.getByRole('link', { name: 'Enter the story' }).click();
-  await expect(page.locator('#catalogue-title')).toBeInViewport();
-  await page.getByRole('radio', { name: 'A question' }).check();
-  await expect(page.locator('#catalogue [data-reading="question"]')).toBeVisible();
-  await page.getByRole('link', { name: 'Follow the connection' }).click();
-  await expect(page.locator('#compare')).toHaveAccessibleName('Connections');
-  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toBeInViewport();
-  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toHaveText('Luchuan');
-  await expect(page.locator('#compare [data-reading="question"]')).toBeInViewport();
-  await expect(page.locator('#return [data-reading="work"]')).toBeHidden();
-  await expect(page.locator('#return [data-reading="question"]')).toBeVisible();
-  await expect(page.locator('#return .discovery :visible')).toHaveCount(1);
-  await page.close();
+test('Back during a guide script download restores a working chart', async ({ page }) => {
+  await page.goto('/en/?motion=on#compare');
+  await waitForArt(page);
+  // A guide that finishes loading during the return trip must not consume
+  // the incoming page's initialization. Hold both requests to fix their order.
+  const script = Promise.withResolvers<void>();
+  const home = Promise.withResolvers<void>();
+  const pending = Promise.withResolvers<void>();
+  await page.route('**/_astro/ReleaseTable.*.js', async (route) => {
+    pending.resolve();
+    await script.promise;
+    await route.continue();
+  });
+  await page.route('**/en/?motion=on', async (route) => {
+    await home.promise;
+    await route.continue();
+  });
+  try {
+    await page.locator('.constellation [href="/en/games/"]').click();
+    await page.waitForURL('**/en/games/');
+    await pending.promise;
+    const prepared = page.waitForRequest((r) => r.url().endsWith('/en/?motion=on'));
+    await page.evaluate(() => history.back());
+    await prepared;
+    const loaded = page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          document.addEventListener('astro:page-load', () => resolve(), { once: true });
+        }),
+    );
+    script.resolve();
+    await loaded;
+  } finally {
+    script.resolve();
+    home.resolve();
+  }
+  await waitForArt(page);
+  await expect(page.locator('#compare')).not.toHaveAttribute('inert');
+  await page.locator('.track [href="#library"]').press('Enter');
+  await expect(page.locator('#library .destination')).toBeFocused();
 });

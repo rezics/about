@@ -8,7 +8,6 @@ export const torii = {
   creation: '創作與探索',
   guides: '產品手冊',
   develop: '從你的應用程式搜尋索引',
-  query: { path: 'POST /v1/subjects:search', text: '北極光', languages: ['zh-Hant'], limit: 5 },
   products: {
     atlas: ['Worlds', '在地圖與時間軸上追尋故事'],
     studio: ['Studio', '寫下第一章，選定出版的版本'],

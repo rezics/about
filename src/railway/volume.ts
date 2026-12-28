@@ -12,7 +12,7 @@ const leaf = /* glsl */ `
   attribute vec4 mark;
   attribute vec3 sort;
   uniform vec2 covers[${coverCount}];
-  uniform float phase, opacity, bulk, story;
+  uniform float phase, opacity, bulk;
   vec3 openPage(float u, float v, float lift, float side) {
     float turning=max(0.,lift);
     float stack=max(0.,-lift);
@@ -41,7 +41,6 @@ const leaf = /* glsl */ `
     float text=step(-.5,sort.y);
     float fine=fract(seed*131.);
     float gather=1.-smoothstep(-.672,-.071,phase+.133*(.32-lift)+.025*v);
-    float choice=abs(story-sort.x+3.);
     float leave=smoothstep(.185,.677,phase+.086*max(0.,lift)+.127*(seed-.45)+.033*v+.012*u);
     vec3 p=openPage(u,v,lift,side);
     if(kind==1.){
@@ -88,7 +87,6 @@ const leaf = /* glsl */ `
     }
     float letter=text*(1.-smoothstep(.24,.68,gather));
     float phi=0.;
-    if(kind>=3.&&choice>.1) alpha=0.;
     if(text>.5) {
       vec3 along=openPage(u+side*.009,v,lift,side)-openPage(u,v,lift,side);
       vec4 shaft=projectionMatrix*modelViewMatrix*vec4(along,0.);
@@ -108,7 +106,7 @@ const leaf = /* glsl */ `
 `;
 
 export function* createVolume(compact: boolean, ink: Ink) {
-  const { lines, starts } = ink.text;
+  const { lines, closing } = ink.text;
   const random = seedRandom(91803);
   const density = compact ? 0.47 : 1;
   const pos: number[] = [],
@@ -175,18 +173,17 @@ export function* createVolume(compact: boolean, ink: Ink) {
           if (advance > end) break;
         }
       }
-      if (first && side === 1)
-        for (const [m, { line: sentence }] of starts.entries()) {
-          const width = [...sentence].reduce((total, c) => total + ink.type.get(c)!.advance, 0);
-          const size = Math.min(0.059, 0.81 / width);
-          let x = 0.097;
-          for (const c of sentence) {
-            const type = ink.type.get(c)!;
-            const w = type.advance * size;
-            if (c !== ' ') put(x + w * 0.5, -0.821, lift, 1.36, 2, m + 3, type.id, size);
-            x += w;
-          }
+      if (first && side === 1) {
+        const width = [...closing].reduce((total, c) => total + ink.type.get(c)!.advance, 0);
+        const size = Math.min(0.065, 0.81 / width);
+        let x = 0.097;
+        for (const c of closing) {
+          const type = ink.type.get(c)!;
+          const w = type.advance * size;
+          if (c !== ' ') put(x + w * 0.5, -0.821, lift, 1.36, 2, 0, type.id, size);
+          x += w;
         }
+      }
       for (let i = 0; i < 1144 * density; i++) {
         const u = random();
         put(u, random() * 2 - 1, lift, 0.241 * power * (0.45 + 0.55 * u), 0.54);
@@ -221,9 +218,8 @@ export function* createVolume(compact: boolean, ink: Ink) {
   const volume = ink.points(pos, { mark: [4, marks], sort: [3, sorts] }, leaf, 2);
   const phase = { value: 0 },
     opacity = { value: 1 },
-    story = { value: 0 },
     covers = coverPoints();
-  volume.material.uniforms = { ...ink.uniforms, phase, opacity, story, covers, bulk: { value: compact ? 1.36 : 1 } };
+  volume.material.uniforms = { ...ink.uniforms, phase, opacity, covers, bulk: { value: compact ? 1.36 : 1 } };
   root.add(volume);
   const camera = new PerspectiveCamera(36, 1, 0.09, 86);
   const focal = 0.5 / Math.tan(Math.PI * 0.1);
@@ -237,9 +233,9 @@ export function* createVolume(compact: boolean, ink: Ink) {
       const tall = portrait(aspect);
       const exit = step(0.119, 0.669, at);
       const arrive = 1 - step(-0.6, -0.066, at);
-      const cx = tall ? 0.5 : 0.313 + 0.172 * exit + 0.079 * arrive;
-      const cy = tall ? 0.656 : 0.513;
-      const span = tall ? Math.min(width * 0.382, height * 0.223) : Math.min(width * 0.223, height * 0.37);
+      const cx = 0.5 + 0.081 * arrive;
+      const cy = (tall ? 0.632 : 0.611) - 0.116 * exit;
+      const span = tall ? Math.min(width * 0.382, height * 0.223) : Math.min(width * 0.227, height * 0.309);
       camera.setViewOffset(width, height, (0.5 - cx) * width, (0.5 - cy) * height, width, height);
       root.scale.setScalar(((5 * span) / (focal * height)) * (1 + 0.314 * exit));
       root.rotation.set(
@@ -250,7 +246,6 @@ export function* createVolume(compact: boolean, ink: Ink) {
       );
       phase.value = at;
       opacity.value = alpha;
-      story.value = frame.start ?? -1;
       covers.resize(width);
     },
     dispose() {

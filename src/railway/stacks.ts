@@ -599,7 +599,7 @@ const vertexShader = /* glsl */ `
     vec2 uv = gl_Position.xy / gl_Position.w * vec2(.5, -.5) + .5;
     float mask = portrait > .5
       ? smoothstep(.37, .50, uv.y)
-      : smoothstep(.349, .543, uv.x) * smoothstep(.048, .207, uv.y);
+      : (1.-smoothstep(.115,.374,abs(uv.x-.5))*.94) * smoothstep(.018, .136, uv.y);
     mask *= 1. - smoothstep(.778, .923, uv.y);
     float depth = clamp(762. / max(1., -mv.z), .46, 2.15);
     float size = stroke.x;
@@ -620,7 +620,10 @@ const vertexShader = /* glsl */ `
     #else
       vec2 distanceToBook = (uv - focus) * vec2(1., portrait > .5 ? 2.1 : .9);
       mask *= (.2 + .8 * smoothstep(.09, .241, length(distanceToBook)))*(1.-smoothstep(.07,.86,bind));
-      mask *= 1. - smoothstep(.932, 1.08, uv.x) * .55;
+      if(portrait < .5) {
+        float caption = length((uv - vec2(.5,.793))*vec2(.72,1.));
+        mask *= .064 + .936 * smoothstep(.078,.18,caption);
+      }
     #endif
     if (brush < .5) {
       size = size / 32. * scale * (.56 + depth * .44);
@@ -712,7 +715,7 @@ export function* createStacks(compact: boolean) {
       const aspect = width / height;
       const portrait = isPortrait(aspect);
       const zoom = portrait ? Math.min(0.576, aspect * 1.045) : Math.min(1, aspect * 0.698);
-      const cx = portrait ? 0.5 : 0.7;
+      const cx = 0.5;
       const cy = portrait ? 0.629 : 0.471;
       const approach = 1 - ease((phase + 0.71) / 0.63);
       const departure = ease((phase - 0.1) / 0.65);

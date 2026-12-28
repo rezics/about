@@ -14,8 +14,6 @@ import railwayStyles from '../railway/journey.css?inline';
 
 const prints = bands.map((band, i) => ({ band, i }));
 prints.splice(0, 3, { band: bands.slice(0, 3).flat(), i: 0 });
-const { path: endpoint, ...body } = torii.query;
-const request = JSON.stringify(body, null, 2).replace(/\[\s+("[\w-]+")\s+\]/,'[$1]');
 const directory = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -44,7 +42,6 @@ const directory = {
             title={href.startsWith('https:') ? title + ' · ' + torii.guides : undefined}
             style={{'--paper':color,'--ink':ink}}>
             <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading="lazy" />
-            {id === 'developers' && <pre class="request-example" dir="ltr"><code><b>{endpoint}</b>{'\n' + request}</code></pre>}
             <div class="print-copy">
               <span class="print-name">{title}</span>
               <span class="print-line">{description}</span>

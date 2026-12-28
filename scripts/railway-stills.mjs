@@ -74,7 +74,7 @@ async function render(locale) {
         return canvas.toDataURL('image/png').split(',')[1];
       }, {
         width, height, progress: index / chapters.length, time: 2.41,
-        quality: 1, dpr: crop === 'tall' ? 2 : 1,
+        quality: 1, poster: true, dpr: crop === 'tall' ? 2 : 1,
         pointer: { x: 0, y: 0, pressure: 0 },
       });
       if (errors.length) throw new Error(errors.join('\n'));

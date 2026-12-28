@@ -1,4 +1,4 @@
-// Public fragments stay addressable independently of the four navigation links.
+// Public fragments stay addressable independently of the navigation links.
 export const chapters = ['threshold', 'catalogue', 'compare', 'wiki', 'library', 'realms', 'studio', 'return'] as const;
 export const illustration = (id: (typeof chapters)[number]) => (id === 'threshold' ? 'gate' : id);
 
@@ -11,7 +11,7 @@ export const crops = [
 ] as const;
 
 // Only these four views contain type. The other languages share the same
-// constellation, observatory, library and station down to the last grain.
+// star chart, observatory, library and station down to the last grain.
 export function poster(locale: string, name: string, crop: string) {
   const localized = locale !== 'en' && ['gate', 'catalogue', 'studio', 'return'].includes(name);
   return '/images/home/railway/' + (localized ? locale + '/' : '') + name + '-' + crop + '.webp';

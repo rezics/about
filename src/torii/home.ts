@@ -3,7 +3,20 @@ import { onScroll, scrollToTarget } from '../engine';
 import { detectGraphics, openStage } from './stage';
 import { unfold } from './unfold';
 import type { Frame } from './types';
-import { actAt, cameraTime, stops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
+import {
+  actAt,
+  artTime,
+  cameraTime,
+  currentStop,
+  inkWindow,
+  journeyLength,
+  linesAt,
+  lineVisible,
+  nightAt,
+  secondLine,
+  stops,
+  visibility,
+} from '../railway/layout';
 import { compose } from '../railway/compose';
 
 export function mountVoyage(root: HTMLElement) {
@@ -15,7 +28,6 @@ export function mountVoyage(root: HTMLElement) {
   const hashes = [...chapters.map((el) => '#' + el.id), '#products'];
   const tools = root.querySelector<HTMLElement>('.instruments')!;
   const track = [...tools.querySelectorAll<HTMLAnchorElement>('.track a')];
-  const number = tools.querySelector<HTMLElement>('.now-reading b')!;
   const play = root.querySelector<HTMLButtonElement>('.enable-motion')!;
   const stop = root.querySelector<HTMLButtonElement>('.disable-motion')!;
   const still = root.querySelector<HTMLButtonElement>('.stillness')!;
@@ -25,9 +37,6 @@ export function mountVoyage(root: HTMLElement) {
   const { signal } = abort;
   const request = new URLSearchParams(location.search).get('motion');
   const entry = history.state;
-  const choices = [...root.querySelectorAll<HTMLInputElement>('.paths input')];
-  const restored = choices.find((choice) => choice.value === entry?.railwayStart);
-  if (restored) restored.checked = true;
   const frame: Frame = {
     time: 2.41,
     width: 1,
@@ -35,7 +44,6 @@ export function mountVoyage(root: HTMLElement) {
     dpr: 1,
     quality: 1,
     progress: 0,
-    start: choices.findIndex((choice) => choice.checked),
     pointer: { x: 0, y: 0, pressure: 0 },
   };
   let scene: Awaited<ReturnType<typeof openStage>> | undefined;
@@ -59,20 +67,9 @@ export function mountVoyage(root: HTMLElement) {
     heat = 0;
   let focus: { index: number; at: number } | undefined;
 
-  root.querySelector('.paths')!.addEventListener(
-    'change',
-    () => {
-      frame.start = choices.findIndex((choice) => choice.checked);
-      history.replaceState({ ...history.state, railwayStart: choices[frame.start]!.value }, '');
-      dirty = 2;
-    },
-    { signal },
-  );
-
   function finishFocus() {
     if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
-    const destination =
-      chapters[focus.index]?.querySelector<HTMLElement>('input:checked, a') ?? mural.querySelector('a');
+    const destination = chapters[focus.index]?.querySelector<HTMLElement>('a') ?? mural.querySelector('a');
     destination?.focus({ preventScroll: true });
     focus = undefined;
   }
@@ -90,7 +87,6 @@ export function mountVoyage(root: HTMLElement) {
         if (actAt(j) === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      number.textContent = String(actAt(j) + 1).padStart(2, '0');
       if (theme) theme.content = chapters[j]?.dataset.hour === 'night' ? '#08172e' : '#fafbfc';
     }
     root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
@@ -105,11 +101,11 @@ export function mountVoyage(root: HTMLElement) {
       chapters.forEach((el, i) => {
         const { ink, readable } = reveal[i]!;
         el.style.setProperty('--show', String(ink));
-        if (ink) el.style.setProperty('--drift', (i - q) * 14 + 'svh');
+        if (ink) el.style.setProperty('--offset', String(i - q));
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
-      root.toggleAttribute('data-night', nightAt(artTime(q)) > 0.49 && (q < 2.073 || q > 2.744));
+      root.toggleAttribute('data-night', nightAt(artTime(q)) > 0.49);
       tools.inert = q > journeyLength - 0.55;
       lettering(q);
       // The last page unfolds into the illustrated directory.
@@ -158,8 +154,12 @@ export function mountVoyage(root: HTMLElement) {
     event.stopPropagation();
     a.closest<HTMLElement>('[popover]:popover-open')?.hidePopover();
     a.closest('dialog[open]')?.querySelector<HTMLElement>('[data-menu-close]')?.click();
-    const n = Math.max(0, index);
-    const at = locate(n);
+    // In the still view both lines are already on the page. During the
+    // journey the same arrow gives keyboard users a stop on each one.
+    const nextLine =
+      live && a.matches('#catalogue .next') && cameraTime(frame.progress) < linesAt[1] + inkWindow.legible;
+    const n = nextLine ? 1 : Math.max(0, index);
+    const at = nextLine ? top + span * secondLine : locate(n);
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     focus = event.detail === 0 ? { index: n, at } : undefined;
     // An explicit 3D opt-in also enables the journey between chapters when the
@@ -193,6 +193,8 @@ export function mountVoyage(root: HTMLElement) {
       root.dataset.fallback = unavailable ? 'webgl' : 'static';
       for (const el of chapters) {
         el.inert = false;
+        el.style.removeProperty('--offset');
+        el.style.removeProperty('--show');
         el.removeAttribute('data-concealed');
       }
       book.position(1, 0);
@@ -280,7 +282,9 @@ export function mountVoyage(root: HTMLElement) {
     const now = performance.now();
     if (compact) {
       const moving = frame.progress < 1 && now - inMotion < 225;
-      const dpr = moving ? Math.min(baseRatio, Math.sqrt(412_000 / (frame.width * frame.height))) : baseRatio;
+      const reading = lineVisible(cameraTime(frame.progress));
+      const pixels = reading ? 865_000 : 412_000;
+      const dpr = moving ? Math.min(baseRatio, Math.sqrt(pixels / (frame.width * frame.height))) : baseRatio;
       if (dpr !== frame.dpr) {
         frame.quality = moving ? 0.83 : 1;
         frame.dpr = dpr;
@@ -354,7 +358,7 @@ export function mountVoyage(root: HTMLElement) {
     // A fragment typed into the address bar creates a stateless entry.
     // Keep the router's state so Back from an inner page can restore it.
     if (history.state === null && entry) {
-      history.replaceState({ ...entry, scrollX, scrollY, railwayStart: root.querySelector<HTMLInputElement>('.paths input:checked')?.value }, '');
+      history.replaceState({ ...entry, scrollX, scrollY }, '');
     }
   }
   seekChapter();

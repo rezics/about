@@ -8,9 +8,9 @@ import { createLandscape } from './landscape';
 import { createFlight } from './flight';
 import { createRails } from './rails';
 import { createAtlas } from './atlas';
-import { artTime, bend, chartTime, journeyLength } from './layout';
+import { artTime, bend, chartTime, journeyLength, lineVisible } from './layout';
 import { chartView } from './route';
-import { createCygnus } from './cygnus';
+import { createPassages } from './passage';
 import { createObservatory } from './observatory';
 import { createStacks } from './stacks';
 import { createHall } from './hall';
@@ -68,13 +68,13 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
     };
   }
   const map = prepare(createAtlas(compact));
-  const cygnus = prepare(createCygnus(compact));
+  const passages = prepare(createPassages(compact, ink));
   const scope = prepare(createObservatory(compact));
   const stacks = prepare(createStacks(compact));
   const hall = prepare(createHall(compact));
   const pen = prepare(createQuill(compact, ink));
   const volume = prepare(createVolume(compact, ink));
-  const layers = [map, cygnus, scope, stacks, hall, pen, volume];
+  const layers = [passages, map, scope, stacks, hall, pen, volume];
   let sx = 0,
     sy = 0,
     painted = false;
@@ -107,7 +107,7 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       renderer.render(world, camera);
 
       if (view) {
-        if (q > bend.gone) {
+        if (q > bend.release) {
           map.use().update(frame, view, survey);
           map.draw();
         }
@@ -116,9 +116,9 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
           renderer.render(viaduct, flight.camera);
         }
       }
-      if (!frame.start && view && survey > 1.11 && survey < 3.09) {
-        cygnus.use().update(frame, survey - 2, view);
-        cygnus.draw();
+      if (!input.poster && lineVisible(q)) {
+        passages.use().update(frame, q);
+        passages.draw();
       }
       let aperture;
       if (survey > 3.34 && survey < 4.735) {

@@ -8,7 +8,6 @@ export const torii = {
   creation: 'Create and explore',
   guides: 'Product handbook',
   develop: 'Search the index from your own app',
-  query: { path: 'POST /v1/subjects:search', text: 'Northern lights', languages: ['en'], limit: 5 },
   products: {
     atlas: ['Worlds', 'Follow a story across maps and timelines'],
     studio: ['Studio', 'Draft a chapter and choose a version to publish'],

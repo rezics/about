@@ -4,7 +4,7 @@ import { kinds } from '../../src/content/kinds';
 import { bookNotes } from '../../src/content/media-examples';
 import { modules } from '../../src/content/modules';
 import { parts } from '../../src/content/parts';
-import { railway, starts } from '../../src/content/railway';
+import { railway } from '../../src/content/railway';
 import { site } from '../../src/content/site';
 import { kindIds, moduleIds, partIds } from '../../src/content/schema';
 
@@ -48,14 +48,6 @@ describe('kinds, modules and parts', () => {
   test('the site links to the product', () => {
     expect(site.productUrl).toMatch(/^https:\/\/[a-z0-9.-]+\/?$/);
     expect(site.nav.action).toContain('REZICS');
-  });
-
-  test('the picture book and the film share one verifiable credit in the example', () => {
-    const [story] = starts;
-    expect(story.to).toContain(story.title);
-    expect(story.from).not.toContain(story.title);
-    expect(story.evidence).toContain(story.credit);
-    expect(story.return).toContain(story.credit);
   });
 
   test('the homepage and missing-page metadata fit the shared title and description limits', () => {

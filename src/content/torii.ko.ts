@@ -8,7 +8,6 @@ export const torii = {
   creation: '창작과 탐색',
   guides: '제품 안내서',
   develop: '내 앱에서 색인 검색하기',
-  query: { path: 'POST /v1/subjects:search', text: '오로라', languages: ['ko'], limit: 5 },
   products: {
     atlas: ['Worlds', '지도와 연표로 이야기 따라가기'],
     studio: ['Studio', '한 장의 초안을 쓰고 공개할 버전 고르기'],

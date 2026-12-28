@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
-import { createFlight, gateAt, trackX } from '../../src/railway/flight';
-import { artTime, bend, cameraTime, currentStop, nightAt, stops, visibility } from '../../src/railway/layout';
-import { chartView, landmarks } from '../../src/railway/route';
+import { createFlight, gateAt, halfGauge, trackHeight, trackX } from '../../src/railway/flight';
+import { artTime, bend, cameraTime, currentStop, linesAt, nightAt, stops, visibility } from '../../src/railway/layout';
+import { Vector3 } from 'three';
 import { contrast } from '../../src/kit/color';
 import { covers, printOrigin } from '../../src/railway/spread';
 import { bands, subjects } from '../../src/torii/mosaic';
@@ -74,15 +74,16 @@ describe.each([
     const { pose, camera, field } = createFlight();
     const at = (q: number) =>
       pose({ ...scene, progress: artTime(q) / 7, time: q * 8, pointer: { x: Math.cos(q), y: -q / 2, pressure: 1 } }, q);
+    at(bend.release);
+    expect(field.release).toBe(0);
     at(bend.hold);
     const lastView = camera.matrixWorld.clone();
     const lens = camera.projectionMatrix.clone();
-    for (const q of [bend.gone, 1.45, 1.59, bend.clear, bend.gone]) {
+    for (const q of [bend.hold, 1.78, 1.9, bend.clear, bend.hold]) {
       at(q);
       expect(camera.matrixWorld.equals(lastView)).toBe(true);
       expect(camera.projectionMatrix.equals(lens)).toBe(true);
-      if (q <= bend.gone) expect(field.release).toBe(0);
-      else if (q === bend.clear) expect(field.release).toBe(1);
+      if (q === bend.clear) expect(field.release).toBe(1);
       else {
         expect(field.release).toBeGreaterThan(0);
         expect(field.release).toBeLessThan(1);
@@ -90,18 +91,18 @@ describe.each([
     }
   });
 
-  test('the map follows the same route from the first to the last pin', () => {
-    for (const q of [3, 3.38, 3.93]) {
-      const view = chartView(q, width, height);
-      for (const [i, place] of landmarks.entries()) {
-        const pin = view.project({ s: place.s, x: trackX(place.s) });
-        expect(pin.x).toBeCloseTo(view.pins[i]!.x, 3);
-        expect(pin.y).toBeCloseTo(view.pins[i]!.y, 3);
-        if ((q === 3 && i === 0) || (q === 3.93 && i === landmarks.length - 1)) {
-          expect(pin.x).toBeCloseTo(view.x, 3);
-          expect(pin.y).toBeCloseTo(view.y, 3);
-        }
-      }
+  test('the track spans the foreground underneath both lines of type', () => {
+    const { pose, camera } = createFlight();
+    for (const q of linesAt) {
+      const eye = pose({ ...scene, progress: artTime(q) / 7 }, q);
+      const at = (s: number, side = 0) => new Vector3(trackX(s) + side, trackHeight(s), -s).project(camera);
+      // Sample just above the navigation bar, in normalized device coordinates.
+      let s = eye + 0.1;
+      while (at(s).y < -0.72 && s < eye + 10) s += 0.01;
+      expect(at(s, -halfGauge).x).toBeLessThan(-0.54);
+      expect(at(s, halfGauge).x).toBeGreaterThan(0.54);
+      expect(Math.abs(at(eye + 13).x)).toBeLessThan(0.035);
+      expect(at(eye + 13).y).toBeLessThan(-0.074);
     }
   });
 });

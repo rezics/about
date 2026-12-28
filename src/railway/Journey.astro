@@ -4,19 +4,17 @@ import { locale } from '../kit/locale';
 import { lettering } from './lettering';
 import { torii } from '../content/torii';
 import Arrow from '../torii/Arrow.astro';
-import { handbook } from '../kit/handbook';
-import Illustration from './Illustration.astro';
+import { guideEntry } from '../kit/handbook';
+import { kindById, kindHref } from '../kit/content';
+import { stars } from './route';
 import { acts, lengthInScreens } from './layout';
 import { chapters, crops, illustration, poster } from './stops';
 
-const { railway: copy, starts } = writing;
+const { railway: copy } = writing;
 const gap = /^(zh|ja)/.test(locale) ? '' : ' ';
 const paths = {
-  threshold: '#catalogue',
-  catalogue: '/engine/universal-index/',
-  compare: handbook('catalogue').href,
-  wiki: handbook('analytics').href,
-  library: handbook('library').href,
+  wiki: '/engine/universal-index/',
+  library: '/books/library/',
   realms: '/engine/community/',
   studio: '/engine/create/',
   return: '#products',
@@ -28,8 +26,6 @@ const paths = {
     <div class="scene"><canvas aria-hidden="true" data-lettering={JSON.stringify(lettering(writing, locale))}></canvas></div>
     {chapters.map((id,i) => {
       const image = illustration(id);
-      const about = id === 'threshold' ? undefined : copy[id];
-      const href = paths[id];
       return (
         <section id={id} class={'chapter passage-' + image + (i === 0 ? ' chapter-gate' : '')}
           data-hour={i >= 1 && i <= 5 ? 'night' : 'day'} aria-labelledby={id+'-title'}>
@@ -41,67 +37,45 @@ const paths = {
             <div class="reading">
               {id === 'threshold' && <>
                 <h1 id="threshold-title"><span>{copy.title[0]}</span>{gap}<em>{copy.title[1]}</em></h1>
-                <a class="journey-link departure" aria-label={copy.start} href={href}><Arrow direction="down"/></a>
+                <p class="premise">{copy.intro}</p>
+                <a class="journey-link departure" aria-label={copy.start} href="#catalogue"><Arrow direction="down"/></a>
               </>}
               {id === 'catalogue' && <>
-                <h2 id="catalogue-title" aria-live="polite">
-                  {starts.map(({ id, question }) => <span data-reading={id}>{question[0]}{gap}<em>{question[1]}</em></span>)}
+                <h2 id="catalogue-title">
+                  {copy.catalogue.passages.map((line) => <span>{line}</span>)}
                 </h2>
-                <fieldset class="paths">
-                  <legend class="sr-only">{copy.choose}</legend>
-                  {starts.map(({ id, label }, index) => <label>
-                    <input type="radio" name="start" value={id} checked={index === 0}/>{label}
-                  </label>)}
-                </fieldset>
-                <a class="journey-link next" href="#compare" aria-label={copy.route}><Arrow direction="down"/></a>
+                <a class="journey-link next" href="#compare" aria-label={copy.catalogue.action}><Arrow direction="down"/></a>
               </>}
               {id === 'compare' && <>
-                <div class="paper" aria-hidden="true">
-                  <svg viewBox="0 0 960 110" fill="none" preserveAspectRatio="none">
-                    {Array.from({length: 22}, (_, i) => (
-                      <path stroke={i % 5 ? 'currentColor' : 'var(--vermilion)'} stroke-width=".6"
-                        d={`M0 ${42 + i * 2} C300 ${-48 + i * 6} 630 ${147 - i * 4} 960 ${14 + i * 3}`}/>
-                    ))}
+                <h2 id="compare-title"><span>{copy.compare.heading[0]}</span>{gap}<em>{copy.compare.heading[1]}</em></h2>
+                <nav class="constellation" aria-labelledby="compare-title">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline pathLength="1" class="long" points={stars.map(([,x,y]) => x+','+y).join(' ')} />
+                    <polyline pathLength="1" class="tall" points={stars.map(([,,,x,y]) => x+','+y).join(' ')} />
                   </svg>
-                </div>
-                <h2 class="sr-only" id="compare-title">{copy.compare.label}</h2>
-                {starts.map((story) => <div data-reading={story.id} class="crossing">
-                  <div class="binding">
-                    <span>{story.kind}</span>
-                    <strong class="serif">{story.title}</strong>
-                    <Illustration story={story.id}/>
-                  </div>
-                  <p class="credit serif">
-                    <span class="source">{story.from}</span>
-                    <strong>{story.credit}</strong>
-                    <span class="match">{story.to}</span>
-                  </p>
-                  <p class="answer serif">{story.answer}</p>
-                </div>)}
-                <p class="thesis serif"><b>REZICS</b>{gap}{copy.intro}</p>
+                  {stars.map(([kind,x,y,u,v],index) => (
+                    <a href={kindHref(kind)} style={{'--x':x+'%','--y':y+'%','--u':u+'%','--v':v+'%','--i':index}}>
+                      <span>{guideEntry(kindById(kind)).name}<Arrow/></span>
+                      <i aria-hidden="true"></i>
+                    </a>
+                  ))}
+                </nav>
               </>}
-              {id === 'wiki' && <>
-                <h2 id="wiki-title">{copy.wiki.heading}</h2>
-                <p class="evidence">{starts.map((story) => <span data-reading={story.id}>{story.evidence}</span>)}</p>
-              </>}
-              {(id === 'library' || id === 'realms') &&
-                <h2 id={id+'-title'}>{copy[id].heading[0]}{gap}<em>{copy[id].heading[1]}</em></h2>}
-              {id === 'studio' && <>
-                <h2 id="studio-title">{copy.studio.heading}</h2>
-                {starts.map((story) => <div class="annotation" data-reading={story.id}>
-                  <Illustration story={story.id}/><p class="serif">{story.opening}</p>
-                </div>)}
-              </>}
-              {id === 'return' && <>
-                <p class="after">{copy.return.kicker}</p>
-                <p class="discovery serif">{starts.map((story) => <span data-reading={story.id}>{story.return}</span>)}</p>
-                <h2 id="return-title">{copy.return.heading[0]}{gap}<em>{copy.return.heading[1]}</em></h2>
+              {(id === 'wiki' || id === 'library' || id === 'realms' || id === 'studio' || id === 'return') && <>
+                <h2 id={id+'-title'}>
+                  {id === 'return' ? copy.return.heading :
+                    <><span>{copy[id].heading[0]}</span>{gap}<em>{copy[id].heading[1]}</em></>}
+                </h2>
+                {id === 'studio' &&
+                  <svg class="flourish" aria-hidden="true" viewBox="0 0 360 40" fill="none">
+                    <path pathLength="1" stroke="currentColor" stroke-width="2"
+                      d="M2 30C93 11 236 7 309 9S204 20 230 25Q246 28 355 11"/>
+                  </svg>}
+                <a class="journey-link destination" href={paths[id]}>
+                  {copy[id].action}<Arrow direction={id === 'return' ? 'down' : 'out'}/>
+                </a>
               </>}
             </div>
-            {about && <div class="destinations">
-              <a class="journey-link" href={href}>{about.action}<Arrow direction={id === 'return' ? 'down' : 'out'}/></a>
-              {id === 'wiki' && <a class="journey-link" href="/engine/trust/">{copy.wiki.correction}<Arrow direction="out"/></a>}
-            </div>}
           </div>
           {i === 0 && <div class="static-tools">
             <a class="toward" href="#products">{copy.jump}<Arrow direction="down"/></a>
@@ -126,7 +100,6 @@ const paths = {
           <span>{copy.calm}</span><span class="short-label">{copy.calmShort}</span>
         </button>
       </div>
-      <span class="now-reading" aria-hidden="true"><b></b> / {acts.length}</span>
       <nav class="track" aria-label={torii.chapters}>
         {acts.map((index,i) => <a href={'#'+chapters[index]}>{copy.acts[i]}</a>)}
       </nav>

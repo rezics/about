@@ -8,7 +8,6 @@ export const torii = {
   creation: 'Schreiben und entdecken',
   guides: 'Produkthandbuch',
   develop: 'Den Index aus deiner App durchsuchen',
-  query: { path: 'POST /v1/subjects:search', text: 'Nordlichter', languages: ['de'], limit: 5 },
   products: {
     atlas: ['Worlds', 'Einer Geschichte auf Karten und Zeitachsen folgen'],
     studio: ['Studio', 'Ein Kapitel entwerfen und die Fassung zur Veröffentlichung wählen'],

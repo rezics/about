@@ -13,15 +13,8 @@ const river = /* glsl */ `
     return x*mix(.58,.27,drift.w)+.047*sin(5.7*x+.43)+.02*sin(11.*x-1.6);
   }
   float shelter(vec2 p) {
-    float reader=1.-smoothstep(2.28,2.47,page);
-    float atlas=smoothstep(2.47,2.63,page);
-    float left=1.-smoothstep(-.045,.085,p.x);
-    float upper=smoothstep(.012,.13,p.y);
-    float cover=left*(reader*upper+atlas);
-    if(screenPx.x<1.08*screenPx.y) {
-      float shortPage=1.-smoothstep(560.,840.,screenPx.y);
-      cover=(reader+atlas)*smoothstep(.066,.183,p.y+.067*shortPage);
-    }
+    float cover=1.-smoothstep(.104,.362,length(vec2(p.x*.55,p.y-.079)));
+    cover*=1.-smoothstep(2.32,2.76,page);
     if(page>4.) {
       float right=smoothstep(.015,.215,p.x)*(1.-smoothstep(.26,.48,p.y));
       float phone=smoothstep(.029,.209,p.y);
@@ -72,7 +65,7 @@ export const milkyWay = /* glsl */ `
       float stipple=.62+.4*grain+.88*pow(grain,13.);
       haze+=light*dust.x*stipple;
     }
-    return haze*shelter(p);
+    return haze*shelter(p)*(page>4.?1.:.78);
   }
 `;
 
@@ -194,7 +187,7 @@ export function createFirmament(ink: Ink, compact: boolean) {
       const opening = step(2.21, 2.62, t);
       drift.set(
         0.101 - approach * 0.222 - 0.077 * opening * (1 - portrait) + 0.012 * pointer.x + 0.006 * Math.sin(0.14 * time),
-        0.054 - portrait * 0.086 + 0.033 * approach + opening * (0.025 + 0.094 * portrait) + 0.009 * pointer.y,
+        0.123 + portrait * 0.017 + 0.044 * approach + opening * (0.025 + 0.094 * portrait) + 0.009 * pointer.y,
         0.948 + 0.19 * approach,
         portrait,
       );

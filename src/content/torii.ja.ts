@@ -8,7 +8,6 @@ export const torii = {
   creation: '創作と探求',
   guides: '製品ガイド',
   develop: '自分のアプリからインデックスを検索',
-  query: { path: 'POST /v1/subjects:search', text: 'オーロラ', languages: ['ja'], limit: 5 },
   products: {
     atlas: ['Worlds', '地図と年表で物語をたどる'],
     studio: ['Studio', '章の下書きを書き、公開する版を選ぶ'],

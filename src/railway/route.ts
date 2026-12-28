@@ -1,11 +1,20 @@
 import { portrait as tall, step } from '../torii/framing';
 
+// The labels, the traced line and the last grains of the railway converge
+// at the same five anchors. Coordinates are percentages in each orientation.
+export const stars = [
+  ['books', 13, 59, 21, 33],
+  ['manga', 31, 48, 66, 39],
+  ['anime', 46, 54, 28, 49],
+  ['games', 62, 35, 75, 54],
+  ['visual-novels', 84, 23, 35, 65],
+] as const;
+
 // The stops are plotted in the railway's coordinate system in metres.
 // X runs across the line and S runs along it towards negative Z.
 export const north = { x: -8, s: 158 };
 export const junction = { x: -1, s: 222 };
 export const lens = { x: -7, s: 320 };
-export const landmarks = [north, junction, lens];
 const mix = (a: number, b: number, u: number) => a + u * (b - a);
 
 export function chartView(q: number, width: number, height: number) {
@@ -22,13 +31,9 @@ export function chartView(q: number, width: number, height: number) {
   const across = (lens.s - north.s) * scale;
   const x = mix(mix(0.465 * width, (width - across) / 2, ascend), width * (portrait ? 0.5 : 0.699), read);
   const lower = mix(mix(0.56, portrait ? 0.782 : 0.745, ascend), portrait ? 0.63 : 0.47, read);
-  const y = (lower - (portrait ? 0.136 : 0.053) * unfold) * height;
+  const y = (lower - (portrait ? -0.008 : 0.053) * unfold) * height;
   const east = scale * Math.cos(angle);
   const south = scale * Math.sin(angle);
-  const project = (point: typeof north) => ({
-    x: x + (point.x - ox) * east + (point.s - os) * south,
-    y: y + (point.x - ox) * south - (point.s - os) * east,
-  });
-  return { width, height, portrait, x, y, angle, scale, ox, os, east, south, pins: landmarks.map(project), project };
+  return { portrait, x, y, ox, os, east, south };
 }
 export type ChartView = ReturnType<typeof chartView>;

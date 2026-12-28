@@ -2,7 +2,7 @@ import type { Lettering } from '../railway/lettering';
 
 export interface Frame {
   progress: number;
-  start?: number;
+  poster?: boolean;
   time: number;
   width: number;
   height: number;

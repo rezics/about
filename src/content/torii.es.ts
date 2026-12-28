@@ -8,7 +8,6 @@ export const torii = {
   creation: 'Crear y explorar',
   guides: 'Guía de productos',
   develop: 'Consulta el índice desde tu aplicación',
-  query: { path: 'POST /v1/subjects:search', text: 'Auroras boreales', languages: ['es'], limit: 5 },
   products: {
     atlas: ['Worlds', 'Sigue una historia en mapas y líneas de tiempo'],
     studio: ['Studio', 'Escribe un capítulo y elige qué versión publicar'],
