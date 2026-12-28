@@ -91,8 +91,6 @@ export interface Site {
     close: string;
     skip: string;
     action: string;
-    productsIntro: { title: string; body: string; all: string };
-    engineIntro: { title: string; body: string; all: string };
     groups: { works: string; agents: string };
   };
   notFound: { meta: Meta; eyebrow?: string; headline: string; body: string; back: string; imageAlt: string; restart: string };

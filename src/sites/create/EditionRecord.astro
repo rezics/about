@@ -1,4 +1,5 @@
 ---
+import Watermark from '../../kit/components/Watermark.astro';
 import { inkOn, moduleFields } from '../../kit/theme';
 interface Props {
   label: string;
@@ -7,6 +8,7 @@ interface Props {
 }
 const { label, items, caption } = Astro.props;
 const fields = [moduleFields.create, moduleFields['universal-index']];
+const prints = ['studio', 'books'] as const;
 ---
 <figure class="edition-record">
   <figcaption class="edition-record__label eyebrow">{label}</figcaption>
@@ -15,6 +17,7 @@ const fields = [moduleFields.create, moduleFields['universal-index']];
       const field = fields[index % fields.length]!;
       return (
         <div class="edition-record__sheet" style={`--sheet:${field.field};--sheet-ink:${inkOn(field.field, field.on)}`}>
+          <Watermark print={prints[index % prints.length]!} />
           <h3 class="serif">{item.title}</h3>
           <p class="edition-record__count"><span class="serif">{item.value}</span><span>{item.unit}</span></p>
           <p class="edition-record__note">{item.note}</p>
@@ -28,7 +31,7 @@ const fields = [moduleFields.create, moduleFields['universal-index']];
   .edition-record { margin-bottom: 56px; }
   .edition-record__label { margin-bottom: 16px; }
   .edition-record__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
-  .edition-record__sheet { min-width: 0; padding: 28px; background: var(--sheet); color: var(--sheet-ink); }
+  .edition-record__sheet { position: relative; isolation: isolate; min-width: 0; padding: 28px; background: color-mix(in srgb, var(--c-ink) 48%, var(--sheet)); color: var(--sheet-ink); }
   h3 { font-size: 22px; line-height: 1.5; }
   .edition-record__count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 36px; }
   .edition-record__count .serif { font-size: 76px; line-height: 1.1; }

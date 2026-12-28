@@ -9,7 +9,7 @@
 import type { KindId, MiniSite } from '../content/schema';
 import type { MasonryItem, MasonryPlace } from './components/TileMasonry.astro';
 import { kindById, kindHref } from './content';
-import { guideEntry } from './handbook';
+import { guideEntry } from './navigation';
 import { kindFields } from './theme';
 import { accentRamp } from './color';
 import { pageHref } from './sites';

@@ -1,11 +1,12 @@
-// Flat tiles: the text colour on every ground passes AA.
+// Illustrated tiles: the text colour on every ground passes AA.
 import { describe, expect, test } from 'vitest';
+import { art } from '../../src/kit/art';
 import { accentRamp, contrast, textOn } from '../../src/kit/color';
 import { inkOn, kindFields, moduleFields, palette } from '../../src/kit/theme';
 
 describe('tile colours', () => {
-  test('dark text on the textured anime paper stays AA at the darkest grain', () => {
-    expect(contrast(inkOn(kindFields.anime.field, 'ink', true), '#a7726d')).toBeGreaterThanOrEqual(4.5);
+  test.each(Object.entries(art))('the %s directory label contrasts with its backing colour', (_, print) => {
+    expect(contrast(print.ink, print.color)).toBeGreaterThanOrEqual(4.5);
   });
   test('every kind and module field takes text that passes AA', () => {
     for (const f of [...Object.values(kindFields), ...Object.values(moduleFields)]) expect(contrast(inkOn(f.field, f.on), f.field)).toBeGreaterThanOrEqual(4.5);

@@ -1,8 +1,8 @@
 /* Match the landscape and portrait framing used by the cameras. */
 html[data-site="railway"], body[data-site="railway"]:has(.railway) {
-  --blue: #102440;
-  --vermilion: #ae311e;
-  --snow: #fafbfd;
+  --blue: var(--c-ink);
+  --vermilion: var(--c-link);
+  --snow: var(--c-paper);
   background: var(--snow);
 }
 body[data-site="railway"]:has(.railway) .header {
@@ -13,6 +13,7 @@ body[data-site="railway"]:has(.railway) .header {
   color: var(--blue);
   background: linear-gradient(var(--snow),#fafbfdcf 45%,transparent);
 }
+body[data-site="railway"]:has([data-panel]:popover-open) .header,
 body[data-site="railway"]:has(.railway[data-deep]) .header:is(:focus-within,:has([aria-expanded="true"],:popover-open)) {
   background: var(--snow);
 }
@@ -454,6 +455,10 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
   .railway .instruments .disable-motion .short-label { display: inline; }
   .railway .track a { font-size: 12px; padding: 0 .38em; }
 }
+@media (min-width: 761px) and (max-width: 860px), (min-width: 1024px) and (max-width: 1099px) {
+  .railway .instruments .disable-motion :is(span, .short-label) { display: none; }
+  .railway .instruments .disable-motion { min-width: 38px; }
+}
 @media (max-width: 760px) {
   .voyage.railway { --foot: max(.9svh,env(safe-area-inset-bottom)); }
   .railway .instruments:has(.track)::before,.railway .instruments:has(.track)::after { top: -200%; background: linear-gradient(transparent,var(--bar,var(--snow)) 43%); }
@@ -550,4 +555,75 @@ html.js .railway.voyage[data-night]:not([data-fallback]) .instruments { color: v
       linear-gradient(#10244062 0 0) 0 66.68% / 100% 1px no-repeat;
     mask-image: repeating-linear-gradient(90deg,#000 0 8.75%,transparent 8.75% 41.25%,#000 41.25% 50%);
   }
+}
+
+/* Keep the music control reachable after the other instruments leave. */
+.railway .score {
+  position: fixed;
+  z-index: 5;
+  left: var(--gutter);
+  bottom: var(--foot);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, currentColor 53%, transparent);
+  color: var(--blue);
+  transition: color .3s, background-color .3s, left .4s var(--ease-snap);
+}
+.railway .score[hidden], .score[aria-pressed="false"] .wave, .score[aria-pressed="true"] .quiet { display: none; }
+.railway:has(.score:not([hidden])) .reader-controls { margin-left: 54px; }
+.railway:has(.score:not([hidden])) .static-tools { padding-left: 54px; }
+.railway[data-night] .score { color: var(--ivory); --accent: var(--amber); --focus: var(--amber); }
+.railway .score:is(:hover,:focus-visible,[aria-pressed="true"]) { color: var(--accent); }
+.railway .score[aria-busy="true"] { cursor: progress; border-style: dotted; }
+.railway:is([data-fallback][data-deep],:has(.instruments[inert])) .score {
+  color: var(--blue);
+  background: var(--snow);
+  --focus: var(--blue);
+}
+.railway:is([data-fallback][data-deep],:has(.instruments[inert])) .score[aria-pressed="false"]:not([aria-busy],:focus) { visibility: hidden; }
+@media (max-width: 760px) {
+  .railway .score { width: 34px; height: 34px; bottom: calc(var(--foot) + 4px); }
+  .railway:has(.score:not([hidden])) .reader-controls { margin-left: 38px; }
+  .railway:has(.score:not([hidden])) .static-tools { padding-left: 38px; }
+}
+@media (min-aspect-ratio:27/25) and (max-height:420px) {
+  .railway[data-live] .score { width: 32px; height: 32px; bottom: var(--foot); }
+}
+/* The playing button stays at the outside edge. Reserve its width only
+   on the covers that meet that edge as the mural rearranges. */
+.railway:is([data-fallback][data-deep],:has(.instruments[inert])) .score { left: .42vw; }
+@media (max-width: 2199px) {
+  .railway:is([data-fallback][data-deep],:has(.instruments[inert])) .score {
+    width: 32px; height: 32px; left: 3px;
+  }
+  .railway:has(.score[aria-pressed="true"]) + .mural .band :is(.print:first-child,[data-print="wiki"]) {
+    padding-left: max(var(--pad), 40px);
+  }
+}
+@media (max-width: 1023px) {
+  .railway:has(.score[aria-pressed="true"]) + .mural .band :is([data-print="games"],[data-print="vault"],[data-print="software"],[data-print="skills"]) {
+    padding-left: max(var(--pad), 40px);
+  }
+}
+@media (max-width: 759px) {
+  .railway:has(.score[aria-pressed="true"]) + .mural .band :is([data-print="studio"],[data-print="manga"]) {
+    padding-left: max(var(--pad), 40px);
+  }
+}
+.colophon-meta .score:not([hidden]) {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  color: inherit;
+}
+.colophon-meta .score:not([hidden]) + details { margin-left: 0; }
+@media (max-width: 760px) {
+  .colophon-meta .score:not([hidden]) { grid-area: 1 / 2; }
+  .colophon-meta .score:not([hidden]) + details { grid-area: 1 / 3; }
 }

@@ -45,9 +45,29 @@ function wirePanels() {
 
   for (const p of all) {
     p.button.setAttribute('aria-expanded', 'false');
+    const caption = p.panel.querySelector<HTMLElement>('.panel__caption')!;
+    const describe = (event: Event) => {
+      const cover = (event.target as Element).closest('[data-cover]');
+      caption.textContent = cover?.querySelector('.cover__summary')?.textContent ?? '';
+    };
+    listen(p.panel, 'focusin', describe);
+    listen(p.panel, 'pointerover', describe);
+    listen(p.panel, 'pointerleave', () => { caption.textContent = ''; });
+    listen(p.panel, 'beforetoggle', ((event: ToggleEvent) => {
+      if (event.newState !== 'open') return;
+      const box = p.button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      p.panel.style.setProperty('--origin', x + 'px 0%');
+      p.panel.style.setProperty('--radius', Math.hypot(Math.max(x, innerWidth - x), innerHeight) + 'px');
+      caption.textContent = '';
+    }) as EventListener);
+    listen(p.panel.querySelector('.panel__close')!, 'click', () => {
+      p.button.focus({ preventScroll: true });
+    });
     listen(p.panel, 'toggle', ((e: ToggleEvent) => {
       const open = e.newState === 'open';
       p.button.setAttribute('aria-expanded', String(open));
+      if (open) p.panel.scrollTop = 0;
       if (!open && hoverOpened === p.panel) hoverOpened = null;
     }) as EventListener);
     // A click on a tab its hover already opened keeps the panel open instead of toggling it shut.
@@ -58,6 +78,24 @@ function wirePanels() {
       }
     }) as EventListener);
     if (!pointer) continue;
+    if (!prefersReducedMotion()) {
+      let over: HTMLElement | null = null;
+      const clear = () => {
+        over?.style.removeProperty('--dx');
+        over?.style.removeProperty('--dy');
+        over = null;
+      };
+      listen(p.panel, 'pointerleave', clear);
+      listen(p.panel, 'pointermove', ((event: PointerEvent) => {
+        const link = (event.target as Element).closest<HTMLElement>('[data-cover]');
+        if (link !== over) clear();
+        if (!link || event.pointerType !== 'mouse') return;
+        over = link;
+        const rect = link.getBoundingClientRect();
+        link.style.setProperty('--dx', ((event.clientX - rect.left) / rect.width - .5) * 9 + 'px');
+        link.style.setProperty('--dy', ((event.clientY - rect.top) / rect.height - .5) * 6 + 'px');
+      }) as EventListener, { passive: true });
+    }
     listen(p.button, 'pointerenter', ((e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       clearTimeout(closeTimer);
@@ -97,7 +135,8 @@ function wirePanels() {
     last = { x: e.clientX, y: e.clientY };
   }) as EventListener, { passive: true });
 
-  // Scrolling the page away from an open panel closes it.
+  // A scroll may dismiss a hover preview. Keep an explicitly opened menu
+  // in place when the previous anchor jump is still settling.
   let anchorY = scrollY;
   for (const p of all)
     listen(p.panel, 'toggle', ((e: ToggleEvent) => {
@@ -106,9 +145,15 @@ function wirePanels() {
   off.push(
     onScroll(({ y }) => {
       const p = openOf();
-      if (p && Math.abs(y - anchorY) > 48) p.panel.hidePopover();
+      if (p && hoverOpened === p.panel && Math.abs(y - anchorY) > 48) p.panel.hidePopover();
     }),
   );
+
+  // Same-page fragment links do not always trigger an Astro navigation.
+  listen(document, 'click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('.nav-layers a[href]');
+    if (link && link.origin === location.origin && link.pathname === location.pathname) closeNavigation();
+  });
 
   // Native popovers can stay open when Tab moves into the page behind them.
   listen(document, 'focusin', ((event: FocusEvent) => {
@@ -148,7 +193,8 @@ function currentTab(tabs: HTMLElement[]): HTMLElement | undefined {
     const href = t.getAttribute('href');
     if (href) return path.startsWith(withoutLocale(href));
     const panel = t.dataset.panelButton;
-    return panel === 'panel-engine' ? path.startsWith('/engine/') : panel ? panelOwns(panel) : false;
+    if (path.startsWith('/engine/')) return panel === 'panel-engine';
+    return panel === 'panel-products' && panelOwns(panel);
   });
 }
 
@@ -218,7 +264,10 @@ function wireMenu() {
   const supported = 'command' in HTMLButtonElement.prototype;
   const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
   const closer = menu.querySelector<HTMLButtonElement>('[data-menu-close]');
-  const sync = () => document.documentElement.classList.toggle('menu-open', menu.open);
+  const sync = () => {
+    document.documentElement.classList.toggle('menu-open', menu.open);
+    if (menu.open) menu.scrollTop = 0;
+  };
   const open = () => {
     if (!supported && !menu.open) menu.showModal();
     queueMicrotask(sync);

@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: 'Beginne mit einer Szene, an die du dich erinnerst.',
-        body: 'Das Handbuch verfolgt einen Musikeinsatz von der Folge bis zur Aufnahme, auch wenn kein Video verfügbar ist.',
+        body: 'Auch ohne Video können dich Titel und Mitwirkende im Abspann zur Aufnahme führen.',
       },
       hero: {
         headline: 'Das Lied erklingt zweimal.',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: 'Finde die Musik in deiner Fassung.',
-        body: 'Wähle im Handbuchbeispiel für deine Fassung unter „Werke und Teile“ den Eintrag „Verwendete Musik“.',
+        body: 'Wähle zunächst die richtige Fassung. Unter „Werke und Teile“ findest du die verwendete Musik.',
       },
       head: {
         headline: 'Die Folgennummer kann sich ändern.',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: 'Wirf einen zweiten Blick auf den Abspann.',
-        body: 'Das Handbuch zeigt, wie ein genauer Szenenverweis hilft, eine Einspielung zu bestimmen.',
+        body: 'Eine Szenenbeschreibung mit Folge und Zeitangabe hilft anderen, die Aufnahme zu erkennen.',
       },
       head: {
         headline: 'Mach dir eine Notiz fürs nächste Mal.',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: 'Finde über die Aufnahme zum Album.',
-        body: 'Das Soundtrack-Beispiel im Handbuch zeigt, wie du die Titelnummer deiner Ausgabe prüfst.',
+        body: 'Die Reihenfolge der Stücke kann je nach Soundtrack-Ausgabe abweichen. Prüfe deine Ausgabe.',
       },
       head: {
         headline: 'Eine Melodie kann mehrere Interpreten haben.',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: 'Geh zurück zum Werk, das der Abspann nennt.',
-        body: 'Der Katalogführer zeigt, wie du einer Beziehung in beide Richtungen folgst.',
+        body: 'Von der Adaption gelangst du zur Vorlage und von dort zu weiteren Adaptionen.',
       },
       head: {
         headline: 'Finde das Buch hinter der Folge.',

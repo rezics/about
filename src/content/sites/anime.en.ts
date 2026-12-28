@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: 'Start with a scene you remember.',
-        body: 'The handbook follows a cue from an episode to a recording, even when there is no video to play.',
+        body: 'The song title and the performers in the end credits can lead you to the recording, even without a video.',
       },
       hero: {
         headline: 'The song plays twice.',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: 'Find the music in your cut.',
-        body: 'With the version in hand, follow Works and parts to Music used in the handbook example.',
+        body: 'Once you know the cut, look under Works and parts for the music it uses.',
       },
       head: {
         headline: 'An episode number can change.',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: 'Take a second look at the credits.',
-        body: 'The handbook shows how a precise scene reference can help identify a performance.',
+        body: 'A scene description, episode number and timestamp can help another listener identify the performance.',
       },
       head: {
         headline: 'Leave a note for your next viewing.',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: 'Follow the recording to an album.',
-        body: 'The soundtrack case in the handbook shows how to check the track position on your edition.',
+        body: 'A track can move between releases of a soundtrack. Check its position on your copy.',
       },
       head: {
         headline: 'A tune can have several performers.',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: 'Go back to the work the credits name.',
-        body: 'The catalogue guide follows a relationship from either end.',
+        body: 'You can follow an adaptation back to its source and find the other adaptations from there.',
       },
       head: {
         headline: 'Find the book behind the episode.',

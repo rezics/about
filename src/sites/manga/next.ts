@@ -2,7 +2,7 @@
 import site from '../../content/sites/manga';
 import type { MangaClosing } from '../../content/sites/manga';
 import { kindById } from '../../kit/content';
-import { guideEntry } from '../../kit/handbook';
+import { guideEntry } from '../../kit/navigation';
 import { nextSite, pageHref } from '../../kit/sites';
 
 /** Props for NextChapter after the page with slug `slug`. */

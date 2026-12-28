@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: 'Empieza por una escena que recuerdes.',
-        body: 'La guía sigue un pasaje musical desde el episodio hasta la grabación, incluso sin vídeo disponible.',
+        body: 'El título de la canción y los intérpretes que figuran en los créditos pueden llevarte a la grabación, incluso sin el vídeo.',
       },
       hero: {
         headline: 'La canción suena dos veces.',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: 'Busca la música de tu montaje.',
-        body: 'Con la versión identificada, ve de Obras y partes a Música utilizada en el ejemplo de la guía.',
+        body: 'Cuando sepas qué versión viste, busca la música utilizada en Obras y partes.',
       },
       head: {
         headline: 'El número de un episodio puede cambiar.',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: 'Revisa los créditos de nuevo.',
-        body: 'La guía muestra cómo una referencia precisa a una escena puede ayudar a identificar una interpretación.',
+        body: 'La escena, el número de episodio y el minuto exacto ayudan a otros oyentes a identificar la interpretación.',
       },
       head: {
         headline: 'Deja una nota para cuando vuelvas a verlo.',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: 'Sigue la grabación hasta un álbum.',
-        body: 'El ejemplo de la banda sonora de la guía muestra cómo comprobar la posición de la pista en tu edición.',
+        body: 'El orden de las pistas puede cambiar entre ediciones de la banda sonora. Comprueba el de tu copia.',
       },
       head: {
         headline: 'Una melodía puede tener varios intérpretes.',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: 'Vuelve a la obra que mencionan los créditos.',
-        body: 'La guía del catálogo recorre una relación desde ambos extremos.',
+        body: 'Puedes volver de la adaptación a la obra original y desde allí descubrir otras adaptaciones.',
       },
       head: {
         headline: 'Encuentra el libro en el que se basa el episodio.',

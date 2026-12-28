@@ -1,4 +1,5 @@
 ---
+import Watermark from '../../kit/components/Watermark.astro';
 import { inkOn, moduleFields } from '../../kit/theme';
 interface Props {
   label: string;
@@ -7,6 +8,7 @@ interface Props {
 }
 const { label, stages, items } = Astro.props;
 const fields = [moduleFields['universal-index'], moduleFields.zones, moduleFields.trust];
+const prints = ['wiki', 'atlas', 'telescope'] as const;
 ---
 <figure class="decision-trail">
   <figcaption class="decision-trail__label eyebrow">{label}</figcaption>
@@ -15,6 +17,7 @@ const fields = [moduleFields['universal-index'], moduleFields.zones, moduleField
       const field = fields[index % fields.length]!;
       return (
         <li style={`--sheet:${field.field};--sheet-ink:${inkOn(field.field, field.on)}`}>
+          <Watermark print={prints[index % prints.length]!} />
           <p class="decision-trail__stage">{stages[index]}</p>
           <h3 class="serif">{item.title}</h3>
           <p class="decision-trail__body">{item.body}</p>
@@ -27,7 +30,7 @@ const fields = [moduleFields['universal-index'], moduleFields.zones, moduleField
   .decision-trail { margin-bottom: 56px; }
   .decision-trail__label { margin-bottom: 16px; }
   ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none; }
-  li { min-width: 0; padding: 24px; background: var(--sheet); color: var(--sheet-ink); }
+  li { position: relative; isolation: isolate; min-width: 0; padding: 24px; background: color-mix(in srgb, var(--c-ink) 48%, var(--sheet)); color: var(--sheet-ink); }
   .decision-trail__stage { font-size: 13px; line-height: 1.8; }
   h3 { margin-top: 44px; font-size: 22px; line-height: 1.55; }
   .decision-trail__body { max-width: 38em; margin-top: 20px; font-size: 16px; line-height: 1.9; }

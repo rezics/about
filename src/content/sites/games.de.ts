@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: 'Diese Beispiele zeigen Werkzeuge in Entwicklung. Das Handbuch erklärt, wofür sie gedacht sind.',
+  closingBody: 'Diese Werkzeuge sind in Entwicklung. Sieh dir an, wie sich Inhalt und Systemanforderungen je nach Ausgabe unterscheiden.',
   pictures: {
     hero: 'Auf warmweißem Papier fächern sich von einer Ecke eines großen blauen Blatts hellere und dunklere blaue, violette und türkisgrüne Blätter auf.',
     store: 'Ein hellblaues Blatt läuft durch einen Schlitz in blauem Papier. Das untere Ende ist leicht aufgerollt.',

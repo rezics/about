@@ -70,8 +70,8 @@ export default {
     picker: {
       label: '工作區',
       headline: '帶著自己的問題來。',
-      lead: '選擇任務，開啟對應指南。REZICS 仍在開發中，首版優先支援書籍與站內連載小說。',
-      legend: '工作區指南',
+      lead: '選一件想做的事，看看哪個工作區適合你。REZICS 仍在開發中，優先支援圖書與站內連載小說。',
+      legend: '工作區選擇',
       listTitle: '探索{kind}',
       link: '了解{kind}',
       note: '把工作區加入書籤，下次就能直接從這裡開始。分享作品時，請使用成品連結。',

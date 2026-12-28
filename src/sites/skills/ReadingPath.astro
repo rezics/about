@@ -1,14 +1,17 @@
 ---
+import Watermark from '../../kit/components/Watermark.astro';
 import Arrow from '../../kit/components/Arrow.astro';
 import site from '../../content/sites/skills';
 import { exampleGuides, guideHref } from './site';
 
 const { landing } = site.strings;
 const guides = [exampleGuides.conversations, exampleGuides.subjects, exampleGuides.knowledge];
+const prints = ['realms', 'wiki', 'library'] as const;
 ---
 <ol class="reading-path" role="list">
   {landing.layers.rows.map((step, i) => (
     <li>
+      <Watermark print={prints[i % prints.length]!} />
       <span class="number serif" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
       <h3 class="serif">{step.title}</h3>
       <p>{step.body}</p>
@@ -21,7 +24,7 @@ const guides = [exampleGuides.conversations, exampleGuides.subjects, exampleGuid
 </ol>
 <style>
   .reading-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
-  li { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 44px); background: var(--tint); }
+  li { position: relative; isolation: isolate; display: flex; flex-direction: column; padding: clamp(24px, 3vw, 44px); background: var(--tint); }
   li:nth-child(2) { background: var(--tint-strong); }
   li:nth-child(3) { background: var(--field); color: var(--on-field); }
   .number { font-size: clamp(36px, 4.8vw, 76px); line-height: 1; font-variant-numeric: tabular-nums; }

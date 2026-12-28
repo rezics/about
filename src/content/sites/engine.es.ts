@@ -51,8 +51,8 @@ export default {
     picker: {
       label: 'Espacios de trabajo',
       headline: 'Trae tu propia pregunta.',
-      lead: 'Elige una tarea para abrir su guía. REZICS está en desarrollo. Los libros y las novelas alojadas son el centro de la primera versión.',
-      legend: 'Guías de espacios de trabajo',
+      lead: 'Elige una tarea para encontrar tu espacio de trabajo. REZICS está en desarrollo. Los libros y las novelas alojadas aquí tienen prioridad.',
+      legend: 'Elegir un espacio de trabajo',
       listTitle: 'Explora {kind}',
       link: 'Lee sobre {kind}',
       note: 'Guarda un espacio de trabajo en favoritos para empezar allí la próxima vez. Para compartir algo que creaste, usa el enlace a la obra terminada.',

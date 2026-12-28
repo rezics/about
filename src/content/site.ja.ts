@@ -16,16 +16,6 @@ export const site: Site = {
     close: '閉じる',
     skip: 'メインコンテンツへ移動',
     action: 'REZICSへ',
-    productsIntro: {
-      title: '9種類を、一つのインデックスで',
-      body: 'それぞれのページで、共通のパーツとグラフを使います。',
-      all: 'すべて見る',
-    },
-    engineIntro: {
-      title: '5つのモジュール、15のパーツ',
-      body: 'すべての種類がこれらのモジュールで構成され、コミュニティや開発者も活用できます。',
-      all: 'エンジンの全体を見る',
-    },
     groups: { works: '作品とソフトウェア', agents: 'AIエージェントと開発者' },
   },
   notFound: {

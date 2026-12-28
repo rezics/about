@@ -16,16 +16,6 @@ export const site: Site = {
     close: '關閉',
     skip: '跳到主要內容',
     action: '前往 REZICS',
-    productsIntro: {
-      title: '九種東西，同一個索引',
-      body: '每一種都有自己的頁面，底下是同一套部件與同一張圖。',
-      all: '看全部',
-    },
-    engineIntro: {
-      title: '五個模組，十五個部件',
-      body: '每一種東西都由這些模組組成，社群與開發者也用它們來建造。',
-      all: '看引擎全貌',
-    },
     groups: { works: '作品與軟體', agents: 'AI 代理與開發者' },
   },
   notFound: {

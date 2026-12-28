@@ -1,36 +1,21 @@
 import { guide } from '../../content/engine-guide';
-import { site } from '../../kit/content';
-import { handbook, handbookUrl } from '../../kit/handbook';
+import { subjects, workspaces } from '../../kit/directory';
 
-export { guide };
-
-export const workspaces = {
-  notes: handbookUrl('personal/knowledge/'),
-  studio: handbook('studio').href,
-  dialogue: handbookUrl('personal/conversations/'),
-  research: handbookUrl('personal/knowledge/#follow-the-evidence'),
-  compare: handbook('analytics').href,
-  // The dedicated Handbook article is available in its public source.
-  cite: site.footer.sourceUrl + '/blob/dev/docs/products/knowledge/cite.md',
-  lists: handbook('collections').href,
-  rank: handbookUrl('community/boards/'),
-  worlds: handbookUrl('knowledge/atlas/'),
-} satisfies Record<keyof typeof guide.workspaces, string>;
+export { guide, workspaces };
 
 const links = {
-  library: handbook('library').href,
+  library: '/books/library/',
   cite: workspaces.cite,
-  sources: handbook('sources').href,
-  note: handbookUrl('personal/knowledge/#share-one-conclusion'),
-  report: handbookUrl('community/moderation/'),
-  choice: handbookUrl('applications/reader/#play-an-interactive-book'),
-  post: handbook('discussions').href,
-  reviews: handbook('ratings').href,
-  lists: handbookUrl('personal/collections/#make-a-reading-list'),
-  feeds: handbookUrl('personal/feeds/'),
-  membership: handbookUrl('community/realms/'),
-  books: handbook('books').href,
-  visibility: handbookUrl('knowledge/zones/#make-a-site'),
+  sources: '/books/wiki/',
+  note: workspaces.notes,
+  choice: subjects.reader,
+  post: '/anime/discussion/',
+  reviews: '/games/reviews/',
+  lists: workspaces.lists,
+  feeds: workspaces.feeds,
+  membership: subjects.realms,
+  books: '/books/',
+  visibility: '/developers/zones/',
 } satisfies Record<keyof typeof guide.links, string>;
 
 export const link = (key: keyof typeof links) => ({ href: links[key], text: guide.links[key] });

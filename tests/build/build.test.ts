@@ -137,14 +137,29 @@ describe.skipIf(!built)('build output', () => {
     expect(readFileSync(join(dist, 'robots.txt'), 'utf8')).toContain(`Sitemap: ${ORIGIN}/sitemap-index.xml`);
   });
 
-  test('every inner page offers a Handbook chapter alongside the product link', () => {
+  test('the header leads to the localized main site and public pages never route visitors to internal docs', () => {
+    const routes = new Map(pages.map(p => [p.route, p.html]));
     for (const p of pages) {
       expect(p.html, p.route).not.toMatch(/\/api\/notify|id="notify"|開放時通知我/);
-      expect(p.html, p.route).toContain(`href="https://rezics.com/${p.locale}/"`);
+      expect(p.html, p.route).not.toMatch(/docs\.rezics\.com|github\.com\/rezics\/[^"]*\/docs\//i);
+      const header = p.html.match(/<header\b[^>]*data-header.*?<\/header>/s)?.[0];
+      expect(header, p.route).toContain(`href="https://rezics.com/${p.locale}/"`);
       if (p.route === `/${p.locale}/`) continue;
-      const chapter = attr(p.html, /<a\b[^>]*class="close__read"[^>]*href="([^"]+)"/);
-      expect(chapter, p.route).toMatch(/^https:\/\/docs\.rezics\.com\/[a-z0-9-]+\//);
-      expect(chapter, p.route).not.toContain('undefined');
+      const next = attr(p.html, /<a\b[^>]*class="close__read"[^>]*href="([^"]+)"/);
+      expect(routes.has(next!), p.route + ' → ' + next).toBe(true);
+      expect(next).not.toBe(p.route);
+    }
+  });
+
+  test.each(builtLocales)('%s: menu destinations, including section links, are present in the same language', (locale) => {
+    const routes = new Map(pages.filter(p => p.locale === locale).map(p => [p.route,p.html]));
+    const home = routes.get(`/${locale}/`)!;
+    const anchors = [...home.matchAll(/<a [^>]*(?:data-cover|data-print)="[^"]+"[^>]*>/g)];
+    expect(anchors.length).toBeGreaterThan(18);
+    for (const [link] of anchors) {
+      const [route, fragment] = attr(link, /href="([^"]+)"/)!.split('#');
+      expect(routes.has(route!), link).toBe(true);
+      if (fragment) expect(routes.get(route!)!.includes(`id="${fragment}"`), link).toBe(true);
     }
   });
 

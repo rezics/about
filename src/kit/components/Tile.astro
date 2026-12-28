@@ -1,17 +1,11 @@
 ---
-/**
- * A flat tile (v3; the mock's `.t`): a muted paper colour with its text set on it, the name in
- * the serif (Latin names such as MCP Hub in Manrope) and one short line under it at the foot, an
- * arrow at the top right when it is a link. Square corners, no shadow; tiles sit 3 px apart in a
- * masonry, a row or a panel. As a link: on hover and focus the tone shifts away from the text
- * (a tile with light text deepens, one with dark text lightens, so contrast only grows), the
- * name rises a few pixels and the arrow slides in; a click presses it. `on` says light or dark
- * text; the exact shade that passes AA on `bg` comes from `inkOn` (src/kit/theme.ts).
- */
+// Keep the subject visible in the open part of the tile and the type on quiet paper.
+import { art, illustration } from '../art';
 import { locale } from '../locale';
-import { inkOn, type OnField } from '../theme';
+import { palette, type OnField } from '../theme';
 
 interface Props {
+  id: string;
   name: string;
   bg: string;
   on: OnField;
@@ -24,25 +18,29 @@ interface Props {
   rel?: string;
   /** Latin id at the top (v2; v3 tiles carry none). */
   tag?: string;
-  /** The paper grain over the colour (the header panels use it). */
-  grain?: boolean;
   /** Name size: `l` (masonry, 24 → 30 px), `m` (rows and panels, 20 → 24 px). */
   size?: 'l' | 'm';
   level?: 'h2' | 'h3' | 'p';
   class?: string;
   style?: string;
 }
-const { name, bg, on, href, line, lineOn = 'both', rel, tag, grain = false, size = 'l', level: Tag = 'p', class: className, style } = Astro.props;
+const { id, name, bg, on, href, line, lineOn = 'both', rel, tag, size = 'l', level: Tag = 'p', class: className, style } = Astro.props;
 const El = href ? 'a' : 'div';
 // Among CJK names, a Latin name (MCP Hub) is set in the sans; in Latin-script locales every name is serif.
 const latin = /^(zh|ja|ko)/.test(locale) && !/[\u2e80-\u9fff\uf900-\ufaff\uac00-\ud7af]/.test(name);
-const fg = inkOn(bg, on, grain);
+const section = Astro.url.pathname.split('/')[1]!;
+const print = illustration(id, href, section);
+const image = art[print];
+const dark = on === 'paper';
+const stock = dark ? palette.ink : palette.paper;
+const fg = dark ? palette.paper : palette.ink;
 ---
 <El
-  class:list={['tile', `tile--${size}`, on === 'ink' && 'tile--ink', href && 'tile--link', grain && 'grain', className]}
+  class:list={['tile', `tile--${size}`, on === 'ink' && 'tile--ink', href && 'tile--link', className]}
   href={href}
-  style={`--c:${bg};--on:${fg};${style ?? ''}`}
+  style={`--c:color-mix(in srgb,${stock} ${dark ? 68 : 74}%,${bg});--on:${fg};--crop:${image.focus};${style ?? ''}`}
 >
+  <img class:list={['tile__art',image.mark && 'tile__art--mark']} src={image.src} alt="" loading="lazy" decoding="async" width="800" height="600" />
   {(tag || rel) && (
     <span class="tile__top">
       {tag && <span class="tile__tag">{tag}</span>}
@@ -64,6 +62,7 @@ const fg = inkOn(bg, on, grain);
     --pad: clamp(16px, 1.6vw, 22px);
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -73,6 +72,39 @@ const fg = inkOn(bg, on, grain);
     background: var(--c);
     color: var(--on);
     transition: background-color 0.4s var(--ease-snap), scale 0.14s var(--ease-soft);
+  }
+  .tile__art {
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--crop);
+    opacity: .64;
+    filter: saturate(.72);
+    mask-image: linear-gradient(210deg, #000a, #0006 40%, transparent 88%);
+    transition: scale .85s var(--ease-snap), filter .7s, opacity .6s;
+  }
+  .tile--ink .tile__art { opacity: .51; }
+  .tile__art--mark {
+    width: 65%;
+    height: 88%;
+    top: -4%;
+    left: 41%;
+    object-fit: contain;
+    object-position: center;
+    mask-image: linear-gradient(205deg, #000c, #0007 55%, transparent);
+  }
+  .tile:not(.tile--link) .tile__art { opacity: .28; }
+  .tile__foot { position: relative; isolation: isolate; }
+  .tile__foot::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--pad) - 2.6em) calc(-1 * var(--pad)) calc(-1 * var(--pad));
+    background: linear-gradient(0deg, var(--c), color-mix(in srgb, var(--c) 72%, transparent) calc(100% - 2.9em), transparent);
   }
   .tile__top { position: absolute; top: var(--pad); left: var(--pad); right: calc(var(--pad) + 28px); display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; }
   .tile__tag { font-family: var(--f-latin), var(--f-cjk); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -108,6 +140,7 @@ const fg = inkOn(bg, on, grain);
     .tile--link:hover { background: color-mix(in oklab, var(--c) 88%, #000); }
     .tile--ink.tile--link:hover { background: color-mix(in oklab, var(--c) 86%, #fff); }
     .tile--link:hover .tile__name, .tile--link:hover .tile__line { translate: 0 -4px; }
+    .tile--link:hover .tile__art { scale: 1.055; filter: saturate(.94); opacity: .78; }
     .tile--link:hover .tile__arrow { opacity: 1; translate: 0 0; }
   }
   .tile--link:focus-visible { outline: 2px solid var(--on); outline-offset: -6px; background: color-mix(in oklab, var(--c) 88%, #000); }

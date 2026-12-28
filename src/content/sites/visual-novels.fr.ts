@@ -145,7 +145,7 @@ const strings = {
     follow: {
       label: 'Packs séparés',
       headline: 'Gardez la plateforme et élargissez la recherche de langues.',
-      body: 'Le manuel montre comment sélectionner Afficher toutes les langues et ouvrir les packs d’une édition. Une traduction séparée peut manquer à la liste des langues du jeu de base.',
+      body: 'Sélectionnez Afficher toutes les langues et ouvrez les packs de votre édition. Une traduction séparée peut manquer à la liste des langues du jeu de base.',
     },
     finale: 'Comparez les deux patchs de Quay Circle.',
   },

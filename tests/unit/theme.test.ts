@@ -27,7 +27,7 @@ describe('contrast', () => {
   test('text roles on paper pass AA; the quiet ink is for large text only', () => {
     expect(contrast(palette.ink, palette.paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(palette.muted, palette.paper)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast('#4a4e52', palette.paper)).toBeGreaterThanOrEqual(4.5); // --c-text
+    expect(contrast('#344963', palette.paper)).toBeGreaterThanOrEqual(4.5); // --c-text
     expect(contrast(palette.link, palette.paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(palette.quiet, palette.paper)).toBeGreaterThanOrEqual(3); // statements' second half
     expect(contrast(palette.link, palette.paper)).toBeGreaterThanOrEqual(3); // focus ring on paper

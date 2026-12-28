@@ -7,7 +7,8 @@ import { createObservatory } from '../../src/railway/observatory';
 import { Vector3 } from 'three';
 import { contrast } from '../../src/kit/color';
 import { covers, printOrigin } from '../../src/railway/spread';
-import { bands, subjects } from '../../src/torii/mosaic';
+import { bands } from '../../src/torii/mosaic';
+import { subjects } from '../../src/kit/directory';
 import type { Frame } from '../../src/torii/types';
 
 test('the long spread has one illustrated destination per subject', () => {

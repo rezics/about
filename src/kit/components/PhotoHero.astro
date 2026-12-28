@@ -59,6 +59,28 @@ const { title, eyebrow, lede, image, side = 'left', align = 'end', phoneBand = 2
   }
   .phero--bar { --hero-h: min(calc(100svh - var(--header-h) - var(--bar-h)), 820px); min-height: 560px; }
   .phero__pic { position: absolute; inset: 0; z-index: 0; }
+  /* Cool the warm studio paper into the same daylight as the rail journey. */
+  .phero__pic { filter: saturate(.82) brightness(1.04); }
+  .phero__pic::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: #cadaef;
+    mix-blend-mode: color;
+    opacity: .26;
+  }
+  @media (min-width: 1200px) {
+    .phero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to right, #f8faff9c, #f8faff4d 36%, transparent 60%);
+    }
+    .phero--right::before { scale: -1 1; }
+  }
   .phero__copy {
     position: relative;
     z-index: 1;

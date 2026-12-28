@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: 'Ces exemples présentent des outils en développement. Le manuel précise le rôle de chacun.',
+  closingBody: 'Ces outils sont en développement. Découvrez comment le contenu et les conditions d’installation varient selon les éditions.',
   pictures: {
     hero: 'Sur un fond blanc chaud, une grande feuille bleue déploie en éventail des feuilles bleu clair, violettes et vert canard.',
     store: 'Une feuille bleu clair traverse une fente dans une feuille bleue, son extrémité inférieure légèrement enroulée.',

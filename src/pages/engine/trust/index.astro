@@ -10,7 +10,7 @@ import Evidence from '../../../sites/trust/Evidence.astro';
 import DecisionTrail from '../../../sites/trust/DecisionTrail.astro';
 import ModuleEnd from '../../../sites/community/ModuleEnd.astro';
 import ModuleContents from '../../../sites/community/ModuleContents.astro';
-import { navigation } from '../../../kit/handbook';
+import { navigation } from '../../../kit/navigation';
 import site from '../../../content/sites/trust';
 
 const { nav } = navigation(Astro.url.pathname);
@@ -56,7 +56,7 @@ const s = site.strings;
     <FactGrid items={s.imports.facts!} label={s.imports.headline} />
   </Section>
 
-  <Section id="trust-humans" link={link('report')} eyebrow={s.humans.label} title={s.humans.headline} lead={s.humans.lead}>
+  <Section id="trust-humans" eyebrow={s.humans.label} title={s.humans.headline} lead={s.humans.lead}>
     <DecisionTrail {...s.humans.trail} items={s.humans.facts!.slice(0, 3)} />
     <FactList items={s.humans.facts!.slice(3)} />
   </Section>

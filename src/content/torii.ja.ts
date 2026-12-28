@@ -4,9 +4,10 @@ export const torii = {
   top: '先頭に戻る',
   pause: '動きを止める',
   play: '動きを再開',
+  music: 'BGM',
+  musicError: '音楽を再生できません。もう一度お試しください。',
   applications: 'アプリ',
   creation: '創作と探求',
-  guides: '製品ガイド',
   develop: '自分のアプリからインデックスを検索',
   products: {
     atlas: ['Worlds', '地図と年表で物語をたどる'],

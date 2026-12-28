@@ -1,4 +1,6 @@
 ---
+import Watermark from '../../kit/components/Watermark.astro';
+import { workspaceArt } from '../../kit/directory';
 import './options.css';
 import Arrow from '../../kit/components/Arrow.astro';
 import { kindFields, fieldStyle } from '../../kit/theme';
@@ -20,6 +22,7 @@ const ids = Object.keys(workspaces) as (keyof typeof workspaces)[];
             {task}
           </label>
           <div class="guide">
+            <Watermark print={workspaceArt[id]} />
             <div id={`task-${id}`}>
               <h3>{name}</h3>
               <p>{detail}</p>
@@ -46,8 +49,8 @@ const ids = Object.keys(workspaces) as (keyof typeof workspaces)[];
     line-height: 1.45;
   }
   label:last-of-type { border-bottom: 1px solid var(--c-line); }
-  .guide {
-    grid-area: 1 / 2 / span 9;
+  .guide { position: relative; isolation: isolate;
+    grid-area: 1 / 2 / span 10;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -67,7 +70,6 @@ const ids = Object.keys(workspaces) as (keyof typeof workspaces)[];
   @media (max-width: 767px) {
     .workspaces { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4px; }
     label { min-height: 44px; font-size: 14px; }
-    label:last-of-type { grid-column: 1 / -1; }
     .guide { grid-area: 6 / 1 / 7 / -1; gap: 16px; padding: 20px; }
     .guide p { margin-top: 10px; font-size: var(--t-s); }
   }

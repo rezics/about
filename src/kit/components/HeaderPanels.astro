@@ -1,13 +1,10 @@
 ---
-// The homepage leads into the illustrated directory. All menus share the
-// names of their destinations, including in the compact dialog.
-import { site, kindHref, moduleHref } from '../content';
-import { navigation } from '../handbook';
-import { kindFields, moduleFields } from '../theme';
+import { site } from '../content';
+import { navigation } from '../navigation';
+import { guide } from '../../content/product-guide';
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
-import Tile from './Tile.astro';
-import Clauses from '../Clauses.astro';
+import DirectoryWall from './DirectoryWall.astro';
 import { locale, localized } from '../locale';
 import { languageLabel, locales, localeNames } from '../locales';
 
@@ -15,76 +12,43 @@ interface Props {
   path: string;
 }
 const { path } = Astro.props;
-
-const { action, home, nav, kinds, modules, all } = navigation(path);
-const current = (href: string) => !home && path.startsWith(href) ? (path === href ? 'page' : 'true') : undefined;
+const { action, nav, all } = navigation(path);
+const panels = [
+  { id: 'products', title: nav.products, label: guide.directory, href: all },
+  { id: 'engine', title: nav.engine, label: guide.workIntro.all, href: '/engine/' },
+] as const;
 ---
 <div class="nav-layers">
-  <div id="panel-products" class="panel" popover data-panel data-lenis-prevent>
-    <ul class="ptiles ptiles--products" role="list">
-      <li class="ptiles__intro">
-        <p class="panel__title serif"><Clauses text={nav.productsIntro.title} /></p>
-        <p class="panel__body">{nav.productsIntro.body}</p>
-        <a class="panel__all link-draw" href={all}>{nav.productsIntro.all}<Arrow /></a>
-      </li>
-      {kinds.map((k) => (
-        <li aria-current={current(kindHref(k.id))}>
-          <Tile name={k.name} line={k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  <div id="panel-engine" class="panel" popover data-panel data-lenis-prevent>
-    <ul class="ptiles ptiles--engine" role="list">
-      <li class="ptiles__intro">
-        <p class="panel__title serif"><Clauses text={nav.engineIntro.title} /></p>
-        <p class="panel__body">{nav.engineIntro.body}</p>
-        <a class="panel__all link-draw" href="/engine/">{nav.engineIntro.all}<Arrow /></a>
-      </li>
-      {modules.map((m) => (
-        <li aria-current={current(moduleHref(m.id))}>
-          <Tile name={m.name} line={m.summary} href={moduleHref(m.id)} bg={moduleFields[m.id].field} on={moduleFields[m.id].on} size="m" grain />
-        </li>
-      ))}
-    </ul>
-  </div>
+  {panels.map(({ id, title, label, href }) =>
+    <nav id={'panel-' + id} class="panel" aria-label={title} popover data-panel data-lenis-prevent>
+      <DirectoryWall path={path} section={id} />
+      <div class="panel__rail">
+        <a class="panel__all link-draw" href={href}>{label}<Arrow /></a>
+        <span class="panel__caption" aria-hidden="true"></span>
+        <button type="button" class="panel__close" popovertarget={'panel-' + id} popovertargetaction="hide">
+          {nav.close}
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M2 16 16 2" fill="none" stroke="currentColor" stroke-width="1.45"/></svg>
+        </button>
+      </div>
+    </nav>
+  )}
 
   <dialog id="menu" class="sheet" aria-label={nav.menu} data-menu data-lenis-prevent>
     <div class="sheet__top">
-      <Logo label={site.name} />
+      <Logo label={site.name} wordmark={false} />
+      <a class="sheet__main link-draw" href={action.href}>{action.label}<Arrow /></a>
       <button type="button" class="sheet__close" command="close" commandfor="menu" data-menu-close autofocus>{nav.close}</button>
     </div>
     <div class="sheet__body">
-      <p class="sheet__label eyebrow">
-        {nav.products}
-        {!home && <a class="link-draw" href={all}>{nav.productsIntro.all}<Arrow /></a>}
-      </p>
-      <ul class="sheet__tiles" role="list">
-        {kinds.map((k) => (
-          <li aria-current={current(kindHref(k.id))}>
-            <Tile name={k.name} line={k.summary} href={kindHref(k.id)} bg={kindFields[k.id].field} on={kindFields[k.id].on} size="m" grain />
-          </li>
-        ))}
-      </ul>
-      <p class="sheet__label eyebrow">
-        {nav.engine}
-        <a class="link-draw" href="/engine/" aria-current={path === '/engine/' ? 'page' : undefined}>{nav.engineIntro.all}<Arrow /></a>
-      </p>
+      {panels.map(({ id, title, label, href }) =>
+        <section aria-label={title}>
+          <p class="sheet__label eyebrow">{title}<a class="link-draw" href={href}>{label}<Arrow /></a></p>
+          <DirectoryWall section={id} path={path} />
+        </section>
+      )}
       <ul class="sheet__list" role="list">
-        {modules.map((m) => (
-          <li>
-            <a class="sheet__module" href={moduleHref(m.id)} aria-current={current(moduleHref(m.id))}>
-              <span class="serif">{m.name}</span>
-              <span class="sheet__summary">{m.summary}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <ul class="sheet__list sheet__list--main" role="list">
-        <li><a class="serif" href="/developers/" aria-current={current('/developers/')}>{nav.developers}</a></li>
-        <li><a class="serif" href="/roadmap/" aria-current={current('/roadmap/')}>{nav.roadmap}</a></li>
-        <li><a class="serif" href={action.href}>{action.label}</a></li>
+        <li><a class="serif" href="/developers/" aria-current={path.startsWith('/developers/') ? 'true' : undefined}>{nav.developers}</a></li>
+        <li><a class="serif" href="/roadmap/" aria-current={path.startsWith('/roadmap/') ? 'true' : undefined}>{nav.roadmap}</a></li>
       </ul>
       <p class="sheet__label eyebrow">{languageLabel[locale]}</p>
       <ul class="sheet__langs" role="list">
@@ -96,129 +60,99 @@ const current = (href: string) => !home && path.startsWith(href) ? (path === hre
   </dialog>
 </div>
 <style>
-  .panel {
+  .panel, .sheet {
     position: fixed;
-    inset: var(--header-h) 0 auto 0;
+    inset: 0;
     width: 100%;
+    height: 100dvh;
     max-width: none;
-    max-height: calc(100dvh - var(--header-h));
+    max-height: none;
     margin: 0;
-    padding: 0 var(--gutter) var(--gutter);
+    padding: 0;
     border: 0;
     border-radius: 0;
     background: var(--c-bg);
     color: var(--c-fg);
     overflow: auto;
     overscroll-behavior: contain;
-    /* The page below dims through a shadow cast down from the panel's top edge, not ::backdrop:
-       a backdrop covers the header too and appears and disappears in one frame, outside the
-       panel's fade (the page flashed dark on hover). The shadow fades with the panel. */
-    box-shadow: 0 100vh 0 100vh color-mix(in srgb, var(--c-fg) 12%, transparent);
-    opacity: 1;
-    translate: 0 0;
-    transition: opacity 0.2s var(--ease-soft), translate 0.28s var(--ease-snap), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
   }
-  .panel:not(:popover-open) { opacity: 0; translate: 0 -6px; }
-  @starting-style {
-    .panel:popover-open { opacity: 0; translate: 0 -6px; }
+  .panel {
+    inset: var(--header-h) 0 auto;
+    height: calc(100dvh - var(--header-h));
+    grid-template-rows: minmax(422px, 1fr) auto;
+    scroll-padding-bottom: 58px;
   }
-  .ptiles { display: grid; gap: 3px; padding: 0; margin: 0; list-style: none; }
-  .ptiles--products { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .ptiles--engine { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .ptiles > li { display: flex; min-width: 0; }
-  .ptiles > li > :global(.tile) { flex: 1 1 auto; }
-  .ptiles__intro {
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px 18px 14px 0;
-  }
-  .panel__title { font-size: 22px; line-height: 1.3; }
-  .panel__body { color: var(--c-text); font-size: 14px; line-height: 1.6; }
-  .panel__all { align-self: flex-start; margin-top: auto; font-size: 14px; }
-
-  /* Phone sheet */
-  .sheet {
-    width: 100%;
-    max-width: none;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: 0 var(--gutter) 40px;
-    border: 0;
+  .panel:popover-open { display: grid; }
+  .panel::backdrop, .sheet::backdrop { background: transparent; }
+  .panel__rail {
     background: var(--c-bg);
+    display: grid;
+    grid-template-columns: 1fr minmax(0,3fr) 1fr;
+    padding: 0 var(--gutter);
+    align-items: center;
+    min-height: clamp(50px,6.4dvh,76px);
+    font-size: clamp(13px,1vw,17px);
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+  .panel__all { justify-self: start; }
+  .panel__caption { text-align: center; color: var(--c-text); line-height: 1.35; }
+  .panel__close, .sheet__close {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: .8em;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: flex-end;
     color: var(--c-fg);
-    overflow: auto;
-    overscroll-behavior: contain;
+    font-weight: 600;
   }
-  .sheet::backdrop { background: var(--c-bg); }
-  .sheet__top { position: sticky; top: 0; z-index: 1; background: var(--c-bg); display: flex; justify-content: space-between; align-items: center; height: var(--header-h); }
-  .sheet__close { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 44px; padding: 0 2px; color: var(--c-fg); font-size: 14px; font-weight: 600; }
-  .sheet__label { margin: 28px 0 12px; }
-  .sheet__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(108px, auto); gap: 3px; }
-  .sheet__tiles > li { display: flex; min-width: 0; }
-  .sheet__tiles > li > :global(.tile) { flex: 1 1 auto; --pad: 12px; }
-  .sheet__tiles :global(.tile__name) { --t-tile: 17px; }
-  .sheet__list { border-top: 1px solid var(--c-line); }
-  .sheet__list a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid var(--c-line); font-size: 19px; transition: translate var(--d-m) var(--ease-snap), color var(--d-s) var(--ease-soft); }
-  @media (hover: hover) { .sheet__list a:hover { color: var(--c-link); translate: 4px 0; } }
-  .sheet__list a:focus-visible { color: var(--c-link); translate: 4px 0; }
-  .sheet__list a:active { translate: 2px 0; }
-  .sheet__close:active { translate: 0 1px; }
-  .sheet__list--main { margin-top: 28px; }
-  .sheet__langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
-  .sheet__langs a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--c-line); font-size: 15px; }
-  .sheet__langs a[aria-current] { font-weight: 600; color: var(--c-link); }
+  .panel__close:is(:hover,:focus-visible), .sheet__close:is(:hover,:focus-visible) { color: var(--c-link); }
+  .panel__close svg { transition: rotate .42s var(--ease-snap); }
+  .panel__close:is(:hover,:focus-visible) svg { rotate: 90deg; }
 
-  /* The intro, label and summary all contribute to row height. Leave the
-     upper corner clear for the arrow on keyboard focus. */
-  .nav-layers .ptiles > li { min-height: clamp(156px, 19vh, 196px); }
-  .nav-layers .panel__all { overflow-wrap: anywhere; }
-  .nav-layers .ptiles :global(.tile) {
-    padding-top: calc(var(--pad) + 28px);
-    --tile-name: clamp(1.25rem, 1.6vw, 1.5rem);
+  /* Start the expanding edge at the actual trigger, including long translations. */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel:popover-open, .sheet[open] { animation: spread .52s cubic-bezier(.28,.64,.22,1); }
+    .sheet { --origin: 94% 4%; }
   }
-  .nav-layers :global(.tile .nw) { white-space: normal; }
-  .nav-layers :global(.tile__line) { hyphenate-limit-chars: 10 4 4; }
-  .nav-layers li[aria-current] :global(.tile__name),
-  .nav-layers .sheet__list a[aria-current] { text-decoration: underline; text-underline-offset: 0.18em; }
-  @media (max-width: 1299px) {
-    .nav-layers .ptiles--engine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 1079px) {
-    .nav-layers .ptiles--products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .nav-layers .ptiles--products .ptiles__intro {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px 24px;
-      min-height: 0;
-      padding-bottom: 24px;
-    }
-    .nav-layers .ptiles--products .panel__all { margin: 0 0 0 auto; }
-    .nav-layers .ptiles > li:not(.ptiles__intro) { min-height: 132px; }
+  @keyframes spread {
+    from { clip-path: circle(0 at var(--origin, 50% 0%)); }
+    to { clip-path: circle(var(--radius, 142vmax) at var(--origin, 50% 0%)); }
   }
 
-  .nav-layers .sheet { scroll-padding-block: calc(var(--header-h) + 8px) 12px; }
-  .nav-layers .sheet__label {
+  .sheet { padding-bottom: 44px; scroll-padding-block: calc(var(--header-h) + 8px) 12px; }
+  .sheet__top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--c-bg);
+    display: flex;
+    padding-inline: var(--gutter);
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-h);
+    font-size: 14px;
+  }
+  .sheet__main { display: inline-flex; align-items: center; gap: .4em; min-height: 44px; }
+  .sheet__label {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px 16px;
-    margin-block: 24px 16px;
+    margin: 22px var(--gutter) 14px;
     letter-spacing: normal;
   }
-  .nav-layers .sheet__label a { font-size: 14px; overflow-wrap: anywhere; }
-  .nav-layers .sheet__tiles :global(.tile) { padding-top: 32px; --tile-name: 18px; }
-  .nav-layers .sheet__tiles :global(.tile__arrow) { top: 8px; }
-  .nav-layers .sheet__tiles :global(.tile__line),
-  .sheet__summary { font-size: 13px; line-height: 1.5; }
-  .nav-layers .sheet__tiles :global(.tile__line) { margin-top: 5px; }
-  .nav-layers .sheet__module { display: grid; gap: 3px; line-height: 1.35; padding-block: 12px; }
-  .sheet__summary { color: var(--c-text); }
-  @media (max-width: 539px) {
-    .nav-layers .sheet__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .nav-layers .sheet__tiles > li:last-child { grid-column: 1 / -1; }
-  }
+  .sheet__body section:first-child .sheet__label { margin-top: 4px; }
+  .sheet__label a { font-size: 14px; overflow-wrap: anywhere; }
+  .sheet__list, .sheet__langs { margin-inline: var(--gutter); }
+  .sheet__list { margin-top: 24px; border-top: 1px solid var(--c-line); }
+  .sheet__list a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid var(--c-line); font-size: 19px; }
+  .sheet__list a[aria-current] { text-decoration: underline; text-underline-offset: 0.18em; }
+  .sheet__langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .sheet__langs a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--c-line); font-size: 15px; }
+  .sheet__langs a[aria-current], .sheet__list a:is(:hover,:focus-visible) { font-weight: 600; color: var(--c-link); }
 </style>

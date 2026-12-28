@@ -4,9 +4,10 @@ export const torii = {
   top: 'Back to top',
   pause: 'Pause animation',
   play: 'Resume animation',
+  music: 'Background music',
+  musicError: 'Music is unavailable. Try again.',
   applications: 'Applications',
   creation: 'Create and explore',
-  guides: 'Product handbook',
   develop: 'Search the index from your own app',
   products: {
     atlas: ['Worlds', 'Follow a story across maps and timelines'],

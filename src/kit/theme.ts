@@ -8,18 +8,18 @@ import type { KindId, ModuleId } from '../content/schema';
 
 export const palette = {
   /** Ground (paper), ink and muted text (AA for small text on paper). */
-  paper: '#efe9e0',
-  ink: '#26292d',
-  muted: '#606468',
+  paper: '#fafbfd',
+  ink: '#102440',
+  muted: '#506078',
   /** Links and the pill's hover. */
-  link: '#2f4fa3',
+  link: '#ae311e',
   /** Logo red: the logo only. Never text. */
   mark: '#df3d35',
-  /** A lighter and a deeper paper for quiet grounds (the code block's caption, the phone sheet). */
-  card: '#f4efe7',
-  panel: '#e7e0d5',
-  /** The spec's muted ink: large text only (a statement's second half, 4.2:1). */
-  quiet: '#6b6f73',
+  /** Subtle steps away from the page ground for panels and captions. */
+  card: '#f1f4f9',
+  panel: '#e6ebf2',
+  /** Secondary text in a statement. */
+  quiet: '#586a80',
 } as const;
 
 export type OnField = 'paper' | 'ink';
@@ -84,13 +84,8 @@ function ratio(a: string, b: string): number {
   return (x! + 0.05) / (y! + 0.05);
 }
 
-/** The first AA text shade. Grain can darken the field by at most .55 × .16 (tokens/base.css);
- * dark text is checked against that darkest paper. Light text only gains contrast from grain.
- * The optional third argument keeps existing flat-field callers unchanged. */
-export function inkOn(bg: string, on: OnField, grain = false): string {
-  if (grain && on === 'ink') {
-    bg = `#${[1, 3, 5].map((i) => Math.round(parseInt(bg.slice(i, i + 2), 16) * (1 - 0.55 * 0.16)).toString(16).padStart(2, '0')).join('')}`;
-  }
+/** The first AA text shade for the field. */
+export function inkOn(bg: string, on: OnField): string {
   const list = on === 'paper' ? LIGHT : DARK;
   return list.find((c) => ratio(c, bg) >= 4.5) ?? list[list.length - 1]!;
 }

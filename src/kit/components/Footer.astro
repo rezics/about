@@ -2,12 +2,13 @@
 // Preserve the order of local sections while making cross-product guides easy to find.
 import { site, kindHref, moduleHref, productHref } from '../content';
 import { guide } from '../../content/product-guide';
-import { handbook, navigation } from '../handbook';
+import { navigation } from '../navigation';
+import { torii } from '../../content/torii';
+import { applications } from '../directory';
 import Logo from './Logo.astro';
 
 const f = site.footer;
 const { nav, kinds, modules } = navigation(Astro.url.pathname);
-const resources = (['products', 'web', 'library', 'collections', 'research', 'benchmarks'] as const).map(handbook);
 const works = kinds.filter((k) => k.group === 'works');
 const agents = kinds.filter((k) => k.group === 'agents');
 ---
@@ -20,7 +21,7 @@ const agents = kinds.filter((k) => k.group === 'agents');
   <nav class="footer__cols" aria-label={f.sitemap}>
     <div>
       <p class="footer__head">{nav.products}</p>
-      <ul role="list">{works.map((k) => <li><a class="link-utility" href={kindHref(k.id)}>{k.name}</a></li>)}</ul>
+      <ul role="list"><li><a class="link-utility" href="/products/">{guide.directory}</a></li>{works.map((k) => <li><a class="link-utility" href={kindHref(k.id)}>{k.name}</a></li>)}</ul>
     </div>
     <div>
       <p class="footer__head">{guide.tools}</p>
@@ -34,8 +35,8 @@ const agents = kinds.filter((k) => k.group === 'agents');
       </ul>
     </div>
     <div>
-      <p class="footer__head">{guide.handbook}</p>
-      <ul role="list">{resources.map(({ label, href }) => <li><a class="link-utility" href={href}>{label}</a></li>)}</ul>
+      <p class="footer__head">{torii.applications}</p>
+      <ul role="list">{applications.map(({ name, href }) => <li><a class="link-utility" href={href}>{name}</a></li>)}</ul>
     </div>
     <div>
       <p class="footer__head">{site.name}</p>

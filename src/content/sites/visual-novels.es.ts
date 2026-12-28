@@ -145,7 +145,7 @@ const strings = {
     follow: {
       label: 'Paquetes independientes',
       headline: 'Conserva la plataforma y amplía la búsqueda de idiomas.',
-      body: 'El manual muestra cómo elegir Mostrar todos los idiomas y abrir los paquetes de una edición. Una traducción independiente puede faltar en la lista de idiomas del juego base.',
+      body: 'Elige Mostrar todos los idiomas y abre los paquetes de tu edición. Una traducción aparte puede faltar en la lista de idiomas del juego base.',
     },
     finale: 'Compara los dos parches de Quay Circle.',
   },

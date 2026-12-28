@@ -13,7 +13,7 @@ test('a print reader can find the coda, choose a citation guide and try a differ
   await expect(page.getByText(/finds the coda on page 217/)).toBeVisible();
 
   await page.getByRole('radio', { name: 'Build a bibliography' }).check();
-  await expect(page.getByRole('link', { name: 'Read about Cite' })).toHaveAttribute('href', /\/knowledge\/cite(?:\.md|\/)$/);
+  await expect(page.getByRole('link', { name: 'Read about Cite' })).toHaveAttribute('href', '/en/products/#cite');
   await expect(page.getByRole('link', { name: 'Read about Compare' })).toHaveCount(0);
 
   await page.getByRole('link', { name: /Write another ending/ }).click();

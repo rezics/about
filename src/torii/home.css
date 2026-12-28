@@ -37,8 +37,8 @@ body:has(.voyage) .header:focus-within,
 body:has(.voyage) .header:has(.tab[aria-expanded="true"]),
 body:has(.voyage) .header:has(:popover-open) { translate: none; }
 body:has(.voyage) .lang-menu {
-  --c-fg: #26292d;
-  color: #26292d;
+  --c-fg: var(--c-ink);
+  color: var(--c-ink);
   background: var(--c-bg);
 }
 body:has(.voyage) .header .logo { gap: 12px; }
@@ -64,7 +64,6 @@ body:has(.voyage[data-deep]) .header:is(:focus-within,:has([aria-expanded="true"
   background: var(--midnight);
 }
 
-body:has(.voyage) .panel { box-shadow: 0 100vh 0 100vh #0009; }
 body:has(.voyage) .header {
   background-image: linear-gradient(180deg, rgb(5 9 21 / 64%), transparent);
 }
@@ -470,6 +469,10 @@ html.js .voyage:not([data-live],[data-fallback]) .instruments {
 }
 @media (aspect-ratio < 27/25) {
   html:has(.voyage) { --header-h: clamp(60px,8.1svh,88px); --gutter: 6.2vw; }
+}
+@media (min-width: 900px) and (max-width: 1159px) {
+  body:has(.voyage) .header .header__tabs ul { gap: clamp(14px, 1.6vw, 20px); }
+  body:has(.voyage) .header .header__end { gap: 12px; }
 }
 @media (max-width: 1023px) {
   body:has(.voyage) .header .header__end { gap: 16px; }

@@ -16,16 +16,6 @@ export const site: Site = {
     close: '关闭',
     skip: '跳到主要内容',
     action: '前往 REZICS',
-    productsIntro: {
-      title: '九种内容，同一个索引',
-      body: '每一种都有自己的页面，背后共用同一套组成部分和同一张图。',
-      all: '查看全部',
-    },
-    engineIntro: {
-      title: '五个模块，十五个组成部分',
-      body: '每一种内容都由这些模块组成，社区和开发者也用它们来搭建。',
-      all: '查看引擎全貌',
-    },
     groups: { works: '作品与软件', agents: 'AI 代理与开发者' },
   },
   notFound: {

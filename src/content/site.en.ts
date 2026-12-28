@@ -16,16 +16,6 @@ export const site: Site = {
     close: 'Close',
     skip: 'Skip to main content',
     action: 'Visit REZICS',
-    productsIntro: {
-      title: 'Nine kinds, one index',
-      body: 'Each has its own pages, built from the same parts and connected to the same graph.',
-      all: 'View all',
-    },
-    engineIntro: {
-      title: 'Five modules, fifteen parts',
-      body: 'Every kind uses these modules. Communities and developers build with them too.',
-      all: 'Explore the engine',
-    },
     groups: { works: 'Works and software', agents: 'AI agents and developers' },
   },
   notFound: {

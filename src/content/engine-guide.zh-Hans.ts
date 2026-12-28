@@ -1,4 +1,3 @@
-/** About page actions and workspace examples. The handbook describes the current development plan. */
 export const guide = {
   jump: {
     engine: '比较结局',
@@ -17,6 +16,7 @@ export const guide = {
     link: '比较章节列表',
   },
   workspaces: {
+    feeds: { name: '动态', task: '关注一个主题', detail: '把喜欢的作者和常用的搜索放在一起。下次打开同一条动态流，就能接着看。' },
     notes: { name: '笔记', task: '记下想法', detail: '保存私人备忘前请先登录。访客请在离开或登录前下载文本副本。' },
     studio: { name: 'Studio', task: '开始写书稿', detail: '趁着印象鲜明写下场景，之后再决定放在书中哪里。' },
     dialogue: { name: '对话', task: '重温对话', detail: '在设备上打开导出的聊天记录。保留所需分支，去掉个人信息。' },
@@ -32,7 +32,6 @@ export const guide = {
     cite: '引用段落',
     sources: '核对引用',
     note: '发布笔记',
-    report: '举报与申诉',
     choice: '玩游戏书',
     post: '发起讨论',
     reviews: '撰写评论',

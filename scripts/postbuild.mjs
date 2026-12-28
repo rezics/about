@@ -25,9 +25,9 @@ const decode = (s) =>
 const meta = (html, key) => decode(html.match(new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]*content="([^"]*)"`, 'i'))?.[1] ?? '');
 
 // The guide cards use the same paper, ink and category colours as the site.
-const PAPER = '#efe9e0';
-const INK = '#26292d';
-const MUTED = '#606468';
+const PAPER = '#fafbfd';
+const INK = '#102440';
+const MUTED = '#506078';
 const KIND_FIELDS = ['#3f5a45', '#b77d77', '#26282b', '#2f4fa3', '#24555a', '#7768a3', '#c9963f', '#b8c58a', '#a9c3dc'];
 
 // Latin-script locales: longer clips for the same box (set per locale by og()).

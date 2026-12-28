@@ -2,7 +2,7 @@
 // Native popovers follow their invokers in the tab order even though HeaderPanels
 // renders after the content. The small-screen menu opens a modal dialog.
 import { site, kindHref } from '../content';
-import { navigation } from '../handbook';
+import { navigation } from '../navigation';
 import { locale, localized } from '../locale';
 import { languageLabel, locales, localeNames } from '../locales';
 import Logo from './Logo.astro';
@@ -12,7 +12,7 @@ interface Props {
 }
 const { path } = Astro.props;
 const { action, home, nav, kinds } = navigation(path);
-const section = kinds.some((k) => path.startsWith(kindHref(k.id)))
+const section = path.startsWith('/products/') || kinds.some((k) => path.startsWith(kindHref(k.id)))
   ? 'products'
   : path.startsWith('/engine/')
     ? 'engine'
@@ -68,7 +68,11 @@ const section = kinds.some((k) => path.startsWith(kindHref(k.id)))
     color: var(--c-fg);
     transition: translate var(--d-m) var(--ease-snap);
   }
-  :global(html.frame-away) .header { translate: 0 -100%; }
+  :global(body:has([data-panel]:popover-open)) .header {
+    translate: none;
+    background: var(--c-bg);
+  }
+  :global(html.frame-away:not(:has([data-panel]:popover-open))) .header { translate: 0 -100%; }
   .header__bar {
     height: var(--header-h);
     display: grid;
@@ -151,10 +155,12 @@ const section = kinds.some((k) => path.startsWith(kindHref(k.id)))
     .header__bar { grid-template-columns: auto 1fr; }
     .header__tabs { display: none; }
     .header__menu { display: inline-flex; align-items: center; }
-    .header__go { display: none; }
     .header__lang span { display: none; }
   }
 
+  @media (max-width: 519px) {
+    .header__go { display: none; }
+  }
   .header[data-guide]:focus-within { translate: none; }
   [data-guide] .header__go { white-space: nowrap; }
   [data-guide] .header__lang { min-width: 44px; justify-content: center; }
@@ -165,7 +171,10 @@ const section = kinds.some((k) => path.startsWith(kindHref(k.id)))
   }
   [data-guide] .lang-menu a:focus-visible { outline-offset: -4px; translate: none; }
   @media (min-width: 900px) and (max-width: 1159px) {
-    [data-guide] .header__tabs ul { gap: clamp(16px, 2.2vw, 24px); }
+    .header__bar { gap: 16px; }
+    .header__tabs ul { gap: clamp(14px, 1.6vw, 20px); }
+    .header__go { font-size: 13px; }
+    .tab { white-space: nowrap; font-size: 13px; }
     [data-guide] .header__lang span { display: none; }
   }
 </style>

@@ -1,7 +1,7 @@
 /* Site foundation (v3, .temp/sites/V3-SPEC.md; the reference is .temp/sites/v3-home-mock.html):
    the full-bleed 12-column grid, type roles (serif headings and statements, sans text), the
-   interactive roles (ink pill, underlined link, utility link), eyebrow labels and the paper
-   grain. Components add their own scoped styles; mini-sites restyle through the custom
+   interactive roles (ink pill, underlined link, utility link), and eyebrow labels.
+   Components add their own scoped styles. Mini-sites restyle through the custom
    properties in tokens.css, never by editing this file. */
 
 /* Grid: 12 columns, full bleed: the gutter is also the outer margin (one column on phones). */
@@ -53,7 +53,7 @@ p, dd, li, .lede { text-wrap: pretty; }
 /* Chromium's optimized line breaker can terminate the renderer when CJK text has explicit
    phrase breaks (also with script off). Those elements already have editorial break points;
    use the ordinary line breaker there. Unprocessed running text keeps pretty wrapping. */
-:is(h1, h2, h3, h4, p, dd, li):has(wbr) { text-wrap: wrap; }
+:is(h1, h2, h3, h4, p, dd, li):has(wbr) { text-wrap: wrap !important; }
 /* Phones: running text breaks between any characters again. */
 @media (max-width: 767px) {
   .lede, .lead { word-break: normal; }
@@ -100,19 +100,6 @@ main:not(:has(> .voyage)) :is(h1, h2, h3, .serif):is(:lang(de), :lang(en), :lang
   color: var(--c-muted);
 }
 
-/* Paper grain on a flat tile: a fixed fractal noise multiplied over the colour, barely there. */
-.grain { position: relative; isolation: isolate; }
-.grain::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--grain);
-  background-size: 180px 180px;
-  mix-blend-mode: multiply;
-  opacity: 0.16;
-  pointer-events: none;
-}
 /* Latin ids on tiles: 12 px, uppercase, tracked. */
 .tag { font-family: var(--f-latin), var(--f-cjk); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; }
 

@@ -51,8 +51,8 @@ export default {
     picker: {
       label: '工作区',
       headline: '带着自己的问题来。',
-      lead: '选择任务，打开对应指南。REZICS 仍在开发中。首个版本以图书和站内托管小说为主。',
-      legend: '工作区指南',
+      lead: '选一件想做的事，看看哪个工作区适合你。REZICS 仍在开发中，优先支持图书和站内托管小说。',
+      legend: '选择工作区',
       listTitle: '探索{kind}',
       link: '了解{kind}',
       note: '将工作区加入书签，下次可以从这里开始。分享自己的成果时，请使用成品链接。',

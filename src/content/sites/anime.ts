@@ -187,7 +187,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: '從你記得的場景開始。',
-        body: '手冊示範如何從單集配樂追查錄音，即使沒有影片可播放也能查。',
+        body: '從片尾的曲名和演奏者開始，即使沒有影片也能追查錄音。',
       },
       hero: {
         headline: '這首歌出現了兩次。',
@@ -260,7 +260,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: '找出你所看版本的配樂。',
-        body: '確認版本後，依照手冊範例，從「作品與組成部分」找到「使用的音樂」。',
+        body: '先確認自己看的版本，再從「作品與組成部分」找到「使用的音樂」。',
       },
       head: {
         headline: '集數可能變動。',
@@ -317,7 +317,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: '再看一次製作名單。',
-        body: '手冊示範如何用精確的場景出處辨認演奏版本。',
+        body: '記下場景、集數和時間，別人就能幫你辨認是哪一次演奏。',
       },
       head: {
         headline: '為下次觀看留下筆記。',
@@ -452,7 +452,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: '從錄音找到專輯。',
-        body: '手冊中的原聲帶案例示範如何確認手上版本的曲序。',
+        body: '同一首曲子在不同版本的原聲帶裡，可能排在不同的位置。請核對手上這一版的曲序。',
       },
       head: {
         headline: '同一首曲子可以有多位演奏者。',
@@ -488,7 +488,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: '回到製作名單列出的原作。',
-        body: '目錄指南示範如何從兩端查找關聯。',
+        body: '從動畫可以查到原作，從原作也能找到改編的動畫。',
       },
       head: {
         headline: '找出這一集的原著。',

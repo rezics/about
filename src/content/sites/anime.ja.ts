@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: '記憶に残る場面から始めましょう。',
-        body: 'ハンドブックでは、動画を再生できない場合でも、ある場面の音楽から録音にたどり着く方法を紹介します。',
+        body: '映像がなくても、エンドロールの曲名と演奏者が録音を探す手がかりになります。',
       },
       hero: {
         headline: '同じ曲が2度流れます。',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: '見た編集版で流れた音楽を探す。',
-        body: '版がわかったら、ハンドブックの例で「作品と構成」から「使用楽曲」に進みます。',
+        body: 'どの版を見たか確認してから、「作品と構成」で「使用楽曲」を探します。',
       },
       head: {
         headline: '話数は変わることがあります。',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: 'クレジットをもう一度見る。',
-        body: 'ハンドブックでは、場面を正確に示すことが演奏の特定にどう役立つかを紹介します。',
+        body: '場面の説明と話数、再生時間が分かると、ほかの人も演奏を特定しやすくなります。',
       },
       head: {
         headline: '次に見るときのためにメモを残しましょう。',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: '録音からアルバムをたどる。',
-        body: 'ハンドブックのサウンドトラックの例では、手元の版での収録位置を確認する方法を紹介します。',
+        body: 'サウンドトラックは版によって曲順が異なる場合があります。手元の版で収録位置を確かめましょう。',
       },
       head: {
         headline: 'ひとつの曲を複数の人が演奏することがあります。',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: 'クレジットに記された作品に戻りましょう。',
-        body: 'カタログガイドでは作品の関係を両側からたどります。',
+        body: 'アニメから原作をたどり、そこから別の映像化作品も探せます。',
       },
       head: {
         headline: 'エピソードの原作本を探しましょう。',

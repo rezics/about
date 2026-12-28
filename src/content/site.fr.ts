@@ -16,16 +16,6 @@ export const site: Site = {
     close: 'Fermer',
     skip: 'Aller au contenu principal',
     action: 'Accéder à REZICS',
-    productsIntro: {
-      title: 'Neuf domaines, un seul index',
-      body: 'Chacun a ses pages et repose sur les mêmes fonctions et le même index.',
-      all: 'Tout voir',
-    },
-    engineIntro: {
-      title: 'Cinq modules, quinze fonctions',
-      body: 'Ces modules composent chaque domaine et servent aussi aux communautés et aux développeurs.',
-      all: 'Voir l’ensemble du moteur',
-    },
     groups: { works: 'Œuvres et logiciels', agents: 'Agents IA et développeurs' },
   },
   notFound: {

@@ -20,7 +20,7 @@ const directory = {
   name: torii.index,
   itemListElement: bands.flat().map(({ title, description, href }, i) => ({
     '@type': 'ListItem', position: i+1, name: title, description,
-    url: new URL(href.startsWith('/') ? localized(href) : href, site.url).href,
+    url: new URL(localized(href), site.url).href,
   })),
 };
 ---
@@ -38,14 +38,12 @@ const directory = {
     {prints.map(({ band, i }) => (
       <div class="band" data-band={i}>
         {band.map(({ id, color, ink, title, description, href, src }) =>
-          <a class="print" data-print={id} href={href} hreflang={href.startsWith('https:') ? 'en' : undefined}
-            title={href.startsWith('https:') ? title + ' · ' + torii.guides : undefined}
+          <a class="print" data-print={id} href={href}
             style={{'--paper':color,'--ink':ink}}>
             <img class="print-art" src={src} alt="" width="800" height="800" decoding="async" fetchpriority="low" loading="lazy" />
             <div class="print-copy">
               <span class="print-name">{title}</span>
               <span class="print-line">{description}</span>
-              {href.startsWith('https:') && <span class="sr-only">{torii.guides}</span>}
             </div>
             <Arrow />
           </a>

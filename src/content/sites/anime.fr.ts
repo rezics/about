@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: 'Partez d’une scène dont vous vous souvenez.',
-        body: 'Le manuel suit un passage musical de l’épisode à l’enregistrement, même sans vidéo disponible.',
+        body: 'Le titre et les interprètes au générique peuvent vous mener à l’enregistrement, même sans la vidéo.',
       },
       hero: {
         headline: 'La chanson passe deux fois.',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: 'Retrouvez la musique de votre montage.',
-        body: 'Une fois la version identifiée, ouvrez Œuvres et parties, puis Musique utilisée dans l’exemple du manuel.',
+        body: 'Une fois la version identifiée, cherchez la musique utilisée sous Œuvres et parties.',
       },
       head: {
         headline: 'Le numéro d’un épisode peut changer.',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: 'Relisez le générique.',
-        body: 'Le manuel montre comment une référence précise à une scène aide à identifier une interprétation.',
+        body: 'Une scène, un numéro d’épisode et un minutage peuvent aider à identifier une interprétation.',
       },
       head: {
         headline: 'Laissez une note pour votre prochain visionnage.',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: 'Retrouvez l’album qui contient l’enregistrement.',
-        body: 'L’exemple de bande originale du manuel montre comment vérifier la position de la piste dans votre édition.',
+        body: 'L’ordre des pistes peut changer selon l’édition de la bande originale. Vérifiez votre exemplaire.',
       },
       head: {
         headline: 'Un air peut avoir plusieurs interprètes.',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: 'Revenez à l’œuvre citée au générique.',
-        body: 'Le guide du catalogue suit un lien dans les deux sens.',
+        body: 'Remontez de l’adaptation à l’œuvre originale, puis retrouvez ses autres adaptations.',
       },
       head: {
         headline: 'Retrouvez le livre à l’origine de l’épisode.',

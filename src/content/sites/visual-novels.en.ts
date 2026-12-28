@@ -145,7 +145,7 @@ const strings = {
     follow: {
       label: 'Separate packages',
       headline: 'Keep the platform and widen the language search.',
-      body: 'The handbook shows how to choose Show all languages and open the packages for a release. A separate translation can be missing from the base game’s language list.',
+      body: 'Choose Show all languages and check the packages for your release. A separate translation may be missing from the base game’s language list.',
     },
     finale: 'Compare the two patches from Quay Circle.',
   },

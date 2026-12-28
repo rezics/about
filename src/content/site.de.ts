@@ -16,16 +16,6 @@ export const site: Site = {
     close: 'Schließen',
     skip: 'Zum Hauptinhalt',
     action: 'Zu REZICS',
-    productsIntro: {
-      title: 'Neun Arten, ein Index',
-      body: 'Jede hat ihre eigene Seite. Darunter liegen dieselben Teile und derselbe Graph.',
-      all: 'Alle ansehen',
-    },
-    engineIntro: {
-      title: 'Fünf Module, fünfzehn Teile',
-      body: 'Jede Art besteht aus diesen Modulen. Communities und Entwickler bauen damit ebenfalls.',
-      all: 'Das Ganze ansehen',
-    },
     groups: { works: 'Werke und Software', agents: 'KI-Agenten und Entwickler' },
   },
   notFound: {

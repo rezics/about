@@ -1,6 +1,6 @@
 ---
 /**
- * A seamless wall of flat tiles (DESIGN.md "Direction v2"; the mock's hero wall): columns of
+ * A seamless wall of illustrated tiles (DESIGN.md "Direction v2"; the mock's hero wall): columns of
  * tiles 3 px apart that fill the wall's height, each tile's height a share of its column. The
  * wide layout and the phone layout each list their columns of `{ id, h }` (h is a relative
  * height); every item appears once in each, so the document order stays the items' order.
@@ -55,7 +55,7 @@ for (const it of items) if (!w.has(it.id) || !p.has(it.id)) throw new Error(`Til
     const lineOn = a.line && b.line ? 'both' : a.line ? 'wide' : b.line ? 'phone' : 'none';
     return (
       <li class="wall__cell" style={`--c1:${a.col};--r1:${a.row};--s1:${a.span};--c2:${b.col};--r2:${b.row};--s2:${b.span}`}>
-        <Tile name={it.name} bg={it.bg} on={it.on} href={it.href} tag={it.tag} line={it.line} lineOn={lineOn} level="h3" />
+        <Tile id={it.id} name={it.name} bg={it.bg} on={it.on} href={it.href} tag={it.tag} line={it.line} lineOn={lineOn} level="h3" />
       </li>
     );
   })}

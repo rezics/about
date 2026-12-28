@@ -1,4 +1,3 @@
-/** About page actions and workspace examples. The handbook describes the current development plan. */
 export const guide = {
   jump: {
     engine: 'Compare the endings',
@@ -17,6 +16,7 @@ export const guide = {
     link: 'Compare chapter lists',
   },
   workspaces: {
+    feeds: { name: 'Feeds', task: 'Follow a subject', detail: 'Bring favorite authors and saved searches together. Open the same feed when you want to catch up.' },
     notes: { name: 'Notes', task: 'Save a thought', detail: 'Sign in first to save a private memo. As a guest, download a text copy before leaving or signing in.' },
     studio: { name: 'Studio', task: 'Start a manuscript', detail: 'Write the scene while it’s fresh. Decide later where it fits in the book.' },
     dialogue: { name: 'Dialogue', task: 'Revisit a conversation', detail: 'Open an exported chat on your device. Keep the branch you need and leave personal details out.' },
@@ -32,7 +32,6 @@ export const guide = {
     cite: 'Cite a passage',
     sources: 'Check the references',
     note: 'Publish a note',
-    report: 'Reports and appeals',
     choice: 'Play a Gamebook',
     post: 'Start a discussion',
     reviews: 'Write a review',

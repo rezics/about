@@ -16,16 +16,6 @@ export const site: Site = {
     close: '닫기',
     skip: '본문으로 건너뛰기',
     action: 'REZICS로 이동',
-    productsIntro: {
-      title: '아홉 가지 종류, 하나의 색인',
-      body: '각 종류마다 별도 페이지가 있으며, 같은 구성 요소와 같은 그래프를 사용합니다.',
-      all: '모두 보기',
-    },
-    engineIntro: {
-      title: '다섯 모듈, 열다섯 구성 요소',
-      body: '각 종류는 이 모듈로 구성됩니다. 커뮤니티와 개발자도 이를 사용해 사이트를 만듭니다.',
-      all: '엔진 전체 보기',
-    },
     groups: { works: '작품과 소프트웨어', agents: 'AI 에이전트와 개발자' },
   },
   notFound: {

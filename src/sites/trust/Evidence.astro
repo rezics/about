@@ -1,16 +1,19 @@
 ---
+import Watermark from '../../kit/components/Watermark.astro';
 import { fieldStyle, kindFields } from '../../kit/theme';
 import site from '../../content/sites/trust';
 import Figures from '../community/Figures.astro';
 import Arrow from '../../kit/components/Arrow.astro';
 
 const { figures, headline, note } = site.strings.numbers;
+const prints = ['books', 'wiki', 'telescope'] as const;
 ---
 <Figures figures={figures.slice(0, 3)} label={headline} />
 <figure style={fieldStyle(kindFields.books)}>
   <ul role="list">
     {figures.slice(3).map(({ value, unit, body }, index) => (
       <li>
+        <Watermark print={prints[index % prints.length]!} />
         <p class="source"><span class="serif">{value}</span>{unit}</p>
         <p>{body}</p>
         {index === 0 && <Arrow />}
@@ -21,7 +24,7 @@ const { figures, headline, note } = site.strings.numbers;
 </figure>
 <style>
   ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--c-surface); }
-  li { position: relative; padding: clamp(22px, 2.4vw, 36px); font-size: var(--t-s); line-height: 1.75; }
+  li { isolation: isolate; position: relative; padding: clamp(22px, 2.4vw, 36px); font-size: var(--t-s); line-height: 1.75; }
   .source { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; line-height: 1.3; margin-bottom: 18px; }
   .source span { font-size: var(--t-h2); }
   li :global(svg) { position: absolute; top: 50%; right: 0; translate: 50% -50%; font-size: 26px; }

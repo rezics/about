@@ -4,9 +4,10 @@ export const torii = {
   top: '맨 위로',
   pause: '애니메이션 일시 정지',
   play: '애니메이션 재생',
+  music: '배경 음악',
+  musicError: '음악을 재생할 수 없습니다. 다시 시도하세요.',
   applications: '앱',
   creation: '창작과 탐색',
-  guides: '제품 안내서',
   develop: '내 앱에서 색인 검색하기',
   products: {
     atlas: ['Worlds', '지도와 연표로 이야기 따라가기'],

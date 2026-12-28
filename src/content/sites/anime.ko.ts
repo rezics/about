@@ -79,7 +79,7 @@ const site: MiniSite<AnimeStrings> = {
     landing: {
       closing: {
         headline: '기억에 남는 장면에서 시작하세요.',
-        body: '안내서에서는 재생할 영상이 없어도 에피소드에 쓰인 음악을 따라 녹음을 찾는 과정을 보여 줍니다.',
+        body: '영상이 없어도 엔딩 크레딧에 적힌 곡명과 연주자를 단서로 녹음을 찾을 수 있습니다.',
       },
       hero: {
         headline: '같은 곡이 두 번 흐릅니다.',
@@ -152,7 +152,7 @@ const site: MiniSite<AnimeStrings> = {
     seasons: {
       closing: {
         headline: '시청한 편집본의 음악을 찾아보세요.',
-        body: '버전을 확인했다면 안내서 예시에서 \'작품과 구성 요소\'를 거쳐 \'사용된 음악\'으로 이동하세요.',
+        body: '시청한 버전을 확인하고 작품과 구성 요소에서 사용된 음악을 찾으세요.',
       },
       head: {
         headline: '회차는 달라질 수 있습니다.',
@@ -209,7 +209,7 @@ const site: MiniSite<AnimeStrings> = {
     tracking: {
       closing: {
         headline: '크레딧을 다시 살펴보세요.',
-        body: '안내서에서는 장면을 정확히 짚어 주면 연주를 어떻게 확인할 수 있는지 보여 줍니다.',
+        body: '장면 설명과 회차, 재생 시각을 남기면 다른 사람도 어떤 연주인지 확인하기 쉽습니다.',
       },
       head: {
         headline: '다음에 볼 때를 위해 메모를 남기세요.',
@@ -344,7 +344,7 @@ const site: MiniSite<AnimeStrings> = {
     credits: {
       closing: {
         headline: '녹음을 따라 앨범을 찾으세요.',
-        body: '안내서의 사운드트랙 사례에서는 소장한 판본에서 트랙 위치를 확인하는 방법을 보여 줍니다.',
+        body: '사운드트랙의 곡 순서는 판본마다 다를 수 있습니다. 소장한 판본에서 곡의 위치를 확인하세요.',
       },
       head: {
         headline: '한 곡을 여러 사람이 연주할 수 있습니다.',
@@ -380,7 +380,7 @@ const site: MiniSite<AnimeStrings> = {
     adaptations: {
       closing: {
         headline: '크레딧에 적힌 작품으로 돌아가세요.',
-        body: '카탈로그 안내서에서는 양쪽에서 작품 간 관계를 따라갑니다.',
+        body: '애니메이션에서 원작을 찾고 원작에서 다른 각색 작품을 찾을 수 있습니다.',
       },
       head: {
         headline: '에피소드의 원작을 찾으세요.',

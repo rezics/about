@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: '这些示例介绍开发中的工具。手册说明了各工具的适用范围。',
+  closingBody: '这些工具仍在开发中。可以先看看各个版本在内容和安装条件上的区别。',
   pictures: {
     hero: '暖白色纸面上，一张蓝色大纸板从一角向外扇形展开，露出深浅不同的蓝色、紫色和青绿色纸片。',
     store: '一张浅蓝色纸片穿过蓝色纸板上的一道切口，下半段轻轻卷起。',

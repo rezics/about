@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: '開発中のツールを紹介する例です。各ツールの対象範囲はハンドブックで説明します。',
+  closingBody: 'これらのツールは開発中です。版ごとの収録内容とインストール条件の違いをご覧ください。',
   pictures: {
     hero: '温かな白い紙の上に、大きな青い台紙があります。一角から濃淡の異なる青、紫、青緑の紙片が扇状に広がっています。',
     store: '青い台紙に切り込みを入れ、薄青色の紙片を通しています。下半分はゆるく巻いています。',

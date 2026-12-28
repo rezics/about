@@ -1,0 +1,125 @@
+---
+import PageLayout from '../../kit/layouts/PageLayout.astro';
+import Closing from '../../kit/components/Closing.astro';
+import TileRow from '../../kit/components/TileRow.astro';
+import Arrow from '../../kit/components/Arrow.astro';
+import { art } from '../../kit/art';
+import { applications, creation, desks, tools, works, workspaceArt, type Entry } from '../../kit/directory';
+import { guide } from '../../content/product-guide';
+import { guide as engine } from '../../content/engine-guide';
+import { torii } from '../../content/torii';
+import engineSite from '../../content/sites/engine';
+import { site } from '../../kit/content';
+
+const groups = [
+  { id: 'works', label: site.nav.groups.works, entries: [...works, tools[0]!] },
+  { id: 'creation', label: torii.creation, entries: creation },
+  { id: 'workspaces', label: engineSite.strings.picker.label, entries: desks },
+  { id: 'applications', label: torii.applications, entries: applications },
+  { id: 'tools', label: guide.tools, entries: tools.slice(1) },
+];
+
+// Product entries without standalone sites have a named, linkable introduction here.
+function detail(entry: Entry) {
+  if (entry.id === 'atlas') return { id: 'worlds', description: engine.workspaces.worlds.detail };
+  if (Object.hasOwn(guide.apps, entry.id)) {
+    return { id: entry.id, description: guide.apps[entry.id as keyof typeof guide.apps] };
+  }
+  if (Object.hasOwn(workspaceArt, entry.id)) {
+    return { id: entry.id, description: engine.workspaces[entry.id as keyof typeof engine.workspaces].detail };
+  }
+}
+
+function tile(entry: Entry) {
+  const { id, name, href, summary: line, print } = entry;
+  const on = ['anime', 'atlas', 'wiki', 'visual-novels', 'software', 'skills', 'apis'].includes(print) ? 'ink' : 'paper';
+  return { id, name, line, href: id === 'atlas' ? '#worlds' : href, bg: art[print].color, on } as const;
+}
+---
+<PageLayout meta={{title: guide.directory, description: guide.description}}>
+  <div class="catalog wrap">
+    <header class="opening">
+      <h1 class="serif">{guide.directory}</h1>
+      <p class="phrase">{guide.description}</p>
+    </header>
+    <nav class="jump" aria-label={guide.directory}>
+      {groups.map(({id, label}) => <a href={'#' + id}>{label}<Arrow dir="down" /></a>)}
+    </nav>
+    {groups.map(({id, label, entries}) =>
+      <section id={id} aria-labelledby={'label-' + id}>
+        <h2 class="serif" id={'label-' + id}>{label}</h2>
+        {entries.some(entry => !detail(entry)) && <TileRow items={entries.map(tile)} />}
+        <div class="introductions">
+          {entries.map(entry => {
+            const intro = detail(entry);
+            if (!intro) return null;
+            const print = art[workspaceArt[entry.id as keyof typeof workspaceArt] ?? entry.print];
+            return (
+              <article id={intro.id} tabindex="-1" class:list={{ 'has-mark': print.mark }}>
+                <img src={print.src} loading="lazy" alt="" width="800" height="600" />
+                <h3 class="serif">{entry.name}</h3>
+                <p class="task phrase">{entry.summary}</p>
+                <p class="body">{intro.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
+    <p class="status">{guide.status}</p>
+  </div>
+  <Closing title={guide.start} />
+</PageLayout>
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    gap: 1.5rem var(--gutter);
+    padding-block: clamp(60px,8vw,150px) clamp(44px,5vw,88px);
+  }
+  .opening h1 { font-size: clamp(42px,7vw,128px); line-height: 1.15; font-weight: 500; }
+  .opening p { font-size: clamp(16px,1.45vw,24px); line-height: 1.68; max-width: 36em; color: var(--c-text); }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 clamp(20px,3.7vw,64px); border-block: 1px solid var(--c-line-strong); }
+  .jump a { display: inline-flex; gap: .45em; align-items: center; padding-block: 15px; font-size: 15px; font-weight: 550; }
+  .jump a:is(:hover,:focus-visible) { color: var(--c-link); }
+  .jump a :global(svg) { color: var(--c-link); }
+  h2 { font-weight: 520; font-size: clamp(26px,3vw,50px); line-height: 1.26; padding-block: clamp(50px,6.2vw,104px) 24px; }
+  .introductions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; }
+  section :global(.trow) + .introductions { margin-top: 3px; }
+  article {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(24px, 2.8vw, 64px);
+    color: var(--c-ink);
+    background: var(--c-card);
+    scroll-margin-block-start: 1.25em;
+  }
+  article:only-child { grid-column: 1/-1; }
+  article:target { box-shadow: inset 4px 0 var(--c-link); background: var(--c-panel); }
+  article img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 68%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    object-position: center 36%;
+    opacity: .42;
+    mask-image: linear-gradient(245deg, #000, transparent 78%);
+  }
+  article.has-mark img { width: 36%; top: -6%; right: -3%; object-fit: contain; }
+  article:only-child img { width: 53%; }
+  h3 { font-size: clamp(25px,2.35vw,44px); line-height: 1.24; font-weight: 520; }
+  .task { margin-block: .85em .45em; font-size: clamp(16px,1.25vw,22px); font-weight: 570; line-height: 1.55; }
+  .body { line-height: 1.75; font-size: clamp(15px,1.05vw,18px); max-width: min(38em,85%); }
+  .status { margin-top: 3em; padding-bottom: 2em; border-bottom: 1px solid var(--c-line); color: var(--c-muted); font-size: var(--t-s); }
+  @media (max-width: 767px) {
+    .opening, .introductions { grid-template-columns: minmax(0,1fr); }
+    .jump { gap: 0 20px; padding-block: 8px; }
+    .jump a { font-size: 14px; padding-block: 10px; }
+    .body { max-width: none; }
+    article img { max-height: 80%; opacity: .29; mask-image: linear-gradient(230deg,#000,transparent 67%); }
+  }
+</style>

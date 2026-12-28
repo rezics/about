@@ -51,8 +51,8 @@ export default {
     picker: {
       label: 'Arbeitsbereiche',
       headline: 'Bring deine eigene Frage mit.',
-      lead: 'Wähle eine Aufgabe, um die Anleitung zu öffnen. REZICS ist in Entwicklung. Im Mittelpunkt der ersten Version stehen Bücher und gehostete Romane.',
-      legend: 'Anleitungen zu Arbeitsbereichen',
+      lead: 'Wähle eine Aufgabe und finde den passenden Arbeitsbereich. REZICS ist in Entwicklung. Bücher und hier gehostete Romane haben Vorrang.',
+      legend: 'Arbeitsbereich wählen',
       listTitle: '{kind} erkunden',
       link: 'Mehr über {kind} lesen',
       note: 'Setze ein Lesezeichen für einen Arbeitsbereich, um beim nächsten Mal dort zu beginnen. Teile deine fertige Arbeit über den Link zum Ergebnis.',

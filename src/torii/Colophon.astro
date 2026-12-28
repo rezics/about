@@ -4,8 +4,9 @@ import { locale, localized } from '../kit/locale';
 import { languageLabel, locales, localeNames } from '../kit/locales';
 import { torii } from '../content/torii';
 import { guide as products } from '../content/product-guide';
-import { handbook, navigation } from '../kit/handbook';
-import { subjects } from './mosaic';
+import { navigation } from '../kit/navigation';
+import { subjects } from '../kit/directory';
+import Score from '../railway/Score.astro';
 import Arrow from './Arrow.astro';
 
 const f = site.footer;
@@ -19,7 +20,7 @@ const columns = [
   { label: nav.engine, links: modules.map(m => [m.name, moduleHref(m.id)]) },
   { label: f.agents, links: categories('agents') },
   { label: site.name, links: [
-    [torii.guides, handbook('products').href], [nav.developers,'/developers/'], [nav.roadmap,'/roadmap/'],
+    [products.directory,'/products/'], [nav.developers,'/developers/'], [nav.roadmap,'/roadmap/'],
     [f.source,f.sourceUrl], [nav.action,productHref],
   ] },
 ];
@@ -44,6 +45,7 @@ const columns = [
     <div class="colophon-meta">
       <span>{f.copyright}</span>
       <span>{f.colophon}</span>
+      <Score />
       <details>
         <summary aria-label={languageLabel[locale] + ' · ' + localeNames[locale]}>
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

@@ -3,7 +3,7 @@
 import type { MasonryItem } from '../../kit/components/TileMasonry.astro';
 import { accentRamp } from '../../kit/color';
 import { kindById, kindHref } from '../../kit/content';
-import { guideEntry } from '../../kit/handbook';
+import { guideEntry } from '../../kit/navigation';
 import { kindFields } from '../../kit/theme';
 import type { KindId } from '../../content/schema';
 import site from '../../content/sites/anime';

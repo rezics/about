@@ -2,7 +2,6 @@
 import './options.css';
 import Arrow from '../../kit/components/Arrow.astro';
 import { moduleHref } from '../../kit/content';
-import { handbook } from '../../kit/handbook';
 import { fieldStyle, kindFields } from '../../kit/theme';
 import site from '../../content/sites/engine';
 import { guide } from './guide';
@@ -42,7 +41,7 @@ const checks = [
       </li>
     ))}
   </ol>
-  <a class="link-draw" href={handbook('editions').href}>{guide.comparison.link}<Arrow /></a>
+  <a class="link-draw" href="/books/editions/">{guide.comparison.link}<Arrow /></a>
 </details>
 <p class="note">{config.note}</p>
 <style>

@@ -17,6 +17,7 @@ import {
   stops,
   visibility,
 } from '../railway/layout';
+import { mountScore } from '../railway/score';
 import { compose } from '../railway/compose';
 
 export function mountVoyage(root: HTMLElement) {
@@ -35,6 +36,7 @@ export function mountVoyage(root: HTMLElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const abort = new AbortController();
   const { signal } = abort;
+  mountScore(root, signal);
   const request = new URLSearchParams(location.search).get('motion');
   const entry = history.state;
   const frame: Frame = {
@@ -89,7 +91,7 @@ export function mountVoyage(root: HTMLElement) {
         if (actAt(j) === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      if (theme) theme.content = chapters[j]?.dataset.hour === 'night' ? '#08172e' : '#fafbfc';
+      if (theme) theme.content = chapters[j]?.dataset.hour === 'night' ? '#08172e' : '#fafbfd';
     }
     root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
     if (live) {

@@ -122,7 +122,7 @@ export type GamesStrings = {
 };
 
 const strings: GamesStrings = {
-  closingBody: '這些範例介紹開發中的工具。手冊說明各項工具涵蓋的範圍。',
+  closingBody: '遊戲工具還在開發中。你可以先看看各個版本在內容和安裝條件上的差異。',
   pictures: {
     hero: '暖白的紙面上，一張大的藍色紙板，從它的一角扇形展開深淺不同的藍、紫與青綠色紙片。',
     store: '一張淺藍色的紙片，穿過藍色紙板上切開的一道縫，下半段輕輕捲起。',

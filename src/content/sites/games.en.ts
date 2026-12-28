@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: 'These examples explore tools in development. The handbook explains what each one covers.',
+  closingBody: 'These tools are in development. Explore how the contents and installation requirements vary by release.',
   pictures: {
     hero: 'On warm white paper, a large blue sheet fans out into smaller pieces of blue, purple, and teal.',
     store: 'A light blue strip passes through a slit in blue paper, with its lower half curled gently upward.',

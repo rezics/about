@@ -1,4 +1,3 @@
-/** About page actions and workspace examples. The handbook describes the current development plan. */
 export const guide = {
   jump: {
     engine: 'Comparer les fins',
@@ -17,6 +16,7 @@ export const guide = {
     link: 'Comparer les listes de chapitres',
   },
   workspaces: {
+    feeds: { name: 'Flux', task: 'Suivre un sujet', detail: 'Réunissez vos auteurs favoris et vos recherches enregistrées. Retrouvez les nouveautés dans un même flux.' },
     notes: { name: 'Notes', task: 'Noter une idée', detail: 'Connectez-vous pour enregistrer un mémo privé. Sans compte, téléchargez une copie texte avant de partir ou de vous connecter.' },
     studio: { name: 'Studio', task: 'Commencer un manuscrit', detail: 'Écrivez la scène pendant qu’elle est encore fraîche. Décidez plus tard de sa place dans le livre.' },
     dialogue: { name: 'Dialogue', task: 'Revoir une conversation', detail: 'Ouvrez une discussion exportée sur votre appareil. Gardez la branche utile et écartez les détails personnels.' },
@@ -32,7 +32,6 @@ export const guide = {
     cite: 'Citer un passage',
     sources: 'Vérifier les références',
     note: 'Publier une note',
-    report: 'Signalements et recours',
     choice: 'Jouer à un livre-jeu',
     post: 'Lancer une discussion',
     reviews: 'Écrire une critique',

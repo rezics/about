@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: 'Estos ejemplos exploran herramientas en desarrollo. La guía explica qué abarca cada una.',
+  closingBody: 'Estas herramientas están en desarrollo. Explora las diferencias de contenido y requisitos de instalación entre ediciones.',
   pictures: {
     hero: 'Sobre un fondo blanco cálido, una lámina azul grande se abre en abanico desde una esquina en tonos azules, violetas y verde azulado.',
     store: 'Una hoja azul claro atraviesa una ranura cortada en una lámina azul y se curva suavemente en la parte inferior.',

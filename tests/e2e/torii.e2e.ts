@@ -346,3 +346,25 @@ test('Back during a guide script download restores a working chart', async ({ pa
   await page.locator('.track [href="#library"]').press('Enter');
   await expect(page.locator('#library .destination')).toBeFocused();
 });
+
+test('music is opt-in, shared with the footer and stops on leaving the homepage', async ({ page }) => {
+  let requests = 0;
+  page.on('request', req => { if (req.url().endsWith('/audio/night-railway.mp3')) requests++; });
+  await page.goto('/en/?motion=off');
+  const control = page.locator('.railway .score');
+  const footer = page.locator('.colophon .score');
+  await expect(control).toBeVisible();
+  expect(requests).toBe(0);
+  await control.press('Enter');
+  await expect(footer).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.locator('audio').evaluate(audio => (audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+  await footer.click();
+  await expect(control).toHaveAttribute('aria-pressed', 'false');
+  await footer.press('Space');
+  await expect(control).toHaveAttribute('aria-pressed', 'true');
+  const player = await page.locator('audio').elementHandle();
+  await page.locator('.colophon a[href="/en/products/"]').click();
+  await expect(page).toHaveURL(/\/en\/products\/$/);
+  await expect(page.locator('audio')).toHaveCount(0);
+  expect(await player!.evaluate(el => (el as HTMLAudioElement).paused)).toBe(true);
+});

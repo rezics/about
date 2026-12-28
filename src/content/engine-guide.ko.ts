@@ -1,4 +1,3 @@
-/** About page actions and workspace examples. The handbook describes the current development plan. */
 export const guide = {
   jump: {
     engine: '결말 비교',
@@ -17,6 +16,7 @@ export const guide = {
     link: '장 목록 비교',
   },
   workspaces: {
+    feeds: { name: '피드', task: '관심 주제 구독하기', detail: '좋아하는 작가와 저장한 검색을 한곳에 모으세요. 같은 피드에서 새 소식을 확인할 수 있습니다.' },
     notes: { name: '메모', task: '생각 저장하기', detail: '비공개 메모를 저장하려면 먼저 로그인하세요. 비회원이라면 떠나거나 로그인하기 전에 텍스트 사본을 다운로드하세요.' },
     studio: { name: '스튜디오', task: '원고 시작하기', detail: '생생할 때 장면을 쓰세요. 책의 어디에 넣을지는 나중에 정하세요.' },
     dialogue: { name: '대화', task: '대화 다시 보기', detail: '기기에서 내보낸 채팅을 여세요. 필요한 대화 갈래를 남기고 개인 정보는 빼세요.' },
@@ -32,7 +32,6 @@ export const guide = {
     cite: '구절 인용',
     sources: '참조 확인',
     note: '메모 공개',
-    report: '신고와 이의 제기',
     choice: '게임북 플레이',
     post: '토론 시작',
     reviews: '리뷰 작성',

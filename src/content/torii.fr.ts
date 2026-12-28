@@ -4,9 +4,10 @@ export const torii = {
   top: 'Haut de page',
   pause: 'Suspendre l’animation',
   play: 'Reprendre l’animation',
+  music: 'Musique de fond',
+  musicError: 'Lecture impossible. Réessayez.',
   applications: 'Applications',
   creation: 'Créer et explorer',
-  guides: 'Guide des produits',
   develop: 'Interroger l’index depuis votre application',
   products: {
     atlas: ['Worlds', 'Suivre un récit sur des cartes et des frises chronologiques'],

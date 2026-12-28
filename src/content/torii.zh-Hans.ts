@@ -4,9 +4,10 @@ export const torii = {
   top: '回到顶部',
   pause: '暂停动画',
   play: '继续播放',
+  music: '背景音乐',
+  musicError: '音乐暂时无法播放，请重试。',
   applications: '应用程序',
   creation: '创作与探索',
-  guides: '产品手册',
   develop: '从你的应用搜索索引',
   products: {
     atlas: ['Worlds', '在地图与时间线上追寻故事'],

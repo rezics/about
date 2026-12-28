@@ -2,7 +2,7 @@ import type { MiniSite } from '../schema';
 import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
-  closingBody: '개발 중인 도구를 살펴보는 예시입니다. 각 도구의 범위는 안내서에서 설명합니다.',
+  closingBody: '이 도구들은 개발 중입니다. 출시 버전에 따라 구성과 설치 조건이 어떻게 다른지 살펴보세요.',
   pictures: {
     hero: '따뜻한 흰 종이 위에 큰 파란 종이가 놓여 있고, 한쪽 모서리에서 여러 농도의 파란색, 보라색, 청록색 종이가 부채처럼 펼쳐집니다.',
     store: '연한 파란 종이가 파란 종이에 난 틈을 지나며 아래쪽이 살짝 말려 있습니다.',

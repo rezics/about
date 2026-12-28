@@ -20,20 +20,18 @@
    absent and the local Noto Sans CJK TC or the system face stands in. */
 
 :root {
-  /* Palette (V3-SPEC "Tokens") */
-  --c-paper: #efe9e0;
-  --c-ink: #26292d;
-  --c-muted: #606468;
-  --c-link: #2f4fa3;
+  /* The railway’s snow, ink and vermilion, shared by the entire site. */
+  --c-paper: #fafbfd;
+  --c-ink: #102440;
+  --c-muted: #506078;
+  --c-link: #ae311e;
   --c-mark: #df3d35;
-  --c-card: #f4efe7;
-  --c-panel: #e7e0d5;
-  /* The spec's muted ink #6b6f73 reads 4.2:1 on paper: large text only (a statement's second
-     half). Small muted text (eyebrows, captions) takes --c-muted, 4.9:1. */
-  --c-quiet: #6b6f73;
-  --c-accent-bg: #e3e4ea;
-  --c-accent-fg: #2f4fa3;
-  --c-border: #d9d1c4;
+  --c-card: #f1f4f9;
+  --c-panel: #e6ebf2;
+  --c-quiet: #586a80;
+  --c-accent-bg: #f8ebe7;
+  --c-accent-fg: var(--c-link);
+  --c-border: #cfd8e3;
 
   /* Semantic tokens: everything in the kit reads these, never the palette names above, so a
      site may set its own theme on [data-site='<id>'] (src/kit/README.md "Themes"). */
@@ -41,13 +39,13 @@
   --c-fg: var(--c-ink);
   --c-surface: var(--c-card);
   --c-soft: var(--c-panel);
-  --c-line: rgb(38 41 45 / 0.14);
-  --c-line-strong: rgb(38 41 45 / 0.26);
-  /* Running text in sections (the mock's body grey, 6.9:1 on paper). */
-  --c-text: #4a4e52;
+  --c-line: rgb(16 36 64 / 0.14);
+  --c-line-strong: rgb(16 36 64 / 0.26);
+  /* Running text in sections. */
+  --c-text: #344963;
   /* The ink band (deprecated in v3) and the code block. */
-  --c-ink-band: #26292d;
-  --c-code: #26292d;
+  --c-ink-band: var(--c-ink);
+  --c-code: var(--c-ink);
   --c-accent: var(--c-link);
   /* Text on a link-coloured fill (the primary pill); a dark theme with a light link sets it dark. */
   --c-on-link: #ffffff;
@@ -60,8 +58,8 @@
   --c-band-bg: var(--c-ink);
   --c-band-fg: var(--c-paper);
   --c-band-muted: #b9bcbf;
-  --c-band-line: rgb(239 233 224 / 0.16);
-  --c-band-line-strong: rgb(239 233 224 / 0.32);
+  --c-band-line: rgb(250 251 253 / 0.16);
+  --c-band-line-strong: rgb(250 251 253 / 0.32);
   --c-band-link: #a9c3dc;
 
   /* A field: set per element from src/kit/theme.ts (style="--field:…;--on-field:…"). On a
@@ -144,8 +142,6 @@
   --shadow-card-hover: none;
   --shadow-float: none;
 
-  /* A subtle paper grain (fractal noise, multiplied) for flat tiles: `.grain` in base.css. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* Motion: quiet. Content fades and rises a few pixels; images settle from a slight scale. */
   --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);

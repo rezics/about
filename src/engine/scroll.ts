@@ -19,7 +19,9 @@ export function initScroll() {
     addEventListener('scroll', nativeTick, { passive: true });
     return;
   }
-  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, anchors: { offset: -80 } });
+  // Astro handles fragment clicks and native focus. A second jump from Lenis
+  // uses the previous scroll position after the browser has moved to the target.
+  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 });
   lenis.on('scroll', (l: Lenis) => {
     state.y = l.scroll;
     state.velocity = l.velocity;
@@ -54,7 +56,7 @@ export function resetScroll() {
   state.y = 0;
   state.velocity = 0;
 }
-export function scrollToTarget(target: string | HTMLElement | number, immediate = false, offset = -80) {
+export function scrollToTarget(target: string | HTMLElement | number, immediate = false, offset = 0) {
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (el === null) return;
   if (lenis) {

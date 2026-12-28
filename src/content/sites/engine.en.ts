@@ -51,8 +51,8 @@ export default {
     picker: {
       label: 'Workspaces',
       headline: 'Bring your own question.',
-      lead: 'Choose a task to open its guide. REZICS is in development. Books and hosted novels lead the first release.',
-      legend: 'Workspace guides',
+      lead: 'Pick a task to find a workspace. REZICS is in development. Books and hosted novels come first.',
+      legend: 'Choose a workspace',
       listTitle: 'Explore {kind}',
       link: 'Read about {kind}',
       note: 'Bookmark a workspace to start there next time. To share something you made, use the link for the finished piece.',

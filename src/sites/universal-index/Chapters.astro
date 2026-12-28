@@ -2,7 +2,6 @@
 import { serial, paperback } from '../engine/editions';
 import { guide } from '../engine/guide';
 import { fieldStyle, kindFields } from '../../kit/theme';
-import { handbook } from '../../kit/handbook';
 import Arrow from '../../kit/components/Arrow.astro';
 ---
 <figure style={fieldStyle(kindFields.books)}>
@@ -17,7 +16,7 @@ import Arrow from '../../kit/components/Arrow.astro';
       </div>
     </div>
   ))}
-  <a class="link-draw" href={handbook('editions').href}>{guide.comparison.link}<Arrow /></a>
+  <a class="link-draw" href="/books/editions/">{guide.comparison.link}<Arrow /></a>
 </figure>
 <style>
   figure { margin-bottom: 32px; }

@@ -145,7 +145,7 @@ const strings = {
     follow: {
       label: 'Separate Pakete',
       headline: 'Behalte die Plattform bei und erweitere die Sprachsuche.',
-      body: 'Das Handbuch zeigt, wie du „Alle Sprachen anzeigen“ wählst und die Pakete einer Ausgabe öffnest. Eine separate Übersetzung kann in der Sprachliste des Grundspiels fehlen.',
+      body: 'Wähle „Alle Sprachen anzeigen“ und öffne die Pakete deiner Ausgabe. Eine separate Übersetzung kann in der Sprachliste des Grundspiels fehlen.',
     },
     finale: 'Vergleiche die beiden Patches von Quay Circle.',
   },

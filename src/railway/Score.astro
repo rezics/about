@@ -1,0 +1,12 @@
+---
+import { torii } from '../content/torii';
+---
+<button type="button" class="score" aria-pressed="false" aria-label={torii.music}
+  title={torii.music} data-error={torii.musicError} hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+    fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9h4l5-4v14l-5-4H3z" />
+    <path class="quiet" d="m16 10 5 5m0-5-5 5" />
+    <path class="wave" d="M16 9a4.5 4.5 0 0 1 0 6M19 6a8.7 8.7 0 0 1 0 12" />
+  </svg>
+</button>

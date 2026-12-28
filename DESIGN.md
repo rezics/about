@@ -12,6 +12,8 @@ The railway leads to a choice a visitor can make. [Goodreads readers](https://ww
 
 ### Five destinations
 
+The homepage score starts only on request. Keep the same player available during motion and still reading, with a second control in the footer. Stop playback on leaving the page.
+
 The [camera timeline](src/railway/layout.ts) keeps eight addressable reading positions. Maintain every fragment on direct entry and on the return trip. Keep the shortcut to the full directory available throughout the journey.
 
 1. **Start** (`#threshold`). Set two lines inside the gate, followed by the purpose of the index. As they part, the vanishing point leads into the Milky Way.
@@ -25,7 +27,7 @@ The [camera timeline](src/railway/layout.ts) keeps eight addressable reading pos
 - [Passage](src/railway/passage.ts) samples the printed strokes and projects the type and its loose grains together. [Compose](src/railway/compose.ts) ties the gate, chart, signature and closing wordmark to scroll position. The accessible heading supplies both lines in the still view.
 - [The star chart](src/railway/route.ts) shares its axes with the chapter links and the last grains of the railway. [The manuscript](src/railway/manuscript.ts) projects each letter and the nib onto the same curved page. Check both alignments while scrolling in either direction.
 - Let motion run continuously and give words time to settle. Keep the sky open for the title on wide screens and put the artwork below the copy on phones. No scroll snapping, timed waits or required clicks. Support reverse travel, pause, chapter links, keyboard input and still reading.
-- The directory owns product breadth. Keep it full bleed over several screens. Library and Worlds share the opening with other destinations. Finish with useful footer links above the red wordmark. The product is **Worlds**. An atlas is an object within it. The handbook path still uses `atlas`.
+- The directory owns product breadth. Keep it full bleed over several screens. Library and Worlds share the opening with other destinations. Finish with useful footer links above the red wordmark. The product is **Worlds**. An atlas is an object within it.
 - [Journey](src/railway/Journey.astro) owns the accessible reading. [Layout](src/railway/layout.ts) connects the eight stops to the camera. [Scene](src/railway/scene.ts) renders Three.js layers. [The controller](src/torii/home.ts) handles input and fallback.
 - Review the entry, alignment, separation and return in both scroll directions. Inspect intermediate frames on phone, desktop and ultrawide screens. Run `task railway:stills` after artwork or lettering changes and check both `/en/?motion=on` and `/en/?motion=off` in a production build. The same destinations must work with scripts or WebGL unavailable.
 
@@ -33,6 +35,8 @@ The [camera timeline](src/railway/layout.ts) keeps eight addressable reading pos
 
 All eight languages use the same [homepage](src/pages/index.astro), [illustrated directory](src/torii/mosaic.ts) and [footer](src/torii/Colophon.astro). Localize the letters in the landscape, on the rails and in the manuscript along with the reading. [Lettering](src/railway/lettering.ts) supplies the same text to the live camera and stills. The gate, railway, quill and open book each need a local poster in five aspect ratios. Check the two-line title between the pillars, especially on narrow screens.
 
-Product pages use editorial headings, paper still lifes and flat tiles in the product colours. Give each section one idea, clear space for type and an obvious next step. See [the kit](src/kit/README.md) for examples, [tokens](src/styles/tokens.css) for typography and [theme](src/kit/theme.ts) for colour.
+The header opens a wall of illustrated links from the selected tab. Fit all four rows below the header on desktop and give the same links room to scroll on a phone. The main action opens the REZICS site in the current language.
 
-The [content schema](src/content/schema.ts) defines the product order and shared parts. [Copy checks](tests/unit/copy.test.ts) cover the product pages. Each section links its product sources in `src/sites/<section>/facts.md`. The [chapter map](src/kit/handbook.ts) sends readers to a relevant task in the Handbook.
+Product pages use editorial headings, paper still lifes and quiet crops of the same prints behind the type. Give each section one idea, clear space for type and an obvious next step. See [the kit](src/kit/README.md) for examples, [tokens](src/styles/tokens.css) for typography and [theme](src/kit/theme.ts) for colour.
+
+The [content schema](src/content/schema.ts) defines the product order and shared parts. [Copy checks](tests/unit/copy.test.ts) cover the product pages. Each section links its product sources in `src/sites/<section>/facts.md`. Sources are for authors. The [reading paths](src/kit/navigation.ts) keep visitors in About, with a [product index](src/pages/products/index.astro) for features that share a page.

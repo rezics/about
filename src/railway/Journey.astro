@@ -3,8 +3,9 @@ import * as writing from '../content/railway';
 import { locale } from '../kit/locale';
 import { lettering } from './lettering';
 import { torii } from '../content/torii';
+import Score from './Score.astro';
 import Arrow from '../torii/Arrow.astro';
-import { guideEntry } from '../kit/handbook';
+import { guideEntry } from '../kit/navigation';
 import { kindById, kindHref } from '../kit/content';
 import { stars } from './route';
 import { acts, lengthInScreens } from './layout';
@@ -21,6 +22,9 @@ const paths = {
 };
 ---
 <div class="voyage railway" data-voyage data-railway style={{'--stops':lengthInScreens}}>
+  <audio data-score preload="none" loop></audio>
+  <Score />
+  <span class="sr-only" role="status" data-score-status></span>
   <div class="vista">
     <div role="img" class="sr-only" aria-label={copy.alt}></div>
     <div class="scene"><canvas aria-hidden="true" data-lettering={JSON.stringify(lettering(writing, locale))}></canvas></div>
