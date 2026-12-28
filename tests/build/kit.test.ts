@@ -1,72 +1,89 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import { locales, sourceLocale } from '../../src/kit/locales';
+import { pageHref, sites } from '../../src/kit/sites';
 
-const dist = new URL('../../dist/zh-Hant/', import.meta.url);
-const built = existsSync(new URL('index.html', dist));
-const html = (route: string) => readFileSync(new URL(`${route.replace(/^\//, '')}index.html`, dist), 'utf8');
-const firstRow = (page: string) => page.match(/<section\b[^>]*class="prow\b[\s\S]*?<\/section>/)?.[0] ?? '';
+const dist = new URL('../../dist/', import.meta.url);
+const built = locales.filter(locale => existsSync(new URL(`${locale}/index.html`, dist)));
+const html = (route: string, locale = sourceLocale) =>
+  readFileSync(new URL(locale + route + (route.endsWith('/') ? 'index.html' : ''), dist), 'utf8');
 const attrs = (tag: string) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
 
-describe.skipIf(!built)('shared photograph options', () => {
-  const priority = ['/anime/credits/', '/anime/adaptations/', '/developers/apps/', '/games/guides/', '/manga/series/', '/manga/progress/', '/manga/adaptations/', '/manga/publish/', '/mcp/directory/', '/mcp/evidence/', '/mcp/versions/', '/skills/publish/', '/software/catalogue/', '/software/compatibility/', '/software/connections/'];
-  test.each(priority)('%s forwards PhotoRow priority to its image', route => {
-    const row = firstRow(html(route));
-    const image = attrs(row.match(/<img\b[^>]*>/)?.[0] ?? '');
-    expect(image.loading).toBe('eager');
-    expect(image.fetchpriority).toBe('high');
-    expect(image.decoding).toBe('sync');
-    expect(image.width).toBeTruthy();
-    expect(image.height).toBeTruthy();
-  });
+const text = (html = '') => html.replace(/<[^>]*>/g, '').trim();
 
-  test('rows without priority keep lazy loading', () => {
-    const image = attrs(firstRow(html('/visual-novels/')).match(/<img\b[^>]*>/)?.[0] ?? '');
-    expect(image.loading).toBe('lazy');
-    expect(image.fetchpriority).toBeUndefined();
-  });
+const guides = sites.flatMap(site => {
+  const tabs = site.pages.map(page => pageHref(site, page));
+  return tabs.map(route => ({
+    route, plate: route === '/books/library/' ? 'library' : site.id,
+    cover: route === site.base || route === '/books/library/', tabs,
+  }));
+});
+guides.push({ route: '/404.html', plate: 'missing', cover: true, tabs: [] });
 
-  test.each(priority.filter(route => !route.startsWith('/mcp/')))('%s places responsive preloads in the document head and matches Picture sources', route => {
-    const page = html(route);
-    const head = page.match(/<head[\s\S]*?<\/head>/)![0];
-    const body = page.slice(page.indexOf('<body'));
-    const links = [...head.matchAll(/<link\b[^>]*as="image"[^>]*>/g)].map(m => attrs(m[0]));
-    const sources = [...firstRow(page).matchAll(/<source\b[^>]*type="image\/avif"[^>]*>/g)].map(m => attrs(m[0]));
-    expect(links.length).toBeGreaterThan(0);
-    expect(body).not.toMatch(/<link\b[^>]*as="image"/);
-    for (const link of links) {
-      const source = link.media === '(max-width: 767px)' ? sources.find(s => s.media === link.media) ?? sources.find(s => !s.media)! : sources.find(s => !s.media)!;
-      expect(link.imagesrcset).toBe(source.srcset);
-      expect(link.imagesizes).toBe(link.media === '(max-width: 767px)' ? '100vw' : source.sizes);
-      expect(link.type).toBe('image/avif');
-      expect(link.fetchpriority).toBe('high');
+function checkIllustration(container: string, width: number, height: number) {
+  const image = attrs(container.match(/<img\b[^>]*>/)?.[0] ?? '');
+  expect(image).toMatchObject({ width: String(width), height: String(height), alt: '' });
+  const src = image.src ?? '';
+  expect(src).toMatch(/^\/[^?]+\.svg(?:\?.*)?$/);
+  expect(existsSync(new URL(src.slice(1), dist)), src).toBe(true);
+  return image;
+}
+
+describe.skipIf(!built.length)('illustrated guides', () => {
+  test.each(guides)('$route opens on its own print and links to its chapters', ({ route, plate, cover, tabs }) => {
+    for (const locale of built) {
+      const page = html(route, locale);
+      const body = attrs(page.match(/<body\b[^>]*>/)?.[0] ?? '');
+      expect(body['data-plate'], locale).toBe(plate);
+      expect('data-cover' in body, locale).toBe(cover);
+
+      const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+      const openings = main.match(/<section\b[^>]*class="(?:cover|phead)(?: [^"]*)?"[^>]*>[\s\S]*?<\/section>/g) ?? [];
+      expect(openings, locale).toHaveLength(1);
+      const opening = openings[0]!;
+      expect(text(opening.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0]), locale).toBeTruthy();
+      if (cover) {
+        expect(attrs(opening.split('>')[0]!)['data-plate']).toBe(plate);
+        const copy = opening.split('class="cover__copy"')[1] ?? '';
+        expect(text(copy.match(/class="cover__lede"[^>]*>([\s\S]*?)<\/p>/)?.[1]), locale).toBeTruthy();
+        const print = opening.match(/<div\b[^>]*class="cover__window"[\s\S]*?<\/svg>/)?.[0] ?? '';
+        expect(print).toContain('aria-hidden="true"');
+        expect(print).toMatch(/<svg\b[^>]*viewBox="0 0 1600 960"/);
+        expect(print).toContain('data-plane="near"');
+        expect(print).toContain('data-plane="far"');
+        const actions = copy.match(/class="cover__act"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
+        const primary = actions.match(/<a\b[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+        expect(text(primary), locale).toBeTruthy();
+        const href = attrs(primary).href ?? '';
+        if (plate === 'missing') expect(href).toBe(`/${locale}/`);
+        else {
+          expect(href).toMatch(/^#[\w-]+$/);
+          expect(main.slice(main.indexOf(opening) + opening.length)).toContain(`id="${href.slice(1)}"`);
+        }
+      } else {
+        const image = checkIllustration(opening.split('class="phead__art"')[1] ?? '', 1600, 960);
+        expect(image.loading).not.toBe('lazy');
+      }
+
+      const bars = main.match(/<nav\b[^>]*data-sitebar\b[^>]*>[\s\S]*?<\/nav>/g) ?? [];
+      if (tabs.length > 1) {
+        expect(bars, locale).toHaveLength(1);
+        expect(main.indexOf(bars[0]!)).toBeGreaterThan(main.indexOf(opening));
+        const links = [...bars[0]!.matchAll(/<a\b[^>]*class="sitebar__tab"[^>]*>/g)].map(m => attrs(m[0]));
+        expect(links.map(a => a.href)).toEqual(tabs.map(path => `/${locale}${path}`));
+        expect(links.filter(a => a['aria-current'] === 'page').map(a => a.href)).toEqual([`/${locale}${route}`]);
+      } else {
+        expect(main).not.toContain('class="sitebar__tabs"');
+      }
+      for (const [row] of main.matchAll(/<section\b[^>]*class="prow\s[^"]*"[^>]*>[\s\S]*?<\/section>/g)) {
+        const image = checkIllustration(row.split('class="prow__pic"')[1] ?? '', 600, 420);
+        expect(image.loading).toBe('lazy');
+      }
     }
-  });
-
-  test('media-scoped hints preserve the intended phone and desktop policies', () => {
-    const head = (route: string) => html(route).match(/<head[\s\S]*?<\/head>/)![0];
-    expect(head('/anime/adaptations/')).toMatch(/as="image"[^>]*media="\(min-width: 768px\)"/);
-    expect(head('/anime/adaptations/')).not.toMatch(/as="image"[^>]*media="\(max-width: 767px\)"/);
-    expect(head('/games/guides/')).toContain('guides-640.avif 640w');
-    expect(head('/games/guides/')).not.toContain('guides-1200.avif');
-  });
-
-  test('MCP hero reuses its existing phone rendition in a matching head hint', () => {
-    const page = html('/mcp/');
-    const head = page.match(/<head[\s\S]*?<\/head>/)![0];
-    const hero = page.match(/<section\b[^>]*class="phero\b[\s\S]*?<\/section>/)![0];
-    const hint = attrs(head.match(/<link\b[^>]*as="image"[^>]*>/)![0]);
-    const sources = [...hero.matchAll(/<source\b[^>]*type="image\/avif"[^>]*>/g)].map(m => attrs(m[0]));
-    const phone = sources.find(s => s.media === '(max-width: 767px)')!;
-    expect(phone.srcset).toBe('/images/sites/mcp/hero-phone-640.avif 640w');
-    expect(hint.media).toBe(phone.media);
-    expect(hint.imagesrcset).toBe(phone.srcset);
-    expect(hint.imagesizes).toBe(phone.sizes);
-    expect(hint.fetchpriority).toBe('high');
-    expect(sources.find(s => !s.media)!.srcset).toBe('/images/sites/mcp/hero-960.avif 960w, /images/sites/mcp/hero-1920.avif 1920w');
   });
 });
 
-describe.skipIf(!built)('shared module family', () => {
+describe.skipIf(!built.includes(sourceLocale))('shared module family', () => {
   test.each(['universal-index', 'community', 'zones', 'create', 'trust'])('%s has one ring with the current module unlinked', current => {
     const page = html(`/engine/${current}/`);
     const ring = page.match(/<nav\b[^>]*class="ring\b[^"]*"[\s\S]*?<\/nav>/)![0];

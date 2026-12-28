@@ -18,10 +18,8 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'So funktioniert es',
-      headline: 'Erleichtere neuen Lesern den Einstieg.',
-      lede: 'Eine Zone ist eine Website für ein Thema oder eine Gruppe. Gib deinem Club eine Startseite, eine Lesereihenfolge und einen Ort, an dem du den Beitritt erklärst.',
-      alt: 'Eine Tür führt in ein gefaltetes Papierhaus mit einem farbigen Blatt in jedem Zimmer.',
+      headline: ['Ein eigener', 'Treffpunkt.'],
+      lede: 'Gestalte mit Zone eine Website für deinen Lesekreis oder ein Thema. Zeige neuen Mitgliedern, wo sie anfangen können.',
     },
     routes: {
       label: 'The Night Train Club',
@@ -77,7 +75,6 @@ export default {
       headline: 'Führt die Diskussion in einem Realm.',
       lead: 'Die Zone erklärt, wie man mitmacht. Der Realm ist die Community mit Mitgliedern, Regeln und Diskussionen. Ein Link im Leitfaden kann zu einer Diskussion führen.',
       more: 'Ein öffentlicher Leitfaden kann auf eine interne Diskussion verweisen. Zum Öffnen brauchen Leser weiterhin Zugriff auf den Realm.',
-      alt: 'Zwei gefaltete Papiergebilde stehen mit Abstand auf demselben hellblauen Streifen.',
     },
     log: {
       label: 'Spätere Änderungen',

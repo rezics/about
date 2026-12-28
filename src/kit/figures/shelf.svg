@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="shelf-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(26)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <pattern id="shelf-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)">
+      <path d="M0 0H2V7H0Z" fill="#142544"/>
+    </pattern>
+    <path id="shelf-spark" d="M0-18C2-3 3-2 15 0 3 2 2 3 0 18-2 3-3 2-15 0-3-2-2-3 0-18Z"/>
+    <g id="shelf-star-spine" stroke="none">
+      <circle r="13" stroke="#fffbed" stroke-width="2" fill="none"/>
+      <path d="M0-26 4-5 12-12 6-3 21 0 6 3 12 12 4 5 0 26-4 5-12 12-6 3-21 0-6-3-12-12-4-5Z" fill="#efb551"/>
+      <circle r="3.5" fill="#fffbed"/>
+    </g>
+  </defs>
+  <path d="M52 250Q40 117 175 55C283 5 459 17 517 142Q571 258 490 340Q373 402 128 367Q54 357 52 250Z" fill="url(#shelf-dots)" stroke="none" opacity=".3"/>
+  <use href="#shelf-spark" transform="translate(317 65) scale(1.31)" fill="#cf463b" stroke="none"/>
+  <use href="#shelf-spark" transform="translate(359 104) scale(0.72)" fill="#142544" stroke="none"/>
+  <use href="#shelf-spark" transform="translate(521 68) scale(0.65)" fill="#cf463b" stroke="none"/>
+  <path d="M396 35C384 59 401 85 427 79C401 113 358 58 396 35Z" fill="#efb551" stroke="#142544" stroke-width="2.7"/>
+  <path d="M33 120 53 140M46 95 64 127M540 256 556 251M540 265 568 266" fill="none" stroke="#142544" stroke-width="3"/>
+  <path d="M328 26 333 43M281 59 295 63M343 75 350 78" fill="none" stroke="#cf463b" stroke-width="3"/>
+  <g stroke="#142544" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 294H532L559 316V332H39V316Z" fill="#efb551"/>
+    <path d="M39 316H559V331H39Z" fill="#142544" stroke="none"/>
+    <path d="M46 315H551" fill="none" stroke="#fffbed" stroke-width="2.5"/>
+    <path d="M80 332H154L99 383H80ZM442 332H516V383H498Z" fill="#92b7c3"/>
+    <path d="M80 332H154L141 345H80ZM442 332H516V345H455Z" fill="#142544" stroke="none"/>
+    <path d="M81 345H141L100 382H81ZM455 345H515V382H500Z" fill="url(#shelf-hatch)" stroke="none"/>
+    <circle cx="92" cy="353" r="3" fill="#142544" stroke="none"/>
+    <circle cx="503" cy="353" r="3" fill="#142544" stroke="none"/>
+    <!-- A ribbon marks the book that will be opened again. -->
+    <path d="M70 303V115Q73 106 84 106H121V302Z" fill="#142544"/>
+    <path d="M70 303V114Q94 105 114 114V303Z" fill="#cf463b"/>
+    <path d="M73 127Q89 121 111 127M73 137Q89 131 111 137M73 280H111M73 289H111" fill="none" stroke="#fffbed" stroke-width="3"/>
+    <path d="M80 157H104V211H80Z" fill="#fffbed" stroke="#142544" stroke-width="2.4"/>
+    <path d="M85 169H99V173H85ZM85 178H99V183H85ZM85 196H95V199H85Z" fill="#142544" stroke="none"/>
+    <path d="M76 217V269M108 217V269" fill="none" stroke="#142544" stroke-width="2"/>
+    <circle cx="92" cy="258" r="5" fill="#efb551" stroke="#142544" stroke-width="2"/>
+    <path d="M115 302V81Q121 69 131 69H176V302Z" fill="#142544"/>
+    <path d="M115 302V79Q141 71 168 79V302Z" fill="#92b7c3"/>
+    <path d="M116 104H167V140H116ZM116 255H167V281H116Z" fill="#fffbed" stroke="#142544" stroke-width="2.7"/>
+    <path d="M121 112H162M121 132H162M121 264H162M121 273H162" fill="none" stroke="#142544" stroke-width="2"/>
+    <path d="M126 149H158V245H126Z" fill="#142544" stroke="none"/>
+    <path d="M117 141H125V253H117ZM158 141H166V253H158Z" fill="url(#shelf-hatch)" stroke="none"/>
+    <use href="#shelf-spark" transform="translate(142 196) scale(1.12)" fill="#efb551" stroke="none"/>
+    <circle cx="142" cy="166" r="3.5" fill="#fffbed" stroke="none"/>
+    <circle cx="142" cy="228" r="3.5" fill="#fffbed" stroke="none"/>
+    <path d="M168 303V112Q181 107 196 112V303Z" fill="#fffbed"/>
+    <path d="M171 119H194V154H171ZM171 233H194V281H171Z" fill="url(#shelf-hatch)" stroke="none"/>
+    <path d="M171 164H194M171 225H194M181 173V214M171 287H194" fill="none" stroke="#cf463b" stroke-width="3"/>
+    <path d="M196 303V62Q222 48 261 56V303Z" fill="#142544"/>
+    <path d="M200 299V64Q226 56 254 64V299Z" fill="#142544" stroke="#fffbed" stroke-width="2.3"/>
+    <path d="M200 81H254M200 100H254M200 127H254M200 231H254M200 267H254M200 282H254" fill="none" stroke="#efb551" stroke-width="3"/>
+    <path d="M204 87H250M204 95H250M205 273H249M205 278H249" fill="none" stroke="#fffbed" stroke-width="1.8"/>
+    <path d="M214 123V109H241V123M210 242H244V257H210Z" fill="#efb551" stroke="none"/>
+    <use href="#shelf-star-spine" transform="translate(227 178)"/>
+    <path d="M227 135V144M227 212V220" fill="none" stroke="#fffbed" stroke-width="2.5"/>
+    <path d="M234 52Q253 50 252 65V136L239 126 226 137V63Q226 56 234 52Z" fill="#cf463b" stroke="#142544" stroke-width="3"/>
+    <path d="M230 66V123M247 64V124" fill="none" stroke="#fffbed" stroke-width="2"/>
+    <g transform="translate(302 305) rotate(-11)">
+      <path d="M0 0V-204Q17-210 46-204V0Z" fill="#efb551"/>
+      <path d="M5-196H40V-9H5Z" fill="#fffbed" stroke="#142544" stroke-width="2.3"/>
+      <path d="M5-173H40V-150H5ZM5-48H40V-25H5Z" fill="#cf463b" stroke="#142544" stroke-width="2.3"/>
+      <path d="M10-167H35M10-157H35M10-42H35M10-31H35" fill="none" stroke="#fffbed" stroke-width="2.5"/>
+      <path d="M14-134V-73M23-134V-66M31-134V-88" fill="none" stroke="#142544" stroke-width="2.7"/>
+    </g>
+    <path d="M361 301Q343 301 343 285Q343 263 361 263H522V301Z" fill="#92b7c3"/>
+    <path d="M514 271H362Q350 271 350 282Q350 293 362 293H514Q508 280 514 271Z" fill="#fffbed" stroke="#142544" stroke-width="2.8"/>
+    <path d="M369 279H459M485 279H506M353 286H436M448 286H505" fill="none" stroke="#142544" stroke-width="2"/>
+    <path d="M356 264V227H506Q527 227 527 246Q527 264 501 264Z" fill="#142544"/>
+    <path d="M362 235H503Q516 235 516 246Q516 255 503 255H362Q367 244 362 235Z" fill="#fffbed" stroke="#efb551" stroke-width="2"/>
+    <path d="M371 241H450M376 248H487M478 241H513" fill="none" stroke="#142544" stroke-width="1.9"/>
+    <path d="M409 243Q437 239 443 244C428 276 460 309 431 348L424 327 402 337C427 306 394 268 409 243Z" fill="#cf463b" stroke="#142544" stroke-width="3"/>
+    <path d="M414 249C408 281 438 308 413 327" fill="none" stroke="#fffbed" stroke-width="2"/>
+    <path d="M351 226C336 218 335 195 342 178L338 144 366 158Q376 154 388 158L411 137 411 170Q432 139 472 152Q516 162 505 206Q525 205 522 177C519 150 490 145 497 124Q501 115 513 119Q550 146 544 191Q538 221 503 226Z" fill="#142544"/>
+    <path d="M353 161 358 169 348 176 347 157ZM398 164 405 151 405 169Z" fill="#cf463b" stroke="none"/>
+    <path d="M399 204Q420 187 406 173Q425 157 443 159Q423 168 420 185Q449 170 475 184Q433 176 421 214Q460 204 494 211L500 224H391Z" fill="#92b7c3" stroke="none"/>
+    <path d="M408 200Q398 223 369 223Q344 221 345 200Q350 188 367 192Q377 181 383 192Q403 184 408 200Z" fill="#fffbed" stroke="none"/>
+    <path d="M349 211Q351 204 362 206Q376 207 377 216Q382 206 393 206Q411 206 411 222Q406 229 392 228H361Q343 228 349 211Z" fill="#fffbed" stroke="#142544" stroke-width="3"/>
+    <path d="M352 180Q358 188 365 181M383 181Q391 188 397 178" fill="none" stroke="#fffbed" stroke-width="2.5"/>
+    <path d="M333 188 351 193M329 198 350 197M399 193 418 189M399 198 416 201" fill="none" stroke="#142544" stroke-width="2.2"/>
+    <path d="M369 193 380 193 375 198Z" fill="#cf463b" stroke="none"/>
+    <path d="M375 198Q367 207 365 201M375 198Q379 205 385 200M377 214V227M362 221V226M396 220V226" fill="none" stroke="#142544" stroke-width="2"/>
+    <path d="M444 162Q436 171 437 180M460 161Q453 169 454 178M478 165Q469 172 469 180M516 141 527 135M523 154 536 148M529 172 542 170" fill="none" stroke="#92b7c3" stroke-width="4"/>
+    <path d="M505 205C480 194 434 193 421 210C406 230 455 232 475 225L503 225Z" fill="#142544"/>
+    <path d="M424 212Q433 198 460 200M423 220Q436 224 456 222M502 208Q529 214 536 190" fill="none" stroke="#92b7c3" stroke-width="2.6"/>
+  </g>
+  <use href="#shelf-spark" transform="translate(451 103) scale(0.74)" fill="#cf463b" stroke="none"/>
+  <use href="#shelf-spark" transform="translate(548 96) scale(0.89)" fill="#efb551" stroke="none"/>
+  <use href="#shelf-spark" transform="translate(39 211) scale(0.92)" fill="#efb551" stroke="none"/>
+</svg>

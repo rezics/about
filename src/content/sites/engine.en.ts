@@ -18,9 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Two friends. Two endings.',
-      lede: 'You finish a novel on an empty platform. Your friend remembers someone getting off the train. You both read the same book.',
-      alt: 'Five colored paper samples rest on a stack of overlapping sheets.',
+      headline: ['Follow the', 'connections.'],
+      lede: 'One novel can have two endings. See how REZICS connects editions, chapters and the people who read them.',
+      example: 'You finish a novel on an empty platform. Your friend remembers someone getting off the train. You both read the same book.',
     },
     config: {
       label: 'The last train',

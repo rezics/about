@@ -14,9 +14,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: '找出调整了位置的章节。',
-      lede: '你在连载里读过这一幕，朋友手里有平装版。对比两个版本，找到同一段文字。',
-      alt: '一排深绿色的纸依次展开，中间夹着一条淡绿色纸条，像一枚书签。',
+      headline: ['一本书，', '许多次相遇。'],
+      lede: '从记得的书名出发，找到译本、连载和不同版本里的同一章。',
     },
     editions: {
       label: '两个版本',
@@ -24,7 +23,6 @@ const strings: BooksStrings = {
       lead: '连载里，信在渡海前送达。平装版把这一幕放到了对岸。两位读者都没记错章节。',
       caption: '以虚构小说《The Tide Ledger》为例。',
       link: '比较版本',
-      alt: '大小不同的绿色纸张叠在一起，左下角对齐，其中一张是浅蓝色。',
     },
     progress: {
       label: '一起读书',
@@ -50,7 +48,6 @@ const strings: BooksStrings = {
         '想让读者决定是否拆信？发布前，在游戏书里把两条路线都试一遍。',
       ],
       link: '在 Studio 写连载',
-      alt: '一条深绿色长纸折成一页一页，后半段仍平铺着，折痕处放着一张淡绿色小纸片。',
     },
     pages: {
       label: '图书',
@@ -181,7 +178,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '你手里的书就是来源。',
       lede: '目录列出的出版年份不同。建议修改前，先核对手中书本的印次。',
-      alt: '一张深绿色的纸上剪出几道长短不同的缝隙，剪下的纸片整齐地排在旁边的浅蓝色卡纸上。',
     },
     flow: {
       label: '纠错',
@@ -288,7 +284,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '打开两份目录。',
       lede: '同一章可能提前、推后，甚至出现两次。判断编辑改了什么之前，先比较章节位置。',
-      alt: '大小不同的绿色纸张叠在一起，左下角对齐，其中一张是浅蓝色。',
     },
     releases: {
       label: '查找版本',
@@ -357,9 +352,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: '回到你读的版本。',
-      lede: '“我的书库”保留你与一本书有关的记录。点“继续阅读”就能回到上次阅读的版本和语言。',
-      alt: '三条长短不同的深绿色纸条平行排列，最短的一条旁边放着一张淡绿色小纸片。',
+      headline: ['翻回上次', '读到的那一页。'],
+      lede: '把想读的书放上书架。每次重读，都能留下自己的书签。',
     },
     reads: {
       label: '阅读会话',
@@ -416,7 +410,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '在 Studio 写下一章。',
       lede: '先写私人书稿，之后再建目录条目。',
-      alt: '一条深绿色的长纸折成一页一页，后半段仍平铺着，折痕处放着一张淡绿色小纸片。',
     },
     safe: {
       label: '私人大纲',

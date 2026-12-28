@@ -17,9 +17,8 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Bücher kommen zuerst.',
-      lede: 'REZICS ist in Entwicklung. In der ersten öffentlichen Version sollst du Bücher finden, verfügbare Kapitel lesen und eigene veröffentlichen können.',
-      alt: 'Ein langer Streifen anthrazitfarbenen Papiers rollt sich aus. Darauf folgen farbige Papiermarkierungen aufeinander.',
+      headline: ['Es beginnt', 'mit Büchern.'],
+      lede: 'REZICS ist in Entwicklung. In der ersten öffentlichen Version geht es darum, Bücher zu finden, verfügbare Kapitel zu lesen und eigene zu veröffentlichen.',
     },
     order: {
       label: 'Erste öffentliche Version',

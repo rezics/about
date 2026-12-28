@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: 'Nächste Seite', nextSite: 'Nächste Website', sample: 'Proofroom ist fiktiv. Wähle jedes System aus, um dieselben drei Versionen zu vergleichen. Die Daten zeigen, wann eine Testperson ein Beispielkapitel geöffnet hat.', go: 'Versionen vergleichen' },
-    pictures: {
-      hero: { name: 'hero', alt: 'Dunkeltürkise Blätter liegen versetzt wie ein Fächer übereinander. Das oberste ist hellblau.' },
-      versions: { name: 'versions', alt: 'Drei dunkel-türkise Papierumschläge liegen nebeneinander, jeweils mit einem graublauen Streifen gebunden.' },
-      holes: { name: 'holes', alt: 'In ein dunkel-türkises Blatt sind gleichmäßige runde Löcher gestanzt. Einige Stellen sind geschlossen.' },
-      slit: { name: 'slit', alt: 'Ein dunkel-türkises Blatt läuft durch einen Schlitz in graublauem Papier.' },
-      tabs: { name: 'tabs', alt: 'Zwei Papierlaschen verbinden ein dunkel-türkises Blatt mit einem senfgelben und einem hellgrünen Blatt.' },
-    },
     states: { compatible: 'Kompatibel', incompatible: 'Inkompatibel', unknown: 'Unbekannt', stale: 'Veraltet', unavailable: 'Nicht verfügbar' },
     channels: { stable: 'Stabile Version', beta: 'Beta-Version' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: 'Software',
-        headline: 'Wähle eine Version für dein Projekt.',
-        lede: 'Dein Übersetzungsteam braucht einen stabilen Editor für die 64-Bit-Systeme A und B. Nur für eine der drei neuesten Versionen gibt es Testergebnisse für beide. Erkunde einen Softwarevergleich in Entwicklung.',
+        headline: ['Die Wahl vor', 'dem Update.'],
+        lede: 'Vergleiche Änderungen, Anforderungen und Testergebnisse, bevor du dich für eine Version entscheidest.',
       },
       pages: {
         label: 'Versionsleitfaden',

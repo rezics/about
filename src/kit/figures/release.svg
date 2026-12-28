@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none" stroke="#142544" stroke-linejoin="round" stroke-width="3">
+  <defs>
+    <pattern id="rl-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <path d="M1 0V6" stroke-width="2"/>
+    </pattern>
+    <path id="rl-star" d="M0-22Q1-1 17 0 1 1 0 22-1 2-17 0-1-1 0-22Z" stroke="none"/>
+    <path id="rl-dot" d="M0-9 5 0 0 9-5 0Z" stroke="none"/>
+    <g id="rl-fin">
+      <path d="M36-28Q96 10 105 115L45 74 33 41Z" fill="#cf463b" stroke-width="5"/>
+      <path d="M64 27Q91 55 104 115L71 75Z" fill="url(#rl-hatch)" stroke="none"/>
+      <path d="M48 43 104 115 45 74Z" fill="#142544"/>
+      <path d="M63 12Q89 46 94 72" stroke="#ffbf58" stroke-width="3"/>
+    </g>
+  </defs>
+  <circle cx="300" cy="198" r="151" fill="#eeb458" stroke="none"/>
+  <path d="M156 128A161 161 0 0 1 300 37M459 191A161 161 0 0 1 292 359" stroke-width="2"/>
+  <ellipse transform="translate(300 195) rotate(-18)" rx="262" ry="68" stroke-width="2"/>
+  <path d="M156 302Q515 239 553 102M123 206Q212 98 439 71" stroke-width="3" stroke-dasharray="3 8"/>
+  <g fill="#faf8f0">
+    <use href="#rl-star" x="234" y="104"/>
+    <use href="#rl-star" x="394" y="259"/>
+    <use href="#rl-dot" x="300" y="73"/>
+    <use href="#rl-dot" x="357" y="307"/>
+    <use href="#rl-dot" x="167" y="191"/>
+  </g>
+  <use href="#rl-star" x="136" y="108" fill="#142544"/>
+  <use href="#rl-star" x="367" y="35" fill="#cf463b"/>
+  <use href="#rl-star" x="482" y="259" fill="#142544"/>
+  <use href="#rl-star" x="499" y="338" fill="#cf463b"/>
+  <use href="#rl-dot" x="94" y="143" fill="#e9ab51"/>
+  <use href="#rl-dot" x="449" y="320" fill="#142544"/>
+  <use href="#rl-dot" x="570" y="156" fill="#142544"/>
+  <path d="M476 135 540 101M467 156 511 133M94 188 180 141M348 353 426 302M230 395 313 343" stroke-width="3" stroke-linecap="round"/>
+  <!-- Billows along the launch path -->
+  <path d="M220 232Q153 247 127 276 85 266 74 302 29 306 27 347L57 336Q39 354 43 378L120 362 103 382Q158 379 188 342 221 339 233 307L267 247Z" fill="#b7ceca" stroke-width="4"/>
+  <path d="M248 234Q151 256 136 294 95 278 89 318 50 320 32 344L66 335 54 355Q127 350 153 321 193 328 218 292Z" fill="#faf8f0" stroke-width="2.5"/>
+  <path d="M61 360Q99 357 127 345L172 336 132 364 139 355 53 373Z" fill="url(#rl-hatch)" stroke="none"/>
+  <path d="M91 391 147 380M43 284 93 270M189 359 222 337" stroke-width="2.5"/>
+  <g transform="translate(310 188) rotate(54)">
+    <!-- Exhaust, fins and nozzle -->
+    <path d="M-31 102C-49 156-7 161-19 207L0 185 9 238C30 187 50 181 28 106Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M-25 107Q-32 130-8 167L0 151 18 201Q42 143 23 110Z" fill="#ffc864" stroke="none"/>
+    <path d="M-17 114 6 146 7 133 24 162 14 111Z" fill="#faf8f0" stroke="none"/>
+    <use href="#rl-fin"/>
+    <use href="#rl-fin" transform="scale(-1 1)"/>
+    <path d="M-29 72-42 109Q0 121 42 109L29 72Z" fill="#86a9ae" stroke-width="5"/>
+    <path d="M-35 99Q0 108 35 99M-31 87Q0 96 31 87" stroke-width="5"/>
+    <!-- Enamel body -->
+    <path d="M0-218C-77-160-81-34-42 73Q0 91 42 73C81-34 77-160 0-218Z" fill="#faf8f0" stroke-width="5"/>
+    <path d="M0-218C61-172 80-57 42 73L19 79C56-45 45-151 0-218Z" fill="#87aeb3" stroke="none"/>
+    <path d="M24-160Q67-46 14 79L30 75Q71-73 24-160" fill="url(#rl-hatch)" stroke="none"/>
+    <path d="M0-218C-26-198-43-171-51-139Q0-123 51-139C42-172 24-199 0-218Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M0-218Q29-181 33-135L51-139Q42-181 0-218" fill="#142544"/>
+    <path d="M-34-156Q-24-186-11-195" stroke="#ffca6e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-55-125Q0-106 55-125M-53 36Q0 60 53 36" stroke-width="5"/>
+    <path d="M-47-114Q0-97 47-114M-47 25Q0 45 47 25" stroke-dasharray="3 7" stroke-width="4"/>
+    <circle cy="-63" r="40" fill="#142544"/>
+    <circle cy="-63" r="34" fill="#e8ac55"/>
+    <circle cy="-63" r="26" fill="#90b5ba" stroke-width="4"/>
+    <path d="M-24-59Q5-56 20-78A25 25 0 0 1-24-59" fill="#142544"/>
+    <path d="M-14-71Q-11-79 2-80" stroke="#faf8f0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-22-1 0-15 22-1M-22 16 0 2 22 16" stroke="#cf463b" stroke-width="7"/>
+    <path d="M-48 55Q0 74 48 55L42 73Q0 91-42 73Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M-38 63Q0 75 38 63" stroke="#ffcb6c" stroke-width="3" stroke-dasharray="5 6"/>
+  </g>
+</svg>

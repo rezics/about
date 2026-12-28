@@ -75,12 +75,9 @@ export default {
     action: 'Elige una ruta de lectura',
     landing: {
       hero: {
-        headline: 'Sigue leyendo tras el final.',
-        lede: 'El anime movió un capítulo y se saltó otro. Prueba dos formas de empezar el manga en este ejemplo ficticio para REZICS.',
-        picture: {
-          name: 'hero',
-          alt: 'Una hoja gruesa casi negra, cortada como una página de manga con ventanas de distintos tamaños. Por una de ellas asoma papel rosa.',
-        },
+        headline: ['Tras la última', 'viñeta.'],
+        lede: 'Retoma el manga donde acaba la temporada o vuelve a leer los capítulos que se quedaron fuera de la serie.',
+        example: 'El anime movió un capítulo y se saltó otro. Prueba dos formas de empezar el manga en este ejemplo ficticio para REZICS.',
       },
       parts: {
         eyebrow: 'Notas de lectura',
@@ -139,10 +136,6 @@ export default {
         eyebrow: 'La estantería',
         heading: 'Mira dentro del tomo.',
         lead: 'La cubierta puede decirte qué serie tienes. El índice te dice dónde buscar la carta.',
-        picture: {
-          name: 'series',
-          alt: 'Una pila ordenada de cuadernillos delgados casi negros. Una tira verde oscuro sujeta los de arriba.',
-        },
         items: [
           { title: 'Serie', body: 'Busca la serie de entregas que incluye la historia del puerto.' },
           {
@@ -202,10 +195,6 @@ export default {
         eyebrow: 'Una nueva traducción',
         heading: 'Identifica la escena antes de pasar página.',
         lead: 'En The Tide Ledger, la pista es un sobre cerrado en la última viñeta. Búscalo en la nueva edición y localiza el siguiente encabezado. Quizá haya antes un capítulo extra.',
-        picture: {
-          name: 'progress',
-          alt: 'Una larga tira de papel casi negro está doblada en varios segmentos. A la derecha, varios están desplegados y apilados, con un pequeño trozo de papel rosa entre ellos.',
-        },
       },
       caught: {
         eyebrow: 'Historial de lectura',
@@ -294,10 +283,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: 'La parada que falta en el viaje.',
         lead: 'En esta historia ficticia, la serie llega a la otra orilla antes de volver a la carta. Por el camino, el manga sigue al pintor tierra adentro.',
-        picture: {
-          name: 'adaptations',
-          alt: 'Tres hojas verde oscuro, casi negra y rosa forman una línea diagonal y se tocan por las esquinas.',
-        },
         items: [
           { title: 'Capítulo 9 · El muelle', body: 'En 02:14 del episodio ocho, el barco deja el muelle.' },
           { title: 'Capítulo 10 · La carta', body: 'El anime reserva esta escena para el final del episodio ocho.' },
@@ -397,10 +382,6 @@ export default {
         eyebrow: 'Un orden sugerido',
         heading: 'Empieza por el capítulo que falta.',
         lead: 'Toma The Tide Ledger como ejemplo. Un amigo quiere leer lo que se perdió antes de seguir con la historia.',
-        picture: {
-          name: 'publish',
-          alt: 'Una hoja casi negra, doblada en tres paneles, forma un pequeño biombo. Cada panel tiene varias ventanas por las que pasa la luz. Al lado hay varias páginas sueltas.',
-        },
         items: [
           { title: 'Elige la edición', body: 'Indica qué traducción consultaste.' },
           { title: 'Añade el tomo', body: 'Incluye el libro que contiene el viaje al interior.' },

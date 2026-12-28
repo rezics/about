@@ -1,18 +1,13 @@
 ---
-/**
- * A flat tile (v3; the mock's `.t`): a muted paper colour with its text set on it, the name in
- * the serif (Latin names such as MCP Hub in Manrope) and one short line under it at the foot, an
- * arrow at the top right when it is a link. Square corners, no shadow; tiles sit 3 px apart in a
- * masonry, a row or a panel. As a link: on hover and focus the tone shifts away from the text
- * (a tile with light text deepens, one with dark text lightens, so contrast only grows), the
- * name rises a few pixels and the arrow slides in; a click presses it. `on` says light or dark
- * text; the exact shade that passes AA on `bg` comes from `inkOn` (src/kit/theme.ts).
- */
+// A link to an illustrated destination carries its print. Data comparisons and
+// compact header entries use the item's palette and preserve their own reading order.
+import { plateFor } from '../plates';
 import { locale } from '../locale';
 import { inkOn, type OnField } from '../theme';
 
 interface Props {
   name: string;
+  current?: boolean;
   bg: string;
   on: OnField;
   href?: string;
@@ -32,17 +27,21 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { name, bg, on, href, line, lineOn = 'both', rel, tag, grain = false, size = 'l', level: Tag = 'p', class: className, style } = Astro.props;
+const { name, current, bg, on, href, line, lineOn = 'both', rel, tag, grain = false, size = 'l', level: Tag = 'p', class: className, style } = Astro.props;
 const El = href ? 'a' : 'div';
 // Among CJK names, a Latin name (MCP Hub) is set in the sans; in Latin-script locales every name is serif.
 const latin = /^(zh|ja|ko)/.test(locale) && !/[\u2e80-\u9fff\uf900-\ufaff\uac00-\ud7af]/.test(name);
 const fg = inkOn(bg, on, grain);
+const path = current ? Astro.url.pathname : href?.split('#')[0];
+const plate = !grain && path ? plateFor(path) : undefined;
+const print = plate?.cover ? plate : undefined;
 ---
 <El
-  class:list={['tile', `tile--${size}`, on === 'ink' && 'tile--ink', href && 'tile--link', grain && 'grain', className]}
+  class:list={['tile', print && 'tile--print', print?.right && 'tile--reverse', `tile--${size}`, on === 'ink' && 'tile--ink', href && 'tile--link', grain && 'grain', className]}
   href={href}
-  style={`--c:${bg};--on:${fg};${style ?? ''}`}
+  style={`--c:${bg};--on:${print ? '#fff9eb' : fg};${print?.style ?? ''};${style ?? ''}`}
 >
+  {print && <div class="tile__picture" aria-hidden="true"><img src={print.url} width="1600" height="960" alt="" loading="lazy" decoding="async" /></div>}
   {(tag || rel) && (
     <span class="tile__top">
       {tag && <span class="tile__tag">{tag}</span>}
@@ -115,4 +114,64 @@ const fg = inkOn(bg, on, grain);
   .tile--link:focus-visible .tile__name, .tile--link:focus-visible .tile__line { translate: 0 -4px; }
   .tile--link:focus-visible .tile__arrow { opacity: 1; translate: 0 0; }
   .tile--link:active { scale: 0.985; }
+  .tile.tile--print {
+    background: #111e3b;
+    color: var(--on);
+    isolation: isolate;
+    overflow: hidden;
+    gap: 0;
+  }
+  .tile--print .tile__picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    container-type: size;
+  }
+  .tile__picture img {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 186%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus-x) 42%;
+    translate: calc(0% - var(--focus-x)) 0;
+    transform-origin: var(--focus-x) 50%;
+    transition: scale .65s var(--ease-soft);
+  }
+  @container (aspect-ratio > 1/1) {
+    .tile__picture img { width: 151%; height: 123%; top: -18%; }
+  }
+  @container (aspect-ratio > 17/10) {
+    .tile__picture img { width: 127%; left: 0; translate: 0; object-position: var(--focus-x) 51%; }
+    .tile--print:not(.tile--reverse) .tile__picture img { left: auto; right: 0; }
+  }
+  .tile--print .tile__foot { position: relative; margin-top: auto; }
+  .tile.tile--print { min-height: 180px; }
+  @media (max-width: 767px) { .tile.tile--print { min-height: 164px; } }
+  .tile--print .tile__foot::before {
+    content: '';
+    position: absolute;
+    inset: -5rem calc(-1 * var(--pad) - 44px) calc(-1 * var(--pad)) calc(-1 * var(--pad));
+    background: linear-gradient(transparent, rgb(4 14 37 / .82) 5rem, #061530);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .tile--print .tile__name { text-shadow: 0 1px 5px #061530; }
+  .tile--print .tile__top { text-shadow: 0 1px 6px #07142f; }
+  .tile--print:has(.tile__top) .tile__picture::after, .tile--print:has(.tile__arrow) .tile__picture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 98% 7%, #07172d82, transparent 41%);
+  }
+  .tile--print:has(.tile__top) .tile__picture::after { background: linear-gradient(#061530ee, #06153091 48px, transparent 75%); }
+  .tile--print .tile__arrow { opacity: 1; translate: none; rotate: -45deg; filter: drop-shadow(0 1px 2px #0b2149); }
+  .tile--print:is(:hover,:focus-visible) .tile__picture img { scale: 1.045; }
+  .tile--print:is(:hover,:focus-visible) .tile__arrow { translate: 2px -2px; }
+  .tile--print:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  @media (prefers-reduced-motion: reduce) { .tile--print:is(:hover,:focus-visible) .tile__picture img { scale: none; } }
 </style>

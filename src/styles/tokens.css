@@ -1,3 +1,17 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}
 /* Design tokens (v3, .temp/sites/V3-SPEC.md; DESIGN.md "v3"): paper ground, ink, muted, a
    hairline and one link accent, the muted kind colours of the paper still-life photographs,
    Noto Serif TC for headings and statements, Noto Sans TC for text, Manrope for Latin.
@@ -20,19 +34,20 @@
    absent and the local Noto Sans CJK TC or the system face stands in. */
 
 :root {
+  --title: 'Cormorant Garamond', Georgia, var(--f-serif);
   /* Palette (V3-SPEC "Tokens") */
-  --c-paper: #efe9e0;
-  --c-ink: #26292d;
-  --c-muted: #606468;
-  --c-link: #2f4fa3;
+  --c-paper: #faf8f0;
+  --c-ink: #142544;
+  --c-muted: #536074;
+  --c-link: #a53227;
   --c-mark: #df3d35;
-  --c-card: #f4efe7;
-  --c-panel: #e7e0d5;
-  /* The spec's muted ink #6b6f73 reads 4.2:1 on paper: large text only (a statement's second
+  --c-card: #fffef9;
+  --c-panel: #efece0;
+  /* The spec's muted ink #5a6883 reads 4.2:1 on paper: large text only (a statement's second
      half). Small muted text (eyebrows, captions) takes --c-muted, 4.9:1. */
-  --c-quiet: #6b6f73;
+  --c-quiet: #5a6883;
   --c-accent-bg: #e3e4ea;
-  --c-accent-fg: #2f4fa3;
+  --c-accent-fg: #a53227;
   --c-border: #d9d1c4;
 
   /* Semantic tokens: everything in the kit reads these, never the palette names above, so a
@@ -41,13 +56,13 @@
   --c-fg: var(--c-ink);
   --c-surface: var(--c-card);
   --c-soft: var(--c-panel);
-  --c-line: rgb(38 41 45 / 0.14);
-  --c-line-strong: rgb(38 41 45 / 0.26);
+  --c-line: rgb(20 37 68 / 0.14);
+  --c-line-strong: rgb(20 37 68 / 0.26);
   /* Running text in sections (the mock's body grey, 6.9:1 on paper). */
-  --c-text: #4a4e52;
+  --c-text: #364761;
   /* The ink band (deprecated in v3) and the code block. */
-  --c-ink-band: #26292d;
-  --c-code: #26292d;
+  --c-ink-band: #142544;
+  --c-code: #142544;
   --c-accent: var(--c-link);
   /* Text on a link-coloured fill (the primary pill); a dark theme with a light link sets it dark. */
   --c-on-link: #ffffff;
@@ -125,7 +140,7 @@
   --space-normal: clamp(64px, 3rem + 5vw, 128px);
   --space-airy: clamp(72px, 3rem + 7vw, 160px);
   /* The space above each section (V3-SPEC: 120 to 200 px on desktop; 88 px on phones). */
-  --space-section: clamp(96px, 14vw, 200px);
+  --space-section: clamp(84px, 8vw, 148px);
   --header-h: 72px;
   --bar-h: 56px;
 
@@ -170,7 +185,7 @@
   :root {
     --header-h: 60px;
     --bar-h: 52px;
-    --space-section: 88px;
+    --space-section: 68px;
   }
 }
 @media (max-width: 599px) {

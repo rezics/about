@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="score-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(23)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <path id="score-glint" d="M0-20Q2-3 16 0 2 2 0 20-2 2-16 0-2-2 0-20Z"/>
+    <path id="score-wing" d="M-25 4Q-8-4-2 1 5-9 22-7 6-4 0 9-9 2-25 4Z"/>
+    <g id="score-note">
+      <ellipse rx="12" ry="8" transform="rotate(-22)"/>
+      <path d="M10 0V-47"/>
+    </g>
+  </defs>
+  <path fill="url(#score-dots)" opacity=".47" d="M34 201Q34 80 176 68L421 36Q573 65 556 201L498 341Q362 390 118 347 43 341 34 201Z"/>
+  <!-- The original recording. -->
+  <circle cx="231" cy="197" r="158" fill="#142544"/>
+  <g transform="translate(231 197)">
+    <path fill="#486981" d="M0 0-83-132Q-55-153-5-156ZM0 0 91 126Q59 153 9 154Z"/>
+    <path fill="#92b7c3" d="M0 0-68-139Q-45-152-31-152ZM0 0 72 138Q45 152 37 151Z"/>
+    <g stroke="#92b7c3" fill="none">
+      <circle r="149" stroke-width="2.5"/>
+      <circle r="138" stroke-width="1.8" stroke-dasharray="172 31 65 120 88 39 76"/>
+      <circle r="126" stroke-width="2" stroke-dasharray="233 123 176 62 47 45"/>
+      <circle r="109" stroke-width="1.8" stroke-dasharray="179 54 101 32 58 32 116"/>
+      <circle r="96" stroke-width="1.8" stroke-dasharray="112 18 49 35 76 16 83"/>
+      <circle r="84" stroke-width="2" stroke-dasharray="100 23 114 53"/>
+    </g>
+    <path stroke="#fffbed" stroke-width="2.8" fill="none" d="M-127-59Q-97-122-30-137M-109-55Q-80-107-23-119M94 77Q80 105 30 119M89 62Q63 92 21 105"/>
+    <circle r="72" fill="#f5c1a3"/>
+    <circle r="66" fill="#cf463b"/>
+    <circle r="57" fill="none" stroke="#efb551" stroke-width="2.2"/>
+    <path fill="#942e3f" d="M-62 17-34 14-9 40 11 22 30 30 59 26Q45 63 2 65-50 64-62 17Z"/>
+    <path fill="#efb551" d="M-39 16A40 40 0 0 1 39 16Z"/>
+    <use href="#score-wing" fill="#142544" transform="translate(-24 -34) scale(.58)"/>
+    <path fill="#fffbed" d="M-52 15 52 10 51 16ZM-39 23 34 19 12 23ZM-16 31 37 26 28 29Z"/>
+    <circle r="7" fill="#fffbed" stroke="#142544" stroke-width="3"/>
+  </g>
+
+  <g stroke="#142544" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Staff wrapping around the record. -->
+    <path fill="#fffbed" stroke-width="3.6" d="M26 207C113 193 115 272 221 275Q296 282 344 196L373 268Q302 362 201 344C105 340 109 269 26 281Z"/>
+    <g fill="none" stroke-width="2.2">
+      <path d="M27 223C111 209 114 290 217 291Q291 296 352 212"/>
+      <path d="M27 234C113 220 111 301 214 302Q297 308 356 224"/>
+      <path d="M27 245C115 231 109 312 211 313Q298 319 361 236"/>
+      <path d="M27 256C117 242 107 323 208 324Q297 330 366 248"/>
+      <path d="M27 267C119 253 105 334 205 335Q302 341 371 260"/>
+    </g>
+    <g fill="#142544" stroke-width="2.7">
+      <use href="#score-note" transform="translate(63 254) rotate(9) scale(.83)"/>
+      <use href="#score-note" transform="translate(113 272) rotate(-7) scale(.78)"/>
+      <use href="#score-note" transform="translate(175 316) rotate(-6) scale(.88)"/>
+      <use href="#score-note" transform="translate(219 322) rotate(1) scale(.88)"/>
+      <use href="#score-note" transform="translate(288 292) rotate(12) scale(.82)"/>
+    </g>
+    <path fill="#142544" stroke-width="2" d="M179 275 227 280V287L179 282Z"/>
+
+    <!-- Broadcast microphone, pivot and desk stand. -->
+    <path fill="none" stroke-width="8" d="M393 267C343 280 368 383 292 379S113 324 102 372 251 402 253 366Q256 350 233 355"/>
+    <path fill="none" stroke="#92b7c3" stroke-width="2.2" d="M388 269Q364 281 360 306M105 374Q119 407 208 390"/>
+    <path fill="#142544" stroke-width="4" d="M322 375Q320 345 412 341 504 339 512 375V383Q433 405 322 383Z"/>
+    <ellipse cx="417" cy="370" rx="94" ry="20" fill="#92b7c3" stroke-width="4"/>
+    <path fill="#fffbed" stroke="none" d="M329 370Q337 357 404 354L393 359Q353 360 329 370Z"/>
+    <path fill="#486981" stroke="none" d="M332 376Q397 387 487 367L498 374Q450 394 332 376Z"/>
+    <path fill="#92b7c3" stroke-width="4" d="M400 257 431 256 432 361Q417 369 399 361Z"/>
+    <path fill="#fffbed" stroke="none" d="M403 294H410V357H403Z"/>
+    <path fill="#142544" stroke="none" d="M422 278H431V359H422Z"/>
+    <path fill="#cf463b" stroke-width="3.2" d="M393 290H437V312H393Z"/>
+    <path fill="none" stroke-width="2" d="M400 296V307M408 296V307M416 296V307M424 296V307M432 296V307"/>
+    <path fill="#92b7c3" stroke-width="4" d="M316 140H333V197Q332 253 412 253 490 253 493 199V150H510V200Q505 274 412 272 316 273 316 198Z"/>
+    <path fill="#fffbed" stroke="none" d="M319 153H324V204Q326 244 371 258 324 249 319 204Z"/>
+    <path fill="#486981" stroke="none" d="M504 185Q508 265 428 266L443 259Q499 249 496 186Z"/>
+    <path fill="#486981" stroke-width="3.8" d="M322 147H506V163H322Z"/>
+    <g transform="translate(414 141) rotate(12)">
+      <rect x="-73" y="-107" width="146" height="212" rx="53" stroke-width="5" fill="#d3e2df"/>
+      <path stroke="none" fill="#92b7c3" d="M37-99Q70-87 70-53V57Q68 103 13 102H-19Q-48 99-57 82 17 101 30 78L46 31 48-67Z"/>
+      <path stroke="none" fill="#fffbed" d="M-65-58Q-61-109 15-100L22-95Q-56-94-56-46V45L-65 38Z"/>
+      <rect x="-53" y="-73" width="106" height="145" rx="23" fill="#142544" stroke-width="3"/>
+      <path fill="none" stroke="#d3e2df" stroke-width="7" d="M-54-49H57M-54-30H57M-54-11H57M-54 8H57M-54 27H57M-54 46H57"/>
+      <path stroke="none" fill="#fffbed" d="M-51-50H10V-47H-51ZM-51-31H10V-28H-51ZM-51-12H10V-9H-51ZM-51 7H10V10H-51ZM-51 26H10V29H-51ZM-51 45H10V48H-51Z"/>
+      <path fill="#92b7c3" stroke-width="2.8" d="M-10-78H10V75H-10Z"/>
+      <path fill="#fffbed" stroke="none" d="M-7-76H0V73H-7Z"/>
+      <circle r="18" fill="#cf463b" stroke-width="3.8"/>
+      <use href="#score-glint" transform="scale(.57)" fill="#fffbed" stroke="none"/>
+      <path stroke-width="3.5" fill="none" d="M-17 81V89M-8 81V91M1 81V91M10 81V90M19 81V88M-17-82V-91M-8-82V-92M1-82V-92M10-82V-91M19-82V-89"/>
+    </g>
+    <circle cx="326" cy="155" r="15" fill="#efb551" stroke-width="4"/>
+    <circle cx="505" cy="155" r="15" fill="#efb551" stroke-width="4"/>
+    <path fill="none" stroke-width="4" d="M322 161 329 149M499 152 511 158"/>
+    <g fill="#cf463b" stroke="#cf463b" stroke-width="4">
+      <use href="#score-note" transform="translate(59 133) rotate(-15)"/>
+      <use href="#score-note" transform="translate(111 97) rotate(-15)"/>
+      <path d="M55 86 108 48 110 57 58 95Z"/>
+      <use href="#score-note" transform="translate(509 313) rotate(12) scale(1.23)"/>
+      <path d="M531 260Q537 278 550 283T550 318Q554 298 532 288L525 284Z"/>
+    </g>
+  </g>
+  <g fill="#efb551">
+    <use href="#score-glint" transform="translate(330 45) scale(.92)"/>
+    <use href="#score-glint" transform="translate(528 86) scale(.82)"/>
+    <use href="#score-glint" transform="translate(54 332) scale(.69)"/>
+  </g>
+</svg>

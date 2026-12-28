@@ -69,13 +69,8 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Habilidades para agentes',
-        headline: ['Convierte una respuesta', 'en una nota con citas.'],
-        lede: 'Una habilidad da instrucciones al asistente para una tarea. Sigue tres guías de REZICS desde un chat exportado hasta un borrador privado. Estas herramientas están en desarrollo.',
-        pic: {
-          src: 'fold',
-          alt: 'Una hoja verde lima está doblada por la mitad y abierta a medias. Debajo, se superponen hojas color crema, verde claro y azul pálido, cada una dejando ver su borde.',
-        },
+        headline: ['Una tarea,', 'paso a paso.'],
+        lede: 'Revisa las instrucciones, las herramientas y las fuentes antes de encargarle una tarea a tu asistente.',
       },
       layers: {
         eyebrow: 'Sigue el ejemplo',
@@ -101,10 +96,6 @@ const skills = {
         headline: ['Lee las instrucciones', 'antes de elegir una herramienta.'],
         body: 'Empieza por el nombre y la descripción de la guía. Comprueba los pasos, las pruebas que pide y cuándo debe detenerse el asistente. Compara las herramientas que menciona con las que ofrece tu host.',
         link: 'Abre una habilidad de ejemplo',
-        pic: {
-          src: 'folder',
-          alt: 'Una hoja verde lima, doblada como una carpeta abierta, contiene hojas superpuestas color crema, verde claro, azul pálido y mostaza.',
-        },
       },
       statement: {
         text: 'La respuesta es pública.',
@@ -174,10 +165,6 @@ const skills = {
         eyebrow: 'Orden de lectura',
         headline: ['Usa varias guías si las pruebas lo requieren.'],
         body: 'Para una respuesta sobre una novela, empieza por Conversaciones. Usa Subjects para identificar la edición. Lee Conocimiento cuando vayas a preparar una nota con una cita.',
-        pic: {
-          src: 'bundle',
-          alt: 'Cinco hojas de distintos tamaños se apilan en verde lima, crema, azul pálido y mostaza, sujetas por una tira verde lima.',
-        },
       },
       views: {
         eyebrow: 'Acceso local',
@@ -257,10 +244,6 @@ const skills = {
           'Una habilidad puede cambiar de conclusiones sin cambiar de nombre. Guarda la revisión de origen de la guía junto a tus notas.',
           'En este ejemplo, el autor cambia cómo trata el asistente una etiqueta de aplicación. Prueba la misma entrada breve en ambas versiones antes de elegir una.',
         ],
-        pic: {
-          src: 'fan',
-          alt: 'Cinco hojas se abren en abanico desde una esquina. La primera es verde lima y las siguientes son cada vez más claras, hasta llegar a una hoja color crema.',
-        },
       },
       historyExample: {
         eyebrow: 'Revisiones de ejemplo',
@@ -422,10 +405,6 @@ const skills = {
         eyebrow: 'Primer borrador',
         headline: ['Empieza por un archivo', 'que el lector pueda abrir.'],
         body: 'Escribe la tarea, la entrada y la respuesta esperada en SKILL.md. Comparte la carpeta revisada mediante tu proyecto. Estos pasos describen cómo crear una guía para un host compatible.',
-        pic: {
-          src: 'slit',
-          alt: 'Una hoja verde lima tiene una ranura en el centro. Una tira color crema pasa por ella y sale por el borde inferior. Debajo asoma una esquina de papel mostaza.',
-        },
       },
       steps: {
         eyebrow: 'Guía de redacción',

@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 // Sources in rezics-next: apps/web/save-to-rezics.md, apps/auth/developers.md,
 // packages/client/README.md, examples/agents/, apps/web/public/agents/skills/ and docs/zones.md.
 import type { KindId, MiniSite } from '../schema';
@@ -44,8 +45,8 @@ export interface Shown {
   sample: CodeSample;
   caption?: string;
 }
-/** A photo row's text: eyebrow, heading and one paragraph or several. */
-export interface Photo {
+/** Text beside an illustration. */
+export interface IllustratedSection {
   label: string;
   headline: string;
   body: string[];
@@ -53,11 +54,10 @@ export interface Photo {
 
 export type DevelopersStrings = {
   common: { nextSite: string; more: Head; closing: { title: string; body: string } };
-  /** Descriptions of the paper still-lifes (SITE.md "Pictures"). */
-  alts: Record<'hero' | 'mcp' | 'apps' | 'wiki' | 'zones', string>;
   landing: {
-    hero: Hero;
+    hero: CoverText & { example: string };
     ways: Head & {
+      lead: string;
       person: { label: string; body: string };
       calls: Shown[];
       shared: Shown;
@@ -76,7 +76,7 @@ export type DevelopersStrings = {
   };
   mcp: {
     hero: Hero;
-    adapter: Photo;
+    adapter: IllustratedSection;
     connect: Head & { rows: NamedRow[] };
     same: Head & { calls: Shown[]; shared: Shown; caption: string };
     tools: Head & {
@@ -87,7 +87,7 @@ export type DevelopersStrings = {
   };
   apps: {
     hero: Hero;
-    layers: Photo;
+    layers: IllustratedSection;
     each: Head & { rows: Row[] };
     authorize: Head & { sample: CodeSample; caption: string };
     consent: Head & { rows: { text: string; code: string }[]; note: string };
@@ -95,14 +95,14 @@ export type DevelopersStrings = {
   };
   wiki: {
     hero: Hero;
-    boundary: Photo;
+    boundary: IllustratedSection;
     steps: Head & { sample: CodeSample; caption: string; rows: NamedRow[] };
     limits: Head & { rows: Row[] };
     statement: Said & { licence: string };
   };
   zones: {
     hero: Hero;
-    theme: Photo;
+    theme: IllustratedSection;
     settings: Head & { tokens: CodeSample; caption: string };
     slots: Head & { pkg: CodeSample; caption: string };
     rules: Head & { rows: Row[] };
@@ -137,18 +137,12 @@ const strings: DevelopersStrings = {
       body: '連接工具前，先核對確切欄位、權限和發行範圍。',
     },
   },
-  alts: {
-    hero: '暖白紙面上，三條紙帶分別從上方、右側與下方伸過來，末端都壓在同一張深藍灰色的方形紙下。',
-    mcp: '一張深藍灰色的紙上打了一排圓孔，一條淺藍色紙帶在孔間一上一下穿過。',
-    apps: '四張方形紙由大到小疊在一起，最外層是深藍灰色，最上面是最小的一張淺藍色紙。',
-    wiki: '一疊厚厚的米白與淺藍紙張整齊疊好，旁邊另外放著三張細長的深藍灰色紙條。',
-    zones: '一張深藍灰色的紙摺成小小的立框，框上開了一扇窗，後面立著一張淺藍色的紙。',
-  },
 
   landing: {
     hero: {
-      headline: '為書籍加入儲存連結。',
-      lede: '協助讀者儲存眼前的確切版本。讀者在 REZICS 確認，商店不會收到回呼。這項整合仍在開發中。',
+      headline: ['讓你的讀者', '帶走這一頁。'],
+      lede: '從一個儲存連結開始，讓讀者把你展示的版本帶回 REZICS。串接功能仍在開發中。',
+      example: '協助讀者儲存眼前的確切版本。讀者在 REZICS 確認，商店不會收到回呼。這項整合仍在開發中。',
     },
     ways: {
       label: '比較儲存連結',

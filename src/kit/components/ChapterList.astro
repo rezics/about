@@ -1,0 +1,51 @@
+---
+import Arrow from './Arrow.astro';
+import type { MasonryItem } from './TileMasonry.astro';
+
+interface Props {
+  items: MasonryItem[];
+  label?: string;
+  class?: string;
+}
+const { items, label, class: className } = Astro.props;
+---
+<ol class:list={['chapters', items.length < 4 && 'chapters--short', className]} role="list" aria-label={label}>
+  {items.map((item, index) => (
+    <li>
+      <a class="chapter-link" href={item.href}>
+        {items.length > 1 && <span aria-hidden="true" class="chapter-link__index">{String(index + 1).padStart(2, '0')}</span>}
+        <div>
+          <p class="chapter-link__title serif">{item.name}</p>
+          {item.line && <p class="chapter-link__line">{item.line}</p>}
+        </div>
+        <Arrow />
+      </a>
+    </li>
+  ))}
+</ol>
+<style>
+  .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6%; }
+  .chapters--short { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+  .chapter-link {
+    display: flex;
+    gap: clamp(16px, 2vw, 36px);
+    align-items: baseline;
+    border-top: 1px solid var(--c-line-strong);
+    padding-block: clamp(24px, 2.2vw, 40px);
+    height: 100%;
+    color: var(--c-fg);
+    overflow-wrap: anywhere;
+  }
+  .chapter-link > div { min-width: 0; }
+  .chapter-link__index { font-size: .86rem; font-weight: 650; color: var(--c-link); font-variant-numeric: tabular-nums; }
+  .chapter-link__title { font-size: clamp(1.28rem, 1.9vw, 2rem); line-height: 1.38; }
+  .chapter-link__line { margin-top: 8px; color: var(--c-text); font-size: .96rem; line-height: 1.7; }
+  .chapter-link :global(svg) { margin-left: auto; width: 1.28rem; height: 1.28rem; align-self: center; }
+  .chapter-link:is(:hover, :focus-visible) { color: var(--c-link); border-color: var(--c-link); }
+  .chapter-link:is(:hover, :focus-visible) :global(svg) { translate: 5px 0; }
+  @media (max-width: 767px) {
+    .chapters { grid-template-columns: minmax(0, 1fr); }
+    .chapter-link { gap: 16px; padding-block: 19px; }
+    .chapter-link__line { font-size: .92rem; margin-top: 4px; }
+  }
+</style>

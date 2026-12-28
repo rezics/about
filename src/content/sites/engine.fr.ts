@@ -18,9 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Deux amis. Deux fins.',
-      lede: 'Vous terminez un roman sur un quai désert. Votre ami se souvient de quelqu’un qui descend du train. Vous avez lu le même livre.',
-      alt: 'Cinq échantillons de papier coloré reposent sur une pile de feuilles décalées.',
+      headline: ['D’un indice', 'à l’autre.'],
+      lede: 'Un même roman peut avoir deux fins. Découvrez comment REZICS relie les éditions, les chapitres et leurs lecteurs.',
+      example: 'Vous terminez un roman sur un quai désert. Votre ami se souvient de quelqu’un qui descend du train. Vous avez lu le même livre.',
     },
     config: {
       label: 'Le dernier train',

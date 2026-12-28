@@ -2,26 +2,24 @@
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Body from '../../sites/software/Body.astro';
 import Next from '../../sites/software/Next.astro';
 import CompatTable from '../../sites/software/CompatTable.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/software';
-import { nextTiles, sectionPicture } from '../../sites/software/site';
+import { nextTiles } from '../../sites/software/site';
 
 const s = site.strings.compatibility;
-const { states, common, pictures } = site.strings;
+const { states, common } = site.strings;
 const stateRows = (Object.keys(s.states.body) as (keyof typeof states)[]).map((id) => ({ title: states[id], body: s.states.body[id] }));
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" media="phone" image={sectionPicture(pictures.holes)} />
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
-  <PhotoRow priority side="left" eyebrow={s.anatomy.label} title={s.anatomy.headline} body={s.anatomy.lead} image={sectionPicture(pictures.holes)} />
+  <FigureRow side="left" eyebrow={s.anatomy.label} title={s.anatomy.headline} body={s.anatomy.lead} figure="layers" />
   <Body>
     <FactList items={s.anatomy.rows} />
   </Body>

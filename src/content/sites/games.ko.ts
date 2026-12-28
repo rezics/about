@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: '개발 중인 도구를 살펴보는 예시입니다. 각 도구의 범위는 안내서에서 설명합니다.',
-  pictures: {
-    hero: '따뜻한 흰 종이 위에 큰 파란 종이가 놓여 있고, 한쪽 모서리에서 여러 농도의 파란색, 보라색, 청록색 종이가 부채처럼 펼쳐집니다.',
-    store: '연한 파란 종이가 파란 종이에 난 틈을 지나며 아래쪽이 살짝 말려 있습니다.',
-    library: '파란 종이를 얕은 상자 모양으로 접고 앞면에 가느다란 틈을 냈습니다. 파란색, 연한 파란색, 장밋빛, 초록색 종이가 틈에 서 있고 마지막 틈은 비어 있습니다.',
-    guides: '긴 파란 종이를 여러 번 접었습니다. 앞의 세 면은 펼쳐져 있고 나머지는 쌓여 있으며 위에는 흰 종이가 놓여 있습니다.',
-    creators: '파란 종이판을 작은 정자로 접어 세웠고, 옆에는 보라색 종이와 연한 파란 종이가 놓여 있습니다.',
-  },
   example: {
     langNames: { zh: '중국어 번체', ja: '일본어', en: '영어' },
     platforms: { pc: 'PC', console: '가정용 콘솔', handheld: '휴대용 게임기', mobile: '모바일' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: '맞는 발매본을 찾으세요.',
-      lede: '게임에 중국어 번역이 있습니다. 휴대용 게임기판에도 들어 있을까요? The Tide Ledger 예시로 시험해 보세요.',
+      headline: ['내 기기에서', '나만의 모험을.'],
+      lede: '플랫폼과 언어를 지원하는 버전을 확인하고, 그 버전에 맞는 공략을 찾아보세요.',
     },
     releases: {
       label: '가상의 모험',

@@ -69,13 +69,8 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Agenten-Skills',
-        headline: ['Mach aus einer Antwort', 'eine Notiz mit Quellenangabe.'],
-        lede: 'Ein Skill gibt einem Assistenten Anweisungen für eine Aufgabe. Folge drei REZICS-Anleitungen vom Chat-Export zum privaten Entwurf. Diese Werkzeuge sind in Entwicklung.',
-        pic: {
-          src: 'fold',
-          alt: 'Ein halb gefaltetes limettengrünes Blatt liegt über versetzt gestapelten cremeweißen, hellgrünen und hellblauen Blättern, deren Kanten sichtbar bleiben.',
-        },
+        headline: ['Eine Aufgabe,', 'Schritt für Schritt.'],
+        lede: 'Prüfe die Anleitung, die nötigen Werkzeuge und die Quellen, bevor du deinem Assistenten eine Aufgabe überträgst.',
       },
       layers: {
         eyebrow: 'Beispiel verfolgen',
@@ -101,10 +96,6 @@ const skills = {
         headline: ['Lies die Anweisungen', 'vor der Werkzeugwahl.'],
         body: 'Beginne mit Namen und Beschreibung der Anleitung. Prüfe die Schritte, die geforderten Belege und den Punkt, an dem der Assistent anhalten soll. Vergleiche dann die genannten Werkzeuge mit dem Angebot deines Hosts.',
         link: 'Beispiel-Skill öffnen',
-        pic: {
-          src: 'folder',
-          alt: 'Ein limettengrünes Blatt ist zu einem Ordner gefaltet. Unter dem aufgeklappten Deckel liegen cremeweiße, hellgrüne, hellblaue und senfgelbe Blätter mit sichtbaren Kanten.',
-        },
       },
       statement: {
         text: 'Die Antwort ist öffentlich.',
@@ -174,10 +165,6 @@ const skills = {
         eyebrow: 'Lesereihenfolge',
         headline: ['Nutze mehrere Anleitungen, wenn die Belege es erfordern.'],
         body: 'Beginne bei einer Antwort zu einem Roman mit Conversations. Bestimme mit Subjects die Ausgabe. Lies Knowledge erst, wenn du eine Notiz mit Quellenangabe vorbereiten möchtest.',
-        pic: {
-          src: 'bundle',
-          alt: 'Fünf unterschiedlich große limettengrüne, cremeweiße, hellblaue und senfgelbe Blätter sind gestapelt und mit einem limettengrünen Streifen gebündelt.',
-        },
       },
       views: {
         eyebrow: 'Lokaler Zugriff',
@@ -257,10 +244,6 @@ const skills = {
           'Ein Skill kann unter demselben Namen zu anderen Schlüssen kommen. Halte den Stand der Anleitung bei deinen Notizen fest.',
           'In diesem Beispiel ändert der Autor den Umgang des Assistenten mit einer App-Bezeichnung. Teste beide Fassungen mit derselben kleinen Eingabe, bevor du eine wählst.',
         ],
-        pic: {
-          src: 'fan',
-          alt: 'Fünf Blätter fächern von einer Ecke auf. Das vordere ist limettengrün, die folgenden werden immer heller und das letzte ist cremeweiß.',
-        },
       },
       historyExample: {
         eyebrow: 'Beispielfassungen',
@@ -422,10 +405,6 @@ const skills = {
         eyebrow: 'Erster Entwurf',
         headline: ['Beginne mit einer Datei,', 'die Leser öffnen können.'],
         body: 'Notiere Aufgabe, Eingabe und erwartete Antwort in SKILL.md. Teile den geprüften Ordner über dein eigenes Projekt. Diese Schritte beschreiben das Erstellen einer Anleitung für einen kompatiblen Host.',
-        pic: {
-          src: 'slit',
-          alt: 'Ein Schlitz geht durch die Mitte eines limettengrünen Blatts. Ein cremeweißer Streifen läuft von oben hindurch und tritt unten wieder aus. Darunter ist ein Stück senfgelbes Papier zu sehen.',
-        },
       },
       steps: {
         eyebrow: 'Schreibanleitung',

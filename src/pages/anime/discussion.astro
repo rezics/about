@@ -3,7 +3,7 @@ import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
 import Statement from '../../kit/components/Statement.astro';
 import Closing from '../../kit/components/Closing.astro';
@@ -11,7 +11,6 @@ import Onward from '../../sites/anime/Onward.astro';
 import { moduleHref } from '../../kit/content';
 import { moduleFields } from '../../kit/theme';
 import site from '../../content/sites/anime';
-import { sectionPhoto } from '../../sites/anime/pictures';
 import { pageTile } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
@@ -30,7 +29,7 @@ const spaces: MasonryItem[] = s.spaces.tiles.map((t, i) => {
     <FactList items={s.conversations.rows} />
   </Section>
 
-  <PhotoRow side="right" eyebrow={s.spoiler.eyebrow} title={s.spoiler.headline} body={s.spoiler.body} image={sectionPhoto(s.spoiler.photo)} />
+  <FigureRow side="right" eyebrow={s.spoiler.eyebrow} title={s.spoiler.headline} body={s.spoiler.body} figure="spoiler" />
 
   <Section eyebrow={s.position.eyebrow} title={s.position.headline}>
     <FactList items={s.position.rows} />

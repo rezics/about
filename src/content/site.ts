@@ -38,7 +38,6 @@ export const site: Site = {
     headline: '這一頁不在這裡。',
     body: '連結可能已變更。請返回首頁或選擇下方主題。',
     back: '回到首頁',
-    imageAlt: '一張淡藍色的紙中間剪去一個方形的洞，透出底下的紙面，被剪下的那一塊不見了。',
     restart: '繼續搜尋',
   },
   footer: {

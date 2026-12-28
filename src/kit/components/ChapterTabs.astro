@@ -1,0 +1,7 @@
+---
+import { siteFor } from '../sites';
+import SiteBar from './SiteBar.astro';
+
+const owner = siteFor(Astro.url.pathname);
+---
+{owner && (owner.site.pages.length > 1 || owner.site.action) && <SiteBar site={owner.site} page={owner.page} />}

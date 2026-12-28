@@ -38,7 +38,6 @@ export const site: Site = {
     headline: 'Cette page est introuvable.',
     body: 'Le lien a peut-être changé. Revenez à l’accueil ou choisissez un sujet ci-dessous.',
     back: 'Retour à l’accueil',
-    imageAlt: 'Une feuille bleu clair découpée en son centre laisse voir le papier dessous.',
     restart: 'Reprendre votre recherche',
   },
   footer: {

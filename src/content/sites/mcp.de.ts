@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: 'Nächste Seite', site: 'Nächste Website' },
 
-  pictures: {
-    hero: 'Mehrere ockerfarbene Papierblätter sind mit einer Schnur durch runde Löcher verbunden. Ein hellblaues und ein hellgrünes Blatt hängen ebenfalls daran.',
-    records: 'An einem ockerfarbenen Blatt hängen an einer Schnur mehrere leere Anhänger. Ein rundes Loch am Rand bleibt frei.',
-    identity: 'Ein Blatt ist in vier leicht auseinandergezogene Teile geteilt: zwei ockerfarbene, ein dunkelgrünes und ein hellblaues.',
-    versions: 'Fünf gleich große Blätter liegen in einer Reihe, von dunkel bis hell. Das letzte ist weiß.',
-    zone: 'Ein ockerfarbenes Blatt ist zu einem kleinen Paravent gefaltet. Daneben liegen mehrere kleine Papierstücke.',
-  },
-
   pageLines: {
     directory: 'Werkzeuge dieser Sitzung finden',
     evidence: 'Beispielbericht zu einer Aufgabe lesen',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: 'Model Context Protocol',
-      headline: 'Prüfe die Werkzeuge deines Assistenten.',
-      lede: 'Ein lokaler Assistent kann einen Chat-Export lesen. Verbinde ihn mit REZICS, um den Entwickler des Modells zu prüfen. Sieh, welche Werkzeuge jede Konfiguration in der Entwicklung bietet.',
+      headline: ['Werkzeuge', 'im Blick.'],
+      lede: 'Von lokalen Dateien bis zur Onlineabfrage siehst du, welche Daten dein Assistent mit welchem Werkzeug lesen kann.',
     },
     record: {
       label: 'Zugriff vergleichen',

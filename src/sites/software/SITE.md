@@ -15,6 +15,9 @@ The inner pages separate application identity, compatibility, task reviews,
 updates, package planning and related software. Keep plugin compatibility an
 open question even when the test document opens.
 
-The teal fan introduces the versions. Paper packets, unpunched positions, a
-slit and tabs accompany the release list, missing tests and dependencies.
-[Picture settings](site.ts) keep an 800-pixel phone source for section images.
+The [desktop computer cover](../../kit/plates/software.svg) leads to
+`#releases`. The test log link opens the full comparison at
+`/software/compatibility/#test-log`. Keep that target on the comparison.
+The [kit](../../kit/README.md) places chapter tabs below the cover or compact
+`PageHead`. Reuse the layers and bridge illustrations in `FigureRow` for
+compatibility and dependencies.

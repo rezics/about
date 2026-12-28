@@ -5,6 +5,7 @@
  * under it across the grid. Set as a paragraph; `level="h2"` makes it the heading of what
  * follows in the slot.
  */
+import Compass from './Compass.astro';
 import { idFor } from '../ids';
 import { locale } from '../locale';
 
@@ -26,6 +27,7 @@ const gap = /^(zh|ja)/.test(locale) ? '' : ' ';
 ---
 <div class:list={['stmt', className]}>
   <div class="grid">
+    <div class="stmt__star" aria-hidden="true"><Compass /></div>
     <Tag id={id} class="stmt__text t-statement">{text}{sub && <>{gap}<span class="quiet">{sub}</span></>}</Tag>
     {note && <p class="stmt__note">{note}</p>}
     {Astro.slots.has('default') && <div class="stmt__more"><slot /></div>}
@@ -33,7 +35,12 @@ const gap = /^(zh|ja)/.test(locale) ? '' : ' ';
 </div>
 <style>
   .stmt { padding-top: var(--space-section); }
-  .stmt__text { grid-column: 2 / 12; }
+  .stmt__star { grid-column: 2 / 12; display: flex; align-items: center; gap: 18px; color: var(--c-link); margin-bottom: 32px; }
+  .stmt__star::after { content: ''; height: 1px; flex: 1; background: var(--c-line-strong); }
+  .stmt .stmt__text { grid-column: 2 / 12; max-width: 27em; }
+  .stmt .stmt__text:not(:has(wbr)) { text-wrap: balance; }
+  .stmt .quiet:is(:lang(en),:lang(de),:lang(fr),:lang(es)) { font-style: italic; }
+  @media (max-width: 767px) { .stmt__star { margin-bottom: 18px; } }
   .stmt__note { grid-column: 2 / 8; margin-top: 32px; font-size: var(--t-body); line-height: var(--lh-text); color: var(--c-text); }
   .stmt__more { grid-column: 1 / 13; margin-top: 72px; min-width: 0; }
   @media (max-width: 767px) { .stmt__note { margin-top: 24px; } .stmt__more { margin-top: 44px; } }

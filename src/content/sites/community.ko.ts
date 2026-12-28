@@ -4,9 +4,9 @@ import type { CommunityStrings } from './community';
 const strings: CommunityStrings = {
   contentsLabel: '이 페이지의 내용',
   hero: {
-    headline: '결말을 함께 읽으세요.',
-    lede: '모임에서는 막차가 비었다고 생각합니다. 한 독자는 승객을 봅니다. 두 판본을 한자리에서 이야기해 보세요.',
-    imageAlt: '탁자를 둘러싼 의자처럼 작은 종잇조각들이 어두운 종이 한 장을 둘러쌉니다.',
+    headline: ['이 페이지를 읽은', '또 한 사람.'],
+    lede: '좋아하는 구절로 대화를 시작해 보세요. 다음 책을 함께 읽고 싶은 사람을 만날 수 있어요.',
+    example: '모임에서는 막차가 비었다고 생각합니다. 한 독자는 승객을 봅니다. 두 판본을 한자리에서 이야기해 보세요.',
   },
   person: {
     label: '답글',

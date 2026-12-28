@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: '이 페이지 내용',
   hero: {
-    headline: '크레딧을 확인하세요.',
-    lede: '문고본에는 번역자 두 명이 나옵니다. 카탈로그에는 한 명만 나옵니다. 근거로 확인할 수 있는 사실을 찾고 수정을 제안하세요.',
-    imageAlt: '가장자리에 탭이 달린 종이 다섯 장이 겹쳐 있습니다.',
+    headline: ['이름이 적힌', '그 페이지로.'],
+    lede: '기록의 출처를 따라 원문에서 이름을 확인하고, 다음 독자도 따라갈 수 있게 근거를 남겨 보세요.',
+    example: '문고본에는 번역자 두 명이 나옵니다. 카탈로그에는 한 명만 나옵니다. 근거로 확인할 수 있는 사실을 찾고 수정을 제안하세요.',
   },
   marks: {
     label: '출처',

@@ -21,18 +21,12 @@ const strings: DevelopersStrings = {
       body: 'Comprueba los campos exactos, los permisos y el alcance de la versión antes de conectar tus herramientas.',
     },
   },
-  alts: {
-    hero: 'Sobre un fondo blanco cálido, tres tiras de papel llegan desde arriba, la derecha y abajo, y terminan bajo una misma hoja cuadrada azul grisácea.',
-    mcp: 'Una tira celeste pasa en zigzag por una fila de orificios en una hoja azul grisácea.',
-    apps: 'Cuatro hojas cuadradas se apilan de mayor a menor. La exterior es azul grisácea y la más pequeña, en la parte superior, es celeste.',
-    wiki: 'Una pila ordenada de hojas gruesas color crema y celeste, junto a tres tiras largas de papel azul grisáceo.',
-    zones: 'Una hoja azul grisácea forma un pequeño marco con una ventana. Detrás hay una hoja celeste.',
-  },
 
   landing: {
     hero: {
-      headline: 'Añade un enlace para guardar un libro.',
-      lede: 'Ayuda al lector a guardar la edición exacta que ve. El lector confirma en REZICS y la tienda no recibe ninguna notificación de retorno. Esta integración está en desarrollo.',
+      headline: ['Un enlace', 'para volver.'],
+      lede: 'Con un enlace, los lectores podrán guardar en REZICS la edición que muestras en tu sitio. La integración está en desarrollo.',
+      example: 'Ayuda al lector a guardar la edición exacta que ve. El lector confirma en REZICS y la tienda no recibe ninguna notificación de retorno. Esta integración está en desarrollo.',
     },
     ways: {
       label: 'Compara enlaces para guardar',

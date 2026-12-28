@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import subsetFont from 'subset-font';
 import { cjk, faceKeys, pages, source } from './fonts.mjs';
 import { phraseHtml } from './phrase.mjs';
+import { guidePlate, guideRenderer } from './cards.mjs';
 import { poster } from '../src/railway/stops.ts';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -24,76 +25,26 @@ const decode = (s) =>
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (html, key) => decode(html.match(new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]*content="([^"]*)"`, 'i'))?.[1] ?? '');
 
-// The guide cards use the same paper, ink and category colours as the site.
-const PAPER = '#efe9e0';
-const INK = '#26292d';
-const MUTED = '#606468';
-const KIND_FIELDS = ['#3f5a45', '#b77d77', '#26282b', '#2f4fa3', '#24555a', '#7768a3', '#c9963f', '#b8c58a', '#a9c3dc'];
-
-// Latin-script locales: longer clips for the same box (set per locale by og()).
-let LATIN = false;
 function h(type, style, children) {
   return { type, props: { style, children } };
 }
 
-// A middle connective (創作與發行) becomes a small glyph between two lines.
-function nameBlock(name, color) {
-  const chars = [...name];
-  const mid = (chars.length - 1) / 2;
-  if (chars.length >= 3 && chars.length % 2 === 1 && '與和及之的'.includes(chars[mid])) {
-    const size = Math.min(360 / (chars.length - 1 - mid), 360 / 2.4);
-    return h('div', { display: 'flex', flexDirection: 'column', color, fontFamily: 'Noto Serif TC', fontWeight: 600, lineHeight: 1.1, fontSize: size }, [
-      h('div', {}, chars.slice(0, mid).join('')),
-      h('div', { fontSize: size * 0.34, lineHeight: 1.2, paddingLeft: 6 }, chars[mid]),
-      h('div', {}, chars.slice(mid + 1).join('')),
-    ]);
-  }
-  return h('div', { color, fontFamily: 'Noto Serif TC', fontSize: chars.length <= 2 ? 120 : chars.length <= 4 ? 76 : 56, fontWeight: 600, lineHeight: 1.15, display: 'flex', flexWrap: 'wrap', width: 360, alignSelf: 'flex-end' }, name);
-}
-
 // The homepage shares its first frame, mark and two-line heading with the site.
-const mark = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'public/favicon.svg')).toString('base64');
-function coverCard(lines) {
-  const size = LATIN ? (Math.max(...lines.map((line) => line.length)) > 14 ? 70 : 78) : 56;
+function coverCard(lines, latin) {
+  const size = latin ? (Math.max(...lines.map((line) => line.length)) > 14 ? 70 : 78) : 56;
   return h('div', {
     width: 1200, height: 630, display: 'flex', flexDirection: 'column',
     justifyContent: 'center', alignItems: 'center', color: '#102440',
-    fontFamily: LATIN ? 'Cormorant Garamond' : 'Noto Serif TC', fontWeight: LATIN ? 500 : 600,
+    fontFamily: latin ? 'Cormorant Garamond' : 'Noto Serif', fontWeight: latin ? 500 : 600,
   }, [
-    h('div', { fontSize: size, letterSpacing: LATIN ? -3.7 : 0, lineHeight: LATIN ? .92 : 1.22 }, lines[0]),
-    h('div', { fontStyle: LATIN ? 'italic' : 'normal', fontSize: size * 1.07, letterSpacing: LATIN ? -3.8 : 0, lineHeight: LATIN ? 1 : 1.22 }, lines[1]),
+    h('div', { fontSize: size, letterSpacing: latin ? -3.7 : 0, lineHeight: latin ? .92 : 1.22 }, lines[0]),
+    h('div', { fontStyle: latin ? 'italic' : 'normal', fontSize: size * 1.07, letterSpacing: latin ? -3.8 : 0, lineHeight: latin ? 1 : 1.22 }, lines[1]),
     h('div', { marginTop: 24, fontFamily: 'Archivo', fontWeight: 900, fontSize: 14, letterSpacing: 4 }, 'REZICS'),
   ]);
 }
 
-function card({ title, description, name, field, onField }) {
-  const square = field
-    ? h('div', { width: 440, height: 440, background: field, display: 'flex', padding: 30 }, [
-        nameBlock(name, onField),
-      ])
-    : h('div', { width: 440, height: 440, display: 'flex', flexWrap: 'wrap', gap: 3 }, KIND_FIELDS.map((c) => h('div', { width: 144, height: 144, background: c }, [])));
-  const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
-  // A page with its own square states its description large.
-  const text = field
-    ? [h('div', { fontFamily: 'Noto Serif TC', fontSize: 40, fontWeight: 600, lineHeight: 1.45, color: INK }, clip(description, LATIN ? 96 : 46))]
-    : [
-        h('div', { fontFamily: 'Noto Serif TC', fontSize: LATIN ? 46 : 54, fontWeight: 600, lineHeight: 1.3, color: INK }, clip(title, LATIN ? 60 : 30)),
-        h('div', { fontSize: 26, fontWeight: 400, lineHeight: 1.7, color: MUTED }, clip(description, LATIN ? 110 : 52)),
-      ];
-  return h('div', { width: 1200, height: 630, display: 'flex', alignItems: 'center', justifyContent: 'center', background: PAPER, fontFamily: 'Noto Sans TC' }, [h('div', { width: 1072, height: 502, display: 'flex' }, [
-    h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 596, height: 502, paddingRight: 48 }, [
-      h('div', { display: 'flex', alignItems: 'center', gap: 14 }, [
-        { type: 'img', props: { width: 42, height: 42, src: mark } },
-        h('div', { fontFamily: 'Archivo', fontWeight: 900, fontSize: 22, letterSpacing: 6, color: INK }, 'REZICS'),
-      ]),
-      h('div', { display: 'flex', flexDirection: 'column', gap: 20 }, text),
-    ]),
-    h('div', { display: 'flex', alignItems: 'flex-end', width: 476, justifyContent: 'flex-end' }, [square]),
-  ])]);
-}
-
 async function og(dir = dist, locale = 'zh-Hant') {
-  LATIN = !/^(zh|ja|ko)/.test(locale);
+  const latin = !/^(zh|ja|ko)/.test(locale);
   const { railway } = await import('../src/content/railway' + (locale === 'zh-Hant' ? '' : '.' + locale) + '.ts');
   const list = pages(dir).map(([route, file]) => {
     const html = fs.readFileSync(file, 'utf8');
@@ -101,37 +52,37 @@ async function og(dir = dist, locale = 'zh-Hant') {
     const full = meta(html, 'og:title');
     // `頁面｜REZICS` → 頁面; the home title (`REZICS｜…`) stays whole.
     const title = full.replace(/(｜| \| )REZICS$/, '');
-    const body = html.match(/<body[^>]*>/)?.[0] ?? '';
-    const field = body.match(/--field:(#[0-9a-f]{3,8})/i)?.[1];
-    const onField = body.match(/--on-field:(#[0-9a-f]{3,8})/i)?.[1] ?? PAPER;
-    return { route, out: image ? new URL(image).pathname : null, title, description: meta(html, 'og:description'), name: title, field, onField };
+    const plate = !image || route === '/' ? null : guidePlate(html, route);
+    return { route, out: image ? new URL(image).pathname : null, title, plate };
   });
-  const text = list.map((p) => p.title + p.description).join('') + railway.title.join('') + 'REZICS…';
-  const [serif600, noto400, archivo900] = await Promise.all([
+  const text = list.map((p) => p.title).join('') + railway.title.join('') + 'REZICS…';
+  const [serif600, archivo900] = await Promise.all([
     subsetFont(await source(faceKeys(locale)[1]), text, { targetFormat: 'truetype', variationAxes: { wght: 600 } }),
-    subsetFont(await source(faceKeys(locale)[0]), text, { targetFormat: 'truetype', variationAxes: { wght: 400 } }),
     subsetFont(await source('archivo'), 'REZICS…', { targetFormat: 'truetype', variationAxes: { wght: 900, wdth: 100 } }),
   ]);
   const fonts = [
-    { name: 'Noto Serif TC', data: serif600, weight: 600, style: 'normal' },
-    { name: 'Noto Sans TC', data: noto400, weight: 400, style: 'normal' },
+    { name: 'Noto Serif', data: serif600, weight: 600, style: 'normal' },
     { name: 'Archivo', data: archivo900, weight: 900, style: 'normal' },
   ];
-  const titleFonts = !LATIN ? [] : await Promise.all(['normal','italic'].map(async style => ({
+  const titleFonts = !latin ? [] : await Promise.all(['normal','italic'].map(async style => ({
     name:'Cormorant Garamond', weight:500, style,
     data: await subsetFont(fs.readFileSync(path.join(root,'public/fonts','cormorant-garamond-latin-500-'+style+'.woff2')),
-      railway.title.join(' '), {targetFormat:'truetype'}),
+      style === 'normal' ? text : railway.title.join(' '), {targetFormat:'truetype'}),
   })));
+  const allFonts = [...fonts, ...titleFonts];
+  const guide = guideRenderer(locale, allFonts, titleFonts[0] ?? fonts[0]);
   let n = 0;
   for (const p of list) {
     if (!p.out) continue;
-    const home = p.route === '/';
-    const svg = await satori(home ? coverCard(railway.title) : card(p), { width: 1200, height: 630, fonts: home ? [...fonts, ...titleFonts] : fonts });
-    const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
-    const png = home
-      ? await sharp(path.join(root, 'public', poster(locale, 'gate', 'wide')))
-        .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer()
-      : artwork;
+    let png;
+    if (p.plate) {
+      png = await guide(p.title, p.plate);
+    } else {
+      const svg = await satori(coverCard(railway.title, latin), { width: 1200, height: 630, fonts: allFonts });
+      const artwork = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+      png = await sharp(path.join(root, 'public', poster(locale, 'gate', 'wide')))
+        .resize(1200, 630).composite([{ input: artwork }]).png().toBuffer();
+    }
     const file = path.join(dist, p.out);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, png);

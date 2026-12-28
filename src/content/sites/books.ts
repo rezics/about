@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 
 export type TitledText = {
@@ -11,21 +12,17 @@ type Head = { label: string; headline: string; lead?: string };
 /** A large serif statement: `text`, then its muted continuation `sub`; `note` sits under it. */
 export type StatementText = { text: string; sub: string; note?: string };
 
-/** A paper still-life picture: its alt text. Files live in public/images/sites/books/. */
-type Picture = { alt: string };
-
 export type BooksStrings = {
   /** Shared labels across the site's pages; `closing` ends every page. */
   common: { contents: string; nextPage: string; nextSite: string; closing: { title: string; body: string } };
   landing: {
-    hero: { headline: string; lede: string } & Picture;
-    /** Photo row: the editions picture beside one fictional series' editions (示意). */
-    editions: Head & { lead: string; caption: string; link: string } & Picture;
+    hero: CoverText;
+    /** Editions of one fictional series. */
+    editions: Head & { lead: string; caption: string; link: string };
     /** Facts list: how the bookmark counts across editions and languages (示意). */
     progress: Head & { steps: TitledText[] };
     reading: StatementText;
-    /** Photo row: the folded strip beside writing and publishing. */
-    writing: Head & { body: string[]; link: string } & Picture;
+    writing: Head & { body: string[]; link: string };
     /** Tile masonry of the site's own pages: a short line per tile. */
     pages: Head & { rows: { slug: string; line: string }[] };
     parts: Head;
@@ -45,8 +42,7 @@ export type BooksStrings = {
     finaleLead: string;
   };
   wiki: {
-    /** The page head beside the cut-out picture. */
-    hero: { headline: string; lede: string } & Picture;
+    hero: { headline: string; lede: string };
     flow: Head & { steps: TitledText[] };
     position: Head & {
       control: string;
@@ -70,8 +66,7 @@ export type BooksStrings = {
     finaleLead: string;
   };
   editions: {
-    /** The page head beside the stack picture. */
-    hero: { headline: string; lede: string } & Picture;
+    hero: { headline: string; lede: string };
     releases: Head & { kinds: TitledText[] };
     translations: Head & { rows: TitledText[]; stateLabel: string; states: string[]; notes: string[] };
     sameWork: Head & { rows: TitledText[]; caption: string };
@@ -87,9 +82,8 @@ export type BooksStrings = {
     finaleLead: string;
   };
   library: {
-    /** The page head beside the three strips. */
-    hero: { headline: string; lede: string } & Picture;
-    /** Three reads of one book as three strips, the photograph seen flat (`share`: its length). */
+    hero: CoverText;
+    /** Three strips show reading progress on the same book. `share` sets each length. */
     reads: Head & { rows: (TitledText & { share: number })[]; caption: string };
     move: Head & { steps: TitledText[]; retention: string };
     continue: StatementText;
@@ -99,8 +93,7 @@ export type BooksStrings = {
     finaleLead: string;
   };
   serial: {
-    /** The page head beside the folded strip. */
-    hero: { headline: string; lede: string } & Picture;
+    hero: { headline: string; lede: string };
     safe: Head & { rows: TitledText[] };
     mirror: Head & { rows: TitledText[]; notes: string[] };
     ai: Head & { rows: TitledText[]; notes: string[] };
@@ -133,9 +126,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: '找出移了位置的章節。',
-      lede: '你在連載看過這一幕，朋友有平裝版。比較兩個版本，找出同一段文字。',
-      alt: '一排深綠色的紙依序展開，中間夾著一條淡綠色的紙條，像一張書籤。',
+      headline: ['一本書，', '許多次相遇。'],
+      lede: '從記得的書名出發，找出譯本、連載和不同版本裡的同一章。',
     },
     editions: {
       label: '兩個版本',
@@ -143,7 +135,6 @@ const strings: BooksStrings = {
       lead: '連載中，信在渡海之前送達。平裝版則把這一幕放在對岸。兩位讀者都記對了章節。',
       caption: '以虛構小說《The Tide Ledger》為例。',
       link: '比較版本',
-      alt: '大小不同的綠色紙張疊在一起，左下角對齊，其中一張是淡藍色。',
     },
     progress: {
       label: '一起閱讀',
@@ -169,7 +160,6 @@ const strings: BooksStrings = {
         '想讓讀者決定是否拆信嗎？發布前，在遊戲書裡試試兩條路線。',
       ],
       link: '在工作室寫連載',
-      alt: '一條深綠色的長紙摺成一頁一頁，後半段還平攤著，摺痕處放著一小張淡綠色的紙。',
     },
     pages: {
       label: '書籍',
@@ -300,7 +290,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '手上的書就是來源。',
       lede: '目錄列出的出版年份不同。提出修改前，先核對手中這一刷。',
-      alt: '一張深綠色的紙上割出幾道長短不同的空隙，割下的紙片整齊地排在一旁的淡藍色卡紙上。',
     },
     flow: {
       label: '更正',
@@ -407,7 +396,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '打開兩份目錄。',
       lede: '同一章可能提前、延後或出現兩次。先比較位置，再判斷編輯改了什麼。',
-      alt: '大小不同的綠色紙張疊在一起，左下角對齊，其中一張是淡藍色。',
     },
     releases: {
       label: '尋找版本',
@@ -476,9 +464,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: '回到你的版本。',
-      lede: '「我的收藏庫」記錄你和書的關係。「繼續」會帶你回到先前閱讀的版本和語言。',
-      alt: '三條長短不同的深綠色紙條平行排著，最短的一條旁邊放著一小張淡綠色的紙。',
+      headline: ['翻回上次', '讀到的那一頁。'],
+      lede: '把想讀的書放上書架。每次重讀，都能留下自己的書籤。',
     },
     reads: {
       label: '閱讀階段',
@@ -535,7 +522,6 @@ const strings: BooksStrings = {
     hero: {
       headline: '在工作室寫下一章。',
       lede: '從私人原稿開始。目錄條目可以之後再建。',
-      alt: '一條深綠色的長紙摺成一頁一頁，後半段還平攤著，摺痕處放著一小張淡綠色的紙。',
     },
     safe: {
       label: '私人大綱',

@@ -6,8 +6,8 @@ The [landing](../../pages/manga/index.astro) asks where to read after the season
 
 The six chapters follow an edition, a reading position, a credit, the adaptation, a discussion and a shared reading list. The existing publish route explains sharing that list. [Next chapter](next.ts) keeps the sequence in sync with navigation.
 
-## Pictures
+## From page to screen
 
-The original generated paper still lifes use charcoal panels, a rose marker and a green book band. [Picture definitions](pictures.ts) include the phone hero crop and 800 px sources for narrow high-density screens. Keep the four first visible inner photographs eager.
+Keep the reflected bird in view when cropping the [cover](../../kit/plates/manga.svg). Its link goes to the reading choices at `#routes`. The six chapters use a compact `PageHead` followed by tabs. On Adaptations, [`FigureRow`](../../kit/components/FigureRow.astro) pairs the filmstrip with the introduction to the scene list. Keep the chapter targets on the list itself.
 
 Check both reading choices with the keyboard and on a phone. Follow the link to Adaptations and verify the chapter numbers against the scene list. See [product sources](facts.md).

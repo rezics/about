@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 
 
@@ -7,7 +8,7 @@ export interface Item {
 }
 
 export interface ZonesStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
+  hero: CoverText;
   routes: {
     label: string;
     headline: string;
@@ -20,7 +21,7 @@ export interface ZonesStrings {
   templates: { label: string; headline: string; lead: string; steps: Item[]; note: string };
   themes: { label: string; headline: string; lead: string; items: Item[] };
   wiki: { label: string; headline: string; lead: string; items: Item[] };
-  shared: { label: string; headline: string; lead: string; more: string; alt: string };
+  shared: { label: string; headline: string; lead: string; more: string };
   log: { label: string; headline: string; lead: string; caption: string; entries: Item[]; items: Item[] };
   closing: string;
 }
@@ -42,10 +43,8 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: '使用方式',
-      headline: '讓新讀者知道從哪裡開始。',
-      lede: '專區是為特定主題或團體設立的網站。為社團建置首頁、列出閱讀順序，並說明如何加入。',
-      alt: '門後是一棟摺紙屋，每個房間都有一張色紙。',
+      headline: ['給同好一個', '相聚的地方。'],
+      lede: '用 Zone 為讀書會或喜愛的主題建一個站，讓新來的人也知道從哪裡讀起。',
     },
     routes: {
       label: '夜車讀書會',
@@ -101,7 +100,6 @@ export default {
       headline: '在社群裡討論。',
       lead: '專區說明參與方式。社群則有成員、規則和討論。指南裡可以放討論串連結。',
       more: '公開指南可以連到成員限定的討論。讀者仍須有社群存取權才能開啟。',
-      alt: '兩座摺紙建築分立在同一條淡藍色紙帶上。',
     },
     log: {
       label: '後續編輯',

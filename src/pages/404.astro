@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../kit/layouts/PageLayout.astro';
-import PhotoHero from '../kit/components/PhotoHero.astro';
+import Cover from '../kit/components/Cover.astro';
 import TileRow from '../kit/components/TileRow.astro';
 import ProductCall from '../kit/components/ProductCall.astro';
 import Closing from '../kit/components/Closing.astro';
@@ -12,20 +12,10 @@ const nf = site.notFound;
 const tiles = kindTiles(kinds.map(({ id }) => id));
 ---
 <PageLayout meta={nf.meta} noindex>
-  <PhotoHero
-    eyebrow={nf.eyebrow}
-    title={nf.headline}
-    lede={nf.body}
-    class="nf"
-    image={{
-      src: '/images/home/missing', widths: [960, 1920], width: 1920, height: 1280,
-      alt: nf.imageAlt, position: '0% 50%',
-      phone: { src: '/images/home/missing-phone', widths: [640, 960], width: 960, height: 640 },
-    }}
-  >
+  <Cover story={{ headline: [nf.headline], lede: nf.body }} label={nf.eyebrow}>
     <ProductCall href="/" label={nf.back} />
     <a class="link-draw" href="#restart">{nf.restart}<Arrow dir="down" /></a>
-  </PhotoHero>
+  </Cover>
   <nav class="nf-kinds wrap" aria-labelledby="restart">
     <h2 id="restart" tabindex="-1">{nf.restart}</h2>
     <TileRow items={tiles} />
@@ -33,7 +23,6 @@ const tiles = kindTiles(kinds.map(({ id }) => id));
   <Closing />
 </PageLayout>
 <style>
-  :global(section.phero.nf) { --hero-h: min(calc(100svh - var(--header-h)), 720px); }
   .nf-kinds { padding-top: clamp(64px, 7vw, 112px); }
   .nf-kinds h2 { margin-bottom: clamp(24px, 3vw, 48px); font-size: var(--t-h2); line-height: var(--lh-h2); }
   .link-draw { overflow-wrap: anywhere; }

@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -9,7 +9,6 @@ import CodeTile from '../../kit/components/CodeTile.astro';
 import Closing from '../../kit/components/Closing.astro';
 import CodeFacts from '../../sites/developers/CodeFacts.astro';
 import More from '../../sites/developers/More.astro';
-import { picture } from '../../sites/developers/pictures';
 import site from '../../content/sites/developers';
 import '../../sites/developers/developers.css';
 
@@ -18,7 +17,7 @@ const s = site.strings.wiki;
 <MiniSiteLayout>
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
-  <PhotoRow side="right" eyebrow={s.boundary.label} title={s.boundary.headline} body={s.boundary.body} image={picture('wiki')} />
+  <FigureRow side="right" eyebrow={s.boundary.label} title={s.boundary.headline} body={s.boundary.body} figure="ledger" />
 
   <Section eyebrow={s.steps.label} title={s.steps.headline}>
     <div class="dv-pair">

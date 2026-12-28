@@ -6,9 +6,7 @@ import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import VersionStrip from '../../sites/apis/VersionStrip.astro';
 import Closing from '../../kit/components/Closing.astro';
-import HeadPicture from '../../sites/apis/HeadPicture.astro';
 import NextPages from '../../sites/apis/NextPages.astro';
-import { pictures } from '../../sites/apis/art';
 import site from '../../content/sites/apis';
 import '../../sites/apis/apis.css';
 
@@ -16,7 +14,6 @@ const s = site.strings.versions;
 ---
 <MiniSiteLayout>
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
-  <HeadPicture image={pictures.versions} />
 
   <Section eyebrow={s.sequence.eyebrow} title={s.sequence.headline} lead={s.sequence.lead}>
     <VersionStrip slot="wide" />

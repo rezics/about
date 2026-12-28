@@ -82,12 +82,9 @@ const site: MiniSite<AnimeStrings> = {
         body: 'Le manuel suit un passage musical de l’épisode à l’enregistrement, même sans vidéo disponible.',
       },
       hero: {
-        headline: 'La chanson passe deux fois.',
-        lede: 'Est-ce le même enregistrement ? Suivez deux scènes d’un anime fictif dans le catalogue REZICS en cours de développement.',
-        photo: {
-          src: 'hero',
-          alt: 'Une longue bande de papier rose est pliée en douze faces et tient debout sur un fond blanc chaud. Une feuille noire et une feuille gris mauve maintiennent son extrémité.',
-        },
+        headline: ['L’image s’efface.', 'La musique reste.'],
+        lede: 'Remontez d’un air à une scène pour retrouver les voix des personnages et les compositeurs de la bande originale.',
+        example: 'Est-ce le même enregistrement ? Suivez deux scènes d’un anime fictif dans le catalogue REZICS en cours de développement.',
       },
       pages: {
         eyebrow: 'Explorer la série',
@@ -106,10 +103,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Un hors-série peut décaler la numérotation.',
         body: 'Un ami se souvient de l’épisode huit. Votre édition indique neuf. Comparez les titres et les montages avant les minutages.',
         link: 'Identifier l’épisode',
-        photo: {
-          src: 'weeks',
-          alt: 'De fines bandes de papier rose sont rangées sur quatre lignes, comme les semaines d’un calendrier. L’une est gris mauve et une place reste vide.',
-        },
       },
       next: { text: 'La prochaine fois, partez de l’enregistrement.', muted: 'Il peut ramener un autre auditeur au port.' },
       spoilers: {
@@ -117,10 +110,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Parlez de la chanson sans dévoiler la scène.',
         body: 'Indiquez l’épisode, le montage et le minutage. On pourra vérifier le nom de l’interprète sans apprendre qui ouvre la lettre.',
         link: 'Annoter une scène',
-        photo: {
-          src: 'covered',
-          alt: 'Une bande de papier rose pliée en plusieurs faces repose à plat. Une feuille noire aux coins légèrement relevés en couvre la partie arrière.',
-        },
       },
       parts: {
         eyebrow: 'Les sources',
@@ -176,10 +165,6 @@ const site: MiniSite<AnimeStrings> = {
           'Un montage s’ouvre sur un quai bondé. Un autre commence par un résumé. Le même minutage peut renvoyer à une autre scène.',
           'Si un ami regarde la version longue, décrivez aussi les cloches du port en lui donnant le minutage.',
         ],
-        photo: {
-          src: 'weeks',
-          alt: 'De fines bandes de papier rose sont rangées sur quatre lignes, comme les semaines d’un calendrier. L’une est gris mauve et une place reste vide.',
-        },
       },
       known: {
         eyebrow: 'La source',
@@ -260,10 +245,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Divulgâchage',
         headline: 'Gardez le dénouement hors du titre.',
         body: 'Indiquez le dernier épisode abordé dans votre publication. Masquez la suite derrière un avertissement, surtout si vous comparez la série au livre.',
-        photo: {
-          src: 'covered',
-          alt: 'Une bande de papier rose pliée en plusieurs faces repose à plat. Une feuille noire aux coins légèrement relevés en couvre la partie arrière.',
-        },
       },
       position: {
         eyebrow: 'Référence à une scène',
@@ -365,10 +346,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Distribution',
         headline: 'Le capitaine a une autre voix.',
         body: 'Pour une réplique, partez du rôle du personnage dans cet épisode. Vérifiez la langue audio avant de retrouver le comédien dans une autre œuvre.',
-        photo: {
-          src: 'threads',
-          alt: 'Une feuille rose est percée d’une rangée de petits trous sur le bord. Trois fils en sortent et relient de petites feuilles bleue, gris mauve et rose.',
-        },
       },
       studio: {
         eyebrow: 'Autre source',
@@ -390,10 +367,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: 'La lettre arrive un autre jour.',
         body: 'Cet anime fictif s’inspire d’un roman. Son adaptation en manga consacre un chapitre de plus au peintre. La même scène peut se trouver à des endroits différents dans chaque œuvre.',
-        photo: {
-          src: 'sources',
-          alt: 'Une grande feuille vert foncé, une plus petite feuille noire et une feuille rose horizontale sont empilées en quinconce. Un petit papier bleu est posé à côté.',
-        },
       },
       family: {
         eyebrow: 'Œuvres liées',

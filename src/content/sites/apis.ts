@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 // REZICS development examples follow rezics-next/apps/web/public/agents/skills/rezics-api/ and packages/client/README.md.
 import type { MiniSite, PartId } from '../schema';
 
@@ -38,10 +39,8 @@ export interface ApisStrings {
   next: { label: string; aria: string };
   /** The sentence under every page's closing statement. */
   closingBody: string;
-  /** Text alternatives of the five photographs. */
-  pictures: { hero: string; request: string; versions: string; specs: string; connections: string };
   home: {
-    hero: ApisHero;
+    hero: CoverText & { example: string };
     pages: ApisSection & { rows: Record<string, string> };
     directory: ApisSection & { link: string };
     statement: ApisStatement;
@@ -176,17 +175,11 @@ export default {
     example: '範例 · ',
     next: { label: '接著看', aria: '其他 API 指南' },
     closingBody: 'REZICS 目前優先開發書籍和站內連載小說的功能。首版將先提供讀者與作者使用的工具，日後再開放通用合作夥伴 API。',
-    pictures: {
-      hero: '暖白紙面上，幾張淺藍色的紙交疊，邊上打著一排排整齊的圓孔，底下露出一張深藍色的紙。',
-      request: '五張淺藍色的紙片像閘門一樣立成一排，一條深灰藍的紙帶依序穿過每一張紙上的切口。',
-      versions: '六張淺藍色的卡紙依序錯開排成扇形，顏色由淡漸深，頂端的圓孔一張接一張對齊。',
-      specs: '三張淺藍色厚紙交疊，角落各有一圈空白的方形壓紋，底下露出深灰藍紙面。',
-      connections: '一張淺藍色的紙中央打著一排圓孔，土黃、淺綠與深青三條紙帶從邊緣伸來，各自穿進一個孔。',
-    },
     home: {
       hero: {
-        headline: '核對應用程式呼叫的版本。',
-        lede: '車站看板不用金鑰就能讀取發車資訊。下一版 API 則要求金鑰。跟著這個虛構升級案例，看看如何檢視 REZICS 開發版 API。',
+        headline: ['兩端之間，', '一份約定。'],
+        lede: '比較 API 的版本、請求格式和驗證方式，看看哪次更新會影響你的應用程式。',
+        example: '車站看板不用金鑰就能讀取發車資訊。下一版 API 則要求金鑰。跟著這個虛構升級案例，看看如何檢視 REZICS 開發版 API。',
       },
       pages: {
         eyebrow: '整合指南',

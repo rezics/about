@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: '下一页', site: '下一个站点' },
 
-  pictures: {
-    hero: '几张赭黄色的纸用穿过圆孔的纸绳彼此连接，一张浅蓝色和一张浅绿色的纸也系在其中。',
-    records: '一张赭黄色的纸，边缘的圆孔用纸绳系着几张空白小吊牌，其中一个孔还空着。',
-    identity: '一张纸分成四块并稍稍拉开：两块赭黄色、一块深青色、一块浅蓝色。',
-    versions: '五张大小相同的纸排成一列，颜色由深到浅，最后一张是白色。',
-    zone: '一张赭黄色的纸折成一座小型立体屏风，旁边放着几片小纸。',
-  },
-
   pageLines: {
     directory: '查找当前会话中的工具',
     evidence: '阅读任务报告示例',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: '模型上下文协议',
-      headline: '检查助手的工具。',
-      lede: '本地助手能读取聊天导出文件。连接 REZICS 后，还能查询模型的开发者。看看开发版在各配置下提供哪些工具。',
+      headline: ['看清助手', '手中的工具。'],
+      lede: '从本地文件到联网查询，看看每种配置让助手读到哪些数据。',
     },
     record: {
       label: '比较权限',

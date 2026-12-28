@@ -2,8 +2,10 @@
 import { readingRoutes as guide } from '../../content/media-examples';
 import Chapters from './Chapters.astro';
 import Section from '../../kit/components/Section.astro';
+interface Props { lead: string }
+const { lead } = Astro.props;
 ---
-<Section id="routes" eyebrow={guide.series} title={guide.title}>
+<Section lead={lead} id="routes" eyebrow={guide.series} title={guide.title}>
   <fieldset class="route">
     <legend>{guide.intro}</legend>
     <div class="choices">

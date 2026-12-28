@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: '本页内容',
   hero: {
-    headline: '核对一条署名。',
-    lede: '你的平装本列了两位译者，目录只列了一位。看看依据能证实什么，再提出修正。',
-    imageAlt: '五张交叠的纸，边缘贴着索引签。',
+    headline: ['每一笔署名，', '都有来处。'],
+    lede: '沿着一条记录回到书页，核对出处，让下一位读者知道你发现了什么。',
+    example: '你的平装本列了两位译者，目录只列了一位。看看依据能证实什么，再提出修正。',
   },
   marks: {
     label: '来源',

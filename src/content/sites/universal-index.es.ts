@@ -18,10 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'Cómo funciona',
-      headline: 'Encuentra el libro tras un título.',
-      lede: 'Un amigo recomienda una novela por su nombre japonés. Ya tienes la traducción en tu estantería. El catálogo conecta ambas.',
-      alt: 'Se levanta una esquina de uno de los muchos cuadrados de papel colocados sobre una hoja oscura.',
+      headline: ['Una historia,', 'muchos nombres.'],
+      lede: 'Sigue la pista de un título o de quienes escribieron o tradujeron la obra para encontrarla en otros idiomas.',
+      example: 'Un amigo recomienda una novela por su nombre japonés. Ya tienes la traducción en tu estantería. El catálogo conecta ambas.',
     },
     names: {
       label: 'Títulos',
@@ -49,7 +48,6 @@ export default {
       label: 'Biblioteca',
       headline: 'Elige el ejemplar que leíste.',
       lead: 'Una reseña del final, una cita de la página 217 y una nota sobre el ejemplar de bolsillo que prestaste a tu hermana van en lugares distintos.',
-      alt: 'Hojas de papel gris oscuro, gris y verde se superponen con una esquina curvada hacia arriba.',
       items: [
         { title: 'La obra', body: 'Abre la novela para seguir debates sobre la historia o escribir una reseña.' },
         { title: 'La edición', body: 'Elige el idioma, la editorial y el formato. Esta es la entrada que debes citar para la página 217.' },

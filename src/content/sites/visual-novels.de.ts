@@ -37,18 +37,11 @@ const strings = {
     releases,
   },
 
-  images: {
-    routes: 'Ein violetter Papierstreifen teilt sich auf warmweißem Papier. Ein blauer Zweig führt nach rechts.',
-    window: 'Violette, blaue und rosafarbene Blätter liegen übereinander. Eine Öffnung führt durch jede Schicht.',
-    thread: 'Zwei verschieden dunkle violette Blätter sind durch ein Loch verbunden. Sie stehen für eine Übersetzung und ihre Quelle.',
-    fold: 'Ein violetter Papierstreifen entfaltet sich Abschnitt für Abschnitt. Das Ende bleibt gefaltet.',
-    sites: 'Ein violettes Blatt ist zu zwei getrennten kleinen Formen gefaltet, die eine gemeinsame Basis haben.',
-  },
-
   landing: {
     hero: {
-      headline: 'Lies jede Route in deiner Sprache.',
-      lede: 'Der erste Patch endet vor dem Schluss der Malerroute. Probiere die fiktiven Ausgaben von The Tide Ledger aus und finde eine, die weiter geht.',
+      headline: ['Jeder Weg hat', 'sein Ende.'],
+      lede: 'Finde eine Übersetzung für deine Ausgabe. Sieh nach, welche Wege übersetzt sind, ohne das Ende zu erfahren.',
+      example: 'Der erste Patch endet vor dem Schluss der Malerroute. Probiere die fiktiven Ausgaben von The Tide Ledger aus und finde eine, die weiter geht.',
     },
     match: {
       label: 'Spiel und Patch',

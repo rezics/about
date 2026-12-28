@@ -6,8 +6,7 @@ import Table from '../../kit/components/Table.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
-import { sectionPicture } from './pictures';
+import PageHead from '../../kit/components/PageHead.astro';
 import { kindTile } from './tiles';
 import './games.css';
 
@@ -20,7 +19,7 @@ const columns: MasonryPlace[][] = [
 ];
 const phone: MasonryRowPlace[][] = [[{ id: 'games' }], [{ id: 'books' }, { id: 'anime' }], [{ id: 'manga' }, { id: 'visual-novels' }]];
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} image={sectionPicture('library')} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
 <Section eyebrow={s.status.label} title={s.status.headline}>
   <FactList items={s.status.items} />

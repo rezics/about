@@ -21,18 +21,12 @@ const strings: DevelopersStrings = {
       body: 'Vérifiez les champs exacts, les autorisations et le périmètre de la version avant de connecter vos outils.',
     },
   },
-  alts: {
-    hero: 'Sur un fond blanc chaud, trois bandes de papier arrivent du haut, de la droite et du bas, leurs extrémités glissées sous une même feuille carrée bleu gris foncé.',
-    mcp: 'Une feuille bleu gris foncé percée d’une rangée de trous est traversée par une bande bleu clair qui passe alternativement dessus et dessous.',
-    apps: 'Quatre feuilles carrées de tailles décroissantes sont empilées. La plus grande est bleu gris foncé, la plus petite, au sommet, bleu clair.',
-    wiki: 'Une pile épaisse de feuilles crème et bleu clair est soigneusement alignée, à côté de trois bandes étroites bleu gris foncé.',
-    zones: 'Une feuille bleu gris foncé est pliée en petit cadre vertical avec une fenêtre, devant une feuille bleu clair.',
-  },
 
   landing: {
     hero: {
-      headline: 'Un lien pour chaque édition.',
-      lede: 'Aidez le lecteur à enregistrer l’édition affichée. Il confirme dans REZICS et la boutique ne reçoit aucun rappel. Cette intégration est en développement.',
+      headline: ['Un lien pour', 'y revenir.'],
+      lede: 'Un lien permet au lecteur de garder dans REZICS l’édition affichée sur votre site. Cette fonction est en développement.',
+      example: 'Aidez le lecteur à enregistrer l’édition affichée. Il confirme dans REZICS et la boutique ne reçoit aucun rappel. Cette intégration est en développement.',
     },
     ways: {
       label: 'Comparer les liens',

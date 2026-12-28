@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="mcp-aura">
+      <stop stop-color="#98ed91"/>
+      <stop offset=".35" stop-color="#177766"/>
+      <stop offset=".73" stop-color="#0a5147"/>
+      <stop offset="1" stop-color="#073b35"/>
+    </radialGradient>
+    <radialGradient id="mcp-flame" cx=".32" cy=".24" r=".73">
+      <stop stop-color="#fff9bc"/>
+      <stop offset=".32" stop-color="#ffda65"/>
+      <stop offset=".71" stop-color="#ff9b37"/>
+      <stop offset="1" stop-color="#ef5123"/>
+    </radialGradient>
+    <radialGradient id="mcp-spark">
+      <stop stop-color="#ffffcc"/>
+      <stop offset=".36" stop-color="#ffdc5e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffd448" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mcp-glass" x2=".7" y2="1">
+      <stop stop-color="#f5ffbf"/>
+      <stop offset=".43" stop-color="#8aeec5"/>
+      <stop offset=".79" stop-color="#107974"/>
+      <stop offset="1" stop-color="#064746"/>
+    </linearGradient>
+    <linearGradient id="mcp-chrome">
+      <stop stop-color="#6bb88e"/>
+      <stop offset=".19" stop-color="#d8ffd4"/>
+      <stop offset=".35" stop-color="#fff8a8"/>
+      <stop offset=".56" stop-color="#9feabb"/>
+      <stop offset=".82" stop-color="#d3ffda"/>
+      <stop offset="1" stop-color="#59c597"/>
+    </linearGradient>
+    <linearGradient id="mcp-foil">
+      <stop stop-color="#ee732d"/>
+      <stop offset=".21" stop-color="#ffd063"/>
+      <stop offset=".33" stop-color="#fff4a1"/>
+      <stop offset=".57" stop-color="#fdb542"/>
+      <stop offset=".81" stop-color="#fff293"/>
+      <stop offset="1" stop-color="#ec832c"/>
+    </linearGradient>
+    <path id="mcp-star" d="M0-23Q1-1 19 0 1 1 0 23-1 1-19 0-1-1 0-23Z"/>
+    <path id="mcp-grain" d="M0-6 2-2 6 0 2 2 0 6-2 2-6 0-2-2Z"/>
+    <g id="mcp-ribbon" fill="none" stroke="#91edc1" stroke-width="1.5">
+      <path d="M-50 968C487 684 599 1130 969 763S1307 49 1679 79"/>
+      <path d="M-50 946C470 704 621 1126 974 777S1319 45 1679 57"/>
+      <path d="M-50 924C453 724 643 1122 979 791S1331 41 1679 35"/>
+      <path d="M-50 902C436 744 665 1118 984 805S1343 37 1679 13"/>
+      <path d="M-50 880C419 764 687 1114 989 819S1355 33 1679-9"/>
+    </g>
+    <g id="mcp-orbit" fill="none">
+      <ellipse rx="321" ry="122" stroke="#062826" stroke-width="26"/>
+      <ellipse rx="321" ry="122" stroke="#19826e" stroke-width="20"/>
+      <ellipse rx="321" ry="122" stroke="#9ff4bf" stroke-width="13"/>
+      <ellipse rx="321" ry="122" stroke="#113e39" stroke-width="10"/>
+      <ellipse rx="321" ry="122" stroke="#65ddaa" stroke-width="6" stroke-dasharray="2.56 6.583"/>
+      <ellipse rx="346" ry="146" stroke="#aad19a" stroke-width="1.3"/>
+      <ellipse rx="357" ry="150" stroke="#d8f5ad" stroke-width="2" stroke-dasharray="1 9"/>
+    </g>
+    <g id="mcp-bearing">
+      <circle r="27" fill="#072720" stroke="#f6e58c" stroke-width="2"/>
+      <circle r="20" fill="url(#mcp-glass)"/>
+      <path d="M-15 8A18 18 0 0 0 17 5Q9 11-15 8" fill="#064840"/>
+      <circle cx="-6" cy="-8" r="5" fill="#f9ffdd"/>
+      <path d="M-24-15Q-59-6-43 9C-19 25 52 16 45-5Q42-14 24-15 52-6 28 3C7 11-32 7-37 1Q-47-8-24-15" fill="#ffcc5e" stroke="#113933" stroke-width="2"/>
+      <path d="M-39 6Q-16 20 26 10" fill="none" stroke="#fff7b4" stroke-width="2"/>
+    </g>
+    <g id="mcp-pod" stroke="#052f2e" stroke-width="3">
+      <path d="M-21-37H21V37H-21Z" fill="url(#mcp-foil)"/>
+      <path d="M-24-31H24V-19H-24ZM-24 19H24V31H-24Z" fill="#fff6a6"/>
+      <circle r="32" fill="#ffb74e"/>
+      <circle r="26" fill="#073b35"/>
+      <circle r="20" fill="url(#mcp-flame)"/>
+      <circle cx="-5" cy="-6" r="5" fill="#fffbc4" stroke="none"/>
+      <path d="M-12 9Q1 18 13 5" stroke="#ffca49" stroke-width="3" fill="none"/>
+    </g>
+    <g id="mcp-loop" fill="none" stroke-linecap="round">
+      <path d="M-321 0A321 122 0 0 0 321 0" stroke="#032c2e" stroke-width="29"/>
+      <path d="M-321 0A321 122 0 0 0 321 0" stroke="url(#mcp-chrome)" stroke-width="22"/>
+      <path d="M-321 0A321 122 0 0 0 321 0" stroke="#105852" stroke-width="13"/>
+      <path d="M-321 0A321 122 0 0 0 321 0" stroke="url(#mcp-foil)" stroke-width="7"/>
+      <path d="M-319 0A319 121 0 0 0 319 0" stroke="#fffac4" stroke-width="2"/>
+      <path d="M-295 21C-262 78-93 106-9 101M36 102Q232 88 275 42" stroke="#dbffa8" stroke-width="2"/>
+      <path d="M-275 90Q-229 118-141 127M205 107Q258 92 293 63" stroke="#fff4ad" stroke-width="3" stroke-dasharray="1 9"/>
+      <use href="#mcp-pod" x="-321"/>
+      <use href="#mcp-bearing" x="321"/>
+    </g>
+    <g id="mcp-light">
+      <circle r="48" fill="url(#mcp-spark)"/>
+      <use href="#mcp-star" fill="#ffffd4"/>
+    </g>
+    <g id="mcp-ray">
+      <path d="M0-107 5-78H-5Z" fill="#f7e484"/>
+      <path d="M0-112V-94M-16-90-14-79M16-90 14-79" stroke="#ffeda0" stroke-width="1.5"/>
+    </g>
+    <clipPath id="mcp-disk"><circle r="66"/></clipPath>
+  </defs>
+  <path d="M0 0H1600V960H0Z" fill="#073b35"/>
+  <g data-plane="far">
+    <ellipse cx="1157" cy="485" rx="541" ry="582" fill="url(#mcp-aura)"/>
+    <!-- The long arcs of the transit -->
+    <use href="#mcp-ribbon" opacity=".5"/>
+    <use href="#mcp-ribbon" x="6" y="11" opacity=".45"/>
+    <use href="#mcp-ribbon" x="-36" y="-14" opacity=".45"/>
+    <g transform="translate(1157 485) rotate(-17)" fill="none">
+      <ellipse rx="528" ry="227" stroke="#76bd96" opacity=".19"/>
+      <ellipse rx="545" ry="235" stroke="#a5e1aa" stroke-width="2" stroke-dasharray="1 12" opacity=".2"/>
+      <path d="M-480 396 460-419M-385-382 462 455M-544 61 513-73M-114-549 111 517" stroke="#abeba8" opacity=".2"/>
+      <path d="M-319 239A401 401 0 0 1 247-312M320-236A398 398 0 0 1-71 391" stroke="#7cc198" stroke-width="1.5"/>
+      <circle r="381" stroke="#b5dda7" stroke-width="3" stroke-dasharray="1 10"/>
+      <path d="M-380 0H-370M370 0H380M0-380V-370M0 370V380" stroke="#ffe287" stroke-width="3"/>
+    </g>
+    <g fill="#fffab1">
+      <use href="#mcp-star" x="751" y="403"/>
+      <use href="#mcp-star" x="923" y="165"/>
+      <use href="#mcp-star" x="1411" y="84"/>
+      <use href="#mcp-star" x="1549" y="485"/>
+      <use href="#mcp-star" x="1434" y="779"/>
+      <use href="#mcp-star" x="853" y="774"/>
+      <use href="#mcp-grain" x="1279" y="117"/>
+      <use href="#mcp-grain" x="843" y="242"/>
+      <use href="#mcp-grain" x="809" y="475"/>
+      <use href="#mcp-grain" x="804" y="692"/>
+      <use href="#mcp-grain" x="1205" y="928"/>
+      <use href="#mcp-grain" x="1500" y="714"/>
+      <use href="#mcp-grain" x="1479" y="495"/>
+      <use href="#mcp-grain" x="1539" y="231"/>
+      <use href="#mcp-grain" x="1022" y="841"/>
+      <path d="M743 120h.1m92 36h.1m194-78h.1m71 20h.1m73-62h.1m-363 287h.1m-69 205h.1m32 87h.1m62 143h.1m-125 83h.1m-160 67h.1m377-4h.1m401-39h.1m135-68h.1m83-114h.1m-42-24h.1m46-340h.1m-139-106h.1m69-77h.1m-186-55h.1" stroke="#fffde0" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g data-plane="near">
+    <g transform="translate(48 24) scale(.95)">
+      <g transform="translate(1157 485) rotate(18)">
+        <!-- Four crossed paths. Each returns above the other three. -->
+        <use href="#mcp-orbit"/>
+        <use href="#mcp-orbit" transform="rotate(45)"/>
+        <use href="#mcp-orbit" transform="rotate(90)"/>
+        <use href="#mcp-orbit" transform="rotate(135)"/>
+        <circle r="113" fill="#052d31"/>
+        <circle r="103" fill="url(#mcp-spark)" stroke="#257e66" stroke-width="3" stroke-dasharray="1 6"/>
+        <use href="#mcp-ray"/>
+        <use href="#mcp-ray" transform="rotate(30)"/>
+        <use href="#mcp-ray" transform="rotate(60)"/>
+        <use href="#mcp-ray" transform="rotate(90)"/>
+        <use href="#mcp-ray" transform="rotate(120)"/>
+        <use href="#mcp-ray" transform="rotate(150)"/>
+        <use href="#mcp-ray" transform="rotate(180)"/>
+        <use href="#mcp-ray" transform="rotate(210)"/>
+        <use href="#mcp-ray" transform="rotate(240)"/>
+        <use href="#mcp-ray" transform="rotate(270)"/>
+        <use href="#mcp-ray" transform="rotate(300)"/>
+        <use href="#mcp-ray" transform="rotate(330)"/>
+        <circle r="72" fill="#fff09b" stroke="#fa963e" stroke-width="3"/>
+        <circle r="66" fill="url(#mcp-flame)"/>
+        <g clip-path="url(#mcp-disk)" transform="rotate(-44)">
+          <path d="M-80 11Q-31 56 77 15L65 42Q-28 77-80 11M-80-6Q-41 24 71 6-39 38-80-6" fill="#ee6222"/>
+          <path d="M-79-24Q-68-6-11-6T78-15Q-22 16-79-24M-59 14Q10 45 76 12-8 36-59 14M-40 43Q-1 61 48 46-12 72-40 43" fill="#ffef9d"/>
+        </g>
+        <use href="#mcp-loop" transform="rotate(135)"/>
+        <use href="#mcp-loop" transform="rotate(45)"/>
+        <use href="#mcp-loop" transform="rotate(-90)"/>
+        <use href="#mcp-loop"/>
+      </g>
+      <use href="#mcp-light" x="1122" y="443"/>
+      <use href="#mcp-light" x="1031" y="566"/>
+      <use href="#mcp-light" x="1350" y="442"/>
+      <use href="#mcp-light" x="1228" y="737"/>
+      <use href="#mcp-light" x="977" y="255"/>
+      <use href="#mcp-light" x="773" y="863"/>
+      <g fill="#ebffbb">
+        <use href="#mcp-star" x="1305" y="316"/>
+        <use href="#mcp-grain" x="1238" y="254"/>
+        <use href="#mcp-grain" x="962" y="647"/>
+        <use href="#mcp-grain" x="1164" y="774"/>
+        <use href="#mcp-grain" x="1384" y="614"/>
+        <use href="#mcp-grain" x="991" y="403"/>
+      </g>
+    </g>
+  </g>
+</svg>

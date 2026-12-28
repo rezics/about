@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: 'Page suivante', site: 'Site suivant' },
 
-  pictures: {
-    hero: 'Plusieurs feuilles ocre sont reliées par une ficelle passée dans des trous ronds. Une feuille bleu clair et une feuille vert pâle y sont aussi attachées.',
-    records: 'Une feuille ocre porte de petites étiquettes vierges, reliées par une ficelle à des trous ronds sur le bord. Un trou reste vide.',
-    identity: 'Une feuille divisée en quatre parties légèrement espacées : deux ocre, une bleu canard et une bleu clair.',
-    versions: 'Cinq feuilles de même taille sont alignées, de la plus foncée à la plus claire. La dernière est blanche.',
-    zone: 'Une feuille ocre pliée forme un petit paravent en relief, avec quelques morceaux de papier posés à côté.',
-  },
-
   pageLines: {
     directory: 'Trouver les outils de cette session',
     evidence: 'Lire un exemple de compte rendu',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: 'Model Context Protocol',
-      headline: 'Vérifiez les outils de votre assistant.',
-      lede: 'Un assistant local peut lire une discussion exportée. Connectez-le à REZICS pour vérifier qui a créé le modèle. Découvrez les outils proposés par chaque configuration en développement.',
+      headline: ['Les outils de', 'votre assistant.'],
+      lede: 'Du fichier local à la recherche en ligne, voyez à quelles données chaque outil donne accès.',
     },
     record: {
       label: 'Comparer les accès',

@@ -2,26 +2,24 @@
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Table from '../../kit/components/Table.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Body from '../../sites/software/Body.astro';
 import Next from '../../sites/software/Next.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/software';
-import { nextTiles, sectionPicture } from '../../sites/software/site';
+import { nextTiles } from '../../sites/software/site';
 
 const s = site.strings.catalogue;
-const { sample, channels, common, pictures } = site.strings;
+const { sample, channels, common } = site.strings;
 const rows = sample.releases.map((r) => [r.version, channels[r.channel], r.date, r.platforms]);
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" media="phone" image={sectionPicture(pictures.versions)} />
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
-  <PhotoRow priority side="right" eyebrow={s.releases.label} title={s.releases.headline} body={s.releases.lead} image={sectionPicture(pictures.versions)} />
+  <FigureRow side="right" eyebrow={s.releases.label} title={s.releases.headline} body={s.releases.lead} figure="release" />
   <Body>
     <Table columns={[...s.list.columns]} rows={rows} caption={s.list.caption} class="sw-releases" />
     <FactList items={s.list.points} />

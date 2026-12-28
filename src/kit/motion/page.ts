@@ -11,8 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 function frame() {
   let last = 0;
   onScroll(({ y }) => {
-    if (Math.abs(y - last) < 6) return;
     const html = document.documentElement;
+    html.classList.toggle('reading', y > 36);
+    if (Math.abs(y - last) < 6 && y > 36) return;
     const busy = html.classList.contains('menu-open') || !!document.querySelector('[data-panel]:popover-open');
     html.classList.toggle('frame-away', !busy && y > 240 && y > last);
     last = y;

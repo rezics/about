@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: '这些示例介绍开发中的工具。手册说明了各工具的适用范围。',
-  pictures: {
-    hero: '暖白色纸面上，一张蓝色大纸板从一角向外扇形展开，露出深浅不同的蓝色、紫色和青绿色纸片。',
-    store: '一张浅蓝色纸片穿过蓝色纸板上的一道切口，下半段轻轻卷起。',
-    library: '蓝色纸片折成浅盒，盒面切出一排细缝，蓝色、浅蓝色、玫瑰色和绿色纸片立在缝里，最后一道缝空着。',
-    guides: '一条蓝色长纸折成几段，前三段展开，其余部分折成一叠，上面盖着一张白纸。',
-    creators: '一张蓝色纸板折成立起的小亭子，旁边放着一张紫色纸片和一张浅蓝色纸片。',
-  },
   example: {
     langNames: { zh: '简中', ja: '日文', en: '英文' },
     platforms: { pc: '電腦', console: '家用主機', handheld: '掌機', mobile: '手機' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: '找到合适的发行版。',
-      lede: '游戏有中文译本。你手里的掌机版包含中文吗？试试《The Tide Ledger》的示例。',
+      headline: ['选好舞台，', '再出发。'],
+      lede: '确认哪个发行版支持你的平台和语言，再找一份用得上的攻略。',
     },
     releases: {
       label: '虚构冒险游戏',

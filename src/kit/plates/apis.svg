@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="api-sol" x2="0" y2="1">
+      <stop stop-color="#ffeaa3"/>
+      <stop offset=".82" stop-color="#ffae5b"/>
+      <stop offset="1" stop-color="#ff8360"/>
+    </linearGradient>
+    <linearGradient id="api-enamel" x2=".22" y2="1">
+      <stop stop-color="#fffdec"/>
+      <stop offset=".46" stop-color="#fff6c8"/>
+      <stop offset="1" stop-color="#ffcf83"/>
+    </linearGradient>
+    <linearGradient id="api-azure" x2="0" y2="1">
+      <stop stop-color="#3265c7"/>
+      <stop offset=".62" stop-color="#244899"/>
+      <stop offset="1" stop-color="#112b63"/>
+    </linearGradient>
+    <linearGradient id="api-portal" x2="0" y2="1">
+      <stop stop-color="#133672"/>
+      <stop offset=".34" stop-color="#2e73cc"/>
+      <stop offset=".72" stop-color="#66c6ea"/>
+      <stop offset="1" stop-color="#fff6ac"/>
+    </linearGradient>
+    <linearGradient id="api-shaft" x2="0" y2="1">
+      <stop stop-color="#749fd1"/>
+      <stop offset="1" stop-color="#93cee9" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="api-aura">
+      <stop stop-color="#fffacb"/>
+      <stop offset=".4" stop-color="#ffe48e" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ffd678" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="api-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <path d="M1 0V6" stroke="#25478b" stroke-width="2.5"/>
+    </pattern>
+    <path id="api-star" d="M0-25Q1-2 18 0 1 2 0 25-1 1-18 0-1-1 0-25Z"/>
+    <path id="api-diamond" d="M0-8 5 0 0 8-5 0Z"/>
+    <g id="api-spark">
+      <circle r="40" fill="url(#api-aura)"/>
+      <use href="#api-star" fill="#fffef2"/>
+    </g>
+    <path id="api-gull" d="M-24-6Q-6-8 0 1 6-11 24-13 10-8 0 7-7-2-24-6"/>
+    <g id="api-pillar">
+      <path d="M-22 0 0-10 22 0V201H-22Z" fill="url(#api-shaft)"/>
+      <path d="M-22 0 0-10 22 0 0 10Z" fill="#fff6d8"/>
+      <path d="M0 10 22 0V84L0 136Z" fill="#6894ca"/>
+      <path d="M-22 0 0 10V93L-22 69Z" fill="#a7d7ed"/>
+    </g>
+    <g id="api-platform" stroke-linejoin="round">
+      <path d="M-68 61 0 92 68 61 39 121 0 162-44 113Z" fill="#143679"/>
+      <path d="M-68 61 0 92V162L-44 113Z" fill="#5087d6"/>
+      <path d="M-51 81 0 105 51 81 26 124 0 135-27 124Z" fill="url(#api-hatch)"/>
+      <path d="M-92 32 0 74 92 32V71L0 113-92 71Z" fill="#143272" stroke="#152d66" stroke-width="4"/>
+      <path d="M-92 32 0 74V113L-92 71Z" fill="#3c70be"/>
+      <path d="M-110 12 0 62 110 12V51L0 102-110 51Z" fill="#3155a5" stroke="#172f69" stroke-width="3"/>
+      <path d="M-110 12 0 62V102L-110 51Z" fill="#80b1e4"/>
+      <path d="M-109 48 0 97 109 48" fill="none" stroke="#ffe48d" stroke-width="4"/>
+      <path d="M-130 0 0 59 130 0V32L0 92-130 32Z" fill="url(#api-azure)" stroke="#132f6b" stroke-width="4"/>
+      <path d="M-130 0 0 59V92L-130 32Z" fill="#366bbd"/>
+      <path d="M-120 23 0 78 120 23" stroke="#142e6b" stroke-width="12" stroke-dasharray="4 10" fill="none"/>
+      <path d="M-128 8 0 67 128 8" stroke="#98d4e9" stroke-width="5" fill="none"/>
+      <path d="M-130 0 0-60 130 0 0 60Z" fill="url(#api-enamel)" stroke="#153375" stroke-width="4"/>
+      <path d="M-107 0 0-49 107 0 0 49Z" fill="#88b4df" stroke="#486fba" stroke-width="2"/>
+      <path d="M-94 0 0-43 94 0 0 43Z" fill="#fff6cc"/>
+      <path d="M-67 0 0-31 67 0 0 31Z" fill="#f46133"/>
+      <path d="M-44 0 0-21 44 0 0 21Z" fill="#ffb852"/>
+    </g>
+    <!-- The vaulted span is projected along either of two axes. -->
+    <g id="api-vault">
+      <path d="M-8 0H80V125H69V76C69 32 12 32 12 76V125H-8Z" fill="#132f70"/>
+      <path d="M-1 0H80V117H72V71C72 22 8 22 8 71V117H-1Z" fill="#548acf"/>
+      <path d="M0 9H80V113H75V68C75 12 5 12 5 68V113H0Z" fill="url(#api-azure)"/>
+      <path d="M5 87V63C5 17 75 17 75 63V87" stroke="#afddf2" stroke-width="2" fill="none"/>
+      <path d="M-7 108H8V119H-7Z" fill="#ffdb82" stroke="#17316f" stroke-width="2"/>
+      <path d="M-6 41H6V106H-6Z" fill="#72a9d9"/>
+      <path d="M-7 47H8M-7 99H8" stroke="#234480" stroke-width="4"/>
+      <path d="M-5 2H5V35H-5Z" fill="#ffeed0"/>
+      <path d="M-4 48V98" stroke="#fff3bf" stroke-width="3"/>
+      <path d="M40 11 46 19 40 27 34 19Z" fill="#ffbd4d"/>
+      <path d="M-8 2H81M-7 8H81" stroke="#193679" stroke-width="4"/>
+    </g>
+    <g id="api-span">
+      <use href="#api-vault"/>
+      <use href="#api-vault" x="80"/>
+      <use href="#api-vault" x="160"/>
+      <use href="#api-vault" x="240"/>
+      <use href="#api-vault" x="320"/>
+      <path d="M-8 0H401" stroke="#152e63" stroke-width="7"/>
+      <path d="M-8-5H401" stroke="#fff6d0" stroke-width="5"/>
+      <path d="M-8-10H401" stroke="#ff9d36" stroke-width="5"/>
+    </g>
+    <g id="api-window">
+      <path d="M0 0V-55C0-76 16-76 16-55V0Z" fill="#0f2f72"/>
+      <path d="M3-5V-54C3-69 10-69 10-54V-5Z" fill="#ffa03c"/>
+      <path d="M6-16V-49" stroke="#fff4ae" stroke-width="3"/>
+    </g>
+    <g id="api-gate" stroke-linejoin="round">
+      <!-- Shadow wall, roof cap and clerestory -->
+      <g transform="matrix(1 -.46 0 1 68 31)">
+        <path d="M-1 0V-152H80V0Z" fill="url(#api-azure)" stroke="#152f6c" stroke-width="4"/>
+        <path d="M6-127H74V-8H6Z" fill="#6297d5"/>
+        <path d="M6-95H73V-14H6Z" fill="url(#api-hatch)"/>
+        <use href="#api-window" x="9" y="-24"/>
+        <use href="#api-window" x="32" y="-24"/>
+        <use href="#api-window" x="55" y="-24"/>
+        <path d="M0-103H80M0-13H80" stroke="#112e63" stroke-width="6"/>
+        <path d="M-3-149H83V-131H-3Z" fill="#183f8c" stroke="#14316d" stroke-width="3"/>
+        <path d="M0-142H81" stroke="#ffb854" stroke-width="5"/>
+      </g>
+      <path d="M-74-186 6-223 154-155 74-118Z" fill="#fff8d8" stroke="#17326e" stroke-width="4"/>
+      <path d="M-46-186 6-210 126-155 74-131Z" fill="#80b4e0"/>
+      <path d="M-46-186 6-210 126-155" stroke="#224a9b" stroke-width="4" fill="none"/>
+      <path d="M-18-180 16-196 97-159 63-144Z" fill="#f2692e"/>
+      <!-- The lit opening -->
+      <g transform="matrix(1 .46 0 1 0 0)">
+        <path d="M-68 0V-152H68V0Z" fill="url(#api-enamel)" stroke="#152e68" stroke-width="4"/>
+        <path d="M-56 0V-70C-56-145 56-145 56-70V0Z" fill="#183a83"/>
+        <path d="M-40 0V-68C-40-125 53-133 53-70V0Z" fill="url(#api-portal)"/>
+        <path d="M-32-5V-58C-32-116 48-116 48-58V-5" stroke="#8be2ef" stroke-width="2" fill="none"/>
+        <path d="M-20 0V-56C-20-99 41-99 41-56V0" stroke="#fffbc8" stroke-width="2" fill="none" stroke-dasharray="3 5"/>
+        <path d="M-59-6V-73C-59-152 59-152 59-73V-6" stroke="#fa983f" stroke-width="4" fill="none"/>
+        <path d="M-71-12H-53V0H-71ZM53-12H71V0H53ZM-71-73H-53V-65H-71ZM53-73H71V-65H53Z" fill="#5f98d9" stroke="#14336a" stroke-width="3"/>
+        <path d="M-74-154H74V-135H-74Z" fill="#fff7c5" stroke="#163471" stroke-width="4"/>
+        <path d="M-71-148H72M-62-125H-37M37-125H62" stroke="#f69a40" stroke-width="4"/>
+        <path d="M-10-130H10L7-113H-7Z" fill="#f9652d" stroke="#233f83" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="api-mast">
+      <path d="M0 0V-102" stroke="#133575" stroke-width="4"/>
+      <path d="M1-96 66-76 0-72Z" fill="#f74820"/>
+      <path d="M0-90 48-76 0-82Z" fill="#ffae43"/>
+      <path d="M-8-7 0-25 8-7V0L0 4-8 0Z" fill="#1b428d"/>
+      <path d="M0-25V4L-8 0V-7Z" fill="#5f98d4"/>
+      <circle cy="-102" r="5" fill="#fb6829" stroke="#173775" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M0 0H1600V960H0Z" fill="#b9d9ed"/>
+  <g data-plane="far">
+    <circle cx="1195" cy="324" r="239" stroke="#e7eff4" stroke-width="3" fill="none"/>
+    <circle cx="1195" cy="324" r="228" fill="url(#api-sol)"/>
+    <path d="M756 394Q882 368 930 328 962 304 993 305 1051 251 1113 252 1212 206 1319 207L1272 219Q1141 229 1087 283 1056 310 1003 317 963 326 915 353Q854 388 756 394Z" fill="#fffae2"/>
+    <path d="M861 373 1110 266 1033 311ZM992 329Q1143 247 1218 244 1116 271 992 329" fill="#ffecbb"/>
+    <path d="M1349 243 1654 144V210L1526 218 1494 235ZM1416 443Q1522 408 1551 358 1599 313 1667 321V427Z" fill="#e7f4f6"/>
+    <path d="M701 712 798 538 843 474 891 479 1040 355 1090 407 1164 351 1292 429 1493 354 1541 389 1668 289V843H573Z" fill="#97c5e4"/>
+    <path d="m891 479 149-124 50 52-49-27-36 40-3-13ZM1391 403l102-49 48 35-53-21Z" fill="#e1f4f2"/>
+    <g opacity=".85">
+      <use href="#api-pillar" transform="translate(865 497) scale(.77)"/>
+      <use href="#api-pillar" transform="translate(1016 421) scale(.91)"/>
+      <use href="#api-pillar" transform="translate(1544 406) scale(1.32)"/>
+      <use href="#api-pillar" transform="translate(1487 463) scale(.91)"/>
+      <use href="#api-pillar" transform="translate(1527 504) scale(.6)"/>
+      <use href="#api-pillar" transform="translate(1599 477) scale(.94)"/>
+    </g>
+    <path d="M499 877Q635 598 950 613 1081 563 1160 586 1262 528 1406 556 1494 520 1538 536 1564 491 1660 489V1010H489Z" fill="#d4eaf4"/>
+    <path d="M-65 959Q245 845 514 878 558 837 640 841 719 757 850 765L1346 606Q1495 539 1670 555V1020H-65Z" fill="#f9f6df"/>
+    <path d="M-85 1005Q293 875 586 904 769 809 864 833 1263 737 1438 661 1555 626 1661 673V1022H-85Z" fill="#cee9f4"/>
+    <path d="M315 1017Q855 808 1175 868 1424 893 1664 725V1020H315Z" fill="#95c3e1"/>
+    <path d="M748 664Q859 569 1031 592 834 598 748 664M1002 709 1541 520 1460 564ZM1281 718Q1528 671 1650 601L1658 647Z" fill="#fbf8e0"/>
+    <g fill="#254d95">
+      <use href="#api-gull" transform="translate(873 256) rotate(-16)"/>
+      <use href="#api-gull" transform="translate(936 231) rotate(-12) scale(.7)"/>
+      <use href="#api-gull" transform="translate(917 275) rotate(-20) scale(.45)"/>
+      <use href="#api-gull" transform="translate(1513 303) rotate(7) scale(.8)"/>
+    </g>
+  </g>
+  <g data-plane="near">
+    <g transform="translate(69 51) scale(.94)">
+      <!-- Two stations at opposite ends of a folded viaduct -->
+      <use href="#api-platform" transform="translate(1346 321) scale(1.03)"/>
+      <use href="#api-gate" transform="translate(1310 337)"/>
+      <use href="#api-span" transform="matrix(.985 -.453 0 1 935 539)"/>
+      <path d="M895 501 1290 319 1330 356 935 538Z" fill="#5287cc" stroke="#163777" stroke-width="3"/>
+      <path d="M897 504 1290 323M930 531 1325 350" fill="none" stroke="#fff0ae" stroke-width="5"/>
+      <path d="M915 519 1310 337" stroke="#153d89" stroke-width="20" fill="none"/>
+      <use href="#api-platform" transform="translate(915 519) scale(.78)"/>
+      <use href="#api-mast" transform="translate(859 515) scale(-.73 .73)"/>
+      <use href="#api-mast" transform="translate(922 492) scale(-.5 .5)"/>
+      <use href="#api-span" transform="matrix(.843 .388 0 .91 895 538)"/>
+      <path d="M895 538 1232 693 1272 656 935 501Z" fill="#437ac2" stroke="#14346d" stroke-width="3"/>
+      <path d="M899 536 1233 688M933 505 1268 657" stroke="#fff8c5" fill="none" stroke-width="5"/>
+      <path d="M915 519 1252 674" stroke="#153d89" stroke-width="20" fill="none"/>
+      <use href="#api-platform" transform="translate(1260 672) scale(1.04)"/>
+      <!-- Returning light catches the clouds to the east -->
+      <path d="M1305 675C1412 728 1555 627 1665 667L1665 684C1533 655 1405 757 1305 675" fill="#f56636"/>
+      <path d="M1309 667C1408 721 1574 611 1664 649L1664 668C1542 636 1409 741 1309 667" fill="#ffc44d"/>
+      <path d="M1312 669C1402 723 1543 624 1664 656M1376 727Q1455 748 1572 696" stroke="#fffce1" stroke-width="6" fill="none"/>
+      <use href="#api-gate" transform="translate(1188 645) scale(.78)"/>
+      <use href="#api-mast" transform="translate(1341 674) scale(.76)"/>
+      <use href="#api-mast" transform="translate(1318 636) scale(.57)"/>
+      <!-- The paired light routes -->
+      <path d="M1320 285Q1322 323 1288 339L942 499Q908 517 944 534L1160 634Q1198 652 1196 598" stroke="#173e8c" fill="none" stroke-width="26" stroke-linecap="round"/>
+      <path d="M1320 285Q1322 323 1288 339L942 499Q908 517 944 534L1160 634Q1198 652 1196 598" stroke="#ff6e29" fill="none" stroke-width="20" stroke-linecap="round"/>
+      <path d="M1320 285Q1322 323 1288 339L942 499Q908 517 944 534L1160 634Q1198 652 1196 598" stroke="#ffdc59" fill="none" stroke-width="13" stroke-linecap="round"/>
+      <path d="M1320 285Q1322 323 1288 339L942 499Q908 517 944 534L1160 634Q1198 652 1196 598" stroke="#fffbe0" fill="none" stroke-width="6" stroke-linecap="round"/>
+      <path d="M1340 304Q1332 338 1304 351L997 492M955 556 1122 633M1064 569 1153 610Q1174 620 1178 599" fill="none" stroke="#fffcd5" stroke-width="3"/>
+      <path d="M1078 423 1145 392 1127 408ZM1057 577 1114 610 1081 597Z" fill="#fffdd1"/>
+      <use href="#api-spark" x="1320" y="285"/>
+      <use href="#api-spark" x="1203" y="378"/>
+      <use href="#api-spark" x="930" y="518"/>
+      <use href="#api-spark" x="1067" y="591"/>
+      <use href="#api-spark" x="1196" y="598"/>
+    </g>
+    <!-- Wisps below the arches -->
+    <path d="M677 849Q852 696 940 733 1010 706 1071 763 1100 751 1191 789 1077 757 1025 789 935 764 874 807 785 795 677 849Z" fill="#fffae5"/>
+    <path d="M774 841Q921 776 982 807 1021 780 1086 800 1003 793 979 818 917 788 774 841" fill="#fff9e4"/>
+    <path d="M1298 810Q1383 735 1458 755 1509 722 1576 739L1663 707V771Q1478 759 1298 810Z" fill="#fffae2"/>
+    <path d="M852 912Q1062 818 1349 873 1431 875 1650 786V886Q1408 957 1232 897 1067 851 852 912Z" fill="#e0eff1"/>
+    <path d="M1030 850 1164 825 1236 830ZM836 870 949 839 917 856ZM1325 936 1502 906 1438 927Z" fill="#fff8de"/>
+    <g fill="#fffde5">
+      <use href="#api-star" x="819" y="406"/>
+      <use href="#api-star" x="1112" y="170"/>
+      <use href="#api-star" x="1478" y="490"/>
+      <use href="#api-star" x="1416" y="698"/>
+      <use href="#api-diamond" x="775" y="589"/>
+      <use href="#api-diamond" x="1452" y="163"/>
+      <use href="#api-diamond" x="1201" y="233"/>
+      <use href="#api-diamond" x="1092" y="301"/>
+      <use href="#api-diamond" x="1503" y="592"/>
+      <use href="#api-diamond" x="1405" y="431"/>
+      <use href="#api-diamond" x="940" y="684"/>
+    </g>
+  </g>
+</svg>

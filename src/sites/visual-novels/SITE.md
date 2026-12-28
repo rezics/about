@@ -6,8 +6,8 @@ The example starts with full coverage in Traditional Chinese on PC. The second f
 
 Translations follows the source version and team. Characters and Spoilers keep late revelations out of the introductory guide. Wiki shows a reproducible scene reference. Communities compares the reading order of two clubs.
 
-## Pictures
+## Versions and choices
 
-The original generated violet paper series follows a branching strip, a window through layers, a thread, a fold and two standing forms. [Picture definitions](pictures.ts) retain the phone crop. Only the hero needs priority on the landing.
+The [crossing at sunset](../../kit/plates/visual-novels.svg) leads to the release filter at `#versions`. Keep the three platform results just below the `FigureRow` showing two translations. Inner pages open with a compact [`PageHead`](../../kit/components/PageHead.astro) followed by chapter tabs. On [Spoilers](../../pages/visual-novels/spoilers.astro), the sealed letter illustrates how to stop a hint before it reveals an ending.
 
 Check full, partial and empty results with the keyboard and at phone width. Return to the landing and inspect the table with motion off. See [product sources](facts.md).

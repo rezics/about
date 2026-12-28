@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="anime-sky" cx=".87" cy=".83" r=".9">
+      <stop stop-color="#b6faf3"/>
+      <stop offset=".31" stop-color="#33a8ed"/>
+      <stop offset=".47" stop-color="#0c61c9"/>
+      <stop offset=".58" stop-color="#134aba"/>
+      <stop offset="1" stop-color="#123192"/>
+    </radialGradient>
+    <linearGradient id="anime-sea" x2=".25" y2="1">
+      <stop stop-color="#50d4e4"/>
+      <stop offset=".34" stop-color="#178fd3"/>
+      <stop offset="1" stop-color="#0c4fb8"/>
+    </linearGradient>
+    <linearGradient id="anime-shallows" x1=".1" y1="0" x2=".97" y2=".6">
+      <stop stop-color="#103d9e" stop-opacity=".73"/>
+      <stop offset=".7" stop-color="#16c9db" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4bebe5" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="anime-wake" gradientUnits="userSpaceOnUse" x1="589" x2="990">
+      <stop stop-color="#7ed5ff" stop-opacity="0"/>
+      <stop offset=".41" stop-color="#70c9ff" stop-opacity=".08"/>
+      <stop offset=".83" stop-color="#f9fbdf"/>
+      <stop offset="1" stop-color="#fff7d6"/>
+    </linearGradient>
+    <radialGradient id="anime-glow">
+      <stop stop-color="#ffdf79"/>
+      <stop offset=".46" stop-color="#ffde83" stop-opacity=".6"/>
+      <stop offset=".75" stop-color="#fff67a" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff89c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="anime-sun" x2="0" y2="1">
+      <stop stop-color="#ffe38a"/>
+      <stop offset="1" stop-color="#ffab52"/>
+    </linearGradient>
+    <g id="anime-cloud">
+      <path fill="#fff9de" d="M0 150Q23 122 53 126 56 99 85 101 79 86 108 89 119 55 149 68 163 31 188 41 203-17 258 13 309-9 333 72 351 66 356 84 404 65 420 114 445 105 452 123 480 112 504 150Z"/>
+      <path fill="#cbecf2" d="M22 150C36 124 71 144 79 120 98 117 117 123 118 102Q157 106 163 79 195 88 208 56 238 78 277 45 286 73 312 67 306 95 344 100 392 80 397 130 477 125 488 150Z"/>
+      <path fill="#93cced" d="M48 150Q68 132 119 139 122 114 156 120 161 102 194 101 217 69 266 85 299 98 326 110 359 93 388 129 408 124 465 150Z"/>
+      <path fill="#fff9de" d="M152 150Q185 122 205 135 211 109 237 122 264 101 277 130 315 110 320 132 337 128 353 150Z"/>
+    </g>
+    <path id="anime-star" d="M0-25Q2-2 17 0-1 2 0 25-2 1-17 0-1-2 0-25Z"/>
+    <path id="anime-fir" d="M0 0-10-1-5-12-9-10-3-25-6-22 0-54 6-22 3-25 9-9 5-12 10-1Z"/>
+    <g id="anime-wood">
+      <use href="#anime-fir"/>
+      <use href="#anime-fir" transform="translate(13 3) scale(.8 .64)"/>
+      <use href="#anime-fir" transform="translate(25 4) scale(.95 .83)"/>
+      <use href="#anime-fir" transform="translate(41 2) scale(1.2 1.2)"/>
+      <use href="#anime-fir" transform="translate(54 3) scale(.73 .81)"/>
+    </g>
+    <g id="anime-waves">
+      <path d="M0 0 124-6 104-3ZM23 7 85 5 44 8ZM127 13 263 6 183 14ZM73 23 165 21 109 26ZM198-4 319-14 245-5ZM112 36 238 31 172 36ZM237 32 284 27 275 31ZM123-7 186-13 152-7Z"/>
+    </g>
+    <g id="anime-swan">
+      <!-- The far wing -->
+      <path fill="#fff9e7" stroke="#103564" stroke-width="3" stroke-linejoin="round" d="M410 194Q377 179 359 143L354 149Q316 133 289 102L303 105Q255 94 214 55L259 68Q180 30 157-11L246 23 167-46H388Q427 12 504 34C564 52 569 137 610 193Z"/>
+      <path fill="#9ecae8" d="M418 174Q385 153 366 130L357 139 320 115 357 122Q285 100 245 73L286 84Q236 53 211 22L298 51 271 32 335 57Q306 36 291 6C355 61 495 40 541 115L588 184Z"/>
+      <path fill="#508fcc" d="M385 129Q440 150 453 149 384 122 362 90L427 114Q398 99 382 77 433 114 488 118L476 105 542 128 571 161Q510 136 483 141L511 169 425 180Z"/>
+      <path fill="#fff9e7" d="M230 70Q283 97 313 99 257 87 230 70ZM249 17Q297 65 373 63 327 55 249 17ZM344 4Q372 45 452 40 402 37 344 4ZM421 58Q471 87 499 85L481 72Q526 90 545 101 514 54 451 47Z"/>
+      <path fill="#103564" d="M262 70Q306 90 367 98L292 76ZM290 101Q344 120 369 116 342 124 290 101ZM217 8Q277 42 335 50 290 46 257 34ZM351 75Q372 104 430 124 387 106 351 75ZM331 24Q344 48 397 59 357 46 331 24ZM349 142Q387 161 408 161 384 158 349 142ZM485 84Q525 101 551 133 537 110 485 84Z"/>
+      <g fill="none" stroke="#366b9c" stroke-width="1.8">
+        <path d="M220 14Q263 46 342 62M315 70Q355 98 385 100M352 32Q374 52 427 56M399 51Q410 62 433 67L422 62Q453 74 468 72M289 93 330 106M328 122 349 131"/>
+      </g>
+      <!-- Feet and tail -->
+      <path fill="#112943" d="M414 223 277 243 211 260 266 258 225 269 243 273 295 260 363 258 245 282 309 280 280 294 350 270 423 261Z"/>
+      <path fill="#fff9e7" stroke="#112f53" stroke-width="3" d="M447 194 249 212 298 226 270 226Q328 252 432 244Z"/>
+      <!-- Neck and breast -->
+      <path fill="#fff9e7" stroke="#112f53" stroke-width="3" d="M295 234Q382 159 478 156 536 157 606 187C697 224 778 97 841 78 869 70 889 76 905 93L929 113Q909 130 871 114C810 100 738 261 630 286 512 318 340 285 295 234Z"/>
+      <path fill="#9ecae8" d="M301 235Q352 239 387 213L461 214Q539 200 590 227C695 279 794 107 857 109 808 110 729 268 616 287 513 307 381 296 301 235Z"/>
+      <path fill="#498ec8" d="M306 233Q383 279 476 253L590 255Q675 279 771 170 711 264 619 282 485 312 306 233Z"/>
+      <path fill="#112f53" d="M602 263Q650 276 695 243 625 296 585 278ZM309 221 363 187 349 204 404 191Q339 226 309 221Z"/>
+      <path fill="#84bada" d="M412 200C437 171 523 155 587 202Q520 175 457 192L483 184Q444 190 412 200ZM652 240Q680 232 720 207 704 223 652 240ZM809 127Q848 92 869 110 842 107 809 127Z"/>
+      <path fill="#fff2b0" d="M552 169Q627 195 653 192 610 200 552 169ZM746 146Q833 69 870 79 829 76 746 146Z"/>
+      <!-- Mask and bill -->
+      <path fill="#112943" d="M856 90Q865 84 881 94 908 72 922 97L968 122Q969 135 903 116L887 100Q868 98 856 90Z"/>
+      <path fill="#f03916" d="M917 96Q964 113 965 122L923 116 905 107Z"/>
+      <path fill="#ff9c26" d="M918 96Q959 112 964 119L915 102Z"/>
+      <circle cx="870" cy="91" r="7" fill="#112943"/>
+      <circle cx="872" cy="89" r="2.7" fill="#fff7d8"/>
+      <!-- Near wing -->
+      <path fill="#fff9e7" stroke="#112f53" stroke-width="3" stroke-linejoin="round" d="M598 226Q582 323 522 346L526 352Q512 361 496 363L499 369Q458 398 393 401L398 406Q350 426 267 419L274 424Q222 431 176 412L220 404Q164 406 112 379L176 380Q121 375 88 343L144 357Q88 332 62 291 128 327 196 326 121 308 101 275C220 319 312 290 391 236Q479 176 598 226Z"/>
+      <path fill="#a1cce9" d="M577 247C569 301 467 380 396 388L411 375C347 410 239 421 199 412 241 406 277 394 300 384 273 401 173 395 154 386Q236 387 278 375 205 381 141 364 223 375 278 356L203 354Q340 351 397 288L358 299Q457 219 577 247Z"/>
+      <path fill="#4581c6" d="M547 263Q492 342 433 367L451 350Q382 393 306 399 382 370 401 338 376 352 323 352 404 335 433 295L408 302Q458 264 547 263Z"/>
+      <path fill="#fff9e7" d="M338 315Q375 304 446 248 497 223 573 235 551 280 504 299L517 281Q473 309 440 312L454 302Q414 326 365 331L384 321 302 343 382 302Z"/>
+      <path fill="#83badf" d="M295 315Q343 300 370 276 363 288 350 296L397 263Q367 311 295 315ZM390 263Q428 228 469 227L461 232Q486 223 509 225L468 244 479 235Q435 242 390 263ZM475 285Q534 257 544 242L536 261 571 243Q529 280 475 285Z"/>
+      <path fill="#234d79" d="M525 317Q554 294 577 261 573 278 525 317ZM432 378Q487 359 517 331 499 357 432 378ZM403 366Q468 341 492 308 473 336 403 366ZM392 363Q438 337 446 320L426 339ZM318 373Q344 363 387 333 373 354 318 373ZM142 314Q228 343 316 303 259 329 142 314ZM144 357Q217 362 278 341 219 357 144 357ZM186 404Q281 401 356 366 296 401 186 404ZM267 418Q339 412 387 380 334 415 267 418Z"/>
+      <path fill="none" stroke="#285788" stroke-width="1.7" d="M206 318Q251 326 292 313M124 338Q228 361 316 321M215 374Q303 353 326 335M270 375Q317 358 356 331M286 397Q355 376 364 353M338 393Q395 373 422 344M454 373Q470 370 496 351M511 339Q542 317 552 300M394 274 424 253M455 276Q499 259 512 245M404 307Q432 296 447 281M431 311Q473 305 496 280M469 314Q511 300 537 277"/>
+    </g>
+    <g id="anime-float">
+      <path fill="#fdf6cf" stroke="#10294e" stroke-width="2.5" d="M-158-4Q-100-10 128-13L171-16Q161 11 88 12L4 10-10 6-124 1Z"/>
+      <path fill="#78b8d3" d="M-131-4Q-19-5 67-10L162-13 143 0 47 4-14 2Z"/>
+      <path fill="#24497a" d="M-140-3 67 0Q142-3 167-14 154 10 89 11L5 9-6 5Z"/>
+      <path fill="#ffb638" d="M113 0Q144-4 162-10 148 0 118 5Z"/>
+      <path fill="none" stroke="#132e59" stroke-width="1.4" d="M30-11 22 10M111-10 104 9"/>
+    </g>
+  </defs>
+  <path fill="url(#anime-sky)" d="M0 0H1600V960H0Z"/>
+  <!-- High paths through the blue hour. -->
+  <g fill="#3685e4" opacity=".23">
+    <path d="M0 165 945 0H689L0 116ZM0 762 952 640 0 802ZM0 788 1153 513 495 710ZM218 0 0 62V0Z"/>
+    <path d="M264 109 1600 0H1315ZM792 364 1265 0H1150ZM715 701 1522 94 1034 551Z"/>
+  </g>
+  <path fill="none" stroke="#83c4fe" stroke-width="1.1" opacity=".29" d="M-30 113Q633 65 955-12M-30 139Q707 73 950 0M612 79Q898 55 1133-24M-30 874Q773 765 1171 533M-22 777Q278 767 592 714"/>
+  <g fill="#fff5c9">
+    <use href="#anime-star" transform="translate(90 87) scale(.49)"/>
+    <use href="#anime-star" transform="translate(754 157) scale(.58)"/>
+    <use href="#anime-star" transform="translate(819 301) scale(.97)"/>
+    <use href="#anime-star" transform="translate(952 128) scale(.69)"/>
+    <use href="#anime-star" transform="translate(1142 140) scale(.35)"/>
+    <path stroke="#ffe6ad" stroke-linecap="round" stroke-width="4" d="M43 53h.1M149 76h.1M196 46h.1M463 85h.1M521 78h.1M583 89h.1M779 61h.1M758 123h.1M873 198h.1M962 178h.1M863 291h.1M796 450h.1M1063 56h.1M1215 90h.1M731 709h.1M37 792h.1M147 800h.1"/>
+  </g>
+  <g data-plane="far">
+    <circle cx="1380" cy="282" r="361" fill="url(#anime-glow)"/>
+    <g transform="translate(31 82) scale(1.55)">
+      <circle cx="870" cy="129" r="110" fill="url(#anime-sun)"/>
+      <path fill="#ffd678" d="M788 201H952L944 208H796ZM800 212H940L934 217H806ZM812 222H928L921 226H819ZM830 231H910L899 235H841Z"/>
+      <path fill="#fff0af" d="M735 91 868 72 777 88ZM757 76 825 63 788 73ZM907 74 1072 40 962 67Z"/>
+      <g fill="none" stroke="#ffe589">
+        <circle cx="870" cy="129" r="117"/>
+        <circle cx="870" cy="129" r="123" opacity=".65"/>
+      </g>
+    </g>
+    <path fill="#fff3b3" d="M1191 151 1372 101 1321 123ZM1238 128 1333 93 1292 114ZM1341 339 1590 244 1524 279ZM1336 348 1584 263 1396 336Z"/>
+    <path fill="#fff8dc" d="M789 347 1102 178 934 275ZM782 360 1039 242 866 331ZM1313 169 1668 7 1439 127ZM981 199 1514-34 1312 66ZM894 411 1511 121 1551 116Z"/>
+    <path fill="none" stroke="#fff4db" stroke-width="1.6" d="M723 442Q1133 219 1562-26M764 426Q1029 286 1195 203M795 333 985 213M1455 72 1621 1M936 242 1498 3"/>
+
+    <!-- Cloud wall above the cape. -->
+    <path fill="#fff8d9" d="M-61 845Q110 808 270 827 378 792 432 818 453 801 483 809 522 775 578 810 599 783 653 803 663 790 708 797 733 741 762 759 766 712 802 716 819 688 853 703 907 605 960 633 944 601 999 592 1020 498 1083 518 1117 451 1184 486 1178 446 1220 451 1225 415 1266 431 1297 385 1356 415 1385 378 1411 387 1401 317 1455 307 1442 266 1475 252 1460 214 1524 203 1529 162 1567 166 1572 131 1619 145L1717 852Z"/>
+    <path fill="#d2f1ee" d="M1569 176Q1554 220 1503 234 1534 253 1484 279 1506 306 1463 324 1437 339 1440 371 1469 378 1445 407 1405 403 1405 445 1366 429 1344 470 1317 443 1288 470 1274 454 1247 483 1201 466 1198 522 1150 491 1122 543 1050 511 1020 603 938 634 955 668 895 639 856 728 814 715 806 746 761 759 781 786L677 822H1694V173Z"/>
+    <path fill="#8ccef1" d="M749 818Q775 775 829 786 877 732 914 743 909 708 959 709 951 674 1017 669 998 643 1021 619 1034 647 1062 608 1092 578 1107 590 1118 557 1168 579 1190 549 1226 561 1254 490 1290 518 1358 477 1384 511 1384 465 1437 460 1474 439 1486 402 1469 391 1493 375 1502 338 1554 330 1521 308 1578 274 1592 214 1683 225V840Z"/>
+    <path fill="#5aaadd" d="M800 802Q981 745 1071 760 1068 693 1154 694 1148 655 1192 657 1228 577 1308 607 1311 568 1350 580 1373 558 1393 568 1391 524 1441 539 1464 484 1503 492 1493 447 1529 431 1565 411 1587 450 1598 348 1660 341V835Z"/>
+    <path fill="#fff9e0" d="M965 675Q1011 655 1034 685 1046 647 1082 650 1077 624 1120 626 1147 580 1188 602 1207 584 1238 607 1188 581 1159 626 1135 604 1112 644 1049 658 1054 699ZM1267 563Q1284 521 1323 557 1353 511 1381 550 1352 534 1336 573ZM1461 463Q1529 382 1591 413 1567 364 1644 339 1590 377 1611 436 1524 400 1461 463Z"/>
+    <use href="#anime-cloud" transform="translate(729 702) scale(.9 .76)"/>
+    <use href="#anime-cloud" transform="translate(1121 656) scale(.96 1.09)"/>
+    <use href="#anime-cloud" transform="translate(1397 469) scale(1.16 2.4)"/>
+    <use href="#anime-cloud" transform="translate(1223 589) scale(1.18 1.5)"/>
+    <use href="#anime-cloud" transform="translate(959 670) scale(1.08 .94)"/>
+    <path fill="#fff9df" d="M861 735 1230 652 1086 694ZM1304 583 1673 500 1528 549ZM1372 588 1597 530 1569 546ZM755 774 1046 724 914 756Z"/>
+  </g>
+
+  <path fill="#6fb6d3" d="M0 823 560 810 824 790 881 795 920 786 999 791 1104 758 1149 755 1243 734 1310 748 1600 761V843H0Z"/>
+  <path fill="#438cc3" d="M513 828 849 810 929 800 989 802 1066 788 1100 793 1184 758 1213 762 1270 746 1308 741 1600 796V837H508Z"/>
+  <g transform="translate(71 234) scale(1.36 1.4)">
+    <!-- The observatory -->
+    <g transform="translate(963 326)">
+      <path fill="#fff4d1" d="M-38 0A38 38 0 0 1 38 0V57H-38Z"/>
+      <path fill="#83bee0" d="M-38 0Q-38-27-9-36-29-25-24-6H13Q24-13 21-32 38-22 38 0V49H-12V6H-38Z"/>
+      <path fill="#24568b" d="M-13-36H2Q27-26 26-4H11Q6-28-13-36ZM-42-2H42V4H-42ZM-41 13H41V18H-41ZM-26 24H-19V43H-26ZM5 24H12V43H5ZM26 24H32V43H26Z"/>
+      <path d="M-38 1A38 38 0 0 1 38 0M0-38V-50M-38 4V41M38 4V44" fill="none" stroke="#24568b" stroke-width="3"/>
+      <path fill="none" stroke="#24568b" stroke-width="1.6" d="M-43 1V-7H43V1M-33 0V-7M-23 0V-7M-12 0V-7M0 0V-7M12 0V-7M23 0V-7M33 0V-7"/>
+      <path d="M-26 25H-23V34H-26ZM5 25H8V31H5ZM26 25H29V34H26Z" fill="#ffcc71"/>
+      <path d="M-2-25-32-51" stroke="#15395a" stroke-width="7"/>
+      <path d="M-24-44-35-54" stroke="#15395a" stroke-width="10"/>
+      <path d="M-33-50-26-44" stroke="#ffc679" stroke-width="2"/>
+    </g>
+    <path fill="#336fa7" d="M688 424Q772 410 836 394L860 392 878 374 906 375 934 348 1005 354 1057 374 1081 387 1160 384V430Z"/>
+    <g fill="#336fa7">
+      <use href="#anime-wood" transform="translate(843 395) scale(.58 .46)"/>
+      <use href="#anime-wood" transform="translate(886 379) scale(.57 .72)"/>
+      <use href="#anime-wood" transform="translate(1027 386) scale(1.26 .93)"/>
+      <use href="#anime-wood" transform="translate(1100 394) scale(1.42 1.31)"/>
+    </g>
+    <path fill="#295289" d="M854 416 912 381 922 378 928 397 949 363 979 371 1001 355 1035 368 1086 361 1123 373 1160 359V430Z"/>
+    <g fill="#295289">
+      <use href="#anime-wood" transform="translate(938 370) scale(.53 .34)"/>
+      <use href="#anime-wood" transform="translate(1009 369) scale(.89 .98)"/>
+      <use href="#anime-wood" transform="translate(1079 393) scale(.83 .74)"/>
+      <use href="#anime-wood" transform="translate(1125 375) scale(.65 1.1)"/>
+    </g>
+    <path fill="#163e74" d="M873 419 966 383 947 412 1000 376 1006 399 1049 368 1097 394 1117 395 1160 376V421Z"/>
+    <path fill="#ffcc71" d="M938 351 906 375 923 374 885 393 905 378 886 384 907 372ZM1021 366 1001 365 985 379 1000 358ZM1116 385 1141 378 1111 393ZM958 373 939 390 948 374Z"/>
+  </g>
+  <path fill="url(#anime-sea)" d="M0 815H1600V960H0Z"/>
+  <path fill="url(#anime-shallows)" d="M0 815H1600V960H0Z"/>
+  <path fill="#f9ffea" d="M0 815H1600L1182 821 1304 825 747 821 1094 818 0 824Z"/>
+  <path fill="#286ea8" d="M1600 815 1309 823 1521 825 1394 832 1600 828ZM1600 836 1476 842 1600 844Z"/>
+  <g fill="#8de6f5">
+    <use href="#anime-waves" transform="translate(52 856) scale(1.49 .73)"/>
+    <use href="#anime-waves" transform="translate(540 846) scale(1.9 .5)"/>
+    <use href="#anime-waves" transform="translate(858 886) scale(1.28 .84)"/>
+    <use href="#anime-waves" transform="translate(1213 858) scale(1 .6)"/>
+    <use href="#anime-waves" transform="translate(1373 892) scale(1.73 1)"/>
+    <path d="M0 913 871 853 526 890 611 879 0 924ZM0 947 671 883 189 938 316 913ZM507 955 1233 872 790 915ZM1028 960 1600 895V911ZM1512 960 1600 935V942Z"/>
+  </g>
+  <g fill="#fff8c7">
+    <use href="#anime-waves" transform="translate(891 840) scale(1.37 .69)"/>
+    <use href="#anime-waves" transform="translate(1041 873) scale(1.58 1.6)"/>
+    <use href="#anime-star" transform="translate(1082 841) scale(.52)"/>
+    <use href="#anime-star" transform="translate(1352 879) scale(.87)"/>
+    <use href="#anime-star" transform="translate(1216 864) scale(.34)"/>
+    <path d="M571 962 1242 864 887 931ZM958 962 1257 922 1185 944ZM0 899 765 835 576 855ZM192 885 498 868 243 887Z"/>
+  </g>
+
+  <g data-plane="near">
+    <path fill="url(#anime-wake)" d="M411 674Q832 589 1010 479 783 636 411 700ZM541 732 1216 449 911 615Z"/>
+    <path fill="url(#anime-wake)" d="M589 515Q900 489 1100 440 856 522 589 528Z"/>
+    <path fill="none" stroke="url(#anime-wake)" stroke-width="2.2" d="M594 719Q865 653 1254 436M433 705Q691 655 991 485M651 536Q875 502 1078 444"/>
+    <use href="#anime-swan" transform="translate(713 633) scale(.178)"/>
+    <use href="#anime-swan" transform="translate(939 705) scale(.12)"/>
+    <use href="#anime-swan" transform="translate(743 724) scale(.083)"/>
+
+    <!-- The seaplane banks towards the sun. -->
+    <g transform="translate(1197 397) rotate(-16) scale(1.28)" stroke-linejoin="round">
+      <path fill="#f06525" stroke="#10294e" stroke-width="3" d="M19-16-188-169Q-200-191-121-194L106-23Z"/>
+      <path fill="#ffd556" d="M-186-170Q-195-190-122-192L97-30 62-31-110-143Z"/>
+      <path fill="#fff4d2" d="M-161-151-94-172-73-156-141-136ZM-131-129-64-149-55-142-122-122Z"/>
+      <path fill="#ffe9a7" d="M-179-182Q-166-189-122-190L25-83-131-184Z"/>
+      <path fill="none" stroke="#813644" d="M-154-143-103-159 58-37M-103-159-85-164M-68-132-53-141"/>
+      <path fill="#192946" d="M-8 34 0 33 88 90 74 88ZM130 13 137 22 66 84 51 85Z"/>
+      <use href="#anime-float" transform="translate(64 91) scale(.74 .88)"/>
+      <path fill="#fff2b7" stroke="#10294e" stroke-width="2.6" d="M-252-4Q-269-9-260-16L-238-25-290-98Q-265-114-236-100L-165-22-46-37 88-44C144-47 169-29 172-11L170 12Q161 40 65 46C-14 49-166 15-252-4Z"/>
+      <path fill="#ee5629" d="M-260-14-235-24-286-97Q-264-110-238-100L-166-18Q-79-34-20-36L71-35 115-9Q-75-13-244-5Z"/>
+      <path fill="#fb9d30" d="M-256-15-228-26-273-100-248-101-209-49-217-42-192-27-221-16ZM-173-13Q-73-31 47-36L106-16-139-11Z"/>
+      <path fill="#fcf3c6" d="M-267-69-221-80-213-71-260-59ZM-256-53-209-66-205-61-252-48ZM-246-11Q-156-17-98-18L-232-8Z"/>
+      <path fill="#194c77" d="M-247-5Q-92-14 148-8L157 16Q104 50 10 41L-60 29-134 17Z"/>
+      <path fill="#10294e" d="M-201 1Q-33 18 121 11L145 20Q76 56-31 35L-146 14Z"/>
+      <path fill="#70abc6" d="M-214-3Q-49-9 119-3L121 1-53-1-46 2Z"/>
+      <path fill="#ffd85e" stroke="#10294e" stroke-width="2.3" d="M-234-14-164-16Q-227 36-255 47L-311 44Q-327 37-298 20Z"/>
+      <path fill="#f46221" d="M-305 27-256 32-191-13-173-14-256 45-306 42Q-318 39-305 27Z"/>
+      <path fill="#ffedb1" d="M-279 12-255 12-292 24-303 26Z"/>
+      <path fill="#ffd856" stroke="#142d4b" stroke-width="2.4" d="M-92-28Q-76-60-39-68 27-85 67-39Z"/>
+      <path fill="#133258" d="M-79-34Q-68-55-42-64L-53-36ZM-44-35-34-66Q-17-71 10-66L22-38ZM19-64Q40-59 57-40L31-38Z"/>
+      <path fill="#389ec1" d="M-77-37Q-60-56-47-59L-53-49-61-46ZM-41-48-34-65Q-20-69 9-65L14-55-19-60-19-56ZM23-61 40-54 32-47Z"/>
+      <path fill="#d4f3e5" d="M-35-61-31-65-25-67-40-47ZM-24-47-12-66H2L-11-52-8-58ZM26-59 42-50 33-44Z"/>
+      <path fill="#ffd453" stroke="#142a47" stroke-width="2.4" d="M83-43Q108-10 85 41L135 35Q173 31 175-7 174-42 135-45Z"/>
+      <path fill="#f77822" d="M98-41Q110-3 91 37L136 32Q172 24 168-12L156-24 155-40Z"/>
+      <path fill="#b9342a" d="M102 3Q108 15 158 9L150 24 128 31 91 37Z"/>
+      <path fill="#fff8d4" d="M93-41Q112-46 141-40L154-33 109-34Z"/>
+      <path fill="#133056" d="M129-30Q140-14 133 13L124 19 125-23ZM114-29Q124-10 119 11L109 15Q117-6 107-27Z"/>
+      <ellipse cx="161" cy="-5" rx="16" ry="35" fill="#15284c" stroke="#652b33" stroke-width="2"/>
+      <path fill="#5d81a0" d="M150-16Q156-47 169-29 160-34 150-16ZM150 5Q155 27 165 22 156 33 150 5Z"/>
+      <path fill="#abc5d3" stroke="#10294e" stroke-width="2.3" d="M-50 17-39 22 20 121 7 124ZM100 22 112 23 63 123 49 122Z"/>
+      <path fill="#213d65" d="M-43 26-34 32 19 120 15 120ZM108 26 64 121 59 122 100 34Z"/>
+      <use href="#anime-float" transform="translate(16 130) scale(.98 1.07)"/>
+
+      <!-- White bars on the lower wing follow the tail. -->
+      <path fill="#ee6123" stroke="#10294e" stroke-width="3" d="M-54-16 85-18 Q101-15 89-2L-149 142Q-179 162-272 147C-287 144-282 134-266 126Z"/>
+      <path fill="#ffc032" d="M-53-14 79-16Q86-14 74-8L-153 135Q-181 150-253 141L-239 128Z"/>
+      <path fill="#ffda59" d="M-33-13 81-16Q85-13 72-6L-142 123-218 126Z"/>
+      <path fill="#fff4d1" d="M-186 76-72 84-106 106-215 96ZM-227 105-117 114-126 120-237 112Z"/>
+      <path fill="#ffec98" d="M-132 66 8-12 63-14-68 31-37 25Z"/>
+      <path fill="#fffad9" d="M51-13 79-14-134 117-76 77-36 49-111 87Z"/>
+      <path fill="#d74128" d="M-276 140-212 101-161 70-205 102-254 136-230 145-259 145Z"/>
+      <path fill="none" stroke="#9d402e" stroke-width="1.35" d="M-12-12-211 134-255 128M-128 36-3 39M-177 72-66 79M-212 98-111 111M-216 131-213 147M-84-2 70-7"/>
+      <path fill="#fff4cd" d="M-233 131-111 140-150 143-183 143ZM-153 58-105 26-121 42Z"/>
+      <path fill="none" stroke="#842f27" stroke-linecap="round" stroke-dasharray=".01 5" stroke-width="2" d="M-201 127-30 3M-81-17-171-12M-243-94-222-70M97-41Q116-23 102 33"/>
+
+      <!-- Propeller disc and tip glints. -->
+      <g transform="translate(183 -6) rotate(-5)">
+        <ellipse rx="24" ry="141" fill="#e54f18" opacity=".14"/>
+        <ellipse rx="27" ry="144" stroke="#fffbd9" stroke-width="2.7" opacity=".88" fill="none"/>
+        <path fill="#fff8d9" d="M-26-9Q-26-150 6-151-24-135-26-9ZM32 22Q29 146 2 154 28 133 32 22ZM-14 124Q-22 100-20 46L-7 86ZM11-128Q27-64 20-30L7-60Z"/>
+        <path fill="#fff6cd" opacity=".73" d="M-4 2-21-89-9-133 5-1 21 82 10 132Z"/>
+        <path fill="#ef6c1f" stroke="#132445" stroke-width="2.3" d="M-16-13Q0-20 20 0 1 16-16 13-22 4-16-13Z"/>
+        <path fill="#ffe08b" d="M-15-12Q2-14 16-1L-12-5Z"/>
+      </g>
+      <use href="#anime-star" transform="translate(41 -19) scale(.68)" fill="#fffde1"/>
+      <use href="#anime-star" transform="translate(-182 119) scale(.41)" fill="#fffde1"/>
+    </g>
+  </g>
+</svg>

@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: 'Página siguiente', site: 'Siguiente sitio' },
 
-  pictures: {
-    hero: 'Varias hojas ocres se conectan con una cuerda de papel que pasa por agujeros redondos. De ellas cuelgan también una hoja azul claro y otra verde pálido.',
-    records: 'Una hoja ocre tiene varios agujeros en el borde, con pequeñas etiquetas en blanco atadas con una cuerda de papel. Un agujero queda vacío.',
-    identity: 'Una hoja dividida en cuatro partes, ligeramente separadas: dos ocres, una verde azulado oscuro y otra azul claro.',
-    versions: 'Cinco hojas del mismo tamaño forman una fila, de oscuro a claro. La última es blanca.',
-    zone: 'Una hoja ocre doblada forma un pequeño biombo tridimensional, junto a varias hojas pequeñas.',
-  },
-
   pageLines: {
     directory: 'Busca las herramientas de esta sesión',
     evidence: 'Lee un informe de tarea de ejemplo',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: 'Model Context Protocol',
-      headline: 'Comprueba las herramientas del asistente.',
-      lede: 'Un asistente local puede leer un chat exportado. Conéctalo a REZICS para comprobar quién creó el modelo. Mira qué herramientas ofrece cada configuración en desarrollo.',
+      headline: ['Las herramientas', 'de tu asistente.'],
+      lede: 'Desde archivos locales hasta consultas en línea, descubre a qué datos puede acceder tu asistente con cada herramienta.',
     },
     record: {
       label: 'Compara el acceso',

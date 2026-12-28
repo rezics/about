@@ -18,9 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Dos amigos. Dos finales.',
-      lede: 'Terminas una novela en un andén vacío. Tu amigo recuerda que alguien se bajaba del tren. Ambos leísteis el mismo libro.',
-      alt: 'Cinco muestras de papel de colores descansan sobre una pila de hojas superpuestas.',
+      headline: ['Sigue las pistas', 'de cada obra.'],
+      lede: 'Una novela puede tener dos finales. Descubre cómo REZICS conecta las ediciones, los capítulos y las personas que los leen.',
+      example: 'Terminas una novela en un andén vacío. Tu amigo recuerda que alguien se bajaba del tren. Ambos leísteis el mismo libro.',
     },
     config: {
       label: 'The Last Train',

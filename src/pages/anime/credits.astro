@@ -3,22 +3,17 @@ import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Closing from '../../kit/components/Closing.astro';
 import CueSheet from '../../sites/anime/CueSheet.astro';
 import Onward from '../../sites/anime/Onward.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/anime';
-import { sectionPhoto } from '../../sites/anime/pictures';
 import { kindTile, pageTile } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
 const s = site.strings.credits;
-const photo = sectionPhoto(s.voice.photo);
-const voicePhoto = { ...photo, phone: { src: photo.src, widths: [640], width: 640, height: 427 } };
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" image={voicePhoto} />
   <PageHead label={site.name} title={s.head.headline} lede={s.head.lede}>
     <CueSheet links={[
       { href: '/anime/discussion/', text: site.strings.discussion.head.headline },
@@ -26,7 +21,7 @@ const voicePhoto = { ...photo, phone: { src: photo.src, widths: [640], width: 64
     ]} />
   </PageHead>
 
-  <PhotoRow priority side="left" eyebrow={s.voice.eyebrow} title={s.voice.headline} body={s.voice.body} image={voicePhoto} />
+  <FigureRow side="left" eyebrow={s.voice.eyebrow} title={s.voice.headline} body={s.voice.body} figure="score" />
 
   <Section eyebrow={s.record.eyebrow} title={s.record.headline}>
     <FactList items={s.record.rows} />

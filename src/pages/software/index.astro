@@ -1,9 +1,9 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import TileMasonry from '../../kit/components/TileMasonry.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
@@ -11,10 +11,9 @@ import ProductCall from '../../kit/components/ProductCall.astro';
 import ReleaseCheck from '../../sites/software/ReleaseCheck.astro';
 import Body from '../../sites/software/Body.astro';
 import site from '../../content/sites/software';
-import { heroPicture, kindTile, pageHref, pageTiles, sectionPicture } from '../../sites/software/site';
+import { kindTile, pageHref, pageTiles } from '../../sites/software/site';
 
 const s = site.strings.landing;
-const pics = site.strings.pictures;
 // Compatibility and the catalogue lead; the developer pages sit lower.
 const pageColumns = [
   [{ id: 'catalogue', h: 4 }, { id: 'reviews', h: 3 }],
@@ -25,9 +24,9 @@ const neighbours = s.neighbours.tiles.map((t) => kindTile(t.kind, t.line));
 const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id: 'skills', h: 1 }, { id: 'apis', h: 1 }]];
 ---
 <MiniSiteLayout>
-  <PhotoHero eyebrow={s.hero.label} title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
+  <Cover story={s.hero}>
     <ProductCall href="#releases" label={site.strings.common.go} />
-  </PhotoHero>
+  </Cover>
 
   <Section id="releases" eyebrow={s.pages.label} title={s.pages.headline} lead={site.strings.common.sample}>
     <div slot="wide">
@@ -36,12 +35,12 @@ const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id:
     </div>
   </Section>
 
-  <PhotoRow
+  <FigureRow
     side="left"
     eyebrow={s.compatibility.label}
     title={s.compatibility.headline}
     body={s.compatibility.lead}
-    image={sectionPicture(pics.holes)}
+    figure="layers"
   />
 
   <Statement text={s.statement.text} sub={s.statement.sub} />
@@ -54,13 +53,13 @@ const neighbourColumns = [[{ id: 'games', h: 1 }], [{ id: 'mcp', h: 1 }], [{ id:
     <FactList items={s.program.items} />
   </Section>
 
-  <PhotoRow
+  <FigureRow
     side="right"
     eyebrow={s.neighbours.label}
     title={s.neighbours.headline}
     body={s.neighbours.lead}
     link={{ href: pageHref('connections'), text: s.neighbours.link }}
-    image={sectionPicture(pics.tabs)}
+    figure="bridge"
   />
   <Body wide>
     <TileMasonry items={neighbours} columns={neighbourColumns} height={320} label={s.neighbours.label} />

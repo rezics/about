@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 // REZICS development examples follow rezics-next/docs/products/knowledge/analytics.md and docs/products/creation/distribution.md.
 import type { Item, KindId, MiniSite } from '../schema';
 
@@ -10,15 +11,9 @@ export interface Head {
   headline: string;
   lead?: string;
 }
-/** A still-life picture in public/images/sites/software/ (`<name>-<width>.avif|webp`). */
-export interface Picture {
-  name: string;
-  alt: string;
-}
 
 export interface SoftwareStrings {
   common: { nextPage: string; nextSite: string; sample: string; go: string };
-  pictures: Record<'hero' | 'versions' | 'holes' | 'slit' | 'tabs', Picture>;
   states: Record<StateId, string>;
   channels: { stable: string; beta: string };
   sample: {
@@ -30,7 +25,7 @@ export interface SoftwareStrings {
     cells: Cell[][];
   };
   landing: {
-    hero: { label: string; headline: string; lede: string };
+    hero: CoverText;
     pages: Head & { lines: Record<string, string> };
     compatibility: Head & { link: string };
     statement: { text: string; sub: string };
@@ -164,13 +159,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: '下一頁', nextSite: '下一個網站', sample: 'Proofroom 為虛構軟體。逐一選取系統，比較相同的三個版本。日期代表測試人員開啟範例章節的時間。', go: '比較發行版本' },
-    pictures: {
-      hero: { name: 'hero', alt: '深青色的紙片一張疊著一張依序錯開，像扇子一樣展開，最上面一張是淡藍色。' },
-      versions: { name: 'versions', alt: '三個深青色的紙封依序排開，各用一條灰藍色紙帶束住。' },
-      holes: { name: 'holes', alt: '一張深青色的紙上打著整齊的圓孔，有幾個位置沒有打穿。' },
-      slit: { name: 'slit', alt: '一張深青色的紙片，穿過灰藍色紙上的一道切口。' },
-      tabs: { name: 'tabs', alt: '深青色的紙片用兩條紙扣，分別連起一張芥黃色紙與一張淺綠色紙。' },
-    },
     states: { compatible: '相容', incompatible: '不相容', unknown: '未知', stale: '過時', unavailable: '無法取得' },
     channels: { stable: '穩定版', beta: '測試版' },
     sample: {
@@ -199,9 +187,8 @@ const site = {
 
     landing: {
       hero: {
-        label: '軟體',
-        headline: '為專案選擇版本。',
-        lede: '翻譯團隊需要適用於 64 位元系統 A 和系統 B 的穩定版編輯器。最近三版只有一版有兩個系統的測試結果。探索開發中的軟體比較功能。',
+        headline: ['看懂更新，', '再選版本。'],
+        lede: '對照發行紀錄、系統需求和實測結果，挑出適合你工作環境的版本。',
       },
       pages: {
         label: '發行版本指南',

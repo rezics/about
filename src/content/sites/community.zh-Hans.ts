@@ -4,9 +4,9 @@ import type { CommunityStrings } from './community';
 const strings: CommunityStrings = {
   contentsLabel: '本页内容',
   hero: {
-    headline: '一起读结局。',
-    lede: '读书会的大家都觉得末班车上空无一人，有位读者却看到了一名乘客。把两个版本放在一起讨论。',
-    imageAlt: '小纸片围着一张深色纸，如同椅子围着桌子。',
+    headline: ['还有人，', '读过这一页。'],
+    lede: '从一段喜欢的文字聊起，找到想一起读下一本书的人。',
+    example: '读书会的大家都觉得末班车上空无一人，有位读者却看到了一名乘客。把两个版本放在一起讨论。',
   },
   person: {
     label: '回复',

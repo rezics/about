@@ -4,9 +4,9 @@ import type { CommunityStrings } from './community';
 const strings: CommunityStrings = {
   contentsLabel: 'Contenu de cette page',
   hero: {
-    headline: 'Lisez la fin ensemble.',
-    lede: 'Votre club croit le dernier train vide. Un lecteur aperçoit un passager. Réunissez les deux éditions dans la même discussion.',
-    imageAlt: 'De petits papiers entourent une feuille sombre comme des chaises autour d’une table.',
+    headline: ['Quelqu’un d’autre', 'a lu cette page.'],
+    lede: 'Parlez d’un passage que vous aimez et rencontrez celles et ceux avec qui lire le prochain livre.',
+    example: 'Votre club croit le dernier train vide. Un lecteur aperçoit un passager. Réunissez les deux éditions dans la même discussion.',
   },
   person: {
     label: 'Réponses',

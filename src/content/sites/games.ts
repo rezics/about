@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { KindId, MiniSite } from '../schema';
 
 export type Lang = 'zh' | 'ja' | 'en';
@@ -39,8 +40,6 @@ export interface ExampleRelease {
 export type GamesStrings = {
   /** The line under every page's closing statement, above 前往 REZICS. */
   closingBody: string;
-  /** Alternative text of the paper still-life photographs (public/images/sites/games/). */
-  pictures: Record<'hero' | 'store' | 'library' | 'guides' | 'creators', string>;
   example: {
     langNames: Record<Lang, string>;
     platforms: Record<Platform, string>;
@@ -48,7 +47,7 @@ export type GamesStrings = {
     releases: ExampleRelease[];
   };
   landing: {
-    hero: { headline: string; lede: string };
+    hero: CoverText;
     releases: Head & { items: (Titled & { id: string })[]; caption: string; link: string };
     versions: Said;
     store: Head & { link: string };
@@ -123,13 +122,6 @@ export type GamesStrings = {
 
 const strings: GamesStrings = {
   closingBody: '這些範例介紹開發中的工具。手冊說明各項工具涵蓋的範圍。',
-  pictures: {
-    hero: '暖白的紙面上，一張大的藍色紙板，從它的一角扇形展開深淺不同的藍、紫與青綠色紙片。',
-    store: '一張淺藍色的紙片，穿過藍色紙板上切開的一道縫，下半段輕輕捲起。',
-    library: '藍色紙摺成的淺盒，盒面切出一排細縫，藍、淺藍、玫瑰色與綠色的紙片立在縫裡，最後一道縫空著。',
-    guides: '一條藍色長紙摺成好幾折，前三折攤開，其餘的收成一疊，上面蓋著一張白紙。',
-    creators: '一張藍色紙板摺成立著的小亭子，旁邊放著一張紫色和一張淺藍色的紙片。',
-  },
   example: {
     langNames: { zh: '繁中', ja: '日文', en: '英文' },
     platforms: { pc: '電腦', console: '家用主機', handheld: '掌機', mobile: '手機' },
@@ -148,8 +140,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: '找對發行版本。',
-      lede: '這款遊戲有中文翻譯。你的掌機版有收錄嗎？試試《The Tide Ledger》的範例。',
+      headline: ['選好舞台，', '再出發。'],
+      lede: '確認哪個發行版支援你的平台和語言，再找一份能用得上的攻略。',
     },
     releases: {
       label: '虛構冒險故事',

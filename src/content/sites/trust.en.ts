@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: 'On this page',
   hero: {
-    headline: 'Check a credit.',
-    lede: 'Your paperback names two translators. The Catalogue names one. Find out what the evidence supports and suggest a correction.',
-    imageAlt: 'Five overlapping sheets of paper with tabs marking the edges.',
+    headline: ['A name and', 'its source.'],
+    lede: 'Trace a credit back to the page. Check the source and leave a record the next reader can follow.',
+    example: 'Your paperback names two translators. The Catalogue names one. Find out what the evidence supports and suggest a correction.',
   },
   marks: {
     label: 'Sources',

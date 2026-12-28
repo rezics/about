@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import Cover from '../../kit/components/Cover.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
@@ -14,7 +14,6 @@ import { kindFields } from '../../kit/theme';
 import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/visual-novels';
 import { exampleSelections, matches } from '../../sites/visual-novels/releases';
-import { pictures } from '../../sites/visual-novels/pictures';
 import { pageTiles } from '../../sites/visual-novels/tiles';
 import '../../sites/visual-novels/vn.css';
 
@@ -65,18 +64,18 @@ const neighbourTiles: MasonryItem[] = s.neighbours.items.map((n) => ({
 const neighbourColumns: MasonryPlace[][] = s.neighbours.items.map((n) => [{ id: n.kind, h: 1 }]);
 ---
 <MiniSiteLayout>
-  <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={pictures.routes} bar>
+  <Cover story={s.hero}>
     <ProductCall label={s.pagesIndex.rows.releases} href="#versions" />
-  </PhotoHero>
+  </Cover>
 
-  <Section id="versions" eyebrow={site.strings.releases.matrix.label} title={site.strings.releases.matrix.headline} lead={site.strings.releases.matrix.body}>
+  <Section id="versions" eyebrow={site.strings.releases.matrix.label} title={site.strings.releases.matrix.headline} lead={[s.hero.example, site.strings.releases.matrix.body]}>
     <div slot="wide">
       <ReleaseFilter />
       <a class="link-draw vn-more" href="/visual-novels/releases/">{site.strings.releases.hero.headline}</a>
     </div>
   </Section>
 
-  <PhotoRow side="right" eyebrow={s.match.label} title={s.match.headline} body={s.match.body} image={pictures.window} />
+  <FigureRow side="right" eyebrow={s.match.label} title={s.match.headline} body={s.match.body} figure="translation" />
   <div class="vn-after">
     <div class="grid">
       <div class="vn-after__body">

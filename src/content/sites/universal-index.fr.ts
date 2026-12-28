@@ -18,10 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'Fonctionnement',
-      headline: 'Retrouvez le livre derrière un titre.',
-      lede: 'Un ami recommande un roman sous son nom japonais. Vous en possédez déjà la traduction. Le Catalogue fait le lien.',
-      alt: 'Un coin se soulève parmi les nombreux carrés de papier disposés sur une feuille sombre.',
+      headline: ['Une histoire,', 'plusieurs titres.'],
+      lede: 'Suivez la piste d’un titre, d’une traduction ou d’un auteur pour retrouver une œuvre dans d’autres langues.',
+      example: 'Un ami recommande un roman sous son nom japonais. Vous en possédez déjà la traduction. Le Catalogue fait le lien.',
     },
     names: {
       label: 'Titres',
@@ -49,7 +48,6 @@ export default {
       label: 'Bibliothèque',
       headline: 'Choisissez l’exemplaire lu.',
       lead: 'Une critique de la fin, une citation page 217 et une note sur le prêt de votre livre de poche à votre sœur ont chacune leur place.',
-      alt: 'Des feuilles anthracite, grises et vertes se chevauchent, un coin se recourbe vers le haut.',
       items: [
         { title: 'L’œuvre', body: 'Ouvrez le roman pour suivre les discussions sur le récit ou écrire une critique.' },
         { title: 'L’édition', body: 'Choisissez la langue, l’éditeur et le format. C’est la fiche à citer pour la page 217.' },

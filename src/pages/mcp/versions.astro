@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import ToolTable from '../../sites/mcp/ToolTable.astro';
@@ -20,12 +20,12 @@ const v = s.versions;
   <Words>
     <PageHead label={site.name} title={v.hero.headline} lede={v.hero.lede} />
 
-    <PhotoRow priority
+    <FigureRow
       side="right"
       eyebrow={v.start.label}
       title={v.start.headline}
       body={[v.start.body, v.start.note]}
-      image={{ src: '/images/sites/mcp/versions', widths: [640, 1200], width: 1200, height: 800, alt: s.pictures.versions, phone: { src: '/images/sites/mcp/versions', widths: [640], width: 640, height: 427 } }}
+      figure="release"
     />
 
     <Section eyebrow={v.diff.label} title={v.diff.headline} lead={[v.diff.body, v.diff.consequence]}>

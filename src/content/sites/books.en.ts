@@ -14,9 +14,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: 'Find the chapter that moved.',
-      lede: 'You know the scene from a serial. A friend has the paperback. Compare the two editions to find the same passage.',
-      alt: 'A row of deep green sheets unfolds with a pale green strip between them, like a bookmark.',
+      headline: ['One book,', 'many lives.'],
+      lede: 'Start with a title you remember. Find translations, follow a serial or trace a chapter across editions.',
     },
     editions: {
       label: 'Two editions',
@@ -24,7 +23,6 @@ const strings: BooksStrings = {
       lead: 'In the serial, a letter arrives before the crossing. The paperback puts it on the far shore. Both readers remember the right chapter.',
       caption: 'An example from the fictional novel The Tide Ledger.',
       link: 'Compare the editions',
-      alt: 'Green sheets of different sizes are stacked and aligned at the lower left, with one pale blue sheet.',
     },
     progress: {
       label: 'Reading together',
@@ -50,7 +48,6 @@ const strings: BooksStrings = {
         'Want to let the reader choose whether to open the letter? Try both paths in a Gamebook before publishing.',
       ],
       link: 'Write a serial in Studio',
-      alt: 'A long sheet of deep green paper is folded into pages, with the second half open and a small pale green sheet at the fold.',
     },
     pages: {
       label: 'Books',
@@ -181,7 +178,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Your copy is a source.',
       lede: 'The catalogue lists a different publication year. Check the printing in your hands before proposing a change.',
-      alt: 'Several slits of different lengths are cut into a deep green sheet, with the cut pieces arranged on pale blue card beside it.',
     },
     flow: {
       label: 'A correction',
@@ -288,7 +284,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Open both tables of contents.',
       lede: 'The same chapter can appear earlier, later or twice. Compare its positions before deciding what the editor changed.',
-      alt: 'Green sheets of different sizes are stacked and aligned at the lower left, with one pale blue sheet.',
     },
     releases: {
       label: 'Find the editions',
@@ -357,9 +352,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: 'Come back to your edition.',
-      lede: 'My Library keeps your relationship with a book. Continue takes you back to the edition and language you were reading.',
-      alt: 'Three dark green strips of different lengths lie parallel, with a small pale green sheet beside the shortest.',
+      headline: ['Right where', 'you left off.'],
+      lede: 'Keep a shelf of books for later. Each time you return to a favorite, keep a bookmark of your own.',
     },
     reads: {
       label: 'Reading sessions',
@@ -416,7 +410,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Write the next chapter in Studio.',
       lede: 'Start with a private manuscript. A catalogue entry can come later.',
-      alt: 'A long sheet of deep green paper is folded into pages, with the second half open and a small pale green sheet at the fold.',
     },
     safe: {
       label: 'A private outline',

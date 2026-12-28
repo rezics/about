@@ -9,10 +9,12 @@ announcement, the date of a change and a test result serve different purposes.
 
 The directory demonstrates a real Kernel lookup. Specifications and community
 pages ask what an observation covers. Connections follows one edition through
-a skill, host, client and service. Publishing shows how to request a correction
-with a versioned source. Point implementation questions to the Developers API
-page. Give each landing part its own note.
+a skill, host, client and service. The Corrections page shows how to request
+a change with a versioned source. Point implementation questions to the
+Developers API page. Give each landing part its own note.
 
-[Artwork](art.ts) pairs blue punched sheets with a slate request strip, a fan
-of versions, an embossed specification and three crossing strips. Keep the
-four notices legible in phone rows with status and version visible together.
+The [viaduct cover](../../kit/plates/apis.svg) links to the four notices at
+`#versions`. On phones, keep each version and its status together. The
+landing uses `FigureRow` to link the catalogue to Discovery and the bridge to
+Connections. Each inner page opens with a compact
+[`PageHead`](../../kit/components/PageHead.astro) followed by chapter tabs.

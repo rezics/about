@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: 'Contenu de cette page',
   hero: {
-    headline: 'Vérifiez une attribution.',
-    lede: 'Votre livre de poche nomme deux traducteurs. Le Catalogue en cite un. Vérifiez ce que confirment les sources et proposez une correction.',
-    imageAlt: 'Cinq feuilles de papier se chevauchent, avec des onglets sur les bords.',
+    headline: ['À la source', 'd’un nom.'],
+    lede: 'Retrouvez la page qui fait foi, vérifiez les crédits et laissez une piste que les autres pourront suivre.',
+    example: 'Votre livre de poche nomme deux traducteurs. Le Catalogue en cite un. Vérifiez ce que confirment les sources et proposez une correction.',
   },
   marks: {
     label: 'Sources',

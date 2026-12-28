@@ -75,12 +75,9 @@ export default {
     action: '选择阅读路线',
     landing: {
       hero: {
-        headline: '季终后，接着读。',
-        lede: '动画调换了一话的位置，又跳过一话。在这个 REZICS 虚构示例中，试试两种漫画读法。',
-        picture: {
-          name: 'hero',
-          alt: '一张近黑色的厚纸，像漫画页面一样切出几个大小不同的窗口，其中一个窗口下露出玫瑰色的纸。',
-        },
+        headline: ['走出画格，', '故事还在继续。'],
+        lede: '从动画的最后一幕找到漫画的下一话，也能回头读那些没拍进去的篇章。',
+        example: '动画调换了一话的位置，又跳过一话。在这个 REZICS 虚构示例中，试试两种漫画读法。',
       },
       parts: {
         eyebrow: '阅读笔记',
@@ -139,10 +136,6 @@ export default {
         eyebrow: '书架',
         heading: '翻开这卷书。',
         lead: '封面能告诉你手里是哪套书，目录能告诉你去哪里找那封信。',
-        picture: {
-          name: 'series',
-          alt: '十几本近黑色的薄册整齐叠放，上面几本用一条深绿色纸带捆在一起。',
-        },
         items: [
           { title: '系列', body: '找到收录港口故事的那辑连载。' },
           {
@@ -202,10 +195,6 @@ export default {
         eyebrow: '新译本',
         heading: '翻页前，先核对场景。',
         lead: '《The Tide Ledger》里的线索是最后一格中未拆封的信封。在新版里找到它，再看下一个标题。前面可能还有一话番外。',
-        picture: {
-          name: 'progress',
-          alt: '一条近黑色的长纸条折成一段一段，右端几段已经折平叠好，折平处夹着一张玫瑰色的小纸片。',
-        },
       },
       caught: {
         eyebrow: '阅读历史',
@@ -294,10 +283,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: '航程中缺少的一站。',
         lead: '在这个虚构故事里，动画先到对岸，再回头讲那封信。漫画中途还跟随画家去了一趟内陆。',
-        picture: {
-          name: 'adaptations',
-          alt: '深绿色、近黑色和玫瑰色的三张纸从左上到右下排成一列，边角相接。',
-        },
         items: [
           { title: '第 9 话 · 码头', body: '第八集 02:14，船驶离码头。' },
           { title: '第 10 话 · 信', body: '动画把这一幕留到了第八集结尾。' },
@@ -397,10 +382,6 @@ export default {
         eyebrow: '建议顺序',
         heading: '从跳过的那一话开始。',
         lead: '以《The Tide Ledger》为例。朋友想先补上错过的内容，再继续读下去。',
-        picture: {
-          name: 'publish',
-          alt: '一张近黑色的纸折成三面小屏风，每一面都切出几个窗口，光从窗口透进影子里；旁边叠着几张散页。',
-        },
         items: [
           { title: '选择版本', body: '注明你核对过的译本。' },
           { title: '添加分卷', body: '收录讲述内陆之行的那一卷。' },

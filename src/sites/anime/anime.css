@@ -1,9 +1,6 @@
 /* Anime's captions, paper crop and compact example composition stay local. */
 [data-site='anime'] :is(#cues, #album) { scroll-margin-top: 3rem; }
 .anime-caption { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--c-muted); }
-@media (min-width: 768px) and (max-width: 1199px) {
-  [data-site='anime'] .anime-hero .phero__pic img { object-position: 100% 100%; }
-}
 @media (min-width: 768px) {
   [data-site='anime'] main .anime-first-section { padding-top: 120px; }
 }

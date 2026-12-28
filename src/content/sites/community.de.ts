@@ -4,9 +4,9 @@ import type { CommunityStrings } from './community';
 const strings: CommunityStrings = {
   contentsLabel: 'Auf dieser Seite',
   hero: {
-    headline: 'Lest das Ende gemeinsam.',
-    lede: 'Dein Club hält den letzten Zug für leer. Ein Leser sieht einen Fahrgast. Bringt beide Ausgaben ins Gespräch.',
-    imageAlt: 'Kleine Papierstücke sammeln sich um ein dunkles Blatt wie Stühle um einen Tisch.',
+    headline: ['Andere lesen', 'mit.'],
+    lede: 'Sprich über eine Seite, die du liebst. Lerne Menschen kennen, mit denen du dein nächstes Buch lesen möchtest.',
+    example: 'Dein Club hält den letzten Zug für leer. Ein Leser sieht einen Fahrgast. Bringt beide Ausgaben ins Gespräch.',
   },
   person: {
     label: 'Antworten',

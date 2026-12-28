@@ -1,10 +1,11 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 import type { Figure, ModuleFamilyStrings, ModuleSection } from './community';
 
 export interface TrustStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
+  hero: CoverText & { example: string };
   contentsLabel: string;
-  marks: ModuleSection;
+  marks: ModuleSection & { lead: string };
   imports: ModuleSection;
   humans: ModuleSection & { trail: { label: string; stages: string[] } };
   /** Quantities in the example and the evidence behind each one. */
@@ -18,9 +19,9 @@ export interface TrustStrings {
 const strings: TrustStrings = {
   contentsLabel: '本頁內容',
   hero: {
-    headline: '核對署名。',
-    lede: '手上的平裝版列了兩位譯者，目錄只列出一位。查明證據支持哪些說法，再提出更正。',
-    imageAlt: '五張紙交疊，邊緣貼有標籤。',
+    headline: ['每一筆署名，', '都有來處。'],
+    lede: '沿著一條紀錄回到書頁，核對出處，讓下一位讀者知道你發現了什麼。',
+    example: '手上的平裝版列了兩位譯者，目錄只列出一位。查明證據支持哪些說法，再提出更正。',
   },
   marks: {
     label: '來源',

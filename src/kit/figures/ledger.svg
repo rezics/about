@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none" stroke="#142544" stroke-width="3" stroke-linejoin="round">
+  <defs>
+    <pattern id="lg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+      <path d="M1 0V6" stroke-width="2"/>
+    </pattern>
+    <g id="lg-leaf">
+      <path d="M0 61Q-67 23-220 45V319Q-67 297 0 342Z" fill="#142544" stroke-width="5"/>
+      <path d="M0 57Q-67 18-208 33V306Q-70 285 0 330Z" fill="#87a9ae"/>
+      <path d="M-203 289Q-67 270-6 314M-203 298Q-68 279-6 322" stroke-width="2"/>
+      <path d="M0 57Q-66 13-208 29V280Q-66 259 0 310Z" fill="#faf8f0" stroke-width="4"/>
+      <path d="M-202 266Q-84 250-15 291M-193 40Q-84 28-15 62" stroke-width="2.4"/>
+      <path d="M-19 52V284L-4 304V58" fill="url(#lg-hatch)" stroke="none"/>
+      <path d="M-186 66Q-85 53-29 79M-186 100Q-85 87-29 113M-186 133Q-85 120-29 146M-186 166Q-85 153-29 179M-186 199Q-85 186-29 212M-186 231Q-85 218-29 244M-144 46V253M-74 52V263" stroke="#73939d" stroke-width="2.4"/>
+      <path d="M-187 46V254M-181 45V253" stroke="#cf463b" stroke-width="2.5"/>
+    </g>
+    <g id="lg-check">
+      <path d="M-10 0-3 7 12-9" stroke="#cf463b" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path id="lg-star" d="M0-21Q1-1 14 0 1 1 0 21-1 1-14 0-2-1 0-21Z" stroke="none"/>
+    <clipPath id="lg-glass"><circle r="80"/></clipPath>
+  </defs>
+  <g transform="translate(282 26) rotate(-4 0 176)">
+    <path d="M-239 291Q-122 259 243 292L255 338Q84 319 16 361L-32 359Q-114 325-220 341Z" fill="#b3c9c5" stroke="none"/>
+    <path d="M-216 315Q-100 314 229 316L267 348Q95 327 31 365L-13 365Q-98 329-194 345Z" fill="url(#lg-hatch)" stroke="none"/>
+    <use href="#lg-leaf"/>
+    <use href="#lg-leaf" transform="scale(-1 1)"/>
+    <path d="M-22 326Q0 339 22 326V341Q-2 356-22 341Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M-8 65V298M8 65V298" stroke-width="2"/>
+    <use href="#lg-check" x="-164" y="81"/>
+    <use href="#lg-check" x="-164" y="114"/>
+    <use href="#lg-check" x="-164" y="147"/>
+    <use href="#lg-check" x="-164" y="213"/>
+    <circle cx="-165" cy="180" r="8" fill="#e8ae52" stroke-width="2.5"/>
+    <path d="M-132 78H-92M-132 111H-103M-132 144H-113M-132 177H-87M-132 210H-97" stroke-width="6" stroke-linecap="round"/>
+    <path d="m-63 86 20 4m-20 29 11 2m-11 31 21 4m-21 29 10 2m-10 31 17 3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54 250 62 282 62 348 78 336 91 351 89 277 78 242Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M69 254 75 284V317" stroke="#f9c771" stroke-width="3"/>
+    <path d="M-137 279Q-102 275-70 287" stroke-width="2"/>
+  </g>
+  <!-- A check under the magnifying glass -->
+  <g transform="translate(391 151)">
+    <circle cx="-10" cy="13" r="97" fill="url(#lg-hatch)" stroke="none"/>
+    <g transform="rotate(-42)">
+      <path d="M-11 74H11V131H-11Z" fill="#f7bb55" stroke-width="4"/>
+      <path d="M-18 107H18V124H-18Z" fill="#fff0c4" stroke-width="4"/>
+      <path d="M-18 123H18L23 248Q23 265 0 265T-23 248Z" fill="#cf463b" stroke-width="5"/>
+      <path d="M-16 128-19 240Q-19 260-7 258L-6 128Z" fill="#142544" stroke="none"/>
+      <path d="M9 132 12 241" stroke="#ffbf5c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-22 232H22V244H-22Z" fill="#eeb359"/>
+    </g>
+    <circle r="99" fill="#142544"/>
+    <circle r="94" fill="#edae55"/>
+    <path d="M-87 5A87 87 0 0 1 49-72" stroke="#fff7d6" stroke-width="4"/>
+    <path d="M-75 44A87 87 0 0 0 85 17" stroke-width="3"/>
+    <circle r="81" fill="#faf8f0" stroke-width="6"/>
+    <g clip-path="url(#lg-glass)">
+      <path d="M-92-41Q-8-72 95-67M-92 61Q-7 30 95 35M-51-92V96M52-88V92" stroke="#84a8af" stroke-width="4"/>
+      <circle r="40" fill="#ffe1a0" stroke-width="4"/>
+      <path d="M-23-2-6 15 28-20" stroke="#cf463b" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-76 46Q-53 89 25 84L66 61Q-14 93-76 46M-81-31Q-42-89 11-79L-61-17Z" fill="#9ebac0" stroke="none"/>
+      <path d="M-61-40Q-40-69-13-70" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <use href="#lg-star" x="532" y="83" fill="#cf463b"/>
+  <use href="#lg-star" x="47" y="36" fill="#142544"/>
+  <use href="#lg-star" x="516" y="207" fill="#e6ac56"/>
+</svg>

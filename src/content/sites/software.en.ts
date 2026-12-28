@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: 'Next page', nextSite: 'Next site', sample: 'Proofroom is fictional. Select each system to compare the same three releases. The dates show when a tester opened a sample chapter.', go: 'Compare releases' },
-    pictures: {
-      hero: { name: 'hero', alt: 'Sheets of deep teal paper fan out in a staggered stack, with a light blue sheet on top.' },
-      versions: { name: 'versions', alt: 'Three folded sheets of deep teal paper sit in a row, each wrapped with a gray blue strip.' },
-      holes: { name: 'holes', alt: 'A sheet of deep teal paper has a neat row of round holes, with a few left uncut.' },
-      slit: { name: 'slit', alt: 'A sheet of deep teal paper passes through a slit in gray blue paper.' },
-      tabs: { name: 'tabs', alt: 'Two paper tabs connect a sheet of deep teal paper to one mustard sheet and one pale green sheet.' },
-    },
     states: { compatible: 'Compatible', incompatible: 'Incompatible', unknown: 'Unknown', stale: 'Outdated', unavailable: 'Unavailable' },
     channels: { stable: 'Stable', beta: 'Beta' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: 'Software',
-        headline: 'Choose a version for your project.',
-        lede: 'Your translators need a stable editor for 64-bit systems A and B. Only one of the three latest releases has test results for both. Explore a software comparison in development.',
+        headline: ['Choose your', 'next release.'],
+        lede: 'Compare changes, requirements and test results before you update the tools you rely on.',
       },
       pages: {
         label: 'Release guide',

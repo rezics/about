@@ -2,6 +2,8 @@
 
 The [overview](../../pages/engine/index.astro) starts with two readers who remember different endings to the same fictional novel. The online serial stops at chapter twelve. The paperback adds “The Passenger” on page 217. Keep chapter twelve visible when switching copies. The [edition pair](editions.ts) also supplies the Catalogue diagram and the spoiler in the club example.
 
+The [locomotive cover](../../kit/plates/engine.svg) links to the comparison at `#endings`. Each single-page guide uses its own `Cover` and [GuideCall](GuideCall.astro) to reach an example. In Catalogue, `FigureRow` illustrates the difference between a work, an edition and a copy. In Zones, the club illustration accompanies the link to membership rules.
+
 - [Catalogue](../../pages/engine/universal-index/index.astro) lines up both tables of contents before following the book through credits, copies, citations and adaptations.
 - [Zones](../../pages/engine/zones/index.astro) opens the Night Train Club’s first meeting. A separate disclosure protects the second prompt and the last scene.
 - [Communities, Studio and Sources](../community/SITE.md) use the same book to explore discussion, writing and evidence.

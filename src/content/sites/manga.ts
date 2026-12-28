@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { Item, KindId, MiniSite, ModuleId, PartId } from '../schema';
 
 /** A section head in the v3 grid: eyebrow in columns 1 to 3, serif h2, optional lead. */
@@ -10,11 +11,6 @@ export interface MangaHead {
 export interface MangaStatement {
   text: string;
   muted?: string;
-}
-/** One of this site's paper still-life pictures (public/images/sites/manga/). */
-export interface MangaPicture {
-  name: 'hero' | 'series' | 'progress' | 'adaptations' | 'publish';
-  alt: string;
 }
 /** The intro of an inner page: chapter eyebrow, h1 and lede. */
 export interface MangaIntro {
@@ -35,7 +31,7 @@ export interface MangaStrings {
   /** The action into REZICS (the product's address comes from `site.productUrl`). */
   action: string;
   landing: {
-    hero: Omit<MangaIntro, 'eyebrow'> & { picture: MangaPicture };
+    hero: CoverText & { example: string };
     parts: MangaHead & { notes: Partial<Record<PartId, string>> };
     pages: MangaHead & { tiles: { slug: string; chapter: string; line: string }[] };
     statement: MangaStatement;
@@ -44,14 +40,14 @@ export interface MangaStrings {
   };
   series: {
     intro: MangaIntro;
-    levels: MangaHead & { picture: MangaPicture; items: Item[] };
+    levels: MangaHead & { items: Item[] };
     catalogue: MangaHead & { items: Item[]; footnotes: string[] };
     names: MangaHead & { body: string[]; items: Item[] };
     closing: MangaClosing;
   };
   progress: {
     intro: MangaIntro;
-    language: MangaHead & { picture: MangaPicture };
+    language: MangaHead;
     caught: MangaHead & { items: Item[] };
     statement: MangaStatement;
     travels: MangaHead & { items: Item[]; footnote: string };
@@ -66,7 +62,7 @@ export interface MangaStrings {
   };
   adaptations: {
     intro: MangaIntro;
-    example: MangaHead & { picture: MangaPicture; items: Item[]; footnote: string };
+    example: MangaHead & { items: Item[]; footnote: string };
     relations: MangaHead & { items: Item[]; footnote: string };
     apart: MangaHead;
     statement: MangaStatement;
@@ -81,7 +77,7 @@ export interface MangaStrings {
   };
   publish: {
     intro: MangaIntro;
-    steps: MangaHead & { picture: MangaPicture; items: Item[] };
+    steps: MangaHead & { items: Item[] };
     decides: MangaHead & { items: Item[] };
     elsewhere: MangaHead;
     closing: MangaClosing;
@@ -162,12 +158,9 @@ export default {
     action: '選擇閱讀路線',
     landing: {
       hero: {
-        headline: '讀最終集之後的故事。',
-        lede: '動畫移動了一章，又跳過另一章。在這個 REZICS 虛構範例中，試試兩種讀漫畫的方式。',
-        picture: {
-          name: 'hero',
-          alt: '一張近黑色的厚紙，像漫畫的一頁那樣切出幾個大小不一的窗口，其中一個窗口底下透出玫瑰色的紙。',
-        },
+        headline: ['走出畫格，', '故事還在繼續。'],
+        lede: '從動畫的最後一幕找到漫畫的下一話，也能回頭讀那些沒拍進去的篇章。',
+        example: '動畫移動了一章，又跳過另一章。在這個 REZICS 虛構範例中，試試兩種讀漫畫的方式。',
       },
       parts: {
         eyebrow: '閱讀筆記',
@@ -226,10 +219,6 @@ export default {
         eyebrow: '書架',
         heading: '翻開這一卷。',
         lead: '封面能告訴你這是哪個系列，目錄則指出該去哪裡找那封信。',
-        picture: {
-          name: 'series',
-          alt: '十幾本近黑色的薄冊整齊疊成一落，上面幾本用一條深綠色紙帶束在一起。',
-        },
         items: [
           { title: '系列', body: '找出收錄港口故事的連載。' },
           {
@@ -289,10 +278,6 @@ export default {
         eyebrow: '新譯本',
         heading: '翻頁前先比對場景。',
         lead: '《The Tide Ledger》的線索是最後一格裡密封的信封。在新版找到它，再找下一個標題。前面可能還有番外篇。',
-        picture: {
-          name: 'progress',
-          alt: '一條近黑色的長紙條摺成一段一段，右端幾段已經摺平疊好，摺平處夾著一張玫瑰色的小紙片。',
-        },
       },
       caught: {
         eyebrow: '閱讀紀錄',
@@ -381,10 +366,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: '航程中少停的一站。',
         lead: '在這個虛構故事中，動畫先到了對岸，才回頭交代那封信。漫畫則在途中跟著畫家深入內陸。',
-        picture: {
-          name: 'adaptations',
-          alt: '深綠、近黑與玫瑰色三張紙，從左上到右下排成一列，角與角相碰。',
-        },
         items: [
           { title: '第 9 章 · 碼頭', body: '第八集 02:14，船離開碼頭。' },
           { title: '第 10 章 · 信', body: '動畫把這一幕留到第八集結尾。' },
@@ -484,10 +465,6 @@ export default {
         eyebrow: '建議順序',
         heading: '先讀錯過的章節。',
         lead: '以《The Tide Ledger》為例。朋友想先補讀錯過的內容，再繼續故事。',
-        picture: {
-          name: 'publish',
-          alt: '一張近黑色的紙摺成三面的小屏風立著，每一面切出幾個窗口，光從窗口透到影子裡；旁邊疊著幾張散頁。',
-        },
         items: [
           { title: '選擇版本', body: '註明你核對的譯本。' },
           { title: '加入卷冊', body: '納入收錄內陸之旅的那一卷。' },

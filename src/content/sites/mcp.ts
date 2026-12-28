@@ -1,8 +1,7 @@
+import type { CoverText } from '../schema';
 // REZICS development examples follow rezics-next/examples/agents/ and packages/client/src/agent/runtime.ts.
 import type { Item, MiniSite } from '../schema';
 
-/** The site's paper still-life series (public/images/sites/mcp/). */
-export type McpPicture = 'hero' | 'records' | 'identity' | 'versions' | 'zone';
 /** A combination's state on the evidence page. */
 export type McpState = 'ok' | 'fail' | 'disputed' | 'none';
 /** A site page linked from the landing's tiles. */
@@ -16,12 +15,10 @@ type RecordField = { label: string; value: string; note: string };
 
 export type McpStrings = {
   next: { page: string; site: string };
-  /** Alt text of each picture. */
-  pictures: Record<McpPicture, string>;
   /** A line for each page: its tile on the landing and its lead-in on the previous page. */
   pageLines: Record<McpPage, string>;
   landing: {
-    hero: { label: string; headline: string; lede: string };
+    hero: CoverText;
     record: Head & { fields: Item[]; link: string };
     statement: Statement;
     pages: { label: string; headline: string };
@@ -99,14 +96,6 @@ export type McpStrings = {
 const strings: McpStrings = {
   next: { page: '下一頁', site: '下一個網站' },
 
-  pictures: {
-    hero: '幾張赭黃色的紙，用穿過圓孔的紙繩彼此相連，一張淡藍、一張淺綠的紙也繫在其中。',
-    records: '一張赭黃色的紙，邊上的圓孔用紙繩繫著幾張空白小吊牌，有一個孔還空著。',
-    identity: '一張紙分成四塊並稍稍拉開：兩塊赭黃、一塊深青、一塊淡藍。',
-    versions: '五張一樣大的紙排成一列，顏色由深到淺，最後一張是白紙。',
-    zone: '一張赭黃色的紙折成一座小小的立體屏風，旁邊放著幾片小紙。',
-  },
-
   pageLines: {
     directory: '找出本次工作階段的工具',
     evidence: '閱讀任務報告範例',
@@ -117,9 +106,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: '模型上下文協定',
-      headline: '確認助理可用的工具。',
-      lede: '本機助理可以讀取匯出的對話。連接 REZICS 後，就能核對模型的開發者。看看開發中的各種設定提供哪些工具。',
+      headline: ['看看助手', '手上的工具。'],
+      lede: '從本機檔案到連線查詢，看看每種設定讓助手讀到哪些資料。',
     },
     record: {
       label: '比較存取權',

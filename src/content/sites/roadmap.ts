@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 
 export interface Item {
@@ -6,7 +7,7 @@ export interface Item {
 }
 
 export interface RoadmapStrings {
-  hero: { headline: string; lede: string; alt: string };
+  hero: CoverText;
   order: { label: string; headline: string; lead: string; steps: Item[] };
   further: { label: string; headline: string; lead: string; items: Item[] };
   statement: [string, string];
@@ -31,9 +32,8 @@ export default {
   ],
   strings: {
     hero: {
-      headline: '從書籍開始。',
-      lede: 'REZICS 仍在開發中。首個公開版本將著重於找書、閱讀已開放章節，以及發布自己的作品。',
-      alt: '深灰色長紙帶徐徐展開，上面依序排列著彩色紙標。',
+      headline: ['從第一本書', '開始。'],
+      lede: 'REZICS 還在開發中。第一個公開版本將從找書、閱讀可用章節和發表自己的作品開始。',
     },
     order: {
       label: '首個公開版本',

@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 // REZICS development examples follow rezics-next/apps/web/public/agents/ and examples/agents/.
 import type { KindId, MiniSite } from '../schema';
 
@@ -36,12 +37,6 @@ export interface Said {
   muted: string;
 }
 
-/** A still-life picture: the file stem under /images/sites/skills/ and its description. */
-export interface Pic {
-  src: string;
-  alt: string;
-}
-
 /**
  * How an inner page ends: a lead-in to the next page (a section whose title leads into one tile),
  * then the closing statement before the ink pill into REZICS.
@@ -57,9 +52,9 @@ export interface SkillsStrings {
     nextSite: string;
   };
   landing: {
-    hero: { eyebrow: string; headline: string[]; lede: string; pic: Pic };
+    hero: CoverText;
     layers: Head & { rows: Row[] };
-    files: Head & { body: string; link: string; pic: Pic };
+    files: Head & { body: string; link: string };
     statement: Said;
     pages: Head & { tiles: { slug: string; line: string }[] };
     neighbours: Head & { tiles: { to: KindId; line: string }[] };
@@ -70,7 +65,7 @@ export interface SkillsStrings {
     specimens: Head & { rows: Row[] };
     filters: Head & { rows: Row[] };
     statement: Said;
-    lists: Head & { body: string; pic: Pic };
+    lists: Head & { body: string };
     views: Head & { rows: Row[] };
     end: End;
   };
@@ -78,7 +73,7 @@ export interface SkillsStrings {
     head: { headline: string[]; lede: string };
     frontmatter: Head & { rows: KeyRow[] };
     files: Head & { rows: FileRow[] };
-    history: Head & { body: string[]; pic: Pic };
+    history: Head & { body: string[] };
     historyExample: Head & { rows: Row[] };
     packages: Head & { rows: Row[] };
     statement: Said;
@@ -102,7 +97,7 @@ export interface SkillsStrings {
   };
   publish: {
     head: { headline: string[]; lede: string };
-    import: Head & { body: string; pic: Pic };
+    import: Head & { body: string };
     steps: Head & { rows: Row[] };
     limits: Head & { rows: Row[]; after: string };
     statement: Said & { note: string; rows: Row[] };
@@ -179,13 +174,8 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: '代理程式技能',
-        headline: ['將一則回覆', '整理成附有引文的筆記。'],
-        lede: '技能提供助理執行任務的指示。跟著三份 REZICS 指南，從對話匯出檔整理出私人草稿。這些工具仍在開發中。',
-        pic: {
-          src: 'fold',
-          alt: '一張萊姆綠的紙對摺後半開著，底下錯開疊著米白、淺綠與淡藍的紙，一層露出一層的邊。',
-        },
+        headline: ['一件事，', '一步步教會助手。'],
+        lede: '讀懂一份技能指南的步驟、所需工具和資料來源，再決定要交給助手做什麼。',
       },
       layers: {
         eyebrow: '跟著範例操作',
@@ -211,10 +201,6 @@ const skills = {
         headline: ['閱讀指示', '再選擇工具。'],
         body: '先看指南的名稱和描述。核對步驟、所需證據和助理該停下的位置，再將指南提到的工具與主程式提供的工具比對。',
         link: '開啟技能範例',
-        pic: {
-          src: 'folder',
-          alt: '一張萊姆綠的紙對摺成資料夾，封面掀起，裡面疊著米白、淺綠、淡藍與芥黃的紙，每一張都露出邊緣。',
-        },
       },
       statement: {
         text: '回答已經公開。',
@@ -284,10 +270,6 @@ const skills = {
         eyebrow: '閱讀順序',
         headline: ['依證據需要使用多份指南。'],
         body: '若回答涉及小說，請先看 Conversations。用 Subjects 辨認版本。等到準備撰寫附有引文的筆記時，再讀 Knowledge。',
-        pic: {
-          src: 'bundle',
-          alt: '五張大小不同的紙疊成一疊，萊姆綠、米白、淡藍與芥黃，中間用一條萊姆綠紙帶繞一圈束起。',
-        },
       },
       views: {
         eyebrow: '本機存取',
@@ -367,10 +349,6 @@ const skills = {
           '技能可能沿用原名，卻改變結論。請在筆記旁保留指南的來源修訂版。',
           '在這個範例中，作者改變了助理處理應用程式標籤的方式。選用前，先用相同的小樣本測試兩版。',
         ],
-        pic: {
-          src: 'fan',
-          alt: '五張紙從同一個角扇形展開，最前面是萊姆綠，往後一張比一張淺，最後一張是米白。',
-        },
       },
       historyExample: {
         eyebrow: '修訂版範例',
@@ -532,10 +510,6 @@ const skills = {
         eyebrow: '初稿',
         headline: ['先準備一個', '讀者能開啟的檔案。'],
         body: '在 SKILL.md 寫下任務、輸入和預期回答。透過自己的專案分享已檢閱的資料夾。以下步驟說明如何為相容的主程式撰寫指南。',
-        pic: {
-          src: 'slit',
-          alt: '一張萊姆綠的紙中間割了一道切口，一條米白紙帶從上方穿進切口，再從紙的下緣穿出；底下露出一角芥黃的紙。',
-        },
       },
       steps: {
         eyebrow: '撰寫指南',

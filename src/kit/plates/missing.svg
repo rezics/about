@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+<defs>
+    <linearGradient id="lost-sky" x2="0" y2="1"><stop offset="0" stop-color="#0e1436"/><stop offset="0.55" stop-color="#18244e"/><stop offset="1" stop-color="#154274"/></linearGradient>
+    <linearGradient id="lost-air" x2="0" y2="1"><stop offset="0" stop-color="#142254"/><stop offset="0.63" stop-color="#2d658d"/><stop offset="1" stop-color="#47afc2"/></linearGradient>
+    <linearGradient id="lost-wing" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6be"/><stop offset="0.64" stop-color="#fff0c5"/><stop offset="1" stop-color="#eeb756"/></linearGradient>
+    <radialGradient id="lost-halo"><stop stop-color="#70c9ff"/><stop offset=".38" stop-color="#70c9ff" stop-opacity=".4"/><stop offset="1" stop-color="#70c9ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lost-light"><stop stop-color="#ffdb83"/><stop offset=".38" stop-color="#ffdb83" stop-opacity=".4"/><stop offset="1" stop-color="#ffdb83" stop-opacity="0"/></radialGradient>
+    <pattern id="lost-fold" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><path d="M0 0V5" stroke="#bb5624" stroke-width="1.7"/></pattern>
+    <path id="lost-star" d="M0-19Q1-1 14 0Q1 1 0 19Q-1 1-14 0Q-1-1 0-19Z"/>
+    <path id="lost-wind" d="M398 974Q670 837 1036 862C1507 893 1518 704 1372 674S850 853 819 700 1230 665 1064 474"/>
+    <path id="lost-cloud" d="M-320 135H295Q247 119 204 104C192 55 148 19 87 40 41-11-1-14-55 11-96 36-115 69-121 89q-62-30-116 21Z"/>
+  </defs>
+  <path d="M0 0H1600V960H0Z" fill="url(#lost-sky)"/>
+  <g data-plane="far">
+    <circle cx="1130" cy="434" r="545" fill="url(#lost-halo)" opacity=".3"/>
+    <circle cx="1130" cy="434" r="356" fill="url(#lost-air)"/>
+    <circle cx="1130" cy="434" r="366" stroke="#ffda95" stroke-width="1.5" fill="none"/>
+    <circle cx="1130" cy="434" r="389" stroke="#ffda95" stroke-width="4" stroke-dasharray="1 15" fill="none"/>
+    <g color="#fff5ca"><path stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" d="M1100 290h.1M215 877h.1M69 129h.1M38 606h.1M527 456h.1M1295 756h.1M1567 485h.1M1194 383h.1M1360 672h.1M569 323h.1M91 432h.1M534 841h.1M1254 679h.1M54 573h.1M251 361h.1M884 176h.1M219 10h.1M34 256h.1M1281 518h.1M1522 65h.1M1309 515h.1M1459 947h.1M683 447h.1M362 562h.1M960 760h.1M129 762h.1M209 273h.1M216 695h.1M1542 795h.1M659 731h.1M1019 158h.1M313 186h.1M1423 467h.1M447 729h.1M544 229h.1M338 662h.1M1461 12h.1M425 73h.1M615 616h.1M1301 898h.1M353 800h.1M1499 595h.1M164 261h.1M111 764h.1M1020 312h.1M409 63h.1M658 346h.1M194 782h.1M312 936h.1M908 873h.1M1012 733h.1M961 804h.1M709 58h.1M843 177h.1M179 748h.1M97 135h.1M703 161h.1M51 530h.1M319 295h.1M1235 351h.1M477 94h.1M154 602h.1M834 761h.1M652 595h.1M1028 381h.1M1575 63h.1M1523 799h.1M1041 2h.1M1220 595h.1M841 665h.1M941 65h.1M904 843h.1M759 338h.1M784 837h.1M436 903h.1M1470 571h.1M767 644h.1M699 520h.1M128 627h.1M1389 238h.1M242 477h.1M77 720h.1M672 156h.1M1072 101h.1M459 8h.1M137 688h.1M1531 519h.1M1378 48h.1M829 97h.1M1159 625h.1M43 216h.1M179 488h.1M1264 132h.1M640 815h.1M1539 492h.1M888 106h.1M605 932h.1M375 128h.1M779 426h.1M1518 219h.1M433 934h.1M1078 759h.1M1173 710h.1M169 717h.1M745 701h.1M1148 912h.1M1192 705h.1M638 75h.1M1075 273h.1M150 308h.1M308 566h.1M993 711h.1M1545 215h.1M1506 650h.1M1394 654h.1M1338 924h.1M582 674h.1M43 635h.1M233 29h.1M514 190h.1M1565 374h.1M1082 176h.1M1162 549h.1M365 795h.1M735 522h.1M583 563h.1M443 279h.1M131 78h.1M849 174h.1M769 400h.1M1077 635h.1M353 521h.1M575 387h.1M305 584h.1M373 511h.1M435 803h.1M506 389h.1M954 131h.1M876 291h.1M810 577h.1M59 236h.1M833 852h.1M505 774h.1M1145 239h.1M1284 186h.1M1396 448h.1M1533 531h.1M145 869h.1M484 736h.1M274 606h.1M747 636h.1M461 186h.1M245 468h.1M1080 234h.1M1432 708h.1M1241 328h.1M22 226h.1M1162 497h.1M837 54h.1M926 582h.1M1133 39h.1M1202 949h.1M406 583h.1M827 66h.1M858 606h.1M1485 705h.1M70 353h.1M1123 385h.1M1283 631h.1M778 863h.1"/></g>
+    <g fill="#fff8c6"><use href="#lost-star" transform="translate(183 206) scale(0.41)" /><use href="#lost-star" transform="translate(478 135) scale(0.6)" /><use href="#lost-star" transform="translate(585 735) scale(0.52)" /><use href="#lost-star" transform="translate(101 709) scale(0.54)" /><use href="#lost-star" transform="translate(720 366) scale(0.8)" /><use href="#lost-star" transform="translate(977 270) scale(0.78)" /><use href="#lost-star" transform="translate(1580 620) scale(0.6)" /><use href="#lost-star" transform="translate(1381 429) scale(0.9)" /><use href="#lost-star" transform="translate(1249 233) scale(0.6)" /><use href="#lost-star" transform="translate(1499 265) scale(0.84)" /><use href="#lost-star" transform="translate(997 128) scale(0.45)" /><use href="#lost-star" transform="translate(1266 775) scale(0.41)" /><use href="#lost-star" transform="translate(1195 170) scale(1.38)" /><use href="#lost-star" transform="translate(496 860) scale(0.92)" /></g>
+    <path d="m113 498 32 56 36-36-68-20m983-331 99 4 54 63-90 62-63-129m327 389 58-43 68 22-9 85-117-64" fill="none" stroke="#b8e8fc" stroke-width="1.1" opacity=".25"/>
+    <path d="M965 210a91 91 0 1 1-98 132 101 101 0 0 0 98-132Z" fill="#ffe587" transform="rotate(46 962 258)"/>
+    <circle cx="1401" cy="261" r="108" fill="url(#lost-light)" opacity=".66"/>
+    <use href="#lost-star" transform="translate(1401 261) scale(2.3)" fill="#fff7b1"/>
+    <g fill="#61b8cd"><use href="#lost-cloud" transform="translate(1316 540) scale(1.03)" /><use href="#lost-cloud" transform="translate(1564 477) scale(0.84)" /><use href="#lost-cloud" transform="translate(982 589) scale(1.07)" /></g>
+    <g fill="#297aab"><use href="#lost-cloud" transform="translate(1263 602) scale(0.89)" /><use href="#lost-cloud" transform="translate(1526 517) scale(1.18)" /><use href="#lost-cloud" transform="translate(848 662) scale(0.71)" /></g>
+    <path d="M709 727l156-19 273-173 467 77v180H690Z" fill="#285d92"/>
+  </g>
+  <path d="M0 865Q315 898 578 789 791 706 950 742 1330 536 1600 610V960H0Z" fill="#25437e"/>
+  <path d="M0 935Q570 852 845 800 1086 715 1299 752L1600 662V960H0Z" fill="#192a56"/>
+  <path d="M663 967Q842 858 1113 821T1600 643V960Z" fill="#142048"/>
+  <g fill="none" stroke="#ffcb73" stroke-width="5" stroke-dasharray="9 13" stroke-linecap="round">
+    <use href="#lost-wind"/>
+  </g>
+  <g data-plane="near">
+    <path d="m966 413 401-126-190 292-97-92-118 97 58-117Z" fill="#122147" opacity=".4"/>
+    <path fill="#ec9339" d="m987 430 410-165-403 319Z"/>
+    <path fill="#ae3b29" d="m1014 445 383-180-402 318 65-101Z"/>
+    <path fill="url(#lost-fold)" d="m1026 432 371-167-398 317 64-119Z"/>
+    <path fill="#fcde8e" d="M775 361l622-96-385 177Z"/>
+    <path fill="url(#lost-wing)" d="m775 361 622-96-362 162Z"/>
+    <path fill="#d8372a" d="m829 378 540-108-506 118Zm67 22 456-124-417 140Z"/>
+    <path fill="url(#lost-wing)" d="m1054 461 343-196-192 312Z"/>
+    <path fill="#e74528" d="m1143 531 240-249-208 273Zm-76-56 267-165-246 181Z"/>
+    <path fill="#fffdea" d="m780 361 609-96-320 57Zm274 100 343-196-301 183Z"/>
+    <path d="M1097 361Q1006 406 925 415M1088 532l-24 31M892 473l-112 48" stroke="#ffde87" fill="none" stroke-width="2"/>
+    <g fill="#ffeda3"><use href="#lost-star" transform="translate(1032 462) scale(0.57)" /><use href="#lost-star" transform="translate(921 393) scale(0.53)" /><use href="#lost-star" transform="translate(1325 392) scale(0.74)" /><use href="#lost-star" transform="translate(1147 626) scale(0.79)" /><use href="#lost-star" transform="translate(829 718) scale(0.56)" /><use href="#lost-star" transform="translate(1283 838) scale(0.7)" /><use href="#lost-star" transform="translate(854 820) scale(0.56)" /><use href="#lost-star" transform="translate(1574 798) scale(0.47)" /><use href="#lost-star" transform="translate(712 924) scale(1.2)" /></g>
+  </g>
+</svg>

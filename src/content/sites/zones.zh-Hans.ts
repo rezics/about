@@ -18,10 +18,8 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: '运作方式',
-      headline: '给新读者一个起点。',
-      lede: 'Zone 是围绕主题或小组建立的站点。为读书会设置首页、阅读顺序和加入说明。',
-      alt: '一扇门通向折纸屋，每个房间里都有一张彩纸。',
+      headline: ['给同好一个', '相聚的地方。'],
+      lede: '用 Zone 为读书会或喜爱的主题建一个站，让新来的人也知道从哪里读起。',
     },
     routes: {
       label: '夜车读书会',
@@ -77,7 +75,6 @@ export default {
       headline: '在 Realm 里讨论。',
       lead: 'Zone 解释如何参与。Realm 是社区，有成员、规则和讨论。指南里的链接可以指向某场讨论。',
       more: '公开指南可以链接到仅限成员的讨论。读者仍需有权访问该 Realm 才能打开。',
-      alt: '两座折纸建筑分立在同一条浅蓝色纸带上。',
     },
     log: {
       label: '后续编辑',

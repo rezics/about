@@ -3,11 +3,10 @@ import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Onward from '../../sites/anime/Onward.astro';
 import site from '../../content/sites/anime';
-import { sectionPhoto } from '../../sites/anime/pictures';
 import { pageTile } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
@@ -20,7 +19,7 @@ const s = site.strings.seasons;
     <FactList items={s.marks.rows} />
   </Section>
 
-  <PhotoRow side="right" eyebrow={s.zones.eyebrow} title={s.zones.headline} body={s.zones.body} image={sectionPhoto(s.zones.photo)} />
+  <FigureRow side="right" eyebrow={s.zones.eyebrow} title={s.zones.headline} body={s.zones.body} figure="club" />
 
   <Section eyebrow={s.known.eyebrow} title={s.known.headline}>
     <FactList items={s.known.rows} />

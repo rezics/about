@@ -4,13 +4,13 @@ import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Rows from '../../sites/skills/Rows.astro';
 import NextPage from '../../sites/skills/NextPage.astro';
 import site from '../../content/sites/skills';
 import { site as shared } from '../../content/site';
-import { headingSpace, pageLine, pageTile, sectionImage } from '../../sites/skills/site';
+import { headingSpace, pageLine, pageTile } from '../../sites/skills/site';
 import '../../sites/skills/skills.css';
 
 const s = site.strings.directory;
@@ -34,7 +34,7 @@ const guideRows = (rows: typeof s.specimens.rows) => rows.map(({ title, body }) 
 
   <Statement text={s.statement.text} sub={s.statement.muted} />
 
-  <PhotoRow side="left" eyebrow={s.lists.eyebrow} title={s.lists.headline.join(headingSpace)} body={s.lists.body} image={sectionImage(s.lists.pic)} />
+  <FigureRow side="left" eyebrow={s.lists.eyebrow} title={s.lists.headline.join(headingSpace)} body={s.lists.body} figure="catalogue" />
 
   <Section eyebrow={s.views.eyebrow} title={s.views.headline} lead={s.views.lead}>
     <FactList items={s.views.rows} numbered />

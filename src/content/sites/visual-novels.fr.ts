@@ -37,18 +37,11 @@ const strings = {
     releases,
   },
 
-  images: {
-    routes: 'Une bande de papier violet se divise sur un fond blanc chaud. Une branche bleue se prolonge vers la droite.',
-    window: 'Des feuilles violettes, bleues et roses se superposent, traversées par une même ouverture.',
-    thread: 'Deux feuilles violettes, l’une claire et l’autre foncée, sont reliées par des trous, comme une traduction et sa source.',
-    fold: 'Une bande de papier violet se déplie par étapes, avec une extrémité encore pliée.',
-    sites: 'Une même feuille violette forme deux structures distinctes qui partagent une base reliée.',
-  },
-
   landing: {
     hero: {
-      headline: 'Lisez chaque parcours dans votre langue.',
-      lede: 'Le premier patch s’arrête avant la fin du peintre. Essayez les versions fictives de The Tide Ledger pour en trouver une qui va plus loin.',
+      headline: ['À chaque voie', 'sa fin.'],
+      lede: 'Cherchez une traduction pour votre édition et voyez quels parcours elle couvre sans en dévoiler la fin.',
+      example: 'Le premier patch s’arrête avant la fin du peintre. Essayez les versions fictives de The Tide Ledger pour en trouver une qui va plus loin.',
     },
     match: {
       label: 'Jeu et patch',

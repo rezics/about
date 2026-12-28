@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: 'Auf dieser Seite',
   hero: {
-    headline: 'Prüfe eine Mitwirkung.',
-    lede: 'Dein Taschenbuch nennt zwei Übersetzer. Der Katalog nennt einen. Finde heraus, was die Belege stützen, und schlage eine Korrektur vor.',
-    imageAlt: 'Fünf überlappende Papierblätter mit Markierungen an den Rändern.',
+    headline: ['Woher der', 'Name stammt.'],
+    lede: 'Geh zurück zur gedruckten Seite. Prüfe die Angabe und hinterlege die Quelle für alle, die nach dir kommen.',
+    example: 'Dein Taschenbuch nennt zwei Übersetzer. Der Katalog nennt einen. Finde heraus, was die Belege stützen, und schlage eine Korrektur vor.',
   },
   marks: {
     label: 'Quellen',

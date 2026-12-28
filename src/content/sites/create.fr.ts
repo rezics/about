@@ -4,9 +4,8 @@ import type { CreateStrings } from './create';
 const strings: CreateStrings = {
   contentsLabel: 'Contenu de cette page',
   hero: {
-    headline: 'Écrivez le prochain chapitre.',
-    lede: 'Créez un livre privé dans Studio. Écrivez une fin ou laissez le lecteur décider de ce qui se passe à l’arrivée du dernier train.',
-    imageAlt: 'Une reliure sombre retient des pages pliées aux bords colorés.',
+    headline: ['Tout part', 'd’une ligne.'],
+    lede: 'Dans Studio, écrivez la scène qui vous vient. Faites-en un chapitre et choisissez quand le partager.',
   },
   writing: {
     label: 'Premier jet',

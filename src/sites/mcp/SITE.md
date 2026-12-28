@@ -13,7 +13,9 @@ and versions separates host changes from differences in access. Community and
 maintainer pages cover reproducible descriptions and permissions. Send readers
 to the Developers host walkthrough to try the commands.
 
-Tie ochre paper to blue and green neighbours with paper cord. The four inner
-pictures use loose tags, divided sheets, an ordered row and a standing screen.
-Keep the phone preload in sync with the selected image. [Words](Words.astro)
+The [orbit cover](../../kit/plates/mcp.svg) links to the host comparison
+at `#tools`. Keep the tool names and access differences in the table.
+Inner pages open with a compact `PageHead` followed by chapter tabs. Below
+the tabs, [`FigureRow`](../../kit/components/FigureRow.astro) illustrates
+examples in Setup, Evidence, Versions and Community. [Words](Words.astro)
 preserves technical names across Traditional Chinese line breaks.

@@ -5,9 +5,8 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
+import PageHead from '../../kit/components/PageHead.astro';
 import Ledger from './Ledger.astro';
-import { sectionPicture } from './pictures';
 import { blue, kindTile } from './tiles';
 import './games.css';
 
@@ -16,7 +15,7 @@ const works: MasonryItem[] = s.name.tiles.map((t, i) => ({ id: `w${i}`, name: t.
 const columns = works.map((w) => [{ id: w.id, h: 1 }]);
 const phone = [[{ id: 'w0' }, { id: 'w1' }], [{ id: 'w2' }, { id: 'w3' }]];
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} image={sectionPicture('creators')} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
 <Section eyebrow={s.rights.label} title={s.rights.headline}>
   <FactList items={s.rights.items} />

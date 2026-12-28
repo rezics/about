@@ -21,18 +21,12 @@ const strings: DevelopersStrings = {
       body: 'Check the exact fields, permissions and release scope before connecting your tools.',
     },
   },
-  alts: {
-    hero: 'On warm white paper, three paper strips extend from above, the right, and below. Their ends meet beneath one square of deep blue-gray paper.',
-    mcp: 'A row of round holes runs through a sheet of deep blue-gray paper. A light blue strip weaves through them.',
-    apps: 'Four sheets of paper are stacked from largest to smallest. The outer sheet is deep blue-gray, and the smallest light blue sheet sits on top.',
-    wiki: 'A neat stack of thick ivory and light blue sheets sits beside three narrow strips of deep blue-gray paper.',
-    zones: 'A sheet of deep blue-gray paper is folded into a small standing frame with a window. A light blue sheet stands behind it.',
-  },
 
   landing: {
     hero: {
-      headline: 'Add a save link to a book.',
-      lede: 'Help a reader save the exact edition on display. The reader confirms in REZICS, and the shop gets no callback. This integration is in development.',
+      headline: ['Give readers', 'a way back.'],
+      lede: 'A single link lets readers save the edition on your site to REZICS. The integration is in development.',
+      example: 'Help a reader save the exact edition on display. The reader confirms in REZICS, and the shop gets no callback. This integration is in development.',
     },
     ways: {
       label: 'Compare save links',

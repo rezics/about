@@ -1,6 +1,6 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace } from '../../kit/components/TileMasonry.astro';
@@ -8,14 +8,12 @@ import Statement from '../../kit/components/Statement.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
 import ReadingRoutes from '../../sites/manga/ReadingRoutes.astro';
 import Closing from '../../kit/components/Closing.astro';
-import { hero } from '../../sites/manga/pictures';
 import { kindById, kindHref, partById } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
 import { accentRamp } from '../../kit/color';
 import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/manga';
 import type { PartId } from '../../content/schema';
-import '../../sites/manga/hero.css';
 import '../../sites/manga/navigation.css';
 
 const s = site.strings.landing;
@@ -55,11 +53,11 @@ const neighbours: MasonryItem[] = s.neighbours.tiles.map((t) => ({
 const neighbourColumns: MasonryPlace[][] = neighbours.map((n) => [{ id: n.id, h: 1 }]);
 ---
 <MiniSiteLayout>
-  <PhotoHero class="manga-hero" bar title={s.hero.headline} lede={s.hero.lede} image={hero(s.hero.picture)}>
+  <Cover story={s.hero}>
     <ProductCall href="#routes" label={site.strings.action} />
-  </PhotoHero>
+  </Cover>
 
-  <ReadingRoutes />
+  <ReadingRoutes lead={s.hero.example} />
 
   <Section eyebrow={s.pages.eyebrow} title={s.pages.heading}>
     <TileMasonry slot="wide" items={pages} columns={pageColumns} height={520} phoneRow={176} label={s.pages.eyebrow} />

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none" stroke="#142544" stroke-width="3" stroke-linejoin="round">
+  <defs>
+    <pattern id="ca-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V7" stroke-width="2.5"/>
+    </pattern>
+    <g id="ca-handle">
+      <path d="M-43-19H43V20H-43Z" fill="#142544"/>
+      <path d="M-47-23H39V15H-47Z" fill="#edb258"/>
+      <path d="M-37-16H29V1H-37Z" fill="#faf8f0" stroke-width="2.5"/>
+      <path d="M-24 8H16V19L11 24H-19L-24 19Z" fill="#142544"/>
+      <path d="M-24 8H16L12 14H-28Z" fill="#ffda84" stroke-width="2.5"/>
+      <circle cx="-40" cy="8" r="2.5" fill="#142544" stroke="none"/>
+      <circle cx="32" cy="8" r="2.5" fill="#142544" stroke="none"/>
+    </g>
+    <g id="ca-drawer">
+      <path d="M0 0H145V91H0Z" fill="#aac4c3" stroke="#142544" stroke-width="4"/>
+      <path d="M7 84V7H138" stroke="#faf8f0" stroke-width="3"/>
+      <path d="M8 84H138V8" stroke="#5a818d" stroke-width="4"/>
+      <use href="#ca-handle" x="73" y="40"/>
+      <circle cx="69" cy="74" r="5" fill="#efb558" stroke-width="2.5"/>
+    </g>
+    <g id="ca-file">
+      <path d="M0 80V7Q0 0 7 0H16V-9Q16-16 22-16H56Q62-16 62-10V0H127Q135 0 135 7V80Z" stroke-width="3.5"/>
+      <path d="M8 12H126M8 20H126M8 28H126" stroke-width="2.5"/>
+    </g>
+    <path id="ca-star" d="M0-20Q1-1 16 0 1 1 0 20-1 1-16 0-1-1 0-20Z" stroke="none"/>
+  </defs>
+  <path d="M22 340 191 273 562 305 399 390Z" fill="#afc6c5" stroke="none"/>
+  <path d="M148 363 303 281 579 301 429 392Z" fill="url(#ca-hatch)" stroke="none"/>
+  <!-- Cabinet, feet and mouldings -->
+  <path d="M93 293V329L120 333 145 321V294ZM365 324V361L392 365 421 351V323ZM463 292V319L485 322 509 309V274Z" fill="#142544"/>
+  <path d="M93 315V329L120 333V317ZM365 346V361L392 365V348Z" fill="#eab15c"/>
+  <path d="M82 83 401 122V347L82 308Z" fill="#142544" stroke-width="5"/>
+  <path d="M401 122 512 68V293L401 347Z" fill="#6a929c" stroke-width="5"/>
+  <path d="M415 135 500 94V275L415 317Z" fill="url(#ca-hatch)" stroke-width="3"/>
+  <path d="M416 315 424 302V142L498 106V94L415 135Z" fill="#142544"/>
+  <path d="M73 292 403 333 519 276V294L403 352 73 311Z" fill="#142544"/>
+  <path d="M72 289 403 330 519 273V285L403 342 72 301Z" fill="#edb259"/>
+  <path d="M74 72 192 16 519 57V75L401 132 74 91Z" fill="#142544" stroke-width="5"/>
+  <path d="M74 72 192 16 519 57 401 115Z" fill="#aac3c1" stroke-width="4"/>
+  <path d="M105 68 196 25 488 61 397 103Z" fill="#faf8f0"/>
+  <path d="M105 68 196 25 488 61 470 69 201 36 125 71Z" fill="#84a5aa"/>
+  <path d="M82 83 401 123 513 68" stroke="#eab054" stroke-width="4"/>
+  <path d="M87 201 393 239M241 110V307" stroke="#85a7ae" stroke-width="6"/>
+  <g transform="matrix(1 .125 0 1 92 98)">
+    <use href="#ca-drawer"/>
+    <use href="#ca-drawer" y="102"/>
+    <use href="#ca-drawer" x="154" y="102"/>
+    <path d="M154 0H299V91H154Z" fill="#142544" stroke="#7499a5" stroke-width="2"/>
+  </g>
+  <!-- Pulled drawer, dividers and index cards -->
+  <path d="M246 118 392 136 280 192 133 174Z" fill="#142544" stroke-width="4"/>
+  <g transform="matrix(1 .125 0 1 243 91)">
+    <use href="#ca-file" fill="#cf463b"/>
+    <use href="#ca-file" transform="translate(122 12) scale(-1 1)" fill="#ffe3a1"/>
+    <use href="#ca-file" x="-28" y="25" fill="#faf8f0"/>
+    <use href="#ca-file" transform="translate(91 38) scale(-1 1)" fill="#cf463b"/>
+    <use href="#ca-file" x="-57" y="50" fill="#edb258"/>
+    <use href="#ca-file" transform="translate(59 63) scale(-1 1)" fill="#faf8f0"/>
+    <path d="M-63 72H47M-63 78H47" stroke="#769aa0" stroke-width="2.5"/>
+  </g>
+  <path d="M278 191 392 136V228L278 284Z" fill="#eab054" stroke-width="4"/>
+  <path d="M286 207 384 158V212L286 262Z" fill="url(#ca-hatch)" stroke="none"/>
+  <path d="M281 203 392 148M283 269 390 216" stroke-width="4"/>
+  <path d="M292 226 378 183" stroke="#faf8f0" stroke-width="4"/>
+  <g transform="matrix(1 .125 0 1 133 174)">
+    <path d="M0 0H145V91H0Z" fill="#cf463b" stroke-width="5"/>
+    <path d="M7 82V8H137" stroke="#ffd87c" stroke-width="3"/>
+    <path d="M9 84H139V11" stroke="#882f34" stroke-width="4"/>
+    <use href="#ca-handle" x="73" y="41"/>
+    <circle cx="69" cy="75" r="5" fill="#efb558" stroke-width="2.5"/>
+  </g>
+  <!-- A returned card on the desk -->
+  <g transform="translate(402 363) rotate(-14)">
+    <path d="M0 0 46-28 163 3 117 34Z" fill="#142544"/>
+    <path d="M-1-6 45-34 162-3 116 28Z" fill="#fff0c5"/>
+    <path d="M24-7 51-24M46-12 132 10M38-7 111 12M59-18 145 4" stroke-width="2.3"/>
+    <path d="M33-9 49-19" stroke="#cf463b" stroke-width="6"/>
+  </g>
+  <use href="#ca-star" x="51" y="157" fill="#e6aa54"/>
+  <use href="#ca-star" x="555" y="92" fill="#cf463b"/>
+  <use href="#ca-star" x="538" y="232" fill="#142544"/>
+</svg>

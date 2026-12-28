@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" stroke="#142544" stroke-linejoin="round" stroke-width="3">
+  <defs>
+    <pattern id="ly-shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M1 0V6" stroke-width="2"/>
+    </pattern>
+    <g id="ly-deck">
+      <path d="M-218 0 0 84 218 0V22L0 106-218 22Z" fill="#142544" stroke-width="4"/>
+      <path d="M-218 0 0 84V106L-218 22Z" fill="#83a6ae"/>
+      <path d="M-218 0 0-84 218 0 0 84Z" stroke-width="4"/>
+      <path d="M-190 0 0-73 190 0 0 73Z" stroke-width="2" fill="none"/>
+      <path d="M-209 14-63 70M-46 77-14 89" stroke-width="7" stroke-dasharray="4 5" fill="none"/>
+      <path d="M14 89 136 42M155 35 205 16" stroke="#faf8f0" stroke-width="3"/>
+    </g>
+    <g id="ly-trace" fill="none">
+      <path d="M0 0 66 25 109 9M17-7 71 13 108-1M28-13 72 3 83-2"/>
+      <g fill="#eab05a" stroke-width="2">
+        <ellipse cx="110" cy="9" rx="6" ry="3"/>
+        <ellipse cx="110" cy="-1" rx="6" ry="3"/>
+        <ellipse cx="84" cy="-2" rx="6" ry="3"/>
+      </g>
+    </g>
+    <g id="ly-socket">
+      <ellipse rx="13" ry="6" fill="#faf8f0"/>
+      <ellipse rx="5" ry="2" fill="#142544" stroke="none"/>
+    </g>
+    <g id="ly-contact">
+      <path d="M0-76V-12" stroke-dasharray="5 6" fill="none"/>
+      <path d="M-10-18 0-5 10-18" fill="none"/>
+      <use href="#ly-socket"/>
+    </g>
+    <g id="ly-terminal">
+      <path d="M0 0V12L11 16 24 11V-1Z" fill="#142544"/>
+      <path d="M0 0 13-5 24-1 11 5Z" fill="#ffcc72" stroke-width="2"/>
+      <path d="M0 0V12L11 16V5Z" fill="#cf463b" stroke-width="2"/>
+    </g>
+    <g id="ly-pins">
+      <use href="#ly-terminal"/>
+      <use href="#ly-terminal" x="17" y="7"/>
+      <use href="#ly-terminal" x="34" y="14"/>
+      <use href="#ly-terminal" x="51" y="21"/>
+    </g>
+    <path id="ly-star" d="M0-18Q1-2 14 0 2 2 0 18-2 2-14 0-1-2 0-18Z"/>
+  </defs>
+  <path d="M47 314 288 232 557 306 297 397Z" fill="#c5d5d2" stroke="none"/>
+  <path d="M100 307 326 237 567 298 336 400Z" fill="url(#ly-shade)" stroke="none"/>
+  <g transform="translate(300 282)">
+    <use href="#ly-deck" fill="#83a6ae"/>
+    <path d="M-141 0 0-52 141 0 0 52Z" fill="#142544"/>
+    <path d="M-102 0 0-39 102 0 0 39Z" fill="#e8ab53"/>
+    <path d="M-87 0 0-33 87 0 0 33Z" fill="url(#ly-shade)"/>
+    <use href="#ly-contact" x="-168"/>
+    <use href="#ly-contact" x="168"/>
+    <use href="#ly-socket" y="61"/>
+  </g>
+  <g transform="translate(300 195)">
+    <use href="#ly-deck" fill="#e8ac55"/>
+    <use href="#ly-trace" x="-108" y="17"/>
+    <use href="#ly-trace" transform="translate(108 17) scale(-1 1)"/>
+    <use href="#ly-contact" x="-168"/>
+    <use href="#ly-contact" x="168"/>
+    <use href="#ly-socket" y="61"/>
+    <path d="M-84-14 0-48 84-14 0 18Z" fill="#142544"/>
+  </g>
+  <g transform="translate(300 107)">
+    <use href="#ly-deck" fill="#faf8f0"/>
+    <path d="M-121-17-68-37 8-8 55-26 128 2M-130-10-70-31 0-4 55-24M-143 6-136 10-98-4-52 13-116 36M-121 14-80-1M115 25 70 8 108-7 133 3M74 37 113 21M-6 57 29 44 14 38" fill="none" stroke-width="2.4"/>
+    <use href="#ly-socket" x="-168"/>
+    <use href="#ly-socket" x="168"/>
+    <use href="#ly-socket" y="61"/>
+    <use href="#ly-socket" y="-61"/>
+    <use href="#ly-pins" x="-79" y="-3"/>
+    <use href="#ly-pins" transform="translate(79 -3) scale(-1 1)"/>
+    <path d="M-84-15 0 16 84-15V-1L0 31-84-1Z" fill="#142544" stroke-width="4"/>
+    <path d="M-84-15 0-47 84-15 0 17Z" fill="#cf463b" stroke-width="4"/>
+    <path d="M-65-15 0-39 65-15 0 9Z" fill="none" stroke="#fff0bd" stroke-width="2"/>
+    <path d="M-24-15 1-25 26-15 1-5Z" fill="#f7b94c"/>
+    <path d="M-98 22-71 11M-84 28-58 18M-68 34-44 25M40 33 57 40M57 27 75 34M74 21 90 28" stroke-width="4"/>
+  </g>
+  <path d="M61 109V272M539 109V272M300 221V243M300 310V331" stroke-dasharray="3 6" fill="none" stroke-width="2"/>
+  <path d="M51 259 61 272 71 259M529 259 539 272 549 259" fill="none"/>
+  <use href="#ly-star" x="108" y="52" fill="#cf463b" stroke="none"/>
+  <use href="#ly-star" x="516" y="67" fill="#142544" stroke="none"/>
+  <circle cx="490" cy="39" r="5" fill="#e8ab53" stroke="none"/>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="editions-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(26)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <pattern id="editions-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)">
+      <path d="M0 0H2V7H0Z" fill="#142544"/>
+    </pattern>
+    <path id="editions-spark" d="M0-18C2-3 3-2 15 0 3 2 2 3 0 18-2 3-3 2-15 0-3-2-2-3 0-18Z"/>
+    <g id="editions-ferry">
+      <path d="M-60 0H61L47 17H-43Z" fill="#142544" stroke="#142544" stroke-width="3"/>
+      <path d="M-49 4H53" stroke="#efb551" stroke-width="3"/>
+      <path d="M-41 0V-21H39V0ZM-25-20V-35H17V-20Z" fill="#fffbed" stroke="#142544" stroke-width="3"/>
+      <path d="M-25-33H17V-25H-25Z" fill="#142544" stroke="none"/>
+      <path d="M-35-15V-7M-23-15V-7M-11-15V-7M1-15V-7M13-15V-7M25-15V-7" stroke="#142544" stroke-width="6" stroke-linecap="butt"/>
+      <path d="M-10-35V-50H3V-35Z" fill="#cf463b" stroke="#142544" stroke-width="3"/>
+      <path d="M-14-50H7M25-21V-44M27-44 42-38 27-32" fill="#142544" stroke="#142544" stroke-width="3"/>
+      <path d="M-4-56C-14-70-37-51-55-67Q-49-53-26-54Q-12-56-4-56Z" fill="#fffbed" stroke="none"/>
+    </g>
+    <path id="editions-bird" d="M-16-3Q-7-5 0 1 4-6 16-6 4-2 0 6-10-1-16-3Z" stroke="none"/>
+  </defs>
+  <path d="M65 83Q142 31 302 65Q476 47 546 166Q602 291 502 349Q303 393 115 361Q28 318 39 212Q25 148 65 83Z" fill="url(#editions-dots)" stroke="none" opacity=".29"/>
+  <path d="M72 373Q105 358 251 363Q359 341 492 372Q554 387 386 393Q31 397 72 373Z" fill="#d3e2df" stroke="none"/>
+  <use href="#editions-spark" transform="translate(40 176) scale(0.95)" fill="#cf463b" stroke="none"/>
+  <use href="#editions-spark" transform="translate(525 319) scale(0.96)" fill="#cf463b" stroke="none"/>
+  <use href="#editions-spark" transform="translate(550 279) scale(0.64)" fill="#142544" stroke="none"/>
+  <path d="M23 114 45 125M29 96 48 114M529 134 555 125M533 147 574 146" fill="none" stroke="#142544" stroke-width="3"/>
+  <g stroke="#142544" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The same ferry on a dust jacket and an electronic page. -->
+    <g transform="translate(55 80) rotate(-11)">
+      <path d="M-4 267Q-5 244 12 243H214V294H12Q-3 291-4 267Z" fill="#cf463b"/>
+      <path d="M11 261H207Q201 273 207 287H10Q-1 281 1 271Q3 261 11 261Z" fill="#fffbed" stroke="#142544" stroke-width="2.7"/>
+      <path d="M9 268H205M21 275H184M15 281H201" fill="none" stroke="#92b7c3" stroke-width="2.2"/>
+      <path d="M-4 270V18Q-4 1 11 1H218V263H16Q0 263-4 279Z" fill="#cf463b"/>
+      <path d="M1 260V18Q1 8 14 8H21V257H16Q5 257 1 260Z" fill="#142544" stroke="none"/>
+      <path d="M3 28H19M3 39H19M3 226H19M3 237H19" fill="none" stroke="#efb551" stroke-width="4"/>
+      <path d="M29 12H207V251H29Z" fill="#142544" stroke="#fffbed" stroke-width="2.4"/>
+      <path d="M39 24H197V241H39ZM45 30 65 30M45 235H65M171 235H191M171 30H191" fill="none" stroke="#efb551" stroke-width="2"/>
+      <path d="M47 182V117A71 71 0 0 1 189 117V182Z" fill="#92b7c3" stroke="#efb551" stroke-width="3.3"/>
+      <path d="M49 132V117A69 69 0 0 1 187 117V125L145 110 103 137 88 123Z" fill="url(#editions-dots)" stroke="none" opacity=".72"/>
+      <circle cx="135" cy="91" r="26" fill="#efb551" stroke="none"/>
+      <circle cx="135" cy="91" r="31" fill="none" stroke="#fffbed" stroke-width="2"/>
+      <use href="#editions-bird" transform="translate(84 89) scale(.66)" fill="#142544"/>
+      <use href="#editions-bird" transform="translate(152 76) scale(.56)" fill="#142544"/>
+      <path d="M49 133 71 119 99 135 130 114 150 128 187 113V181H49Z" fill="#d3e2df" stroke="none"/>
+      <path d="M49 156H187V181H49Z" fill="#142544" stroke="none"/>
+      <path d="M56 171H129M75 178H140M147 169H182M157 176H172" fill="none" stroke="#fffbed" stroke-width="2.4"/>
+      <use href="#editions-ferry" transform="translate(118 150)"/>
+      <path d="M55 201H181M68 212H168M96 223H140" fill="none" stroke="#fffbed" stroke-width="3"/>
+      <use href="#editions-spark" transform="translate(64 55) scale(0.65)" fill="#fffbed" stroke="none"/>
+      <use href="#editions-spark" transform="translate(172 55) scale(0.65)" fill="#fffbed" stroke="none"/>
+      <path d="M51 267H78Q70 287 81 315L67 306 55 319Q42 294 51 267Z" fill="#efb551" stroke="#142544" stroke-width="2.7"/>
+      <path d="M57 272Q52 288 59 305" fill="none" stroke="#cf463b" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(345 64) rotate(10)">
+      <path d="M19 6H178Q194 6 194 23V269Q194 286 178 286H18Q0 286 0 269V18Z" fill="#92b7c3"/>
+      <path d="M16 0H174Q189 0 189 15V261Q189 278 174 278H16Q0 278 0 261V15Q0 0 16 0Z" fill="#142544"/>
+      <path d="M14 17H175V245H14Z" fill="#fffbed" stroke="#fffbed" stroke-width="2"/>
+      <path d="M79 9H110" fill="none" stroke="#92b7c3" stroke-width="3"/>
+      <circle cx="94" cy="261" r="9" fill="#142544" stroke="#fffbed" stroke-width="2.5"/>
+      <path d="M92 260H96" fill="none" stroke="#fffbed" stroke-width="2.5"/>
+      <path d="M24 29H165V150H24Z" fill="#d3e2df" stroke="#142544" stroke-width="2.6"/>
+      <path d="M24 128V59L54 79 92 93 113 100 165 64V139Z" fill="url(#editions-hatch)" stroke="none" opacity=".45"/>
+      <circle cx="111" cy="71" r="31" fill="#cf463b" stroke="#142544" stroke-width="2.7"/>
+      <use href="#editions-bird" transform="translate(51 59) scale(.74)" fill="#142544"/>
+      <use href="#editions-bird" transform="translate(134 47) scale(.68)" fill="#142544"/>
+      <path d="M26 113 51 93 72 101 92 90 129 107 163 92V149H26Z" fill="#92b7c3" stroke="none"/>
+      <path d="M26 130H163V148H26Z" fill="#142544" stroke="none"/>
+      <path d="M32 139H65M80 144H150M133 139H158" fill="none" stroke="#fffbed" stroke-width="2.2"/>
+      <use href="#editions-ferry" transform="translate(94 119) scale(.91)"/>
+      <path d="M27 162H43V183L36 178 27 183Z" fill="#cf463b" stroke="none"/>
+      <path d="M53 166H162M52 178H138M27 195H162M27 207H157M27 219H115" fill="none" stroke="#142544" stroke-width="3.7" stroke-dasharray="23 6 40 5 17 6"/>
+      <path d="M28 231H162" fill="none" stroke="#92b7c3" stroke-width="2"/>
+      <path d="M28 231H76" fill="none" stroke="#cf463b" stroke-width="3"/>
+    </g>
+  </g>
+  <path d="M271 70C307-4 358 22 387 62" fill="none" stroke="#cf463b" stroke-width="3.3" stroke-dasharray="7 7"/>
+  <path d="M390 65 368 59 382 55 383 42Z" fill="#cf463b" stroke="none"/>
+  <use href="#editions-spark" transform="translate(222 26) scale(0.86)" fill="#cf463b" stroke="none"/>
+  <path d="M246 350Q278 395 356 355" fill="none" stroke="#142544" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M240 345 261 353 249 357 246 369Z" fill="#142544" stroke="none"/>
+  <use href="#editions-spark" transform="translate(304 142) scale(0.84)" fill="#efb551" stroke="none"/>
+  <use href="#editions-spark" transform="translate(306 110) scale(0.57)" fill="#142544" stroke="none"/>
+</svg>

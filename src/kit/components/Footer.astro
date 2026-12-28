@@ -3,6 +3,9 @@
 import { site, kindHref, moduleHref, productHref } from '../content';
 import { guide } from '../../content/product-guide';
 import { handbook, navigation } from '../handbook';
+import { torii } from '../../content/torii';
+import Signature from './Signature.astro';
+import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 
 const f = site.footer;
@@ -12,10 +15,10 @@ const works = kinds.filter((k) => k.group === 'works');
 const agents = kinds.filter((k) => k.group === 'agents');
 ---
 <footer class="footer grid">
-  <div class="footer__rule" aria-hidden="true"></div>
   <div class="footer__brand">
     <Logo label={site.name} />
     <p>{guide.status}</p>
+    <a href="#main" class="footer__up">{torii.top}<Arrow /></a>
   </div>
   <nav class="footer__cols" aria-label={f.sitemap}>
     <div>
@@ -51,13 +54,18 @@ const agents = kinds.filter((k) => k.group === 'agents');
     <p>{f.colophon}</p>
     <p>{f.copyright}</p>
   </div>
+  <Signature />
 </footer>
 <style>
-  .footer { position: relative; z-index: var(--z-content); padding-bottom: 40px; row-gap: 48px; font-size: 14px; color: var(--c-fg); }
-  .footer__rule { grid-column: 1 / 13; height: 1px; background: var(--c-line); margin-bottom: 16px; }
+  .footer { position: relative; z-index: var(--z-content); padding-block: clamp(56px, 5vw, 96px) max(3vw, env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--c-bg), #ff7347 12%); row-gap: clamp(32px, 4vw, 72px); font-size: 14px; color: var(--c-fg); }
+  .footer :global(.signature) { grid-column: 1 / -1; width: 100%; height: auto; color: var(--c-mark); }
+  .footer__up { display: inline-flex; align-items: center; color: var(--c-fg); min-height: 44px; }
+  .footer__up :global(svg) { rotate: -90deg; }
+  .footer__up:is(:hover, :focus-visible) { color: var(--c-link); }
+  .footer__up:is(:hover, :focus-visible) :global(svg) { translate: 0 -3px; }
   .footer__brand { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; color: var(--c-muted); }
   .footer__cols { grid-column: 4 / 13; display: grid; grid-template-columns: 1fr 1fr 1.15fr 1.4fr 1fr; gap: 32px clamp(16px, 2vw, 38px); overflow-wrap: anywhere; }
-  .footer__head { font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--c-muted); margin-bottom: 14px; }
+  .footer__head { font-size: 13px; line-height: 1.5; font-weight: 650; color: var(--c-link); margin-bottom: 14px; }
   .footer__cols li { line-height: 1.48; }
   .footer__cols li + li { margin-top: 8px; }
   .footer__brand p { max-width: 28ch; line-height: 1.65; }

@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: 'Contenido de esta página',
   hero: {
-    headline: 'Comprueba un crédito.',
-    lede: 'Tu edición de bolsillo menciona a dos traductores. El catálogo solo a uno. Averigua qué respaldan las pruebas y sugiere una corrección.',
-    imageAlt: 'Cinco hojas de papel superpuestas con pestañas en los bordes.',
+    headline: ['El origen', 'de un nombre.'],
+    lede: 'Vuelve a la página donde figura un crédito. Comprueba la fuente y deja una pista para quien venga después.',
+    example: 'Tu edición de bolsillo menciona a dos traductores. El catálogo solo a uno. Averigua qué respaldan las pruebas y sugiere una corrección.',
   },
   marks: {
     label: 'Fuentes',

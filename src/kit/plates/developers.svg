@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="dev-dusk">
+      <stop stop-color="#ffb356"/>
+      <stop offset=".24" stop-color="#aa5141"/>
+      <stop offset=".47" stop-color="#26548e"/>
+      <stop offset=".8" stop-color="#153566"/>
+      <stop offset="1" stop-color="#102347"/>
+    </radialGradient>
+    <linearGradient id="dev-river" x2="0" y2="1">
+      <stop stop-color="#ffd976"/>
+      <stop offset=".55" stop-color="#fd993b"/>
+      <stop offset="1" stop-color="#bd4621"/>
+    </linearGradient>
+    <linearGradient id="dev-copper" x2=".9" y2=".4">
+      <stop stop-color="#b54422"/>
+      <stop offset=".17" stop-color="#f98d39"/>
+      <stop offset=".32" stop-color="#fff39b"/>
+      <stop offset=".46" stop-color="#fbb04b"/>
+      <stop offset=".69" stop-color="#c85d27"/>
+      <stop offset=".86" stop-color="#ffb752"/>
+      <stop offset="1" stop-color="#7d2b1d"/>
+    </linearGradient>
+    <linearGradient id="dev-brass" x2=".36" y2=".96">
+      <stop stop-color="#ffe691"/>
+      <stop offset=".48" stop-color="#ffb345"/>
+      <stop offset=".85" stop-color="#c55725"/>
+      <stop offset="1" stop-color="#ef8d30"/>
+    </linearGradient>
+    <linearGradient id="dev-sky" x2=".6" y2="1">
+      <stop stop-color="#32629d"/>
+      <stop offset=".65" stop-color="#10264e"/>
+      <stop offset="1" stop-color="#080f2a"/>
+    </linearGradient>
+    <radialGradient id="dev-flare">
+      <stop stop-color="#fff6af"/>
+      <stop offset=".26" stop-color="#ffba4b" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f36235" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dev-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#260f16" stroke-width="2" d="M1 0V6"/>
+    </pattern>
+    <path id="dev-star" d="M0-22Q1-2 15 0 1 1 0 22-1 2-15 0-1-1 0-22"/>
+    <path id="dev-fleck" d="M0-6 2-2 6 0 2 2 0 6-2 2-6 0-2-2Z"/>
+    <g id="dev-rivet">
+      <circle r="10" fill="#562223" stroke="#ffda78" stroke-width="2"/>
+      <circle cy="-1" r="7" fill="url(#dev-copper)"/>
+      <path d="m-4 3 8-8" stroke="#60251b" stroke-width="2.5"/>
+    </g>
+    <g id="dev-joint">
+      <circle r="36" fill="#060e24" stroke="#e98d3d" stroke-width="2"/>
+      <circle r="31" fill="url(#dev-copper)"/>
+      <circle r="25" fill="#883720" stroke="#ffdf7a" stroke-width="2"/>
+      <circle r="19" fill="url(#dev-brass)"/>
+      <use href="#dev-rivet"/>
+    </g>
+    <g id="dev-quadrant">
+      <path d="M-12-198 0-213 12-198Z" fill="#ffd77d"/>
+      <path d="M0-213V-198H12Z" fill="#e46726"/>
+      <use href="#dev-rivet" y="-246"/>
+      <use href="#dev-rivet" y="-246" transform="rotate(30)"/>
+      <use href="#dev-rivet" y="-246" transform="rotate(60)"/>
+    </g>
+    <g id="dev-ray">
+      <path d="M0-90Q6-60 33-50L0-18-33-50Q-6-60 0-90" fill="#ff982f" stroke="#180f21" stroke-width="3"/>
+      <path d="M-11-54 0-90 12-54Z" fill="#ffdb70"/>
+    </g>
+    <g id="dev-pointer">
+      <path fill="#ffe692" d="M0-140 16-25 0 0-16-25Z"/>
+      <path fill="#b75124" d="M0-140 16-25 0 0Z"/>
+    </g>
+    <clipPath id="dev-bowl"><circle r="194"/></clipPath>
+  </defs>
+  <path d="M0 0H1600V960H0Z" fill="#102347"/>
+  <g data-plane="far">
+    <ellipse cx="1165" cy="469" rx="590" ry="620" fill="url(#dev-dusk)"/>
+    <!-- The observatory's meridian lines -->
+    <g transform="translate(1155 440)" stroke="#79b2de" fill="none">
+      <circle r="361" opacity=".35"/>
+      <circle r="367" stroke-dasharray="1 7" stroke-width="5" opacity=".55"/>
+      <circle r="418" opacity=".24"/>
+      <path d="M-285-540 263 503M-371 196 511-267M-422-18 569-144M-104-544 114 538" opacity=".4"/>
+      <path d="M-387-24C-278-176 100-363 490-156M-319 252C-281 414 229 220 557-149" opacity=".5"/>
+    </g>
+    <g fill="#ffe7a1">
+      <use href="#dev-star" x="867" y="196"/>
+      <use href="#dev-star" x="1380" y="106"/>
+      <use href="#dev-star" x="1517" y="574"/>
+      <use href="#dev-star" x="790" y="605"/>
+      <use href="#dev-fleck" x="1252" y="72"/>
+      <use href="#dev-fleck" x="1016" y="109"/>
+      <use href="#dev-fleck" x="756" y="327"/>
+      <use href="#dev-fleck" x="1447" y="369"/>
+      <use href="#dev-fleck" x="1540" y="284"/>
+      <use href="#dev-fleck" x="909" y="654"/>
+      <path d="M734 86h.1m42 41h.1m127-44h.1m47 68h.1m183-85h.1m52-15h.1m144-13h.1m-544 211h.1m59 47h.1m-44 175h.1m27 73h.1m-70 187h.1m132-19h.1m482 43h.1m115-102h.1m-1-161h.1m-1-36h.1m39-142h.1m-6-242h.1m-65 98h.1" stroke="#fff6c7" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Falling copper and light -->
+    <path fill="#a7472e" d="M1650-89Q1582 122 1428 163C1354 185 1281 192 1213 274 1283 166 1342 153 1402 123Q1514 69 1522-89Z"/>
+    <path fill="url(#dev-river)" d="M1633-80Q1598 72 1440 134C1357 169 1316 163 1239 237 1314 146 1366 164 1459 92Q1547 21 1555-80Z"/>
+    <path fill="#fff0ac" d="M1600-103C1556 131 1360 120 1275 197 1326 137 1459 113 1516 42Q1555-9 1566-103Z"/>
+    <path d="M1648 20C1581 156 1437 160 1369 192M1671-103C1610 152 1355 116 1259 255M1305 158Q1488 87 1494-103" fill="none" stroke="#ffc15a" stroke-width="2"/>
+    <path d="M1562 147Q1502 188 1424 191L1493 172ZM1487 42 1403 105Q1463 72 1487 42" fill="#ff9637"/>
+    <!-- Mountain ridge under the stars -->
+    <path d="M810 842 924 695 967 719 1095 618 1334 714 1397 675 1424 686 1559 561 1670 627V940H810Z" fill="#173665"/>
+    <path d="m1384 742 175-181 39 23-49-3-53 69 6-24Z" fill="#42679b"/>
+    <path d="M824 867 1022 730 1298 803 1449 707 1482 715 1607 628 1680 645V1030H824Z" fill="#0f2548"/>
+  </g>
+  <g data-plane="near">
+    <!-- Sweeping trails converge behind the armature -->
+    <g transform="matrix(1.08 0 0 1 32 0)">
+      <path fill="#913521" d="M-60 903C205 822 421 1015 722 834 894 731 833 563 1033 506 870 611 954 754 747 909 454 1132 137 883-60 993Z"/>
+      <path fill="url(#dev-river)" d="M-60 875C206 789 450 1021 725 820 878 708 870 565 1028 532 890 612 935 746 749 873 476 1057 196 834-60 942Z"/>
+      <path fill="#ffe799" d="M-60 891C184 789 453 1020 737 811 859 722 847 627 953 567 886 631 858 753 758 826 480 1031 191 812-60 922Z"/>
+      <path fill="#fff5c4" d="M-60 892Q56 842 279 896 61 862-60 910ZM388 917Q613 943 754 797 621 949 388 917"/>
+      <path d="M-60 858C248 768 454 989 688 826 875 695 779 617 986 526M-60 973C227 848 500 1150 788 855 880 760 926 584 1017 539M727 888Q846 808 877 716M68 838Q139 836 253 865" fill="none" stroke="#fa8d3d" stroke-width="2"/>
+      <path d="M-60 919C219 816 519 1112 785 813M-60 956Q62 887 295 951M466 890Q681 904 779 701M358 905Q609 955 757 789" fill="none" stroke="#ffcc66" stroke-width="2"/>
+      <path fill="#ffb038" d="M730 865C546 991 439 948 196 911 436 932 550 1002 730 865M611 890Q774 857 852 674 768 840 611 890"/>
+    </g>
+    <path fill="#07152e" d="M608 1020C860 804 969 853 1165 810 1372 767 1458 859 1660 701V1020Z"/>
+    <path d="M911 892Q1340 819 1654 884M1247 945Q1465 891 1648 922M1148 899 1503 876" stroke="#234478" fill="none" stroke-width="3"/>
+    <g transform="translate(1155 436)">
+      <ellipse rx="246" ry="27" cy="402" fill="#020b20"/>
+      <ellipse rx="205" ry="18" cy="395" fill="#863522"/>
+      <!-- Foot, spindle and cast cradle -->
+      <g stroke="#090f24" stroke-width="5" stroke-linejoin="round">
+        <path d="M-170 371-42 339-29 278H27L42 339 170 371V392Q0 420-170 392Z" fill="url(#dev-copper)"/>
+        <path d="M-175 376Q0 411 175 376L165 361Q0 389-165 361Z" fill="#8b361f"/>
+        <path d="M-143 361Q0 387 143 361L126 350Q0 365-126 350Z" fill="url(#dev-brass)"/>
+        <path d="M-111 349Q-37 336-40 301H40Q37 336 111 349Z" fill="url(#dev-copper)"/>
+        <path d="M-61 300H61V319H-61Z" fill="url(#dev-copper)"/>
+        <path d="M-299-4V8C-299 399 299 399 299 8V-4H267V8C267 359-267 359-267 8V-4Z" fill="url(#dev-brass)"/>
+        <path d="M-300-17H300V17H-300Z" fill="url(#dev-copper)"/>
+      </g>
+      <path d="M-294 0C-294 400 294 400 294 0" stroke="#ffda78" stroke-width="3" fill="none"/>
+      <path d="M-281 0C-281 376 281 376 281 0" stroke="#562523" stroke-width="7" stroke-dasharray="2 5" fill="none"/>
+      <path d="M-136 362Q0 384 136 362M-166 381Q0 410 166 381M-57 304H57" fill="none" stroke="#ffe182" stroke-width="3"/>
+      <path d="M-164 386Q0 416 164 386" stroke="url(#dev-hatch)" stroke-width="9" fill="none"/>
+      <use href="#dev-joint" x="-281"/>
+      <use href="#dev-joint" x="281"/>
+      <!-- Circular rule and minute scale -->
+      <circle r="260" fill="#060e25" stroke="#ffbc4f" stroke-width="2"/>
+      <circle r="253" fill="url(#dev-copper)"/>
+      <circle r="237" fill="#100f25" stroke="#451e1b" stroke-width="3"/>
+      <circle r="231" fill="url(#dev-brass)" stroke="#ffc553" stroke-width="2"/>
+      <circle r="225" stroke="#48181a" stroke-width="12" stroke-dasharray="2.042 5.812" fill="none"/>
+      <circle r="221" stroke="#1a1323" stroke-width="20" stroke-dasharray="2.507 36.065" fill="none"/>
+      <circle r="207" fill="#06112e" stroke="#201222" stroke-width="5"/>
+      <circle r="196" fill="url(#dev-sky)" stroke="#fbb74b" stroke-width="3"/>
+      <use href="#dev-quadrant"/>
+      <use href="#dev-quadrant" transform="rotate(90)"/>
+      <use href="#dev-quadrant" transform="rotate(180)"/>
+      <use href="#dev-quadrant" transform="rotate(270)"/>
+      <g clip-path="url(#dev-bowl)">
+        <g transform="rotate(-21)" stroke="#85bcdf" fill="none" opacity=".63">
+          <circle r="166"/>
+          <circle r="128"/>
+          <ellipse rx="97" ry="199"/>
+          <ellipse rx="149" ry="199"/>
+          <path d="M0-194V194M-194 0H194M-185-99Q0-28 185-99M-164-154Q0-96 164-154M-185 99Q0 28 185 99M-157 158Q0 96 157 158"/>
+        </g>
+        <circle r="161" stroke="#b4dbf3" stroke-width="6" stroke-dasharray="1.581 14.226" fill="none"/>
+        <path d="m-166 33 50-77 17-72 74 13 44-59M154-52l-28 95-36 81-62-7-11 64" fill="none" stroke="#fff09c" stroke-width="1.5"/>
+        <g fill="#fff0b4">
+          <use href="#dev-fleck" x="-166" y="33"/>
+          <use href="#dev-star" x="-116" y="-44"/>
+          <use href="#dev-fleck" x="-99" y="-116"/>
+          <use href="#dev-fleck" x="-25" y="-103"/>
+          <use href="#dev-star" x="19" y="-162"/>
+          <use href="#dev-fleck" x="154" y="-52"/>
+          <use href="#dev-star" x="126" y="43"/>
+          <use href="#dev-fleck" x="90" y="124"/>
+          <use href="#dev-fleck" x="28" y="117"/>
+          <use href="#dev-star" x="17" y="181"/>
+        </g>
+        <!-- The eccentric ring and its lunar marker -->
+        <g transform="translate(-38 -31)">
+          <circle r="141" stroke="#0a132a" stroke-width="20" fill="none"/>
+          <circle r="141" stroke="url(#dev-copper)" stroke-width="13" fill="none"/>
+          <circle r="138" stroke="#ffda7f" stroke-width="1.5" fill="none"/>
+          <circle cx="-45" cy="-134" r="32" fill="#132349" stroke="#ffb148" stroke-width="5"/>
+          <path d="M-45-155A21 21 0 1 0-25-125 18 18 0 0 1-45-155" fill="#fff1a7"/>
+        </g>
+        <circle r="112" fill="url(#dev-flare)"/>
+        <g transform="rotate(15)">
+          <use href="#dev-ray"/>
+          <use href="#dev-ray" transform="rotate(30)"/>
+          <use href="#dev-ray" transform="rotate(60)"/>
+          <use href="#dev-ray" transform="rotate(90)"/>
+          <use href="#dev-ray" transform="rotate(120)"/>
+          <use href="#dev-ray" transform="rotate(150)"/>
+          <use href="#dev-ray" transform="rotate(180)"/>
+          <use href="#dev-ray" transform="rotate(210)"/>
+          <use href="#dev-ray" transform="rotate(240)"/>
+          <use href="#dev-ray" transform="rotate(270)"/>
+          <use href="#dev-ray" transform="rotate(300)"/>
+          <use href="#dev-ray" transform="rotate(330)"/>
+        </g>
+        <circle r="57" fill="#ffb52a" stroke="#ffe47d" stroke-width="7"/>
+        <use href="#dev-pointer" transform="rotate(-28)"/>
+        <use href="#dev-pointer" transform="rotate(152)"/>
+      </g>
+      <g transform="rotate(51)">
+        <path d="M-7-212-17-185-8-169-17-24-12 85-22 144 0 208 22 144 12 85 17-24 8-169 17-185 7-212Z" fill="url(#dev-copper)" stroke="#120e20" stroke-width="4"/>
+        <path d="M-2-205-6-181-2-171-6-12-3 86-14 144 0 197V-205" fill="#ffdf76"/>
+        <path d="M0-171V114" stroke="#79311c" stroke-width="2"/>
+        <use href="#dev-rivet" y="145"/>
+        <circle cy="-143" r="26" fill="#091125" stroke="#ffbe49" stroke-width="6"/>
+        <circle cy="-143" r="17" fill="#ee672f" stroke="#ffdf7d" stroke-width="2"/>
+        <circle cy="-143" r="42" fill="url(#dev-flare)"/>
+        <use href="#dev-star" y="-143" fill="#ffface"/>
+      </g>
+      <use href="#dev-joint"/>
+      <circle r="14" fill="#ef6634" stroke="#fff3b7" stroke-width="3"/>
+      <circle cx="-4" cy="-4" r="5" fill="#ffeda8"/>
+      <use href="#dev-star" x="-193" y="-164" fill="#fffbdd"/>
+      <use href="#dev-star" x="218" y="79" fill="#fff8c1"/>
+    </g>
+    <g fill="#fff8bd">
+      <use href="#dev-star" x="673" y="882"/>
+      <use href="#dev-star" x="884" y="750"/>
+      <use href="#dev-star" x="1482" y="118"/>
+      <use href="#dev-fleck" x="696" y="910"/>
+      <use href="#dev-fleck" x="513" y="858"/>
+      <use href="#dev-fleck" x="944" y="750"/>
+      <use href="#dev-fleck" x="1420" y="811"/>
+    </g>
+  </g>
+</svg>

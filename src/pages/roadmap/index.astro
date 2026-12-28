@@ -1,6 +1,6 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactGrid from '../../sites/community/FactGrid.astro';
@@ -14,23 +14,9 @@ import site from '../../content/sites/roadmap';
 const s = site.strings;
 ---
 <MiniSiteLayout>
-  <PhotoHero
-    bar
-    copyMax="28vw"
-    title={s.hero.headline}
-    lede={s.hero.lede}
-    image={{
-      src: '/images/sites/roadmap/hero',
-      widths: [960, 1920],
-      width: 1920,
-      height: 1280,
-      alt: s.hero.alt,
-      position: '100% 60%',
-      phone: { src: '/images/sites/roadmap/hero-phone', widths: [640, 780, 960], width: 960, height: 640 },
-    }}
-  >
+  <Cover story={s.hero}>
     <GuideCall page="roadmap" target="first-release" />
-  </PhotoHero>
+  </Cover>
 
   <Section id="first-release" link={link('books')} eyebrow={s.order.label} title={s.order.headline} lead={s.order.lead}>
     <FirstRelease />

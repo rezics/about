@@ -69,13 +69,8 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Compétences des agents',
-        headline: ['Transformez une réponse', 'en note sourcée.'],
-        lede: 'Une compétence donne à l’assistant des consignes pour une tâche. Suivez trois guides REZICS d’une discussion exportée à un brouillon privé. Ces outils sont en développement.',
-        pic: {
-          src: 'fold',
-          alt: 'Une feuille vert citron pliée est entrouverte. Des feuilles crème, vert clair et bleu pâle sont superposées dessous, chacune laissant apparaître son bord.',
-        },
+        headline: ['Une tâche,', 'étape par étape.'],
+        lede: 'Lisez les instructions, identifiez les outils et vérifiez les sources avant de confier une tâche à votre assistant.',
       },
       layers: {
         eyebrow: 'Suivre l’exemple',
@@ -101,10 +96,6 @@ const skills = {
         headline: ['Lire les consignes', 'avant de choisir un outil.'],
         body: 'Commencez par le nom et la description du guide. Vérifiez les étapes, les sources demandées et le point où l’assistant doit s’arrêter. Comparez ensuite les outils cités à ceux que propose votre hôte.',
         link: 'Ouvrir un exemple de compétence',
-        pic: {
-          src: 'folder',
-          alt: 'Une feuille vert citron pliée forme un dossier ouvert contenant des feuilles crème, vert clair, bleu pâle et jaune moutarde, dont les bords restent visibles.',
-        },
       },
       statement: {
         text: 'La réponse est publique.',
@@ -174,10 +165,6 @@ const skills = {
         eyebrow: 'Ordre de lecture',
         headline: ['Utilisez plusieurs guides si les sources le demandent.'],
         body: 'Pour une réponse sur un roman, commencez par Conversations. Utilisez Subjects pour identifier l’édition. Lisez Knowledge seulement au moment de préparer une note avec une citation.',
-        pic: {
-          src: 'bundle',
-          alt: 'Cinq feuilles de tailles différentes, vert citron, crème, bleu pâle et jaune moutarde, sont empilées et maintenues par une bande vert citron.',
-        },
       },
       views: {
         eyebrow: 'Accès local',
@@ -257,10 +244,6 @@ const skills = {
           'Une compétence peut changer ses conclusions sans changer de nom. Conservez la révision source du guide avec vos notes.',
           'Dans cet exemple, l’auteur modifie la manière dont l’assistant traite un nom d’application. Essayez la même petite entrée avec les deux versions avant de choisir.',
         ],
-        pic: {
-          src: 'fan',
-          alt: 'Cinq feuilles se déploient en éventail depuis un même coin. La première est vert citron, les suivantes sont de plus en plus pâles, jusqu’à la dernière, crème.',
-        },
       },
       historyExample: {
         eyebrow: 'Exemples de révisions',
@@ -422,10 +405,6 @@ const skills = {
         eyebrow: 'Premier jet',
         headline: ['Partez d’un fichier', 'que le lecteur peut ouvrir.'],
         body: 'Consignez la tâche, l’entrée et la réponse attendue dans SKILL.md. Partagez le dossier vérifié via votre projet. Ces étapes décrivent la rédaction d’un guide pour un hôte compatible.',
-        pic: {
-          src: 'slit',
-          alt: 'Une feuille vert citron fendue au centre laisse passer une bande crème par le haut puis par le bord inférieur. Un coin de papier jaune moutarde apparaît dessous.',
-        },
       },
       steps: {
         eyebrow: 'Guide de rédaction',

@@ -8,18 +8,18 @@ import type { KindId, ModuleId } from '../content/schema';
 
 export const palette = {
   /** Ground (paper), ink and muted text (AA for small text on paper). */
-  paper: '#efe9e0',
-  ink: '#26292d',
-  muted: '#606468',
+  paper: '#faf8f0',
+  ink: '#142544',
+  muted: '#536074',
   /** Links and the pill's hover. */
-  link: '#2f4fa3',
+  link: '#a53227',
   /** Logo red: the logo only. Never text. */
   mark: '#df3d35',
   /** A lighter and a deeper paper for quiet grounds (the code block's caption, the phone sheet). */
-  card: '#f4efe7',
-  panel: '#e7e0d5',
+  card: '#fffef9',
+  panel: '#efece0',
   /** The spec's muted ink: large text only (a statement's second half, 4.2:1). */
-  quiet: '#6b6f73',
+  quiet: '#5a6883',
 } as const;
 
 export type OnField = 'paper' | 'ink';
@@ -34,7 +34,7 @@ export const kindFields: Record<KindId, Field> = {
   books: { field: '#3f5a45', on: 'paper' },
   anime: { field: '#b77d77', on: 'ink' },
   manga: { field: '#26282b', on: 'paper' },
-  games: { field: '#2f4fa3', on: 'paper' },
+  games: { field: '#a53227', on: 'paper' },
   software: { field: '#24555a', on: 'paper' },
   'visual-novels': { field: '#7768a3', on: 'paper' },
   mcp: { field: '#c9963f', on: 'ink' },
@@ -44,7 +44,7 @@ export const kindFields: Record<KindId, Field> = {
 
 /** Modules are ink tints: the engine underneath, with products as colour on top. */
 export const moduleFields: Record<ModuleId, Field> = {
-  'universal-index': { field: '#26292d', on: 'paper' },
+  'universal-index': { field: '#142544', on: 'paper' },
   community: { field: '#353a40', on: 'paper' },
   zones: { field: '#454b52', on: 'paper' },
   create: { field: '#5a6168', on: 'paper' },

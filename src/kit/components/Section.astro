@@ -1,15 +1,4 @@
 ---
-/**
- * A section (v3; the mock's `.sec`): one idea on the 12-column grid. The eyebrow in columns 1 to
- * 3, the serif h2 across 4 to 11, the lead text across 4 to 9, an optional link under it; the
- * default slot follows across 4 to 12 (a fact list, a code block, more text), slot `wide` runs
- * across the whole grid under it (a tile masonry, a picture). 120 to 200 px above it on
- * desktop, 88 px on phones; phones stack everything in one column.
- *
- *   eyebrow  a short label (13 px, muted); title  one string or its lines
- *   lead     one paragraph or several; link  `{ href, text }`
- *   space    `normal` (default) or `none` (no space above, when it follows a part directly)
- */
 import Clauses from '../Clauses.astro';
 import { idFor } from '../ids';
 
@@ -49,11 +38,11 @@ const id = given ?? idFor('section', lines.join(''));
   .section__eyebrow { grid-column: 1 / 4; grid-row: 1; padding-top: 14px; }
   .section__title { grid-column: 4 / 11; grid-row: 1; font-size: var(--t-h2); line-height: var(--lh-h2); }
   .section__line { display: block; }
-  .section__lead { grid-column: 4 / 9; margin-top: 28px; display: grid; gap: 1em; }
-  .section__lead .lead { font-size: 17px; max-width: none; }
-  .section__link { grid-column: 4 / 9; margin-top: 28px; }
-  .section__body { grid-column: 4 / 13; margin-top: 56px; min-width: 0; }
-  .section__wide { grid-column: 1 / 13; margin-top: 72px; min-width: 0; }
+  .section__lead { grid-column: 4 / 11; margin-top: 20px; display: grid; gap: .72em; }
+  .section__lead .lead { font-size: var(--t-body); max-width: 38em; }
+  .section__link { grid-column: 4 / 11; margin-top: 28px; }
+  .section__body { grid-column: 4 / 13; margin-top: clamp(32px, 3.3vw, 52px); min-width: 0; }
+  .section__wide { grid-column: 1 / 13; margin-top: clamp(36px, 4vw, 60px); min-width: 0; }
   @media (max-width: 1023px) {
     .section__title { grid-column: 4 / 13; }
     .section__lead, .section__link { grid-column: 4 / 12; }

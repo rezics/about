@@ -1,7 +1,7 @@
 ---
 /**
  * The document every page shares: head (SEO, Open Graph, JSON-LD, fonts), the skip link, the
- * persistent transition veil, the global header, an optional bar, <main> and the footer.
+ * persistent transition veil, the global header, <main> and the footer.
  * Pages use PageLayout or MiniSiteLayout, which wrap this.
  */
 import { ClientRouter } from 'astro:transitions';
@@ -11,6 +11,7 @@ import { locale, localized, titleSeparator } from '../locale';
 import { locales, ogLocales } from '../locales';
 import type { Field } from '../theme';
 import { fieldStyle } from '../theme';
+import { plateFor } from '../plates';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HeaderPanels from '../components/HeaderPanels.astro';
@@ -33,6 +34,7 @@ interface Props {
 }
 const { title, description, field, siteId, kind, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
+const plate = plateFor(path);
 const origin = Astro.site ?? new URL(site.url);
 const fullTitle = title ? `${title}${titleSeparator}${site.name}` : site.meta.title;
 const canonical = new URL(localized(path), origin).href;
@@ -69,7 +71,7 @@ const jsonLd = isHome
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={isHome ? '#fafbfc' : '#efe9e0'} />
+    <meta name="theme-color" content={isHome ? '#fafbfc' : plate?.cover ? plate.sky : '#faf8f0'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -100,11 +102,10 @@ const jsonLd = isHome
     <slot name="head" />
     <ClientRouter fallback="swap" />
   </head>
-  <body data-site={siteId} data-kind={kind} style={field ? fieldStyle(field) : undefined}>
+  <body data-site={siteId} data-kind={kind} data-plate={plate?.id} data-cover={plate?.cover || undefined} style={[field ? fieldStyle(field) : '', plate?.style].filter(Boolean).join(';') || undefined}>
     <a class="skip-link" href="#main">{site.nav.skip}</a>
     <div id="curtain" transition:persist="curtain" aria-hidden="true"></div>
     <Header path={path} />
-    <slot name="bar" />
     <main id="main" tabindex="-1">
       <slot />
     </main>

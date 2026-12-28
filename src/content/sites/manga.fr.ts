@@ -75,12 +75,9 @@ export default {
     action: 'Choisir un parcours',
     landing: {
       hero: {
-        headline: 'Poursuivez la lecture après le dernier épisode.',
-        lede: 'L’anime a déplacé un chapitre et en a omis un autre. Essayez deux parcours dans le manga avec cet exemple fictif pour REZICS.',
-        picture: {
-          name: 'hero',
-          alt: 'Une feuille épaisse presque noire, découpée en fenêtres de tailles différentes comme une page de manga. Une feuille rose apparaît sous l’une d’elles.',
-        },
+        headline: ['Au-delà de la', 'dernière case.'],
+        lede: 'Reprenez le manga là où la saison s’arrête ou revenez sur les chapitres laissés de côté.',
+        example: 'L’anime a déplacé un chapitre et en a omis un autre. Essayez deux parcours dans le manga avec cet exemple fictif pour REZICS.',
       },
       parts: {
         eyebrow: 'Notes de lecture',
@@ -139,10 +136,6 @@ export default {
         eyebrow: 'L’étagère',
         heading: 'Ouvrez le tome.',
         lead: 'La couverture peut identifier la série. Le sommaire indique où chercher la lettre.',
-        picture: {
-          name: 'series',
-          alt: 'Une pile ordonnée d’une dizaine de livrets presque noirs. Une bande vert foncé maintient les livrets du haut.',
-        },
         items: [
           { title: 'Série', body: 'Trouvez la série qui comprend l’histoire du port.' },
           {
@@ -202,10 +195,6 @@ export default {
         eyebrow: 'Une nouvelle traduction',
         heading: 'Retrouvez la scène avant de tourner la page.',
         lead: 'Dans The Tide Ledger, l’indice est une enveloppe cachetée dans la dernière case. Retrouvez-la dans la nouvelle édition, puis cherchez le titre suivant. Un chapitre bonus peut s’intercaler.',
-        picture: {
-          name: 'progress',
-          alt: 'Une longue bande de papier presque noire est pliée en segments. Ceux de droite sont dépliés et empilés, avec un petit morceau de papier rose au pli.',
-        },
       },
       caught: {
         eyebrow: 'Historique de lecture',
@@ -294,10 +283,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: 'L’étape manquante du voyage.',
         lead: 'Dans cette histoire fictive, la série atteint l’autre rive avant de revenir à la lettre. Entre-temps, le manga suit le peintre à l’intérieur des terres.',
-        picture: {
-          name: 'adaptations',
-          alt: 'Trois feuilles vert foncé, presque noire et rose sont alignées en diagonale, leurs coins se touchant.',
-        },
         items: [
           { title: 'Chapitre 9 · Le quai', body: 'À 02:14 dans l’épisode huit, le bateau quitte le quai.' },
           { title: 'Chapitre 10 · La lettre', body: 'L’anime garde cette scène pour la fin de l’épisode huit.' },
@@ -397,10 +382,6 @@ export default {
         eyebrow: 'Ordre proposé',
         heading: 'Commencez par le chapitre manquant.',
         lead: 'Prenez The Tide Ledger comme exemple. Un ami veut découvrir les passages manqués avant de poursuivre le récit.',
-        picture: {
-          name: 'publish',
-          alt: 'Une feuille presque noire, pliée en paravent à trois pans, est découpée de fenêtres par lesquelles la lumière entre dans l’ombre. Quelques pages sont empilées à côté.',
-        },
         items: [
           { title: 'Choisir l’édition', body: 'Nommez la traduction que vous avez vérifiée.' },
           { title: 'Ajouter le tome', body: 'Incluez le livre qui raconte le voyage dans les terres.' },

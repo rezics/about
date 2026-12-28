@@ -17,9 +17,8 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Books come first.',
-      lede: 'REZICS is in development. The first public release will focus on finding a book, reading available chapters and publishing your own.',
-      alt: 'A long strip of charcoal paper unrolls, carrying a sequence of colored paper markers.',
+      headline: ['It begins', 'with books.'],
+      lede: 'REZICS is in development. The first public release focuses on finding books, reading available chapters and publishing your own.',
     },
     order: {
       label: 'First public release',

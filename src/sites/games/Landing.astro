@@ -1,17 +1,16 @@
 ---
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import ReleaseTable from './ReleaseTable.astro';
 import Statement from '../../kit/components/Statement.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
 import Closing from '../../kit/components/Closing.astro';
 import { kindHref } from '../../kit/content';
 import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/games';
-import { heroPicture, sectionPicture } from './pictures';
 import { blue, kindTile } from './tiles';
 import './games.css';
 
@@ -60,9 +59,9 @@ const kindColumns: MasonryPlace[][] = [
 ];
 const kindPhone: MasonryRowPlace[][] = [[{ id: 'visual-novels' }], [{ id: 'books' }, { id: 'anime' }], [{ id: 'manga' }, { id: 'software' }]];
 ---
-<PhotoHero class="g-hero" copyMax="min(470px, calc(36vw - var(--gutter)))" eyebrow={site.name} title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
+<Cover story={s.hero}>
   <ProductCall label={s.releases.link} href="#releases" />
-</PhotoHero>
+</Cover>
 
 <Section id="releases" eyebrow={s.releases.label} title={s.releases.headline} lead={s.releases.lead}>
   <ReleaseTable copy={site.strings.releases.filter} example={site.strings.example} />
@@ -79,13 +78,13 @@ const kindPhone: MasonryRowPlace[][] = [[{ id: 'visual-novels' }], [{ id: 'books
   <TileMasonry slot="wide" items={pages} columns={pageColumns} phone={pagePhone} height={520} label={s.pages.headline} />
 </Section>
 
-<PhotoRow
+<FigureRow
   side="right"
   eyebrow={s.store.label}
   title={s.store.headline}
   body={s.store.lead}
   link={{ href: href('store'), text: s.store.link }}
-  image={sectionPicture('store')}
+  figure="release"
 />
 
 <Section eyebrow={s.connections.label} title={s.connections.headline} lead={s.connections.lead}>

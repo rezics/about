@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: '下一页', nextSite: '下一个网站', sample: 'Proofroom 为虚构软件。逐一选择系统，比较相同的三个发行版。日期表示测试者打开示例章节的时间。', go: '比较发行版' },
-    pictures: {
-      hero: { name: 'hero', alt: '深青色纸片一张张错开放置，像扇子一样展开，最上面一张是淡蓝色。' },
-      versions: { name: 'versions', alt: '三张深青色纸封依次排开，各自用一条灰蓝色纸带束住。' },
-      holes: { name: 'holes', alt: '一张深青色的纸上打着整齐的圆孔，其中几个位置没有打穿。' },
-      slit: { name: 'slit', alt: '一张深青色纸片穿过灰蓝色纸上的一道切口。' },
-      tabs: { name: 'tabs', alt: '深青色纸片用两条纸扣分别连起一张芥黄色纸和一张浅绿色纸。' },
-    },
     states: { compatible: '兼容', incompatible: '不兼容', unknown: '未知', stale: '已过期', unavailable: '无法获取' },
     channels: { stable: '稳定版', beta: '测试版' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: '软件',
-        headline: '为项目选择版本。',
-        lede: '译者需要适用于 64 位系统 A 和系统 B 的稳定版编辑器。最新三个发行版中，只有一个有两个系统的测试结果。试试开发中的软件比较功能。',
+        headline: ['看清更新，', '再选版本。'],
+        lede: '对照发布记录、系统要求和实测结果，挑出适合你工作环境的版本。',
       },
       pages: {
         label: '发行版指南',

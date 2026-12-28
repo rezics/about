@@ -1,17 +1,17 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import VersionStrip from '../../sites/apis/VersionStrip.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import ProductCall from '../../kit/components/ProductCall.astro';
 import { kindById, partById } from '../../kit/content';
 import { pageHref } from '../../kit/sites';
-import { heroPicture, pictures, tones } from '../../sites/apis/art';
+import { tones } from '../../sites/apis/art';
 import site from '../../content/sites/apis';
 import '../../sites/apis/apis.css';
 import type { PartId } from '../../content/schema';
@@ -47,23 +47,23 @@ const phone: MasonryRowPlace[][] = [
 const parts = kind.parts.map((id) => ({ title: partById(id).name, body: notes[id]! }));
 ---
 <MiniSiteLayout>
-  <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={heroPicture} bar>
+  <Cover story={s.hero}>
     <ProductCall label={s.pages.rows.versions} href="#versions" />
-  </PhotoHero>
+  </Cover>
 
-  <Section id="versions" eyebrow={sequence.eyebrow} title={sequence.headline} lead={sequence.lead}>
+  <Section id="versions" eyebrow={sequence.eyebrow} title={sequence.headline} lead={[s.hero.example, sequence.lead]}>
     <VersionStrip slot="wide" />
   </Section>
 
   <Statement text={s.statement.lead} sub={s.statement.rest} />
 
-  <PhotoRow
+  <FigureRow
     side="left"
     eyebrow={s.directory.eyebrow}
     title={s.directory.headline}
     body={s.directory.lead}
     link={{ href: pageHref(site, page('directory')), text: s.directory.link }}
-    image={pictures.request}
+    figure="catalogue"
   />
 
   <Section eyebrow={s.pages.eyebrow} title={s.pages.headline}>
@@ -74,13 +74,13 @@ const parts = kind.parts.map((id) => ({ title: partById(id).name, body: notes[id
     <FactList items={parts} />
   </Section>
 
-  <PhotoRow
+  <FigureRow
     side="right"
     eyebrow={s.connections.eyebrow}
     title={s.connections.headline}
     body={s.connections.lead}
     link={{ href: pageHref(site, page('connections')), text: s.connections.link }}
-    image={pictures.connections}
+    figure="bridge"
   />
 
   <Closing title={s.closing} body={site.strings.closingBody} />

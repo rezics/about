@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="sequence-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(23)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <pattern id="sequence-hatch" patternUnits="userSpaceOnUse" width="7" height="8" patternTransform="rotate(32)">
+      <path fill="#142544" d="M0 0H2V8H0Z"/>
+    </pattern>
+    <path id="sequence-glint" d="M0-20Q2-3 16 0 2 2 0 20-2 2-16 0-2-2 0-20Z"/>
+    <path id="sequence-wing" d="M-25 4Q-8-4-2 1 5-9 22-7 6-4 0 9-9 2-25 4Z"/>
+  </defs>
+  <path fill="url(#sequence-dots)" d="M43 211Q46 106 172 78L294 54Q424 42 499 146 573 235 520 307L479 342Q349 366 195 391 6 395 43 211Z" opacity=".27"/>
+  <g stroke="#142544" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Original page and the evening harbour. -->
+    <g transform="translate(50 74) rotate(-9)">
+      <path d="M5 4H265V303L213 339H7Z" fill="#142544"/>
+      <path d="M0 0H255V295L215 331H0Z" fill="#fffbed"/>
+      <path d="M215 331V294H255Z" fill="#92b7c3"/>
+      <path d="M15 17H239V166H15Z" fill="#d3e2df"/>
+      <path d="M18 19H237V122L173 76 140 114 91 88 17 144Z" fill="url(#sequence-dots)" stroke="none"/>
+      <circle cx="139" cy="85" r="46" stroke="none" fill="#fffbed"/>
+      <circle cx="139" cy="85" r="39" stroke-width="2" fill="none"/>
+      <path d="M17 144 65 124 95 132 125 117 156 129 214 94 237 119V164H17Z" fill="#92b7c3" stroke="none"/>
+      <path d="M18 148 73 132 89 144 184 134 237 141V164H18Z" fill="#142544" stroke="none"/>
+      <path d="M23 154 113 145 76 153ZM80 158 232 146 168 155Z" fill="#fffbed" stroke="none"/>
+      <path d="M38 134 42 92H58L63 134ZM36 91H64V84H36Z" fill="#fffbed"/>
+      <path d="M40 82V70L50 59 60 70V82ZM46 106H54V120H46Z" fill="#142544"/>
+      <path d="M19 43 87 33M77 47 121 41M157 124 232 115" stroke-width="2" fill="none"/>
+      <use href="#sequence-wing" x="136" y="82" fill="#142544" stroke="none"/>
+      <path d="M16 179H86V313H16Z" fill="#142544"/>
+      <path d="M96 179H239V254H96Z" fill="url(#sequence-hatch)"/>
+      <path d="M98 266H202V313H98Z" fill="#d3e2df"/>
+      <path d="M22 195 78 184 26 210 74 200 20 221ZM22 273 77 255 33 279ZM24 296 79 279 25 307Z" stroke="none" fill="#fffbed"/>
+    </g>
+
+    <!-- The frames climb across the fold. -->
+    <g transform="translate(38 261) rotate(-12)">
+      <path fill="#142544" d="M0 0H467V141H0Z"/>
+      <path fill="#d3e2df" stroke="none" d="M15 19H154V122H15ZM163 19H302V122H163ZM311 19H451V122H311Z"/>
+      <path fill="#fffbed" stroke="none" d="M16 69 83 52 150 73V116H16ZM165 77 225 40 301 66V115H165ZM312 51 389 36 451 49V117H312Z"/>
+      <path fill="#efb551" stroke="none" d="M55 64A26 26 0 1 0 107 64 26 26 0 1 0 55 64ZM207 61A29 29 0 1 0 265 61 29 29 0 1 0 207 61ZM365 52A43 43 0 1 0 451 52V19H382Q365 32 365 52Z"/>
+      <path stroke="#fffbed" stroke-linecap="butt" stroke-width="7.5" stroke-dasharray="11 9" d="M9 9H462M9 132H462"/>
+      <path fill="#92b7c3" stroke="none" d="M16 100 52 85 83 99 140 86 153 92V121H16ZM164 108 193 99 223 104 277 81 301 96V122H164ZM311 108 384 85 415 92 450 73V120H311Z"/>
+      <path fill="#142544" stroke="none" d="M15 114 154 102V121H15ZM164 113 302 102V122H164ZM311 110 451 98V122H311Z"/>
+      <path fill="#fffbed" stroke="none" d="M34 116 120 111 89 116ZM181 118 277 110 239 118ZM324 114 419 106 394 114Z"/>
+      <use href="#sequence-wing" transform="translate(80 64) scale(1.2)" stroke="none" fill="#142544"/>
+      <g transform="translate(17 19) scale(.82)">
+        <path d="M186 46Q209 50 235 67 245 41 277 32L251 56 276 48 239 82Z" fill="#fffbed" stroke-width="2.8"/>
+        <path fill="#142544" stroke="none" d="M192 49 234 64 269 40 245 65 235 79Z"/>
+      </g>
+    </g>
+
+    <!-- Outside the last frame. -->
+    <path fill="#fffbed" d="M370 156C323 129 324 86 347 31L356 71 366 47Q367 86 389 92L389 71C426 117 441 107 455 136 484 139 489 99 519 103 529 104 540 111 549 121L575 133 543 135C501 118 504 177 442 194 397 209 358 183 309 189L346 164 319 156Z"/>
+    <path fill="#92b7c3" stroke="none" d="M346 66Q348 138 410 149L394 134 421 138 403 127 388 106 387 114ZM468 173Q507 137 509 130 498 168 461 180L425 189Z"/>
+    <path fill="#142544" stroke="none" d="M517 111Q544 108 548 124L571 131H541L533 123Z"/>
+    <path fill="#cf463b" stroke="none" d="M548 123 572 131 542 129ZM513 106 531 109 524 113Z"/>
+    <circle fill="#fffbed" stroke="none" r="2.5" cx="529" cy="117"/>
+    <path fill="#fffbed" d="M452 156C389 164 392 232 299 235L321 245 291 252 331 258 309 269Q391 280 426 245L416 260Q479 232 452 156Z"/>
+    <path fill="#92b7c3" stroke="none" d="M316 252Q391 249 423 192L416 209 437 190Q419 261 330 266L346 257ZM421 246Q449 223 452 177L456 206 446 227Z"/>
+    <path fill="none" stroke-width="2.4" d="M363 239Q395 221 403 204M365 264Q400 254 417 233M399 259Q418 248 429 226M344 105Q359 123 379 131M396 123 417 138"/>
+  </g>
+  <g fill="#cf463b">
+    <use href="#sequence-glint" x="474" y="65"/>
+    <use href="#sequence-glint" transform="translate(542 193) scale(.72)"/>
+    <use href="#sequence-glint" transform="translate(33 147) scale(.8)"/>
+    <path d="M454 354 531 330 508 342ZM433 372 555 337 508 357ZM246 27 283 14 269 23Z"/>
+  </g>
+</svg>

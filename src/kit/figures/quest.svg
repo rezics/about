@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="quest-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(23)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <path id="quest-glint" d="M0-20Q2-3 16 0 2 2 0 20-2 2-16 0-2-2 0-20Z"/>
+    <g id="quest-tree">
+      <path d="M0 0V-11M-15-10-8-21-13-20-5-33-8-32 0-55 8-33 5-33 13-20 8-21 15-10Z"/>
+      <path d="M0-46-3-34-1-35-8-24-4-25-9-14 0-14Z" fill="#d3e2df" stroke="none"/>
+    </g>
+  </defs>
+  <path fill="url(#quest-dots)" opacity=".46" d="M47 127Q27 66 150 51 443 4 540 80 612 197 555 319 510 411 324 377L102 342Q35 334 47 127Z"/>
+  <g stroke="#142544" stroke-linejoin="round" stroke-linecap="round">
+    <!-- A chart folded along the channel. -->
+    <path fill="#142544" stroke-width="4" d="M85 118 242 70 373 103 526 56 567 348 391 392 207 359 35 397Z"/>
+    <path fill="#fffbed" stroke-width="4" d="M78 109 236 58 370 96 522 47 560 338 386 384 203 349 30 387Z"/>
+    <path fill="#d3e2df" stroke="none" d="M238 62 368 98 383 381 206 347Z"/>
+    <path fill="none" stroke-width="2" d="M88 117 237 69 369 108 512 63 547 330 386 372 205 336 44 373Z"/>
+    <path fill="#92b7c3" stroke-width="2.6" d="M286 85Q260 113 291 143 314 171 273 187 248 194 271 224 287 261 191 270 144 271 126 289 114 296 106 296 97 314 58 308L44 373 205 336 386 372 547 330 539 264Q485 278 445 277 399 250 359 277 349 241 305 249 295 236 312 218 353 196 338 155 318 129 319 121 310 99 326 96Z"/>
+    <path fill="#486981" stroke="none" d="M56 322Q111 339 146 303 176 284 226 279L179 296Q160 297 138 319 121 333 94 333 72 333 48 343ZM339 291Q359 281 391 285L411 278 428 287 457 298 536 285 536 302 441 318 404 296Z"/>
+    <path fill="#d3e2df" stroke="none" d="M59 316Q128 308 141 287L180 278Q153 290 152 293L183 291Q118 310 109 319ZM292 104Q275 128 302 147L289 124ZM275 206 292 229 295 184ZM302 277 369 291 318 289ZM387 341 518 305 441 332Z"/>
+    <path fill="none" stroke-width="2.4" d="M236 58 203 349M370 97 386 384M105 280Q147 251 194 252M155 248 206 242M348 222Q371 192 355 160M348 249Q378 225 413 247M452 260 487 256 508 264"/>
+    <g fill="none" stroke="#fffbed" stroke-width="2.2">
+      <path d="M87 343Q109 334 130 342T183 329M112 349Q138 357 158 346M269 322Q296 316 317 325T353 333M295 336Q318 337 339 349M394 346Q430 334 452 335M302 179Q321 173 318 158M478 298Q501 299 523 290"/>
+    </g>
+
+    <!-- A peak, a grove, and the lighthouse across the river. -->
+    <path fill="#92b7c3" stroke-width="3.2" d="M174 164 209 104 223 127 245 89 276 154 244 143 214 151Z"/>
+    <path fill="#fffbed" stroke="none" d="M196 129 209 109 219 129 206 123ZM227 125 245 95 258 124 239 115 238 123Z"/>
+    <path fill="#142544" stroke="none" d="M177 163 208 130 202 147 225 141ZM217 151 245 116 235 141Z"/>
+    <g fill="#486981" stroke-width="2.5">
+      <use href="#quest-tree" x="109" y="227"/>
+      <use href="#quest-tree" x="131" y="206"/>
+      <use href="#quest-tree" x="168" y="190"/>
+      <use href="#quest-tree" x="369" y="153"/>
+      <use href="#quest-tree" x="399" y="140"/>
+      <use href="#quest-tree" x="492" y="221"/>
+      <use href="#quest-tree" x="516" y="199"/>
+    </g>
+    <path fill="#142544" stroke-width="2" d="M389 180 412 165 456 151 485 159 504 141 511 165 470 176 424 178Z"/>
+    <g transform="translate(454 157) rotate(-6)" stroke-width="3.6">
+      <path fill="#fffbed" d="M-24 10-14-76H14L25 10Z"/>
+      <path fill="#cf463b" stroke="none" d="M-16-48 14-65 16-48-18-30ZM-20-14 18-35 20-17-22 4Z"/>
+      <path fill="#142544" d="M-24-85H24V-76H-24ZM-3-20H4V9H-3Z"/>
+      <path fill="#efb551" d="M-16-85V-106H16V-85Z"/>
+      <path fill="#cf463b" d="M-23-105 0-123 23-105Z"/>
+      <path fill="none" stroke-width="2.8" d="M0-121V-133M0-103V-86M-24-84V-91H24V-84M-14-48-7-52"/>
+    </g>
+    <path stroke="none" fill="#efb551" d="M419 82 364 60 371 48 421 75ZM465 68 514 35 521 47Z"/>
+
+    <!-- Footbridge and the marked path from the landing. -->
+    <g transform="translate(306 183) rotate(-12)" stroke-width="3.2">
+      <path fill="#f5c1a3" d="M-53-4Q0-34 53-4V13Q0-16-53 13Z"/>
+      <path fill="none" stroke-width="2.2" d="M-42-9V6M-31-14V3M-21-17V0M-10-18V-2M0-18V-2M10-18V-2M21-17V0M31-14V3M42-9V6"/>
+      <path fill="none" d="M-53-13Q0-45 53-13M-53 20V-19M53 20V-19"/>
+    </g>
+    <path fill="none" stroke-width="5" stroke="#cf463b" stroke-dasharray="8 10" d="M145 245C150 199 222 259 241 232 260 208 190 184 245 182M361 173C387 171 397 187 376 207 355 226 394 242 421 217"/>
+    <path fill="#cf463b" stroke-width="3" d="M143 258C145 246 125 237 125 225A18 18 0 1 1 161 225C161 237 148 246 143 258Z"/>
+    <circle cx="143" cy="224" r="6" stroke="none" fill="#fffbed"/>
+    <path stroke="#cf463b" stroke-width="8" d="M423 196 461 224M457 191 426 226"/>
+
+    <!-- A single skiff in the inlet. -->
+    <g transform="translate(242 313) rotate(-7)" stroke-width="3.7">
+      <path fill="#cf463b" d="M-55-8H52L36 13H-37Z"/>
+      <path fill="#142544" stroke="none" d="M-51-5 43-1 37 9-40 7Z"/>
+      <path fill="none" d="M-3-6V-87"/>
+      <path fill="#fffbed" d="M2-80 49-17H2ZM-11-68V-17H-50Z"/>
+      <path fill="#efb551" stroke="none" d="M6-68 7-21H33ZM-45-21-14-54-26-24Z"/>
+      <path fill="#cf463b" stroke-width="2.7" d="M-3-87-33-80-3-74Z"/>
+      <path fill="none" stroke="#fffbed" stroke-width="3" d="M-79 12H-47M-59 20H-16M26 22H66"/>
+    </g>
+
+    <!-- Brass compass. -->
+    <g transform="translate(112 111) rotate(-18) scale(.95)">
+      <circle cy="-88" r="13" fill="#efb551" stroke-width="4"/>
+      <circle cy="-88" r="5" fill="#faf8f0" stroke-width="2"/>
+      <circle cy="6" r="78" fill="#142544" stroke-width="4"/>
+      <circle r="78" fill="#efb551" stroke-width="4"/>
+      <circle r="69" fill="#fffbed" stroke-width="3"/>
+      <circle r="61" fill="none" stroke-width="6" stroke-dasharray="1 11.02"/>
+      <circle r="35" fill="#d3e2df" stroke-width="2"/>
+      <path fill="#92b7c3" stroke-width="2.4" d="M-36-36 0-11 36-36 12 0 36 36 0 12-36 36-12 0Z"/>
+      <path fill="#fffbed" stroke-width="2.4" d="M-58 0 0-11 58 0 0 11Z"/>
+      <path fill="#142544" stroke="none" d="M-56 0 0-10V0ZM56 0 0 11V0Z"/>
+      <path fill="#cf463b" stroke-width="2.8" d="M0-59 14 0 0 59-14 0Z"/>
+      <path fill="#942e3f" stroke="none" d="M0-51 12 0H0ZM0 51-12 0H0Z"/>
+      <circle r="7" fill="#efb551" stroke-width="2"/>
+    </g>
+  </g>
+  <g fill="#cf463b">
+    <use href="#quest-glint" transform="translate(299 47) scale(.8)"/>
+    <use href="#quest-glint" x="220" y="384"/>
+    <use href="#quest-glint" transform="translate(561 123) scale(.87)"/>
+    <use href="#quest-glint" transform="translate(38 251) scale(.59)"/>
+  </g>
+</svg>

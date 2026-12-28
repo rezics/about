@@ -82,12 +82,9 @@ const site: MiniSite<AnimeStrings> = {
         body: 'The handbook follows a cue from an episode to a recording, even when there is no video to play.',
       },
       hero: {
-        headline: 'The song plays twice.',
-        lede: 'Is it the same recording? Follow two scenes from a fictional anime through the REZICS catalogue in development.',
-        photo: {
-          src: 'hero',
-          alt: 'A long rose-colored paper strip folded into twelve panels stands on warm white paper, with charcoal and muted violet sheets weighing down one end.',
-        },
+        headline: ['The scene fades.', 'The music stays.'],
+        lede: 'Follow a sound back to a scene. Find the voices behind the characters and the people who wrote the score.',
+        example: 'Is it the same recording? Follow two scenes from a fictional anime through the REZICS catalogue in development.',
       },
       pages: {
         eyebrow: 'Explore the series',
@@ -106,10 +103,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'A special can shift the numbers.',
         body: 'A friend remembers episode eight. Your copy calls it episode nine. Compare the title and cut before you compare the clocks.',
         link: 'Identify the episode',
-        photo: {
-          src: 'weeks',
-          alt: 'Narrow rose-colored paper strips form four rows like a weekly schedule. One strip is muted violet, with one space left empty.',
-        },
       },
       next: { text: 'Start from the recording next time.', muted: 'It can lead another listener back to the harbour.' },
       spoilers: {
@@ -117,10 +110,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Ask about the song without spoiling the scene.',
         body: 'Share the episode, cut and time. A listener can check the performer without learning who opens the letter.',
         link: 'Write a scene note',
-        photo: {
-          src: 'covered',
-          alt: 'A rose-colored paper strip folded into several panels lies flat, with its later panels covered by a charcoal sheet with a slightly lifted corner.',
-        },
       },
       parts: {
         eyebrow: 'The evidence',
@@ -176,10 +165,6 @@ const site: MiniSite<AnimeStrings> = {
           'One cut opens on a crowded quay. Another starts with a recap. An identical time can land in a different scene.',
           'For a friend watching the longer edit, describe the harbour bells as well as giving the timestamp.',
         ],
-        photo: {
-          src: 'weeks',
-          alt: 'Narrow rose-colored paper strips form four rows like a weekly schedule. One strip is muted violet, with one space left empty.',
-        },
       },
       known: {
         eyebrow: 'The source',
@@ -260,10 +245,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Spoilers',
         headline: 'Keep the ending out of the title.',
         body: 'Name the last episode your post discusses. Put later events behind a warning, especially if you compare the show with the book.',
-        photo: {
-          src: 'covered',
-          alt: 'A rose-colored paper strip folded into several panels lies flat, with its later panels covered by a charcoal sheet with a slightly lifted corner.',
-        },
       },
       position: {
         eyebrow: 'A scene reference',
@@ -365,10 +346,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Cast',
         headline: 'The captain has another voice.',
         body: 'For a spoken line, start with the character’s role in this episode. Check the audio language before following the actor to another work.',
-        photo: {
-          src: 'threads',
-          alt: 'A rose-colored sheet has a row of small holes along one edge. Three cotton threads pass through them, each tied to a small blue, muted violet, or rose-colored sheet.',
-        },
       },
       studio: {
         eyebrow: 'Another source',
@@ -390,10 +367,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: 'The letter arrives on another day.',
         body: 'This fictional anime draws on a novel. Its manga adaptation takes an extra chapter to follow the painter. The same scene can belong to different parts of each work.',
-        photo: {
-          src: 'sources',
-          alt: 'A tall dark green sheet, a smaller charcoal sheet, and a wide rose-colored sheet are layered out of alignment, with a small blue sheet beside them.',
-        },
       },
       family: {
         eyebrow: 'Related works',

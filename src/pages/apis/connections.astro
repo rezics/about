@@ -6,13 +6,12 @@ import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
-import HeadPicture from '../../sites/apis/HeadPicture.astro';
 import NextPages from '../../sites/apis/NextPages.astro';
 import { siteById } from '../../kit/sites';
 import { kindHref } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
 import { exampleGuides, guideHref } from '../../sites/skills/site';
-import { pictures, tones } from '../../sites/apis/art';
+import { tones } from '../../sites/apis/art';
 import site from '../../content/sites/apis';
 import '../../sites/apis/apis.css';
 
@@ -44,7 +43,6 @@ const phone: MasonryRowPlace[][] = [
 ---
 <MiniSiteLayout>
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
-  <HeadPicture image={pictures.connections} />
 
   <Section eyebrow={s.relations.eyebrow} title={s.relations.headline} lead={s.relations.lead}>
     <FactList items={s.relations.rows} />

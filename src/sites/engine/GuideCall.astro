@@ -12,18 +12,6 @@ const { page, target } = Astro.props;
 <style>
   :global(main:has(.guide-call)) { --space-section: var(--space-normal); }
   :global(main:has(.guide-call) h2[id]) { scroll-margin-top: 24px; }
-  :global(main:has(.guide-call) .phero__copy p.phero__lede) { hyphens: manual; }
-  :global(.guide-call .btn__icon) { rotate: 90deg; }
-  /* The photograph always has a light paper ground, even under a dark site theme. */
-  @media (min-width: 1200px) {
-    :global(.phero__copy:has(.guide-call)) {
-      color: var(--c-ink);
-      --c-pill: var(--c-ink);
-      --c-on-pill: var(--c-paper);
-      --c-text: var(--c-ink);
-      --c-muted: var(--c-ink);
-    }
-  }
   @media (max-width: 767px) {
     :global(main:has(.guide-call) h2[id]) { scroll-margin-top: 52px; }
     :global(main:has(.guide-call) .section__body) { margin-top: 28px; }

@@ -82,12 +82,9 @@ const site: MiniSite<AnimeStrings> = {
         body: '手册演示如何从单集配乐找到录音，即使没有可播放的视频也能追查。',
       },
       hero: {
-        headline: '这首歌出现了两次。',
-        lede: '用的是同一版录音吗？沿着虚构动画里的两幕戏，探索开发中的 REZICS 目录。',
-        photo: {
-          src: 'hero',
-          alt: '一条玫瑰色的长纸带折成十二面，立在暖白色的纸上，末端压着一张炭黑色和一张灰紫色的纸。',
-        },
+        headline: ['画面渐暗，', '旋律还在。'],
+        lede: '从熟悉的声音回到那一幕，认识为角色配音、为故事写下旋律的人。',
+        example: '用的是同一版录音吗？沿着虚构动画里的两幕戏，探索开发中的 REZICS 目录。',
       },
       pages: {
         eyebrow: '探索系列',
@@ -106,10 +103,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: '特别篇可能改变集数。',
         body: '朋友记得是第八集，你手里的版本却标为第九集。对时间点之前，先核对标题和剪辑版。',
         link: '确认是哪一集',
-        photo: {
-          src: 'weeks',
-          alt: '玫瑰色的窄纸条排成四行，像一周一周的日程；其中一条是灰紫色，留出了一处空白。',
-        },
       },
       next: { text: '下次从录音查起。', muted: '它能带另一位听众回到港口。' },
       spoilers: {
@@ -117,10 +110,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: '问歌也能避开剧透。',
         body: '分享集名、剪辑版和时间点。听众可以核对表演者，又不会提前知道谁拆开了信。',
         link: '写场景笔记',
-        photo: {
-          src: 'covered',
-          alt: '一条折成数面的玫瑰色纸带平放着，后半段被一张边角微微翘起的炭黑色纸盖住。',
-        },
       },
       parts: {
         eyebrow: '查证依据',
@@ -176,10 +165,6 @@ const site: MiniSite<AnimeStrings> = {
           '一版开场是人头攒动的码头，另一版先回顾前情。同一时间点可能对应不同场景。',
           '如果朋友看的是加长版，除了给出时间点，也描述一下港口的钟声。',
         ],
-        photo: {
-          src: 'weeks',
-          alt: '玫瑰色的窄纸条排成四行，像一周一周的日程；其中一条是灰紫色，留出了一处空白。',
-        },
       },
       known: {
         eyebrow: '来源',
@@ -260,10 +245,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: '剧透',
         headline: '标题里别写结局。',
         body: '注明帖子讨论到第几集。后续情节放在剧透提醒之后，尤其是在对比动画和原著时。',
-        photo: {
-          src: 'covered',
-          alt: '一条折成数面的玫瑰色纸带平放着，后半段被一张边角微微翘起的炭黑色纸盖住。',
-        },
       },
       position: {
         eyebrow: '场景出处',
@@ -365,10 +346,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: '演员阵容',
         headline: '船长还有另一个声音。',
         body: '要查一句台词，先看角色在这一集里的戏份。核对音轨语言，再去找配音演员的其他作品。',
-        photo: {
-          src: 'threads',
-          alt: '一张玫瑰色的纸沿边打了一排小孔，三条棉线从孔中穿出，分别系着蓝色、灰紫色和玫瑰色的小纸片。',
-        },
       },
       studio: {
         eyebrow: '另一处来源',
@@ -390,10 +367,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: '信在另一天送到。',
         body: '这部虚构动画改编自小说。漫画版多用了一章来讲画家的故事。同一场戏在各部作品中可能位于不同的部分。',
-        photo: {
-          src: 'sources',
-          alt: '一张竖放的深绿色纸、一张较小的炭黑色纸和一张横放的玫瑰色纸层层错开叠放，旁边还有一张蓝色小纸。',
-        },
       },
       family: {
         eyebrow: '相关作品',

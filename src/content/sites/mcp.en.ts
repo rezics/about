@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: 'Next page', site: 'Next site' },
 
-  pictures: {
-    hero: 'Several ochre sheets are linked by paper cord through round holes, with a pale blue and a light green sheet attached.',
-    records: 'An ochre sheet has blank paper tags tied through its edge holes, with one hole left empty.',
-    identity: 'One sheet is divided into four slightly separated panels: two ochre, one deep teal, and one pale blue.',
-    versions: 'Five equal sheets form a row, from dark to light, ending with a white sheet.',
-    zone: 'An ochre sheet is folded into a small freestanding screen, with several small paper pieces beside it.',
-  },
-
   pageLines: {
     directory: 'Find the tools in this session',
     evidence: 'Read a sample task report',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: 'Model Context Protocol',
-      headline: 'Check your assistant’s tools.',
-      lede: 'A local assistant can read a chat export. Connect it to REZICS to check who made the model. See which tools each setup offers in development.',
+      headline: ['Tools within', 'reach.'],
+      lede: 'See which files and services an assistant can use, from reading a local export to looking up a record online.',
     },
     record: {
       label: 'Compare access',

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" fill="none" stroke="#142544" stroke-width="3" stroke-linejoin="round">
+  <defs>
+    <pattern id="br-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V6" stroke-width="2"/>
+    </pattern>
+    <path id="br-gull" d="M-17-5Q-6-7 0 0 5-10 15-10 4-5 0 6-7-3-17-5Z" fill="#142544" stroke="none"/>
+    <g id="br-portal">
+      <path d="M0 0 78 24 88 21 11-4Z" fill="#f6bb54"/>
+      <path d="M0 0V226L17 231V60L27 53 57 62 68 77V247L84 252V26L68 21V38L17 21V5Z" fill="#cf463b"/>
+      <path d="M17 21V5L27 2V24ZM17 231V60L27 53V227Z" fill="#142544"/>
+      <path d="M16 38 69 55M8 12V214M76 32V234" stroke="#f9be70" stroke-width="2.4"/>
+      <path d="M17 82 68 99V114L17 97Z" fill="#cf463b"/>
+      <path d="M17 82 28 78 68 92V99Z" fill="#f7bf63"/>
+      <path d="M84 26 95 22V247L84 252Z" fill="#142544"/>
+      <path d="M-3-10 9-14 29-8 16-4Z" fill="#e8ab53"/>
+      <path d="M-3-10 16-4V9L-3 3ZM64 10 83 16V29L64 23Z" fill="#faf8f0"/>
+      <path d="M64 10 76 6 95 12 83 16Z" fill="#e8ab53"/>
+      <path d="M16-4 29-8V5L16 9ZM83 16 95 12V25L83 29Z" fill="#83a6ae"/>
+    </g>
+    <g id="br-base">
+      <path d="M-18-11 19-21 117 10 79 23Z" fill="#faf8f0"/>
+      <path d="M-18-11 79 23V44L-18 10Z" fill="#83a6ae"/>
+      <path d="M79 23 117 10V30L79 44Z" fill="#142544"/>
+      <path d="M-13-3 73 27M-13 3 73 33" stroke-width="2"/>
+    </g>
+    <path id="br-cable" d="M64 253Q121 215 192 95C244 185 372 199 455 61Q488 159 564 192"/>
+  </defs>
+  <circle cx="307" cy="173" r="133" fill="#edb259" stroke="none"/>
+  <path d="M183 119A139 139 0 0 1 359 43M385 59Q423 83 438 125" stroke-width="2"/>
+  <path d="M59 170 117 168Q130 150 157 155 183 130 213 149L286 145 256 152 304 154 237 168ZM336 110 390 106Q410 86 435 102 455 81 481 97L551 93 503 104Z" fill="#faf8f0" stroke="none"/>
+  <path d="M83 175 161 169M116 185 144 182M320 118 419 111M461 111 522 106" stroke-width="2.5"/>
+  <use href="#br-gull" x="70" y="100"/>
+  <use href="#br-gull" x="254" y="94"/>
+  <use href="#br-gull" x="293" y="77"/>
+  <use href="#br-gull" x="523" y="139"/>
+  <!-- Water and stone abutments -->
+  <path d="m34 282 486-50 42 11-93 16 71 10-126 13 158 17-75 8 43 15-181 1 120 20-104 15-98-4 52 19-203 13 32-14-89 1 65-22-90-1 87-32-83-3 79-12Z" fill="#a8c7c7" stroke="none"/>
+  <path d="M29 322 97 316M49 332 146 323M91 366 237 356M238 340 311 334M197 379 276 373M218 391 303 386M284 360 425 346M363 285 496 273M386 293 461 289M325 322 355 320M476 334H539M502 315H561" stroke-width="2.5"/>
+  <path d="M238 350 377 340M119 339 169 335M255 289 324 282M77 356 142 346M457 301 512 297M468 327 494 326M295 369 339 366" stroke="#faf8f0" stroke-width="5"/>
+  <use href="#br-base" transform="translate(389 243) scale(.85)"/>
+  <use href="#br-base" transform="translate(119 294) scale(1.1)"/>
+  <!-- Far suspension cable and its vertical stays -->
+  <path d="M42 216Q80 180 126 75C170 169 322 175 389 47Q446 141 542 146" stroke-width="4"/>
+  <path d="M70 182V218M94 142V215M159 117V207M185 133V203M213 142V200M241 144V196M269 142V193M297 134V189M325 119V185M352 97V182M375 70V179M418 86V173M449 114V169M476 130V166M505 140V162" stroke-width="2"/>
+  <use href="#br-portal" transform="translate(388 44) scale(.88)"/>
+  <use href="#br-portal" transform="translate(115 72)"/>
+  <!-- Trussed deck and the crossing -->
+  <path d="M42 222 548 156 566 189 63 254Z" fill="#f9eac8" stroke-width="4"/>
+  <path d="M60 237 552 172" stroke="#cf463b" stroke-width="4" stroke-dasharray="22 9"/>
+  <path d="M42 222 63 254V279L42 252Z" fill="#83a6ae"/>
+  <path d="M63 254 566 189V208L63 279Z" fill="#142544"/>
+  <path d="M69 274 82 257 97 271 111 254 127 266 141 249 156 263 170 245 184 259 199 242 214 255 228 238 245 250 257 235 272 247 286 230 301 243 315 226 330 239 344 223 359 235 373 219 388 230 403 215 418 226 432 211 447 222 461 208 476 218 490 204 505 214 519 201 534 210 548 197 560 207" stroke="#a4c1c4" stroke-width="2"/>
+  <path d="M65 243 564 178M42 211 548 145" stroke-width="2.5"/>
+  <path d="M64 249 562 184M42 217 544 151" stroke-dasharray="2 12" stroke-width="12"/>
+  <!-- The front pylons pass through the deck -->
+  <path d="M183 103 199 108 210 104V318L199 324 183 319ZM448 134 462 138 472 135V261L462 266 448 262Z" fill="#142544"/>
+  <path d="M183 103 199 108V324L183 319ZM448 131 462 135V266L448 262Z" fill="#cf463b"/>
+  <path d="M191 106V310M455 134V255" stroke="#ffc064" stroke-width="2.5"/>
+  <path d="M178 284 202 292V304L178 296ZM444 226 466 233V245L444 238Z" fill="#faf8f0"/>
+  <path d="M90 232V250M116 205V247M143 170V243M166 137V240M214 124V234M238 144V231M264 157V228M290 163V224M316 163V221M342 158V218M368 148V214M394 132V211M421 107V207M474 106V200M503 148V197M529 172V193" stroke-width="2.1"/>
+  <use href="#br-cable" stroke-width="6"/>
+  <use href="#br-cable" stroke-width="2.5" stroke="#cf463b"/>
+  <!-- Steamer -->
+  <g transform="translate(400 304)">
+    <path d="M-45-1H47L26 17H-32Z" fill="#142544"/>
+    <path d="M-31-1V-16H11V-1ZM-20-16V-27H3V-16Z" fill="#faf8f0"/>
+    <path d="M-7-27V-43H4V-27Z" fill="#cf463b"/>
+    <path d="M-40 4H37" stroke="#f5ba5f" stroke-width="3"/>
+    <path d="M-25-9H7" stroke-dasharray="4 5" stroke-width="6"/>
+    <path d="M-6-49Q-29-45-65-61L-36-56-47-67Q-28-54-6-49" fill="url(#br-hatch)" stroke="none"/>
+    <path d="M-85 20-24 16M-64 27-7 22M-31 33 27 26" stroke-width="2"/>
+  </g>
+</svg>

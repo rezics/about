@@ -18,10 +18,8 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'How it works',
-      headline: 'Give new readers a way in.',
-      lede: 'A Zone is a site for a topic or group. Give your club a front page, a reading order and a place to explain how to join.',
-      alt: 'A doorway leads into a folded paper house with a colored sheet in each room.',
+      headline: ['A place to', 'gather.'],
+      lede: 'Give your reading group or favorite subject a home in a Zone. Show new arrivals where to begin.',
     },
     routes: {
       label: 'The Night Train Club',
@@ -77,7 +75,6 @@ export default {
       headline: 'Keep the discussion in a Realm.',
       lead: 'The Zone explains how to take part. The Realm is the community, with members, rules and discussions. A link from the guide can lead to a thread.',
       more: 'A public guide can point to a members-only discussion. Readers still need access to the Realm to open it.',
-      alt: 'Two folded paper structures stand apart on the same pale blue strip.',
     },
     log: {
       label: 'Later edits',

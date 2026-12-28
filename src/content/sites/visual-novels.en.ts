@@ -37,18 +37,11 @@ const strings = {
     releases,
   },
 
-  images: {
-    routes: 'A purple paper strip branches across warm white paper, with a blue branch extending to the right.',
-    window: 'Purple, blue, and pink sheets overlap, with one opening passing through every layer.',
-    thread: 'Two purple sheets, one dark and one light, are linked through holes to show a translation and its source.',
-    fold: 'A purple paper strip opens section by section, with the end still folded.',
-    sites: 'One purple sheet folds into two separate small structures with a shared base.',
-  },
-
   landing: {
     hero: {
-      headline: 'Read every route in your language.',
-      lede: 'The first patch stops before the painter’s ending. Try the fictional releases of The Tide Ledger to find one that goes further.',
+      headline: ['Every choice', 'opens a path.'],
+      lede: 'Find a translation for your edition and check which routes it covers without giving away their endings.',
+      example: 'The first patch stops before the painter’s ending. Try the fictional releases of The Tide Ledger to find one that goes further.',
     },
     match: {
       label: 'Game and patch',

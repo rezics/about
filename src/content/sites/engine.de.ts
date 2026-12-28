@@ -18,9 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Zwei Freunde. Zwei Enden.',
-      lede: 'Dein Roman endet auf einem leeren Bahnsteig. Dein Freund erinnert sich, dass jemand aus dem Zug steigt. Ihr habt beide dasselbe Buch gelesen.',
-      alt: 'Fünf farbige Papiermuster liegen auf einem Stapel überlappender Blätter.',
+      headline: ['Den Spuren', 'folgen.'],
+      lede: 'Ein Roman kann zwei Enden haben. Entdecke, wie REZICS Ausgaben, Kapitel und ihre Leser miteinander verbindet.',
+      example: 'Dein Roman endet auf einem leeren Bahnsteig. Dein Freund erinnert sich, dass jemand aus dem Zug steigt. Ihr habt beide dasselbe Buch gelesen.',
     },
     config: {
       label: 'The Last Train',

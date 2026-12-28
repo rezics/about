@@ -38,7 +38,6 @@ export const site: Site = {
     headline: 'Diese Seite ist nicht hier.',
     body: 'Vielleicht hat sich der Link geändert. Kehre zur Startseite zurück oder wähle unten ein Thema.',
     back: 'Zur Startseite',
-    imageAlt: 'In die Mitte eines hellblauen Blatts ist ein Loch geschnitten, durch das das Papier darunter zu sehen ist.',
     restart: 'Suche fortsetzen',
   },
   footer: {

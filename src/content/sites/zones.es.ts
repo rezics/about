@@ -18,10 +18,8 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'Cómo funciona',
-      headline: 'Indica a los nuevos lectores por dónde empezar.',
-      lede: 'Una Zone es un sitio para un tema o grupo. Dale a tu club una portada, un orden de lectura y un lugar para explicar cómo unirse.',
-      alt: 'Una puerta da paso a una casa de papel plegado con una hoja de color en cada habitación.',
+      headline: ['Un lugar', 'para reunirse.'],
+      lede: 'Crea con Zone un sitio para tu club de lectura o tu tema favorito y muestra a quienes se incorporan por dónde empezar.',
     },
     routes: {
       label: 'The Night Train Club',
@@ -77,7 +75,6 @@ export default {
       headline: 'Mantén el debate en un Realm.',
       lead: 'La Zone explica cómo participar. El Realm es la comunidad, con miembros, normas y debates. Un enlace de la guía puede llevar a un hilo.',
       more: 'Una guía pública puede enlazar a un debate exclusivo para miembros. Para abrirlo, los lectores siguen necesitando acceso al Realm.',
-      alt: 'Dos estructuras de papel plegado se alzan separadas sobre la misma franja azul claro.',
     },
     log: {
       label: 'Cambios posteriores',

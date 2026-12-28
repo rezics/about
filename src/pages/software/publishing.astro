@@ -2,22 +2,22 @@
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Body from '../../sites/software/Body.astro';
 import Next from '../../sites/software/Next.astro';
 import site from '../../content/sites/software';
-import { nextTiles, sectionPicture } from '../../sites/software/site';
+import { nextTiles } from '../../sites/software/site';
 
 const s = site.strings.publishing;
-const { common, pictures } = site.strings;
+const { common } = site.strings;
 ---
 <MiniSiteLayout>
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
-  <PhotoRow side="right" eyebrow={s.record.label} title={s.record.headline} body={s.record.lead} image={sectionPicture(pictures.slit)} />
+  <FigureRow side="right" eyebrow={s.record.label} title={s.record.headline} body={s.record.lead} figure="ledger" />
   <Body>
     <figure>
       <FactList items={s.record.fields} level="p" class="sw-record" />

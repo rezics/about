@@ -1,7 +1,8 @@
+import type { CoverText } from '../schema';
 import type { MiniSite, ModuleId, PartId } from '../schema';
 
 export interface EngineStrings {
-  hero: { headline: string; lede: string; alt: string };
+  hero: CoverText & { example: string };
   picker: {
     label: string;
     headline: string;
@@ -37,9 +38,9 @@ export default {
   ],
   strings: {
     hero: {
-      headline: '兩位朋友，兩種結局。',
-      lede: '你讀完小說時，月台上空無一人。朋友卻記得有人下車。你們讀的是同一本書。',
-      alt: '五張色紙樣本放在一疊交錯的紙上。',
+      headline: ['作品之間，', '處處有線索。'],
+      lede: '一部小說可以有幾種結局。循著版本、章節和讀者留下的線索，看看 REZICS 如何把它們連起來。',
+      example: '你讀完小說時，月台上空無一人。朋友卻記得有人下車。你們讀的是同一本書。',
     },
     config: {
       label: 'The Last Train',

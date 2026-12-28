@@ -45,17 +45,78 @@ test('keyboard leaves the strip on the active tab; resizing, navigation and hist
   await expect.poll(() => stripState(page)).toEqual({ centered: true, currentVisible: true, partial: 0 });
 });
 
-test('tablet heroes put wide copy before the photograph, including pages with a desktop copy cap', async ({ page }) => {
-  for (const width of [768, 1024, 1199]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const route of ['/missing/', '/anime/', '/apis/', '/books/', '/developers/', '/engine/', '/engine/community/', '/engine/create/', '/engine/trust/', '/engine/universal-index/', '/engine/zones/', '/games/', '/manga/', '/mcp/', '/skills/', '/software/', '/visual-novels/', '/roadmap/']) {
-      await page.goto(route);
-      const geometry = await page.locator('.phero').evaluate(hero => {
-        const copy = hero.querySelector('.phero__copy')!.getBoundingClientRect();
-        const photo = hero.querySelector('.phero__pic')!.getBoundingClientRect();
-        return { wide: copy.width >= innerWidth * .9, separate: photo.top >= copy.bottom - 1 };
+// The window spans the whole desktop background. Project the focal point into the
+// visible crop to check how much clear space remains around the subject.
+function coverLayout(cover: Element) {
+  const art = cover.querySelector('.cover__window')!.getBoundingClientRect();
+  const print = cover.querySelector('.cover__window svg')!.getBoundingClientRect();
+  const focus = parseFloat(getComputedStyle(cover).getPropertyValue('--focus-x')) / 100;
+  const x = print.left + focus * print.width;
+  const range = document.createRange();
+  range.selectNodeContents(cover.querySelector('.cover__copy')!);
+  const copy = range.getBoundingClientRect();
+  const header = document.querySelector('[data-header]')!.getBoundingClientRect();
+  const frame = cover.getBoundingClientRect();
+  // Reserve a quarter of the print around its focal point. On stacked covers the
+  // top of the window fades to paper and can extend behind the foot of the copy.
+  const radius = print.width / 8;
+  return {
+    fits: copy.left >= frame.left - 1 && copy.right <= frame.right + 1 && copy.bottom <= frame.bottom + 1,
+    clearsHeader: copy.top >= header.bottom,
+    subjectVisible: radius > 0 && art.height > 0 && x - radius >= art.left && x + radius <= art.right,
+    separate: innerWidth <= 768
+      ? copy.bottom <= art.top + art.height / 10
+      : copy.right < x - radius || copy.left > x + radius,
+  };
+}
+
+// Resize each page across the change in layout. Exercise each side of the illustration,
+// a chapter with its own cover, CJK text and longer Latin titles.
+for (const route of ['/books/library/', '/apis/', '/games/', '/en/visual-novels/', '/en/engine/trust/']) {
+  test(`${route} keeps the headline and action clear of the subject`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(route);
+    const opening = page.locator('body[data-cover] .cover[data-plate]');
+    await expect(opening.locator('.cover__window svg')).toBeVisible();
+    await expect(opening.locator('.cover__act a').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [360, 768, 801, 1024, 1199]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => opening.evaluate(coverLayout), { message: `${route} at ${width}` }).toEqual({
+        fits: true, clearsHeader: true, subjectVisible: true, separate: true,
       });
-      expect(geometry, `${route} at ${width}`).toEqual({ wide: true, separate: true });
+    }
+  });
+}
+
+test('the cover action reaches a readable chapter below the sticky navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/books/');
+  await page.locator('.cover__act a[href="#comparison"]').click();
+  const heading = page.locator('#comparison:target');
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => heading.evaluate(el => {
+    const tabs = document.querySelector('[data-sitebar]')!;
+    return tabs.getBoundingClientRect().bottom <= el.getBoundingClientRect().top;
+  })).toBe(true);
+});
+
+test('chapter seals and spot illustrations load without covering the text', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/anime/credits/');
+  for (const [image, text] of [['.phead__art', '.phead__copy'], ['.prow__pic', '.prow__text']] as const) {
+    const art = page.locator(image).first();
+    const img = art.locator('img');
+    await expect(img).toBeVisible();
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(el => (el as HTMLImageElement).decode());
+    for (const width of [360, 767, 768, 1024]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => art.evaluate((frame, selector) => {
+        const a = frame.getBoundingClientRect();
+        const b = frame.closest('section')!.querySelector(selector)!.getBoundingClientRect();
+        return a.width > 0 && a.height > 0 && (a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+      }, text), { message: `${image} at ${width}` }).toBe(true);
     }
   }
 });

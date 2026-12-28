@@ -1,0 +1,59 @@
+---
+import Clauses from '../Clauses.astro';
+import { idFor } from '../ids';
+const figures = import.meta.glob<string>('../figures/*.svg', { eager: true, query: '?url', import: 'default' });
+type Figure = 'shelf' | 'serial' | 'editions' | 'correspondence' | 'club' | 'sequence' | 'translation' | 'score'
+  | 'spoiler' | 'quest' | 'layers' | 'bridge' | 'toolbox' | 'ledger' | 'release' | 'catalogue';
+
+interface Props {
+  figure: Figure;
+  title: string;
+  eyebrow?: string;
+  body?: string | string[];
+  link?: { href: string; text: string };
+  side?: 'left' | 'right';
+  id?: string;
+  class?: string;
+}
+const { figure, title, eyebrow, body, link, side = 'right', id: given, class: className } = Astro.props;
+const paragraphs = body === undefined ? [] : Array.isArray(body) ? body : [body];
+const id = given ?? idFor('photo', title);
+---
+<section class:list={['prow', `prow--${side}`, className]} aria-labelledby={id}>
+  <div class="grid">
+    <div class="prow__text" data-reveal="up">
+      {eyebrow && <p class="eyebrow prow__eyebrow">{eyebrow}</p>}
+      <h2 id={id} class="prow__title"><Clauses text={title} /></h2>
+      {paragraphs.map((p) => <p class="prow__body">{p}</p>)}
+      {link && <p class="prow__link"><a class="link-draw" href={link.href}>{link.text}</a></p>}
+    </div>
+    <div class="prow__pic" aria-hidden="true">
+      <img src={figures['../figures/' + figure + '.svg']} alt="" width="600" height="420" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</section>
+<style>
+  .prow { padding-top: var(--space-section); }
+  .prow .grid { align-items: center; }
+  .prow__text { grid-row: 1; max-width: 35rem; }
+  .prow--right .prow__text { grid-column: 2 / 7; }
+  .prow--right .prow__pic { grid-column: 7 / 13; }
+  .prow--left .prow__text { grid-column: 7 / 12; }
+  .prow--left .prow__pic { grid-column: 1 / 7; }
+  .prow__pic { grid-row: 1; min-width: 0; }
+  .prow__pic img { display: block; width: min(100%, 36rem); height: auto; margin: auto; }
+  .prow__eyebrow { margin-bottom: 18px; }
+  .prow__title { font-size: var(--t-h2); line-height: var(--lh-h2); }
+  .prow__body { margin-top: 22px; font-size: var(--t-body); line-height: 1.85; color: var(--c-text); }
+  .prow__body + .prow__body { margin-top: 1em; }
+  .prow__link { margin-top: 24px; }
+  @media (max-width: 1100px) {
+    .prow--right .prow__text { grid-column: 1 / 7; }
+    .prow--left .prow__text { grid-column: 7 / 13; }
+  }
+  @media (max-width: 767px) {
+    .prow__text, .prow__pic { grid-row: auto; }
+    .prow__pic { margin-top: 24px; }
+    .prow__pic img { width: min(100%, 24rem); }
+  }
+</style>

@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: '次のページ', nextSite: '次のサイト', sample: 'Proofroomは架空の製品です。システムを選んで同じ3つのリリースを比べます。日付はテスト担当者がサンプルの章を開いた日です。', go: 'リリースを比べる' },
-    pictures: {
-      hero: { name: 'hero', alt: '濃い青緑色の紙を少しずつずらして重ね、扇のように広げています。一番上は薄青色です。' },
-      versions: { name: 'versions', alt: '3つの濃い青緑色の紙封筒を並べ、それぞれを灰青色の紙帯で留めています。' },
-      holes: { name: 'holes', alt: '濃い青緑色の紙に丸い穴が整然と並び、いくつかは穴が開いていません。' },
-      slit: { name: 'slit', alt: '濃い青緑色の紙片が、灰青色の紙にある切り込みを通っています。' },
-      tabs: { name: 'tabs', alt: '濃い青緑色の紙片が、2つの紙留めでマスタード色と薄緑色の紙をつないでいます。' },
-    },
     states: { compatible: '対応', incompatible: '非対応', unknown: '不明', stale: '情報が古い', unavailable: '入手不可' },
     channels: { stable: '安定版', beta: 'ベータ版' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: 'ソフトウェア',
-        headline: 'プロジェクトに合うバージョンを選びましょう。',
-        lede: '翻訳チームは64ビットのシステムAとBで使える安定版のエディターを必要としています。直近の3リリースのうち両方でテスト結果があるのはひとつだけです。開発中のソフトウェア比較を試しましょう。',
+        headline: ['更新する前に', '比べてみる。'],
+        lede: '変更点、動作環境、テスト結果を比較して、自分の環境に合うバージョンを選べます。',
       },
       pages: {
         label: 'リリースガイド',

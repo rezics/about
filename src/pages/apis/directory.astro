@@ -6,10 +6,9 @@ import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
-import HeadPicture from '../../sites/apis/HeadPicture.astro';
 import NextPages from '../../sites/apis/NextPages.astro';
 import Caption from '../../sites/apis/Caption.astro';
-import { pictures, tones } from '../../sites/apis/art';
+import { tones } from '../../sites/apis/art';
 import site from '../../content/sites/apis';
 import '../../sites/apis/apis.css';
 
@@ -19,7 +18,6 @@ const tiles: MasonryItem[] = s.views.tiles.map((t, i) => ({ id: `view-${i}`, nam
 ---
 <MiniSiteLayout>
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
-  <HeadPicture image={pictures.request} />
 
   <Section eyebrow={s.facets.eyebrow} title={s.facets.headline} lead={s.facets.lead}>
     <FactList items={s.facets.rows} />

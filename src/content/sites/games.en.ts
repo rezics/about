@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: 'These examples explore tools in development. The handbook explains what each one covers.',
-  pictures: {
-    hero: 'On warm white paper, a large blue sheet fans out into smaller pieces of blue, purple, and teal.',
-    store: 'A light blue strip passes through a slit in blue paper, with its lower half curled gently upward.',
-    library: 'A shallow tray folded from blue paper has narrow slots across its surface. Blue, light blue, rose, and green paper stand in the slots, with the last one empty.',
-    guides: 'A long blue strip of paper folds several times. The first three folds are open, and the rest are stacked beneath a white sheet.',
-    creators: 'A sheet of blue paper is folded into a small standing pavilion beside one purple and one light blue sheet.',
-  },
   example: {
     langNames: { zh: 'Traditional Chinese', ja: 'Japanese', en: 'English' },
     platforms: { pc: 'PC', console: 'Console', handheld: 'Handheld', mobile: 'Mobile' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: 'Find the right release.',
-      lede: 'The game has a Chinese translation. Does your handheld edition include it? Try the example from The Tide Ledger.',
+      headline: ['Find your way', 'into the game.'],
+      lede: 'Check which release works on your platform, in your language. Find a guide for the one you play.',
     },
     releases: {
       label: 'A fictional adventure',

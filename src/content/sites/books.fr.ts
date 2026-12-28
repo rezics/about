@@ -14,9 +14,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: 'Retrouvez le chapitre déplacé.',
-      lede: 'Vous connaissez la scène du feuilleton. Un ami a le livre de poche. Comparez les deux éditions pour retrouver le même passage.',
-      alt: 'Une rangée de feuilles vert foncé se déploie autour d’une bande vert clair, comme un marque-page.',
+      headline: ['Un livre,', 'plusieurs vies.'],
+      lede: 'Partez d’un titre pour retrouver une traduction, suivre un feuilleton ou repérer le même chapitre dans deux éditions.',
     },
     editions: {
       label: 'Deux éditions',
@@ -24,7 +23,6 @@ const strings: BooksStrings = {
       lead: 'Dans le feuilleton, une lettre arrive avant la traversée. Dans le livre de poche, elle arrive sur l’autre rive. Les deux lecteurs se souviennent du bon chapitre.',
       caption: 'Un exemple tiré du roman fictif The Tide Ledger.',
       link: 'Comparer les éditions',
-      alt: 'Des feuilles vertes de tailles différentes sont empilées, alignées en bas à gauche. L’une est bleu clair.',
     },
     progress: {
       label: 'Lire ensemble',
@@ -50,7 +48,6 @@ const strings: BooksStrings = {
         'Vous voulez laisser le lecteur décider s’il ouvre la lettre ? Essayez les deux chemins dans un livre-jeu avant de publier.',
       ],
       link: 'Écrire un feuilleton dans Studio',
-      alt: 'Une longue bande de papier vert foncé est pliée en pages, puis s’étend à plat. Un petit papier vert clair repose sur le pli.',
     },
     pages: {
       label: 'Livres',
@@ -181,7 +178,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Votre exemplaire est une source.',
       lede: 'Le catalogue indique une autre année de publication. Vérifiez le tirage que vous avez en main avant de proposer une modification.',
-      alt: 'Des fentes de différentes longueurs sont découpées dans une feuille vert foncé. Les morceaux sont rangés sur un carton bleu clair.',
     },
     flow: {
       label: 'Une correction',
@@ -288,7 +284,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Ouvrez les deux sommaires.',
       lede: 'Le même chapitre peut apparaître plus tôt, plus tard ou deux fois. Comparez ses positions avant de conclure à un changement éditorial.',
-      alt: 'Des feuilles vertes de tailles différentes sont empilées, alignées en bas à gauche. L’une est bleu clair.',
     },
     releases: {
       label: 'Trouver les éditions',
@@ -357,9 +352,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: 'Revenez à votre édition.',
-      lede: 'Ma bibliothèque conserve votre lien avec un livre. Reprendre vous ramène à l’édition et à la langue de votre lecture.',
-      alt: 'Trois bandes vert foncé de longueurs différentes sont alignées. Un petit papier vert clair se trouve près de la plus courte.',
+      headline: ['Là où vous', 'en étiez.'],
+      lede: 'Gardez vos futures lectures sur une étagère. À chaque relecture, son propre marque-page.',
     },
     reads: {
       label: 'Sessions de lecture',
@@ -416,7 +410,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Écrivez le prochain chapitre dans Studio.',
       lede: 'Commencez par un manuscrit privé. La fiche du catalogue peut attendre.',
-      alt: 'Une longue bande de papier vert foncé est pliée en pages, puis s’étend à plat. Un petit papier vert clair repose sur le pli.',
     },
     safe: {
       label: 'Un plan privé',

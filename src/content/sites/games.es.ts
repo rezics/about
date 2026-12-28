@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: 'Estos ejemplos exploran herramientas en desarrollo. La guía explica qué abarca cada una.',
-  pictures: {
-    hero: 'Sobre un fondo blanco cálido, una lámina azul grande se abre en abanico desde una esquina en tonos azules, violetas y verde azulado.',
-    store: 'Una hoja azul claro atraviesa una ranura cortada en una lámina azul y se curva suavemente en la parte inferior.',
-    library: 'Una caja baja de papel azul tiene una fila de ranuras. Sobresalen hojas azules, celestes, rosas y verdes, y la última ranura está vacía.',
-    guides: 'Una tira larga de papel azul está plegada varias veces. Los tres primeros pliegues están abiertos y los demás forman una pila cubierta por una hoja blanca.',
-    creators: 'Una lámina azul doblada forma un pequeño puesto. A su lado hay una hoja violeta y otra celeste.',
-  },
   example: {
     langNames: { zh: 'Chino tradicional', ja: 'Japonés', en: 'Inglés' },
     platforms: { pc: 'PC', console: 'Consola', handheld: 'Consola portátil', mobile: 'Móvil' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: 'Encuentra la edición adecuada.',
-      lede: 'El juego tiene traducción al chino. ¿La incluye tu edición portátil? Prueba el ejemplo de The Tide Ledger.',
+      headline: ['Tu forma', 'de jugar.'],
+      lede: 'Comprueba qué edición funciona en tu plataforma y en tu idioma. Busca una guía para la versión que juegas.',
     },
     releases: {
       label: 'Una aventura ficticia',

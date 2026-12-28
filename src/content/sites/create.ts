@@ -1,8 +1,9 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 import type { ModuleFamilyStrings, ModuleSection, ModuleStatement } from './community';
 
 export interface CreateStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
+  hero: CoverText;
   contentsLabel: string;
   writing: ModuleSection;
   world: ModuleSection;
@@ -30,9 +31,8 @@ export interface CreateStrings {
 const strings: CreateStrings = {
   contentsLabel: '本頁內容',
   hero: {
-    headline: '寫下下一章。',
-    lede: '在工作室建立一本私人書籍。寫好一個結局，或讓讀者決定末班車進站時會發生什麼事。',
-    imageAlt: '深色書脊裝訂著邊緣帶有色彩的摺頁。',
+    headline: ['故事從這一筆', '開始。'],
+    lede: '在 Studio 寫下最先浮現的場景。等你準備好，再把它編成章節，交給讀者。',
   },
   writing: {
     label: '初稿',

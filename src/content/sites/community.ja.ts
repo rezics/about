@@ -4,9 +4,9 @@ import type { CommunityStrings } from './community';
 const strings: CommunityStrings = {
   contentsLabel: 'このページの内容',
   hero: {
-    headline: '結末を一緒に読みましょう。',
-    lede: '読書会の仲間は終電が空だと思っています。ひとりだけ乗客を見つけた読者がいます。両方の版を持ち寄って話しましょう。',
-    imageAlt: 'テーブルを囲む椅子のように、濃い色の紙の周りに小さな紙片が集まっています。',
+    headline: ['同じページを', '読んだ人がいる。'],
+    lede: '好きな一節をきっかけに、次の一冊を一緒に読みたい人と出会えます。',
+    example: '読書会の仲間は終電が空だと思っています。ひとりだけ乗客を見つけた読者がいます。両方の版を持ち寄って話しましょう。',
   },
   person: {
     label: '返信',

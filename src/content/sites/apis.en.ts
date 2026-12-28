@@ -75,17 +75,11 @@ export default {
     example: 'Example · ',
     next: { label: 'Continue reading', aria: 'Other API guides' },
     closingBody: 'REZICS is in development. The first public release focuses on books and hosted novels. A general partner API is deferred.',
-    pictures: {
-      hero: 'Several pale blue sheets overlap on warm white paper. Neat rows of round holes line their edges, with a dark blue sheet underneath.',
-      request: 'Five pale blue sheets stand in a row like gates. A dark slate blue strip passes through a cut in each one.',
-      versions: 'Six pale blue card sheets fan out in order, from light to dark, with their top holes aligned one after another.',
-      specs: 'Three sheets of thick pale blue paper overlap, each with a blank square embossed in one corner. Dark slate blue paper shows underneath.',
-      connections: 'A pale blue sheet has a row of holes down its center. Ochre, light green, and deep teal paper strips extend from the edges, each passing through one hole.',
-    },
     home: {
       hero: {
-        headline: 'Check the version your app calls.',
-        lede: 'A station display can read departures without a key. The next API version asks for one. Follow this fictional upgrade, then see how to inspect the REZICS development API.',
+        headline: ['What changes', 'between calls.'],
+        lede: 'Compare API versions, request formats and authentication requirements before an upgrade affects your app.',
+        example: 'A station display can read departures without a key. The next API version asks for one. Follow this fictional upgrade, then see how to inspect the REZICS development API.',
       },
       pages: {
         eyebrow: 'Integration guide',

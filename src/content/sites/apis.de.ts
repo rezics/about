@@ -75,17 +75,11 @@ export default {
     example: 'Beispiel · ',
     next: { label: 'Weiter', aria: 'Weitere API-Anleitungen' },
     closingBody: 'REZICS ist in Entwicklung. Die erste öffentliche Version konzentriert sich auf Bücher und gehostete Romane. Eine allgemeine Partner-API ist zurückgestellt.',
-    pictures: {
-      hero: 'Auf warmweißem Papier liegen mehrere hellblaue Blätter übereinander. An den Rändern sind Reihen runder Löcher. Darunter kommt ein dunkelblaues Blatt zum Vorschein.',
-      request: 'Fünf hellblaue Papierstücke stehen wie Tore in einer Reihe. Ein dunkelgraublaues Band läuft durch die Einschnitte in jedem Blatt.',
-      versions: 'Sechs hellblaue Kartonblätter sind fächerförmig und versetzt angeordnet, von hell bis dunkel. Die runden Löcher oben sind aufeinander ausgerichtet.',
-      specs: 'Drei hellblaue Papierbögen liegen übereinander. In jeder Ecke befindet sich ein leerer quadratischer Prägedruck. Darunter ist dunkelgraublaues Papier zu sehen.',
-      connections: 'In der Mitte eines hellblauen Blatts liegt eine Reihe runder Löcher. Ockerfarbene, hellgrüne und dunkelgrüne Papierstreifen führen von den Rändern zu je einem Loch.',
-    },
     home: {
       hero: {
-        headline: 'Prüfe, welche Version deine App aufruft.',
-        lede: 'Eine Bahnhofsanzeige kann Abfahrten ohne Schlüssel abrufen. Die nächste API-Version verlangt einen. Verfolge dieses fiktive Upgrade und sieh dann, wie du die Entwicklungs-API von REZICS prüfst.',
+        headline: ['Was sich beim', 'Aufruf ändert.'],
+        lede: 'Vergleiche Formate und Anmeldeverfahren verschiedener API-Versionen und prüfe die Folgen für deine Anwendung.',
+        example: 'Eine Bahnhofsanzeige kann Abfahrten ohne Schlüssel abrufen. Die nächste API-Version verlangt einen. Verfolge dieses fiktive Upgrade und sieh dann, wie du die Entwicklungs-API von REZICS prüfst.',
       },
       pages: {
         eyebrow: 'Integrationsleitfaden',

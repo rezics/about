@@ -5,7 +5,7 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
+import PageHead from '../../kit/components/PageHead.astro';
 import { blue, sequence } from './tiles';
 import './games.css';
 
@@ -24,7 +24,7 @@ const tColumns: MasonryPlace[][] = [
 ];
 const tPhone: MasonryRowPlace[][] = [[{ id: 't0' }, { id: 't1' }], [{ id: 't2' }, { id: 't3' }], [{ id: 't4' }]];
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
 <Section eyebrow={s.versions.label} title={s.versions.headline} lead={s.versions.lead}>
   <div slot="wide">

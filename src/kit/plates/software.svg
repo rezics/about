@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sw-sun" x2="0" y2="1">
+      <stop stop-color="#fffbd7"/>
+      <stop offset="1" stop-color="#ffe582"/>
+    </linearGradient>
+    <linearGradient id="sw-enamel" x2=".22" y2="1">
+      <stop stop-color="#fff7c7"/>
+      <stop offset=".68" stop-color="#fce29a"/>
+      <stop offset="1" stop-color="#e3b86b"/>
+    </linearGradient>
+    <linearGradient id="sw-shadow" x2=".2" y2=".9">
+      <stop stop-color="#93ae74"/>
+      <stop offset=".6" stop-color="#609976"/>
+      <stop offset="1" stop-color="#3b705f"/>
+    </linearGradient>
+    <linearGradient id="sw-glass" x2=".16" y2="1">
+      <stop stop-color="#102e39"/>
+      <stop offset=".55" stop-color="#146056"/>
+      <stop offset="1" stop-color="#7bdb92"/>
+    </linearGradient>
+    <linearGradient id="sw-vermillion" x2="0" y2="1">
+      <stop stop-color="#ff9c3c"/>
+      <stop offset=".6" stop-color="#f35425"/>
+      <stop offset="1" stop-color="#a72b17"/>
+    </linearGradient>
+    <pattern id="sw-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+      <path d="M0 0V6" stroke="#153d39" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="sw-scan" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1H6" stroke="#e8ffc4" stroke-width="1.5"/>
+    </pattern>
+    <path id="sw-blink" d="M0-19Q2-2 15 0 1 2 0 19-2 2-15 0-2-1 0-19"/>
+    <path id="sw-pixel" d="M-2-7H2V-2H7V2H2V7H-2V2H-7V-2H-2Z"/>
+    <path id="sw-pine" d="M0-106-14-62-8-65-22-30-12-36-29 0H29L14-37 24-32 8-67 15-61Z"/>
+    <g id="sw-copse">
+      <use href="#sw-pine"/>
+      <use href="#sw-pine" transform="translate(31 0) scale(.76)"/>
+      <use href="#sw-pine" transform="translate(-32 1) scale(.53)"/>
+    </g>
+    <path id="sw-sheet" d="M-72-3-1-39 72-3 0 33Z"/>
+    <path id="sw-tube" d="M54 56Q59 47 77 44 183 32 277 44 301 46 306 59 318 126 308 210 305 230 282 233 184 246 71 233 55 232 51 212 40 132 54 56Z"/>
+    <clipPath id="sw-screen"><use href="#sw-tube"/></clipPath>
+    <g id="sw-key" stroke="#102f32" stroke-linejoin="round" stroke-width="2">
+      <path d="M1 2H21L27 14V25H1Z" fill="#679571"/>
+      <path d="M0 0H21L22 20H1Z" fill="#fff6bd"/>
+      <path d="M5 6H15" stroke-width="2.5"/>
+    </g>
+    <g id="sw-four">
+      <use href="#sw-key"/><use href="#sw-key" x="28"/><use href="#sw-key" x="56"/><use href="#sw-key" x="84"/>
+    </g>
+    <g id="sw-row">
+      <use href="#sw-four"/><use href="#sw-four" x="112"/><use href="#sw-four" x="224"/>
+    </g>
+    <g id="sw-screw">
+      <circle r="5" fill="#ffecaa" stroke="#173d35" stroke-width="2"/>
+      <path d="m-3 3 6-6" stroke="#173d35" stroke-width="2"/>
+    </g>
+  </defs>
+  <path d="M0 0H1600V960H0Z" fill="#cad796"/>
+  <g data-plane="far">
+    <circle cx="1210" cy="416" r="298" stroke="#e5eab0" stroke-width="3" fill="none"/>
+    <circle cx="1210" cy="416" r="286" fill="url(#sw-sun)"/>
+    <!-- The clouds, tree line and terraced lawn -->
+    <g fill="#fff9ce">
+      <path d="M729 374Q790 366 824 347 822 322 852 319 883 243 938 284 967 241 1022 275L1039 336 976 363ZM815 392 952 385V392Z"/>
+      <path d="M1343 433Q1419 427 1458 400 1465 361 1504 367 1543 303 1603 339L1662 306V412ZM1429 449 1661 425 1660 439Z"/>
+      <path d="M744 551 868 541 919 544ZM1445 505 1580 482 1533 498ZM827 228 932 197 889 216ZM1495 304 1613 276 1574 291Z"/>
+    </g>
+    <path fill="#a5bf77" d="M706 826 784 624 818 556l25 5 49-52 361 50 88 15 150-103 20 11 99-59 48 8v325L764 825Z"/>
+    <path fill="#dbea99" d="m1401 533 90-62 20 11 99-59-24 43-66 25-26-4ZM869 548l23-39 27 23-20-7Z"/>
+    <path fill="#73a667" d="M736 793Q804 549 953 617L1257 543Q1467 602 1653 509V815H730Z"/>
+    <g fill="#4e8a5e">
+      <use href="#sw-copse" transform="translate(847 644) scale(.8)"/>
+      <path d="M788 684Q842 611 928 611L964 635Q868 622 788 684Z"/>
+      <use href="#sw-copse" transform="translate(1445 627) scale(.96)"/>
+      <use href="#sw-copse" transform="translate(1530 596) scale(.66)"/>
+      <use href="#sw-pine" transform="translate(1587 571) scale(.58)"/>
+    </g>
+    <path fill="#397457" d="M890 708Q1178 654 1660 555V790L883 829Z"/>
+    <path fill="#a9c372" d="M-90 921Q638 940 885 680L1652 623V1010H-87Z"/>
+    <path d="M242 916Q550 895 1068 704M1529 667 1644 677M732 850 503 863M1175 913 1579 945M1404 825 1660 842" stroke="#e6e892" fill="none" stroke-width="5"/>
+    <path d="M-40 970Q552 929 1121 787 1285 758 1657 812V1015H-40Z" fill="#95b862"/>
+    <path d="M994 913 706 934 1055 929ZM1342 869 1535 903 1659 916 1565 892ZM1275 731 1656 751 1512 734Z" fill="#719d55"/>
+    <g fill="#fff7ad">
+      <use href="#sw-blink" x="867" y="173"/>
+      <use href="#sw-blink" x="1519" y="248"/>
+      <use href="#sw-blink" x="778" y="490"/>
+      <use href="#sw-pixel" x="1579" y="210"/>
+      <use href="#sw-pixel" x="1561" y="325"/>
+      <use href="#sw-pixel" x="913" y="86"/>
+      <use href="#sw-pixel" x="822" y="259"/>
+      <use href="#sw-pixel" x="1017" y="141"/>
+    </g>
+  </g>
+  <g data-plane="near">
+    <!-- Smoke from the little rooftop workshop -->
+    <path fill="#fffde1" d="M1302 257C1277 158 1340 142 1369 145 1390 119 1428 127 1453 123 1491 87 1496 82 1532 78 1574 19 1636 18 1660 13L1660 108Q1586 96 1546 119 1513 148 1484 149 1459 175 1394 163 1322 151 1302 257"/>
+    <path fill="#fff6bf" d="M1302 257C1338 123 1488 202 1569 119 1490 221 1332 144 1302 257M1500 179Q1594 157 1652 104V123Q1588 171 1500 179"/>
+    <path fill="#4d804d" d="m784 761 95-60 268-65 341 45 170 72-390 93-489-69Z"/>
+    <path fill="#2f6047" d="m812 767 136-74 469-56 109 67-121 42-72-10-134 98Z"/>
+    <g transform="translate(87 65) scale(.925)">
+      <!-- A cloth-bound lead from the mouse to the rear panel -->
+      <path d="M1408 609C1564 581 1553 738 1440 694 1379 673 1372 711 1372 740" stroke="#142f2f" stroke-width="14" fill="none"/>
+      <path d="M1408 605C1564 577 1553 734 1440 690 1379 669 1372 707 1372 736" stroke="#efc95b" stroke-width="4" fill="none"/>
+      <!-- Housing -->
+      <g stroke="#123634" stroke-linejoin="round">
+        <path fill="#102e30" d="m920 618 469-81 31 18v89l-150 78-350-50Z"/>
+        <path d="M910 292 1068 208Q1082 201 1097 203L1413 247Q1433 250 1433 274V607Q1433 625 1417 634L1251 721 932 670Z" fill="url(#sw-shadow)" stroke-width="5"/>
+        <path d="m910 292 158-84q14-7 29-5l316 44q10 1 16 11l-173 94-330-40Z" fill="#fff9c9" stroke-width="4"/>
+        <path d="M929 287 1078 209 1407 254 1341 289 1205 318Z" fill="#ffe79a" stroke="none"/>
+        <path d="M1279 349 1426 271M1281 697 1426 620" stroke="#c9df8a" stroke-width="4"/>
+        <path d="M1309 326V682L1320 675V319Z" fill="#173d35" stroke-width="2"/>
+        <path d="M1315 320V674" stroke="#ffda7a" stroke-width="4"/>
+        <path d="M1293 341V686" stroke-dasharray="2 5" stroke-width="18"/>
+        <path d="M1341 352V425M1358 343V416M1375 334V407M1392 325V398M1409 316V389" stroke-linecap="round" stroke-width="10"/>
+        <path d="M1337 345V418M1354 336V409M1371 327V400M1388 318V391M1405 309V382" stroke-linecap="round" stroke="#bcd881" stroke-width="2.5"/>
+        <path d="M1327 480 1428 427V603L1327 656Z" fill="url(#sw-hatch)" stroke="none"/>
+        <path d="M1330 485 1426 435M1330 473 1426 423" stroke-width="3"/>
+        <use href="#sw-screw" x="1336" y="312"/>
+        <use href="#sw-screw" x="1410" y="277"/>
+        <use href="#sw-screw" x="1336" y="647"/>
+        <use href="#sw-screw" x="1415" y="607"/>
+      </g>
+      <!-- A doorway, a brass porthole and the short flight of stairs -->
+      <g transform="matrix(1 -.52 0 1 1348 633)" stroke="#113431" stroke-width="4">
+        <path d="M-4 0V-89C-4-145 64-145 64-89V0Z" fill="#edba61"/>
+        <path d="M4 0V-86C4-133 56-133 56-86V0Z" fill="url(#sw-vermillion)"/>
+        <circle cx="30" cy="-82" r="17" fill="#ffeaa2"/>
+        <circle cx="30" cy="-82" r="11" fill="#15493d"/>
+        <path d="M37-88 27-78M30-91 22-83" stroke="#79bf8b" stroke-width="3"/>
+        <path d="M12-4V-54H47V-4" fill="none" stroke="#a63818"/>
+        <use href="#sw-screw" x="45" y="-51"/>
+        <path d="M-7-1H67L85 10V22L103 33V45L121 56V68L138 79V91H63L-7 11Z" fill="#153d36"/>
+        <path d="M-7-1H67L85 10H11ZM11 22H85L103 33H29ZM29 45H103L121 56H47ZM47 68H121L138 79H64Z" fill="#ffdb7b" stroke-width="2"/>
+        <path d="M-7 0 11 10V22L29 33V45L47 56V68L64 79V91L-7 50Z" fill="#467863" stroke-width="3"/>
+      </g>
+      <!-- Radio mast, observatory and roof vents -->
+      <path d="m976 286 77-41 269-4 54 9-92 50Z" fill="#a7b572"/>
+      <g stroke="#163b36" stroke-linejoin="round">
+        <path d="M1062 277 1106 139 1140 280M1106 137V95M1106 153V282M1083 218 1126 241 1069 255 1135 271M1092 184 1118 203 1082 216" fill="none" stroke-width="4"/>
+        <path d="m1104 126-83 21 81 6Z" fill="#f65020" stroke-width="3"/>
+        <path d="m1102 129-34 8 34 2" fill="#ffac40" stroke="none"/>
+        <circle cx="1106" cy="95" r="9" fill="#f95420" stroke-width="3"/>
+        <path d="M1128 81Q1141 95 1128 110M1141 70Q1164 95 1141 120M1084 81Q1071 95 1084 110M1071 70Q1048 95 1071 120" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M1299 259V209L1327 205V258Z" fill="url(#sw-vermillion)" stroke-width="4"/>
+        <path d="M1294 201 1332 199V212L1294 214Z" fill="#ffcf66" stroke-width="4"/>
+        <path d="M1253 272 1274 222H1298V269Z" fill="#285545" stroke-width="4"/>
+        <ellipse cx="1214" cy="270" rx="76" ry="17" fill="#193a34" stroke-width="5"/>
+        <path d="M1153 265V216H1275V265Q1216 291 1153 265Z" fill="#f8b844" stroke-width="4"/>
+        <path d="M1160 242V263M1179 246V268M1200 249V270M1223 249V270M1247 246V268M1266 241V263" stroke-width="10"/>
+        <path d="M1146 216C1148 130 1280 130 1282 216Q1219 248 1146 216Z" fill="url(#sw-vermillion)" stroke-width="5"/>
+        <path d="M1214 153C1187 153 1172 198 1176 225Q1197 230 1213 229Z" fill="#ffa238" stroke-width="3"/>
+        <path d="M1215 153Q1253 170 1253 224M1149 205Q1205 232 1281 204" fill="none" stroke-width="3"/>
+        <path d="M1140 213Q1220 246 1289 212V222Q1217 258 1140 223Z" fill="#ffe482" stroke-width="3"/>
+        <path fill="#19493b" d="M1203 186 1252 136 1279 151 1232 207Z" stroke-width="5"/>
+        <path fill="#eeae4e" d="m1206 176 17-17 29 18-16 20Z" stroke-width="3"/>
+        <ellipse transform="translate(1265 143) rotate(32)" rx="23" ry="12" fill="#ffed9c" stroke-width="4"/>
+        <ellipse transform="translate(1265 143) rotate(32)" rx="15" ry="7" fill="#163f39" stroke-width="3"/>
+        <path d="m1262 137 10 6" stroke="#abe5a8" stroke-width="3"/>
+        <path d="M1002 277 1030 262M1018 279 1046 264M1034 281 1062 266M1050 283 1078 268M1287 306 1315 291M1303 308 1331 293" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <!-- Enamel fascia and cathode-ray tube -->
+      <g transform="translate(899 288) skewY(8)">
+        <rect width="367" height="382" rx="24" fill="url(#sw-enamel)" stroke="#153931" stroke-width="6"/>
+        <path d="M7 329V28Q7 6 26 6H342" stroke="#ffffdd" stroke-width="6" fill="none"/>
+        <path d="M10 353Q15 371 36 371H334Q356 371 356 348V22" stroke="#b98445" stroke-width="6" fill="none"/>
+        <rect x="24" y="20" width="318" height="241" rx="36" fill="#113934" stroke="#174037" stroke-width="4"/>
+        <path d="M27 229 62 201 310 198 339 228Q336 257 309 258H57Q30 257 27 229" fill="#9ab678"/>
+        <path d="M337 53V226L301 210 288 54Z" fill="#477763"/>
+        <path d="M27 56V225L63 210 73 54Z" fill="#557a60"/>
+        <use href="#sw-tube" fill="url(#sw-glass)"/>
+        <g clip-path="url(#sw-screen)">
+          <path d="m30 195 45-43 22 9 58-45 86 64 52-35 36 43v68H21Z" fill="#1c6a55"/>
+          <path d="M26 197Q100 170 190 206L296 169 327 185V256H24Z" fill="#12433e"/>
+          <path d="M192 229Q254 209 311 203M75 210 107 215M104 226 157 229" stroke="#7fc990" stroke-width="1.5"/>
+          <g fill="#fff0a2">
+            <use href="#sw-pixel" x="85" y="101"/>
+            <use href="#sw-pixel" x="251" y="82"/>
+            <use href="#sw-pixel" x="282" y="136"/>
+            <use href="#sw-pixel" x="87" y="188"/>
+            <use href="#sw-pixel" x="260" y="201"/>
+            <path d="M139 65h5v5h-5ZM101 133h5v5h-5ZM197 66h5v5h-5ZM63 158h5v5h-5ZM226 204h5v5h-5Z"/>
+          </g>
+          <g transform="translate(182 120)" stroke="#0b302d" stroke-width="4">
+            <use href="#sw-sheet" y="50" fill="#7ddd91"/>
+            <use href="#sw-sheet" y="34" fill="#c3ed8d"/>
+            <use href="#sw-sheet" y="17" fill="#ffb441"/>
+            <use href="#sw-sheet" fill="#ffef99"/>
+            <path fill="#f25222" stroke-width="2" d="m-29 0 31-16 27 11L-3 11Z"/>
+          </g>
+          <path d="M43 149 156 30 222 27 44 208ZM54 214 237 31H257L66 226Z" fill="#b2f4ba" opacity=".13"/>
+          <path d="M44 37H322V249H44Z" fill="url(#sw-scan)" opacity=".17"/>
+        </g>
+        <use href="#sw-tube" stroke="#102e30" stroke-width="6" fill="none"/>
+        <path d="M63 95Q64 61 80 60L139 54M290 211Q288 218 255 222" stroke="#ddffc8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M7 275H360" stroke="#fff4b6" stroke-width="3"/>
+        <path d="M7 272H360" stroke="#174239" stroke-width="2"/>
+        <rect x="27" y="294" width="50" height="49" rx="6" fill="#143e36"/>
+        <rect x="33" y="300" width="38" height="35" rx="5" fill="url(#sw-vermillion)"/>
+        <path d="M37 307H67M52 311V322" stroke="#ffed96" stroke-width="3"/>
+        <path d="M102 295V338M113 295V338M124 295V338M135 295V338M146 295V338M157 295V338" stroke="#204535" stroke-width="6" stroke-linecap="round"/>
+        <path d="M195 303H324" stroke="#103836" stroke-width="18" stroke-linecap="round"/>
+        <path d="M197 297H321" stroke="#508561" stroke-width="4"/>
+        <path d="M206 315H318" stroke="#fff2b2" stroke-width="3"/>
+        <circle cx="319" cy="333" r="8" fill="#e74f25" stroke="#173d35" stroke-width="3"/>
+        <path d="M288 335H299" stroke="#143931" stroke-width="4"/>
+        <use href="#sw-screw" x="20" y="357"/>
+        <use href="#sw-screw" x="343" y="357"/>
+      </g>
+      <!-- The mechanical keyboard -->
+      <path d="M800 750 912 710 1285 729V750L1173 820 800 768Z" fill="#49816c" stroke="#0c3532" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M800 750 1173 799V820L800 768Z" fill="#e0b769" stroke="#0c3532" stroke-width="4"/>
+      <g transform="matrix(1 .14 -.73 .45 913 680)">
+        <rect width="373" height="151" rx="9" fill="#ffeeb0" stroke="#0b3430" stroke-width="7"/>
+        <rect x="12" y="9" width="346" height="130" fill="#183d37" rx="4"/>
+        <use href="#sw-row" x="17" y="9"/>
+        <use href="#sw-row" x="19" y="40"/>
+        <use href="#sw-row" x="19" y="71"/>
+        <use href="#sw-key" x="19" y="102"/>
+        <use href="#sw-key" x="47" y="102"/>
+        <use href="#sw-key" x="75" y="102"/>
+        <use href="#sw-key" x="271" y="102"/>
+        <use href="#sw-key" x="299" y="102"/>
+        <use href="#sw-key" x="327" y="102"/>
+        <path d="M103 102H265V127H103Z" fill="#78aa79" stroke="#0e3b34" stroke-width="2"/>
+        <path d="M103 102H264V121H103ZM17 9H38V28H17ZM327 71H349V90H327Z" fill="#fa722d" stroke="#0c3934" stroke-width="2"/>
+      </g>
+      <ellipse cx="1362" cy="774" rx="69" ry="16" fill="#163e34"/>
+      <path d="M1306 758Q1315 715 1356 714C1391 714 1423 730 1415 752L1398 770Q1391 778 1374 777L1317 769Q1303 767 1306 758Z" fill="url(#sw-vermillion)" stroke="#103730" stroke-width="5"/>
+      <path d="M1319 736Q1347 721 1416 743M1358 732Q1365 720 1377 717M1311 753Q1396 770 1411 754" stroke="#143b32" stroke-width="3" fill="none"/>
+      <path d="M1321 744 1342 741" stroke="#ffec94" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g fill="#fff5b1">
+      <use href="#sw-blink" x="1481" y="764"/>
+      <use href="#sw-blink" x="962" y="836"/>
+      <use href="#sw-pixel" x="755" y="731"/>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { MiniSite } from '../schema';
 
 
@@ -7,7 +8,7 @@ export interface Item {
 }
 
 export interface IndexStrings {
-  hero: { eyebrow: string; headline: string; lede: string; alt: string };
+  hero: CoverText & { example: string };
   names: {
     label: string;
     headline: string;
@@ -17,7 +18,7 @@ export interface IndexStrings {
     caption: string;
   };
   people: { label: string; headline: string; lead: string; rows: Item[]; characters: string };
-  layers: { label: string; headline: string; lead: string; alt: string; items: Item[]; aside: string };
+  layers: { label: string; headline: string; lead: string; items: Item[]; aside: string };
   relations: {
     label: string;
     headline: string;
@@ -48,10 +49,9 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: '使用方式',
-      headline: '從書名找到那本書。',
-      lede: '朋友用日文書名推薦小說，譯本早已在你的書架上。目錄能將兩者連起來。',
-      alt: '深色紙上排著許多方形紙片，其中一張翹起一角。',
+      headline: ['從一個名字，', '走進一部作品。'],
+      lede: '循著書名、譯者和創作者的足跡，找到不同語言裡的同一個故事。',
+      example: '朋友用日文書名推薦小說，譯本早已在你的書架上。目錄能將兩者連起來。',
     },
     names: {
       label: '標題',
@@ -79,7 +79,6 @@ export default {
       label: '收藏庫',
       headline: '選擇你讀的那一本。',
       lead: '對結局的評論、第 217 頁的引文，以及妹妹借走平裝書的紀錄，各有適合存放的地方。',
-      alt: '深灰、灰色與綠色紙張交疊，一角向上捲起。',
       items: [
         { title: '作品', body: '開啟小說，追蹤故事相關討論或撰寫評論。' },
         { title: '版本', body: '選擇語言、出版社和格式。引用第 217 頁時，請選這個條目。' },

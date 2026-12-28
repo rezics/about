@@ -4,9 +4,8 @@ import type { CreateStrings } from './create';
 const strings: CreateStrings = {
   contentsLabel: '이 페이지 내용',
   hero: {
-    headline: '다음 장을 써 보세요.',
-    lede: '스튜디오에서 비공개 책을 시작하세요. 결말을 하나 쓰거나 막차가 들어올 때 무슨 일이 생길지 독자가 결정하게 하세요.',
-    imageAlt: '가장자리에 색을 입힌 접힌 종이를 짙은 색 표지가 묶고 있습니다.',
+    headline: ['한 줄에서 시작한', '이야기.'],
+    lede: '떠오른 장면부터 Studio에 적어 보세요. 장면을 모아 한 장을 완성하고, 준비가 되면 독자에게 전하세요.',
   },
   writing: {
     label: '초고',

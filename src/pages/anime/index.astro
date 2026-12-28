@@ -1,9 +1,9 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import TileMasonry, { type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
@@ -13,7 +13,6 @@ import { cues } from '../../content/media-examples';
 import { partById } from '../../kit/content';
 import { kinds } from '../../content/kinds';
 import site from '../../content/sites/anime';
-import { heroPhoto, sectionPhoto } from '../../sites/anime/pictures';
 import { kindTile, pageTile } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
@@ -46,11 +45,11 @@ const neighbours = s.neighbours.tiles.map((t) => kindTile(t.to, t.label));
 const neighbourColumns: MasonryPlace[][] = neighbours.map((t) => [{ id: t.id, h: 1 }]);
 ---
 <MiniSiteLayout>
-  <PhotoHero class="anime-hero" title={s.hero.headline} lede={s.hero.lede} image={heroPhoto(s.hero.photo)} bar>
+  <Cover story={s.hero}>
     <ProductCall href="#cues" label={cues.action} />
-  </PhotoHero>
+  </Cover>
 
-  <Section id="cues" eyebrow={cues.episode} title={cues.title} lead={cues.intro}>
+  <Section id="cues" eyebrow={cues.episode} title={cues.title} lead={[s.hero.example, cues.intro]}>
     <CueSheet />
     <p class="cue-summary">{cues.conclusion}</p>
     <a class="link-draw" href="/anime/credits/">{cues.link}</a>
@@ -60,24 +59,24 @@ const neighbourColumns: MasonryPlace[][] = neighbours.map((t) => [{ id: t.id, h:
     <TileMasonry slot="wide" items={pages} columns={pageColumns} phone={pagePhone} height={520} phoneRow={156} label={s.pages.eyebrow} />
   </Section>
 
-  <PhotoRow
+  <FigureRow
     side="right"
     eyebrow={s.schedule.eyebrow}
     title={s.schedule.headline}
     body={s.schedule.body}
     link={{ href: '/anime/seasons/', text: s.schedule.link }}
-    image={sectionPhoto(s.schedule.photo)}
+    figure="ledger"
   />
 
   <Statement text={s.next.text} sub={s.next.muted} />
 
-  <PhotoRow
+  <FigureRow
     side="left"
     eyebrow={s.spoilers.eyebrow}
     title={s.spoilers.headline}
     body={s.spoilers.body}
     link={{ href: '/anime/discussion/', text: s.spoilers.link }}
-    image={sectionPhoto(s.spoilers.photo)}
+    figure="spoiler"
   />
 
   <Section eyebrow={s.parts.eyebrow} title={s.parts.headline} lead={s.parts.lead}>

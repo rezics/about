@@ -1,14 +1,10 @@
+import type { CoverText } from '../schema';
 import type { KindId, MiniSite, PartId } from '../schema';
 
 /** A title and its line: facts rows, tiles. */
 export interface Row {
   title: string;
   body: string;
-}
-/** A still-life from the site's paper series (public/images/sites/anime/<src>-<w>.avif|webp). */
-export interface Photo {
-  src: 'hero' | 'weeks' | 'covered' | 'threads' | 'sources';
-  alt: string;
 }
 /** An inner page's opening: the h1 and its line. */
 export interface Head {
@@ -42,11 +38,11 @@ export type AnimeStrings = {
   };
   landing: {
     closing: ClosingCopy;
-    hero: Head & { photo: Photo };
+    hero: CoverText & { example: string };
     pages: Section & { lines: { slug: string; line: string }[] };
-    schedule: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
+    schedule: { eyebrow: string; headline: string; body: string; link: string };
     next: Statement;
-    spoilers: { eyebrow: string; headline: string; body: string; link: string; photo: Photo };
+    spoilers: { eyebrow: string; headline: string; body: string; link: string };
     parts: Section & { notes: Partial<Record<PartId, string>> };
     neighbours: Section & { tiles: { to: KindId; label: string }[] };
   };
@@ -54,7 +50,7 @@ export type AnimeStrings = {
     closing: ClosingCopy;
     head: Head;
     marks: Section & { rows: Row[] };
-    zones: { eyebrow: string; headline: string; body: string[]; photo: Photo };
+    zones: { eyebrow: string; headline: string; body: string[] };
     known: Section & { rows: Row[] };
     years: Section;
     /** One line that previews the next page. */
@@ -72,7 +68,7 @@ export type AnimeStrings = {
   discussion: {
     closing: ClosingCopy;
     head: Head;
-    spoiler: { eyebrow: string; headline: string; body: string; photo: Photo };
+    spoiler: { eyebrow: string; headline: string; body: string };
     position: Section & { rows: Row[] };
     conversations: Section & { rows: Row[] };
     spaces: Section & { tiles: Row[] };
@@ -92,14 +88,14 @@ export type AnimeStrings = {
     closing: ClosingCopy;
     head: Head;
     record: Section & { rows: Row[] };
-    voice: { eyebrow: string; headline: string; body: string; photo: Photo };
+    voice: { eyebrow: string; headline: string; body: string };
     studio: Section;
     next: string;
   };
   adaptations: {
     closing: ClosingCopy;
     head: Head;
-    example: { eyebrow: string; headline: string; body: string; photo: Photo };
+    example: { eyebrow: string; headline: string; body: string };
     /** Generic family: each tile in the colour of its kind (null: a relation still to confirm). */
     family: Section & { tiles: { kind: KindId | null; relation: string; name: string }[] };
     scoped: Section;
@@ -190,12 +186,9 @@ const site: MiniSite<AnimeStrings> = {
         body: '手冊示範如何從單集配樂追查錄音，即使沒有影片可播放也能查。',
       },
       hero: {
-        headline: '這首歌出現了兩次。',
-        lede: '兩次用的是同一份錄音嗎？透過開發中的 REZICS 目錄，追查虛構動畫中的兩個場景。',
-        photo: {
-          src: 'hero',
-          alt: '一條玫瑰色的長紙帶摺成十二面，立在暖白的紙上，末端壓著一張炭黑與一張灰紫的紙。',
-        },
+        headline: ['畫面漸暗，', '旋律還在。'],
+        lede: '從熟悉的聲音回到那一幕，認識為角色配音、為故事寫下旋律的人。',
+        example: '兩次用的是同一份錄音嗎？透過開發中的 REZICS 目錄，追查虛構動畫中的兩個場景。',
       },
       pages: {
         eyebrow: '探索系列',
@@ -214,10 +207,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: '特別篇可能讓集數往後移。',
         body: '朋友記得是第八集，你手上的版本卻標成第九集。先核對標題和剪輯版，再對照時間。',
         link: '確認單集',
-        photo: {
-          src: 'weeks',
-          alt: '玫瑰色的窄紙條排成四行，像一週一週的日程；其中一條是灰紫色，一處空著。',
-        },
       },
       next: { text: '下次從錄音開始查。', muted: '它能帶另一位聽眾回到港口。' },
       spoilers: {
@@ -225,10 +214,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: '問起歌曲，也保留劇情驚喜。',
         body: '分享集數、剪輯版和時間點。其他人就能核對演奏者，還能保留誰拆了信的懸念。',
         link: '撰寫場景筆記',
-        photo: {
-          src: 'covered',
-          alt: '一條摺成數面的玫瑰色紙帶平放著，後段被一張邊角微微翻起的炭黑紙蓋住。',
-        },
       },
       parts: {
         eyebrow: '佐證資料',
@@ -284,10 +269,6 @@ const site: MiniSite<AnimeStrings> = {
           '一版從人潮擁擠的碼頭開始，另一版先回顧前情。同一時間點可能對應不同場景。',
           '朋友看的是較長的版本時，除了時間碼，也描述一下港口的鐘聲。',
         ],
-        photo: {
-          src: 'weeks',
-          alt: '玫瑰色的窄紙條排成四行，像一週一週的日程；其中一條是灰紫色，一處空著。',
-        },
       },
       known: {
         eyebrow: '來源',
@@ -368,10 +349,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: '劇透',
         headline: '標題別透露結局。',
         body: '註明貼文談到第幾集。後續情節請加上劇透警告，尤其是比較動畫和原著時。',
-        photo: {
-          src: 'covered',
-          alt: '一條摺成數面的玫瑰色紙帶平放著，後段被一張邊角微微翻起的炭黑紙蓋住。',
-        },
       },
       position: {
         eyebrow: '場景出處',
@@ -473,10 +450,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: '演員陣容',
         headline: '船長還有另一個聲音。',
         body: '查一句台詞時，先看角色在這一集的戲分。確認音軌語言後，再找配音員的其他作品。',
-        photo: {
-          src: 'threads',
-          alt: '一張玫瑰色的紙沿邊打了一排小孔，三條棉線從孔裡拉出，各繫著一張藍、灰紫與玫瑰色的小紙片。',
-        },
       },
       studio: {
         eyebrow: '其他來源',
@@ -498,10 +471,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: '信在另一天送達。',
         body: '這部虛構動畫改編自小說。漫畫版多用了一章描寫畫家。同一場景可能出現在各部作品的不同段落。',
-        photo: {
-          src: 'sources',
-          alt: '一張直式的深綠紙、一張較小的炭黑紙與一張橫式的玫瑰色紙層層錯開疊放，旁邊另有一張藍色小紙。',
-        },
       },
       family: {
         eyebrow: '相關作品',

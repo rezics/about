@@ -16,7 +16,8 @@ when updating a topic. The other routes inspect files, assess
 a sample result, use one guide locally and write instructions for a new task.
 Separate reading a guide, running a tool, saving a note and publishing material.
 
-The lime paper series uses a fold, folder, bundle, fan and slit. The
-[image settings](site.ts) retain the layered side for phone heroes and use
-640-pixel section images on phones. Check word spacing where headings join
-two clauses and keep file names readable at small widths.
+The [paper bird rising from a book](../../kit/plates/skills.svg) leads to the
+three guides at `#example`. The toolbox `FigureRow` links to Files. Inner pages
+use a compact [`PageHead`](../../kit/components/PageHead.astro) followed by tabs.
+Check word spacing where headings join two clauses and keep file names
+readable at small widths.

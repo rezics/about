@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
@@ -31,12 +31,12 @@ const c = s.community;
       <Note text={c.list.caption} />
     </Section>
 
-    <PhotoRow
+    <FigureRow
       side="left"
       eyebrow={c.zone.label}
       title={c.zone.headline}
       body={[c.zone.body, c.zone.routes]}
-      image={{ src: '/images/sites/mcp/zone', widths: [640, 1200], width: 1200, height: 800, alt: s.pictures.zone }}
+      figure="club"
     />
 
     <Next eyebrow={s.next.page} title={c.next} masonry={nextPages('community')} />

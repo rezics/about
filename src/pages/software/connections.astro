@@ -2,20 +2,19 @@
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import TileMasonry from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Body from '../../sites/software/Body.astro';
 import Next from '../../sites/software/Next.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import site from '../../content/sites/software';
 import { siteById } from '../../kit/sites';
-import { kindTile, sectionPicture } from '../../sites/software/site';
+import { kindTile } from '../../sites/software/site';
 
 const s = site.strings.connections;
-const { common, pictures } = site.strings;
+const { common } = site.strings;
 const kindRows = s.kinds.rows.map((r) => ({ title: siteById(r.kind)!.name, body: r.body }));
 const kindTiles = s.kinds.rows.map((r) => kindTile(r.kind, r.line));
 const kindColumns = kindTiles.map((t) => [{ id: t.id, h: 1 }]);
@@ -24,10 +23,9 @@ const nextKind = site.next as 'visual-novels';
 const next = [kindTile(nextKind)];
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" media="phone" image={sectionPicture(pictures.tabs)} />
   <PageHead label={site.name} title={s.hero.headline} lede={s.hero.lede} />
 
-  <PhotoRow priority side="left" eyebrow={s.relations.label} title={s.relations.headline} body={s.relations.lead} image={sectionPicture(pictures.tabs)} />
+  <FigureRow side="left" eyebrow={s.relations.label} title={s.relations.headline} body={s.relations.lead} figure="bridge" />
   <Body>
     <FactList items={s.relations.rows} />
   </Body>

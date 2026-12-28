@@ -4,9 +4,9 @@ import type { TrustStrings } from './trust';
 const strings: TrustStrings = {
   contentsLabel: 'このページの内容',
   hero: {
-    headline: 'クレジットを確認しましょう。',
-    lede: '手元のペーパーバック版には翻訳者が2人、カタログには1人載っています。根拠を確かめ、修正を提案します。',
-    imageAlt: '5枚の紙が重なり、端に見出しのタブが付いています。',
+    headline: ['その名が載った', 'ページへ。'],
+    lede: '記録の出典に戻ってクレジットを確かめ、次の読者がたどれるように根拠を残せます。',
+    example: '手元のペーパーバック版には翻訳者が2人、カタログには1人載っています。根拠を確かめ、修正を提案します。',
   },
   marks: {
     label: '情報源',

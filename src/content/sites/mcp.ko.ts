@@ -4,14 +4,6 @@ import type { McpStrings } from './mcp';
 const strings: McpStrings = {
   next: { page: '다음 페이지', site: '다음 사이트' },
 
-  pictures: {
-    hero: '황토색 종이 몇 장이 구멍을 통과하는 종이 끈으로 서로 연결되어 있고 옅은 파란 종이와 연두색 종이도 함께 묶여 있다.',
-    records: '황토색 종이 가장자리의 구멍에 종이 끈으로 빈 작은 꼬리표 몇 개가 연결되어 있고 구멍 하나는 비어 있다.',
-    identity: '종이 한 장이 네 부분으로 나뉘어 조금씩 떨어져 있다. 황토색 두 조각, 짙은 청록색 한 조각과 옅은 파란색 한 조각이다.',
-    versions: '같은 크기의 종이 다섯 장이 짙은색부터 옅은색 순서로 놓여 있고 마지막 장은 흰색이다.',
-    zone: '황토색 종이 한 장을 작은 입체 병풍으로 접고 옆에 작은 종이 조각 몇 개를 놓았다.',
-  },
-
   pageLines: {
     directory: '이 세션의 도구 찾기',
     evidence: '작업 보고서 예시 읽기',
@@ -22,9 +14,8 @@ const strings: McpStrings = {
 
   landing: {
     hero: {
-      label: 'Model Context Protocol',
-      headline: '어시스턴트의 도구를 확인하세요.',
-      lede: '로컬 어시스턴트는 내보낸 채팅을 읽을 수 있습니다. REZICS에 연결해 모델 개발자를 확인하세요. 개발 중인 각 구성의 도구를 살펴보세요.',
+      headline: ['도우미가 쓸 수', '있는 도구.'],
+      lede: '로컬 파일을 읽거나 온라인에서 기록을 찾을 때 도우미가 어떤 데이터에 접근할 수 있는지 살펴보세요.',
     },
     record: {
       label: '접근 권한 비교',

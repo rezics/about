@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="novels-sky" x1=".35" y1="0" x2=".44" y2=".84">
+      <stop stop-color="#f69cbc"/>
+      <stop offset=".44" stop-color="#ffb8bf"/>
+      <stop offset="1" stop-color="#ffe1bd"/>
+    </linearGradient>
+    <radialGradient id="novels-light">
+      <stop stop-color="#fff6cb"/>
+      <stop offset=".52" stop-color="#fff7c1" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#fff6c3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="novels-glass" x1="0" y1=".3" x2=".8" y2=".7">
+      <stop stop-color="#ffba8f"/>
+      <stop offset=".56" stop-color="#dd6480"/>
+      <stop offset="1" stop-color="#7c3967"/>
+    </linearGradient>
+    <linearGradient id="novels-roof" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="#ffefb2"/>
+      <stop offset=".15" stop-color="#f69989"/>
+      <stop offset=".5" stop-color="#b75579"/>
+      <stop offset="1" stop-color="#713260"/>
+    </linearGradient>
+    <path id="novels-flash" d="M0-20Q1-1 15 0 1 1 0 20-1 1-15 0-1-1 0-20Z"/>
+    <g id="novels-post">
+      <path d="M-3 0-2-90H2L3 0ZM-20-80H20V-76H-20ZM-13-70H13V-67H-13Z"/>
+      <path d="M-16-80V-85M-8-80V-85M8-80V-85M16-80V-85M11-68V-73M-11-68V-73" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <path id="novels-petal" d="M0 1C-3-2-34-20-8-44L0-36 7-44C34-22 5-3 0 1Z"/>
+    <g id="novels-bloom">
+      <use href="#novels-petal"/>
+      <use href="#novels-petal" transform="rotate(72)"/>
+      <use href="#novels-petal" transform="rotate(144)"/>
+      <use href="#novels-petal" transform="rotate(216)"/>
+      <use href="#novels-petal" transform="rotate(288)"/>
+      <path fill="#c43959" d="M0-25 4-6 22-9 8 1 14 19 0 7-14 19-8 2-24-9-5-6Z"/>
+      <path fill="#ffe8b2" opacity=".45" d="M0-21V-35L7-42Q15-34 10-21L4-11ZM14-4 32-12 41-6Q38 3 19 1ZM9 8 25 30Q17 32 9 20ZM-12 2-33-9-41-4Q-34 4-27 3Z"/>
+      <path stroke="#da5570" fill="none" stroke-width="1.7" d="M-9-26 0 0 11-23M-25-2 0 0 26-2M-6 25 0 0 5 24"/>
+      <path stroke="#ffbc56" fill="none" stroke-width="5" stroke-linecap="round" d="M-9-26h.1M11-23h.1M-25-2h.1M26-2h.1M-6 25h.1M5 24h.1"/>
+      <circle r="5" fill="#ffe890"/>
+    </g>
+    <g id="novels-leaf">
+      <path d="M0 0Q-19-36-69-20L-47-14-53-13-28-4-34-3Z"/>
+      <path fill="#95445a" d="M-6-4-68-20Q-35-21-6-4Z"/>
+    </g>
+    <g id="novels-cluster">
+      <path stroke="#422345" stroke-width="4" d="M1 0 41-55M-45 35 3-2-49-50M10-11 42 18" fill="none"/>
+      <g fill="#59274b">
+        <use href="#novels-leaf" transform="translate(6 -19) rotate(141) scale(.89)"/>
+        <use href="#novels-leaf" transform="translate(-2 6) rotate(-52) scale(.68)"/>
+        <use href="#novels-leaf" transform="translate(-18 -26) rotate(26) scale(.84)"/>
+      </g>
+      <use href="#novels-bloom" transform="translate(21 -42) rotate(-36) scale(.59)" fill="#e54864"/>
+      <use href="#novels-bloom" transform="translate(-33 27) rotate(-18) scale(.66)" fill="#fff3d9"/>
+      <use href="#novels-bloom" transform="translate(37 26) rotate(29) scale(.81)" fill="#ffb4bc"/>
+      <use href="#novels-bloom" transform="translate(-44 -17) rotate(19) scale(.65)" fill="#ea5d75"/>
+      <use href="#novels-bloom" transform="translate(0 -8) rotate(3)" fill="#ffeddb"/>
+      <use href="#novels-bloom" transform="translate(44 -39) rotate(17) scale(.5)" fill="#ff98ae"/>
+    </g>
+    <g id="novels-canopy">
+      <path d="M0 0Q-71-5-68-22-73-46-59-45-56-60-43-57-48-67-33-70-23-91-4-83 20-104 39-73 53-72 53-60 70-61 81-48 84-40 74-38 87-33 75-20 39-6 0 0Z"/>
+      <path fill="#ffbdc3" d="M-58-42Q-56-55-44-55L-48-47ZM-28-72Q-16-87-2-80L-10-73-8-76ZM35-64Q55-53 46-47L39-55 36-52Z"/>
+      <path stroke="#834462" stroke-width="5" d="M0 24Q4-27-29-50M0-1Q1-21 30-37" fill="none"/>
+    </g>
+    <g id="novels-wisp">
+      <path d="M0 0C11-18 30-24 46-17L40-9 51-9Q24 15 0 0Z"/>
+      <path d="M0 0Q24-1 44-13 24 6 0 0Z" fill="#fff4d5" opacity=".65"/>
+    </g>
+    <g id="novels-lamp">
+      <circle r="38" fill="#301939"/>
+      <circle r="30" fill="#72203e"/>
+      <circle r="26" fill="#f52a40"/>
+      <circle r="18" fill="#ff6748"/>
+      <path fill="#ffb868" d="M-16 2Q-13-17 10-11L4-4Z"/>
+      <path fill="#311733" d="M-45-28Q-4-78 44-37L42-11Q2-31-43-14Z"/>
+      <path fill="#9f3756" d="M-41-29Q-14-65 39-38-4-53-41-29Z"/>
+    </g>
+    <g id="novels-grass">
+      <path d="M-50 0Q-51-37-78-56-53-48-37-17L-53-68-24-20Q-31-92-62-128-24-98-13-36-6-93 16-120 3-87-1-45L24-88 16-32Q38-88 69-79 48-72 37-32L73-54 44 0Z"/>
+    </g>
+    <g id="novels-wheel">
+      <path fill="#34203d" d="M-44-15H52V11H-44Z"/>
+      <circle cx="-23" r="16" fill="#311536"/>
+      <circle cx="28" r="16" fill="#311536"/>
+      <path stroke="#864160" stroke-width="5" d="M-28 1H35"/>
+      <path fill="#d36766" d="M-33-11H-13V-2H-33ZM19-11H39V-2H19Z"/>
+    </g>
+    <g id="novels-house">
+      <path d="M-40 0V-63L-54-57-17-94 24-88 51-59 43-60V0Z"/>
+      <path fill="#fed4a2" d="M-28-51H-12V-31H-28ZM13-51H29V-31H13ZM-42-69-17-93 14-62-18-84Z"/>
+    </g>
+  </defs>
+
+  <path fill="url(#novels-sky)" d="M0 0H1600V960H0Z"/>
+  <g data-plane="far">
+    <circle cx="1138" cy="457" r="590" fill="url(#novels-light)"/>
+    <path fill="#ffd4bf" opacity=".68" d="M-65 157C175 92 247 122 385 92Q440 49 550 63L921 84 271 112ZM-62 504Q234 478 600 455L338 482ZM663 335Q765 307 817 316 918 230 1082 290L1262 342Z"/>
+    <circle cx="1138" cy="457" r="263" fill="#fff0bd"/>
+    <g fill="none" stroke="#fff0bf">
+      <circle cx="1138" cy="457" r="279" stroke-width="2"/>
+      <circle cx="1138" cy="457" r="290" opacity=".6"/>
+      <path stroke-width="2" d="M-61 68Q372 165 952 35M382 108Q568 101 841 63M790 174 1129 53M632 691 1073 585"/>
+    </g>
+    <path fill="#fff0c3" d="M744 275Q795 250 869 255 905 229 972 248L1077 247 879 268ZM999 158 1343 66 1156 128ZM597 695 961 668 871 680ZM-65 697 346 674 219 689Z"/>
+    <path fill="#ffbcac" d="M1184 284 1515 261 1297 287ZM653 387 1130 362 818 392ZM755 354Q862 324 932 335L1039 346Z"/>
+    <g fill="#fff5c8">
+      <use href="#novels-flash" transform="translate(748 265) scale(.68)"/>
+      <use href="#novels-flash" transform="translate(874 73) scale(.79)"/>
+      <use href="#novels-flash" transform="translate(805 432) scale(.47)"/>
+      <use href="#novels-flash" transform="translate(634 129) scale(.37)"/>
+      <path stroke="#ffefbf" stroke-width="4" stroke-linecap="round" d="M678 62h.1M822 151h.1M885 166h.1M796 235h.1M787 316h.1M850 291h.1M931 162h.1M736 354h.1M800 479h.1M840 568h.1M704 669h.1M597 697h.1M780 613h.1M744 601h.1M143 97h.1"/>
+    </g>
+    <path transform="translate(51 -102)" fill="#8c4461" d="M832 457Q846 450 865 459 873 437 897 436 878 441 868 469 855 455 832 457ZM922 409Q942 394 954 403 969 381 991 385 972 387 958 412 945 400 922 409ZM942 441Q959 433 970 439 977 427 1002 427 983 431 972 445 960 438 942 441Z"/>
+    <!-- Late light reaches the far shore. -->
+    <path fill="#ee9da9" d="M-48 824 135 765 186 778 375 735 421 759 598 727 664 749 775 667 812 653 959 543 1101 693 1263 624 1377 690 1520 583 1659 623V848Z"/>
+    <path fill="#ffdeaf" d="M752 695 959 543 978 563 959 554 925 592 934 570 888 616 895 599ZM-38 787 361 736 220 778ZM407 751 597 725 542 736 544 742Z"/>
+    <path fill="#cd7897" d="M-37 838 139 794 298 807 378 788 555 787 729 727 759 737 904 644 965 677 1151 599 1277 698 1495 577 1691 586V862Z"/>
+    <path fill="#ab5887" d="M466 821 803 739 946 708 1122 762 1451 661 1625 683V896H444Z"/>
+    <path fill="#fead98" d="M735 762 875 703 948 705 969 736Z"/>
+    <g fill="#bc5277">
+      <use href="#novels-canopy" transform="translate(733 772) scale(.52)"/>
+      <use href="#novels-canopy" transform="translate(765 776) scale(.81)"/>
+      <use href="#novels-canopy" transform="translate(879 757) scale(.69)"/>
+      <use href="#novels-canopy" transform="translate(1459 651) scale(1.1)"/>
+    </g>
+    <g fill="#894369">
+      <use href="#novels-house" transform="translate(791 781) scale(.57 .62)"/>
+      <use href="#novels-house" transform="translate(850 785) scale(.77)"/>
+      <use href="#novels-house" transform="translate(892 775) scale(.51 .44)"/>
+      <use href="#novels-house" transform="translate(935 789) scale(.65 .91)"/>
+    </g>
+    <g fill="#86345c" color="#86345c">
+      <use href="#novels-post" transform="translate(826 781) scale(1.65 1.95)"/>
+      <use href="#novels-post" transform="translate(757 791) scale(.76 1.18)"/>
+      <path fill="none" stroke="#86345c" stroke-width="2.3" d="M720 721Q727 698 745 697 761 676 805 615 987 512 1095 416M761 697Q800 653 843 615 1000 552 1120 425"/>
+    </g>
+  </g>
+
+  <!-- Two departures diverge from the crossing. -->
+  <path fill="#7c395f" d="M0 830 752 765 895 779 1201 752 1600 697V960H0Z"/>
+  <path fill="#c65f7a" d="M0 850 754 790 1133 791 798 960H0ZM1211 748 1600 729V772L1199 810Z"/>
+  <path fill="#ef938c" d="M0 866 896 796 410 853 657 840 135 908ZM804 791 1600 705V724Z"/>
+  <path fill="#4a234b" d="M0 941 1337 738 1600 726V785L858 960H0Z"/>
+  <path fill="#ffbc89" d="M-19 904 1203 752 1065 779-55 919ZM-11 942 1208 759 861 826-67 962ZM702 972 1282 771 1222 803 822 954Z"/>
+  <path fill="#341634" d="M-36 962 1398 729 746 867 314 959ZM578 978 1235 769 1050 855 789 977ZM1064 972 1475 748 1316 882 1275 967Z"/>
+  <path fill="#fb9b82" d="M244 961 1310 752 569 946ZM579 960 1364 756 1287 788 777 960Z"/>
+  <path fill="#fece93" d="M-73 968 1187 776 531 893ZM378 974 1207 765 851 866Z"/>
+  <path fill="none" stroke="#4d2447" stroke-width="14" d="M328 926 446 960M453 907 632 956M636 868 776 907M799 840 886 864M887 826 970 847M953 811 1018 827"/>
+  <path fill="#fd9c88" d="M164 960 1315 757 1004 826 328 960ZM620 970 1150 804 1030 853 734 970Z"/>
+  <path fill="#8c3e5c" d="M1246 801Q1308 847 1616 966H1154Q1142 909 1051 857ZM1600 789 1437 759 1388 769 1600 824Z"/>
+  <path fill="#ffb28b" d="M1382 893 1169 844 1092 862 1149 870 1141 862ZM1224 960 1112 871 1211 917ZM1325 814 1600 881V938Z"/>
+
+  <!-- Catenary and pantograph. -->
+  <g fill="#4a2149" stroke="#4a2149">
+    <path d="M735 776 742 429H749L744 776ZM1532 25H1552L1561 732H1532Z"/>
+    <path fill="none" stroke-width="6" d="M729 458H787M732 480H765M743 431 771 458M743 512 759 482M1344 219H1633M1416 218 1542 123M1454 217 1541 337M1340 198H1580M1411 201V228M1482 190V218"/>
+    <path fill="none" stroke-width="3" d="M739 458Q1125 389 1420 211L1666 278M739 480Q1218 376 1482 207L1661 243M1309 270 1318 292M1141 347 1144 364M950 405 955 419"/>
+    <path fill="none" stroke-width="6" d="M1078 488 1159 403 1100 376 1137 368M1110 488 1181 407 1122 375M1160 402 1179 407M1068 379 1162 357M1149 366 1177 364"/>
+  </g>
+  <path fill="#64274b" d="M968 465V438L1011 430 1089 438V458L1200 485V454H1260L1306 468V507L1388 527V509L1450 514V571Z"/>
+  <path fill="#f5a785" d="M968 471V438L1008 430 1050 433 977 442 978 470ZM1200 491V454H1260L1210 459V488Z"/>
+
+  <!-- The incoming local. -->
+  <path fill="#341732" d="M928 676 1600 624V718L1187 782 948 785Z"/>
+  <use href="#novels-wheel" transform="translate(1212 759) rotate(-7) scale(1.21)"/>
+  <use href="#novels-wheel" transform="translate(1369 744) rotate(-7) scale(.96)"/>
+  <use href="#novels-wheel" transform="translate(1493 722) rotate(-7) scale(.73)"/>
+  <path fill="url(#novels-roof)" d="M918 621 923 504Q927 444 998 445H1115Q1147 447 1185 460L1600 550V655L1110 684Z"/>
+  <path fill="#571c44" d="M1163 469 1600 566V696L1164 744Z"/>
+  <path fill="#dd4355" d="M1172 590 1600 620V695L1170 740Z"/>
+  <path fill="#9b2046" d="M1172 679 1600 666V693L1172 743Z"/>
+  <path fill="#ffbe8e" d="M1165 648 1600 642V659L1165 681Z"/>
+  <path fill="#f66b69" d="M1165 654 1600 646V649L1165 661Z"/>
+  <path fill="#511835" d="M1170 737 1600 691V701L1170 747Z"/>
+  <path fill="url(#novels-glass)" d="M1179 499 1600 581V629L1179 619Z"/>
+  <path fill="#ffcb95" d="M1197 505 1259 517 1192 569 1217 557 1176 602 1176 527ZM1295 523 1336 530 1253 601 1265 584 1233 600ZM1373 538 1411 546 1347 616 1332 616 1390 554ZM1471 556 1514 564 1457 617 1440 617Z"/>
+  <path fill="#823151" d="M1199 479 1208 481V734L1199 736ZM1247 487 1254 490V726L1247 728ZM1304 497 1310 500V725L1304 727ZM1481 529 1486 530V708L1481 709ZM1525 541 1529 542V700L1525 701Z"/>
+  <path fill="#4d203c" d="M1181 548 1600 607V612L1181 557ZM1194 668 1204 668V707L1194 708ZM1257 665 1266 665V703L1257 704Z"/>
+  <path fill="#ff976f" d="M1173 477 1600 566V570L1173 485ZM1175 618 1600 627V631L1175 624Z"/>
+  <path fill="#3b1734" d="M1316 492 1328 494V727L1316 729ZM1455 521 1463 523V714L1455 715ZM1537 536 1545 538V703L1537 704Z"/>
+  <path fill="#b02a50" d="M1326 514 1388 525V715L1326 722ZM1541 554 1584 562V694L1541 700Z"/>
+  <path fill="#5d1c42" d="M1333 527 1382 535V641L1333 640ZM1550 563 1579 568V634H1550Z"/>
+  <path fill="url(#novels-glass)" d="M1337 532 1379 539V631L1337 630ZM1554 569 1576 573V627H1554Z"/>
+  <path fill="#ffbb8c" d="M1326 647 1389 646V669L1326 672ZM1545 644H1583V659H1545Z"/>
+  <path fill="none" stroke="#431936" stroke-width="4" d="M1358 515V719M1566 562V697M1389 517V722"/>
+  <path fill="#f05a57" stroke="#662549" stroke-width="3" d="M924 493Q929 463 962 463H1136Q1162 463 1168 497L1178 737Q1178 751 1160 751L932 748Q912 748 914 729Z"/>
+  <path fill="#ffbd87" d="M924 502Q930 462 966 464H1122L979 474Q946 474 942 520L925 672 918 676Z"/>
+  <path fill="#ad294c" d="M1146 477Q1166 478 1168 519L1175 737Q1174 750 1161 748L923 745 936 711 1145 680Z"/>
+  <path fill="#ffdb9e" d="M917 649 1171 650 1174 687 916 686Z"/>
+  <path fill="#da474e" d="M916 657 1172 658V664L916 663Z"/>
+  <path fill="#5f2446" d="M930 530Q931 486 954 486H1133Q1155 486 1157 520L1161 623Q1161 636 1149 636H941Q925 636 926 617Z"/>
+  <path fill="url(#novels-glass)" d="M936 528Q936 512 951 512H1139Q1152 512 1152 525L1155 610 941 608Q931 608 933 595Z"/>
+  <path fill="#ffc992" d="M936 532Q935 513 950 513H989L935 570ZM934 582 1009 514 1035 513 957 607H937ZM1097 513H1132L1066 586 1067 570 1047 583ZM1135 516 1147 520 1083 599Z"/>
+  <path fill="#703058" d="M935 591 954 576 969 586 977 585 989 596 1018 581 1042 588 1052 579 1070 578 1086 598 1112 590 1122 574 1135 578 1145 573 1154 581V611H933Z"/>
+  <path fill="#542145" d="M980 499H991V625H980ZM1099 498H1107V625H1099ZM940 551H1156V556H940Z"/>
+  <path fill="#451e3e" d="M1004 484H1087V732H1004Z"/>
+  <path fill="#ef715c" d="M1008 493H1082V722H1008Z"/>
+  <path fill="#55203e" d="M1013 508H1077V618H1013Z"/>
+  <path fill="url(#novels-glass)" d="M1018 514H1073V605H1018Z"/>
+  <path fill="#ffdd9e" d="M1019 514H1054L1019 559ZM1019 575 1067 514H1074V529L1019 587ZM1008 649H1082V686H1008Z"/>
+  <path fill="#ffc489" d="M1015 624H1074V631H1015Z"/>
+  <path fill="#6d1d44" d="M1063 658H1074V678H1063ZM941 692H989V723H941ZM1105 692H1153V723H1105Z"/>
+  <path fill="#ee785e" d="M1010 659H1080V664H1010Z"/>
+  <path fill="none" stroke="#ff9b77" stroke-width="3" d="M947 698H985M947 704H985M947 710H985M947 716H985M1110 698H1149M1110 704H1149M1110 710H1149M1110 716H1149"/>
+  <path fill="none" stroke="#622447" stroke-width="3.4" d="M975 616 961 566M961 566H938M1145 616 1134 567M1134 567H1113"/>
+  <path fill="#351934" d="M932 734H1160V758H932ZM1021 749H1070V775H1021Z"/>
+  <path fill="#a43e54" d="M939 737H1152V743H939ZM1026 754H1065V762H1026Z"/>
+  <g fill="#fff9cf" stroke="#8e3050" stroke-width="5">
+    <circle cx="954" cy="493" r="13"/>
+    <circle cx="1133" cy="493" r="13"/>
+    <circle cx="947" cy="667" r="12"/>
+    <circle cx="1144" cy="667" r="12"/>
+  </g>
+  <g fill="#fffdd8">
+    <use href="#novels-flash" transform="translate(954 493) scale(1.38)"/>
+    <use href="#novels-flash" transform="translate(1144 667) scale(1.28)"/>
+  </g>
+
+  <g data-plane="near">
+    <!-- Crossbuck with one illuminated lamp. -->
+    <g transform="translate(1419 848) rotate(3)">
+      <path fill="#301936" d="M-18 0-12-556H12L18 0Z"/>
+      <path fill="#ffc353" d="M-16-51-16-107 14-132 15-79ZM-15-169-14-220 13-246 14-194ZM-14-284-12-335 12-361 13-309ZM-12-389-12-415 11-433 11-408Z"/>
+      <path fill="#864160" d="M8-4V-403H13L18-4Z"/>
+      <path fill="#472042" d="M-37-69H39V-7H-37ZM-48-15H53V12H-48Z"/>
+      <path fill="#23152f" d="M-24-66H40V-14H-24Z"/>
+      <path fill="#8a3b66" d="M-83-439H86V-418H-83Z"/>
+      <path fill="#351633" d="M-76-436H76V-419H-76ZM-19-488H19V-391H-19Z"/>
+      <use href="#novels-lamp" x="-47" y="-436"/>
+      <circle cx="48" cy="-436" r="38" fill="#2f1631"/>
+      <circle cx="48" cy="-436" r="27" fill="#713052"/>
+      <circle cx="48" cy="-436" r="21" fill="#331635"/>
+      <path fill="#301637" d="M7-471Q47-515 91-463V-445Q46-460 7-448Z"/>
+      <path fill="#934063" d="M10-470Q51-501 86-463 49-491 10-470Z"/>
+      <g transform="translate(0 -565)">
+        <g transform="rotate(37)">
+          <path fill="#301833" d="M-130-20H130V20H-130Z"/>
+          <path fill="#ffb53f" d="M-126-16H-80V16H-126ZM-28-16H27V16H-28ZM79-16H126V16H79Z"/>
+        </g>
+        <g transform="rotate(-37)">
+          <path fill="#301833" d="M-130-20H130V20H-130Z"/>
+          <path fill="#ffb53f" d="M-126-16H-80V16H-126ZM-28-16H27V16H-28ZM79-16H126V16H79Z"/>
+          <path fill="#ffe088" d="M-126-16H-80V-11H-126ZM-28-16H27V-11H-28ZM79-16H126V-11H79Z"/>
+        </g>
+        <circle r="6" fill="#672749"/>
+      </g>
+      <path fill="#3a1735" d="M-16-564V-608Q0-625 16-608V-564Z"/>
+      <path fill="#ffb047" d="M-15-589V-608Q0-623 15-608V-589Z"/>
+    </g>
+    <path fill="#3b173a" d="M1251 962 1413 805 1701 761V1050H1174Z"/>
+    <path fill="#812852" d="M1222 980 1474 810 1633 796V843L1561 861 1612 836 1456 874 1538 855Z"/>
+    <g fill="#361832">
+      <use href="#novels-grass" transform="translate(1482 842) rotate(12) scale(.76)"/>
+      <use href="#novels-grass" transform="translate(1573 836) rotate(-13) scale(1.25)"/>
+      <use href="#novels-grass" transform="translate(1321 925) rotate(30) scale(.86)"/>
+      <use href="#novels-grass" transform="translate(1414 903) rotate(-23) scale(.55)"/>
+      <use href="#novels-grass" transform="translate(1178 1013) rotate(26) scale(1.23)"/>
+      <use href="#novels-grass" transform="translate(41 1010) rotate(8) scale(1.24)"/>
+      <use href="#novels-grass" transform="translate(123 1000) rotate(-11) scale(.76)"/>
+    </g>
+    <g transform="translate(1675 -39) scale(-1.34 1.07)">
+      <!-- Bough in the foreground -->
+      <path fill="#431f41" d="M-7 269C95 241 127 122 241 129 346 136 371 54 522 41L414 35Q352 38 339 50C253 75 237 100 189 90 232 52 229 33 333-11H241Q167 68 101 95 138 39 126-9H55C55 71 40 84-4 88Z"/>
+      <path fill="#5d284c" d="M-8 194C79 137 84 50 75 0H103Q101 91 51 167ZM81 190C245 13 232 160 395 40 313 152 223 78 81 190Z"/>
+      <path fill="#431f41" d="M76 211 203 164 261 173 312 157 264 179 211 174 158 196 226 206 168 208 91 206ZM254 126 357 102 403 128 465 113 399 135 348 110 267 147ZM245 81 360 12 409 1 375 13 315 59ZM412 43 520 50 577 84 521 54 462 56 452 88 462 59 385 79Z"/>
+      <use href="#novels-cluster" transform="translate(437 19) rotate(24) scale(1.08)"/>
+      <use href="#novels-cluster" transform="translate(237 117) rotate(-18) scale(.72)"/>
+      <use href="#novels-cluster" transform="translate(318 1) rotate(-21) scale(.76)"/>
+      <use href="#novels-cluster" transform="translate(129 189) rotate(22) scale(1.11)"/>
+      <use href="#novels-bloom" transform="translate(333 95) rotate(56) scale(.75)" fill="#ffd7bb"/>
+      <use href="#novels-cluster" transform="translate(31 53) rotate(-8) scale(1.4)"/>
+      <use href="#novels-cluster" transform="translate(181 30) rotate(-7) scale(1.19)"/>
+      <g fill="#ffe7d5">
+        <use href="#novels-bloom" transform="translate(403 128) rotate(-13) scale(.54)"/>
+        <use href="#novels-bloom" transform="translate(523 53) rotate(33) scale(.52)"/>
+        <use href="#novels-bloom" transform="translate(269 173) rotate(26) scale(.74)"/>
+      </g>
+    </g>
+    <g fill="#ea486e">
+      <use href="#novels-wisp" transform="translate(780 94) rotate(2) scale(.83)"/>
+      <use href="#novels-wisp" transform="translate(1039 137) rotate(-38) scale(.76)"/>
+      <use href="#novels-wisp" transform="translate(862 213) rotate(15) scale(.54)"/>
+      <use href="#novels-wisp" transform="translate(1242 224) rotate(-20) scale(.58)"/>
+      <use href="#novels-wisp" transform="translate(838 375) rotate(8) scale(.48)"/>
+      <use href="#novels-wisp" transform="translate(764 553) rotate(-11) scale(.53)"/>
+      <use href="#novels-wisp" transform="translate(829 648) rotate(37) scale(.85)"/>
+      <use href="#novels-wisp" transform="translate(1187 428) rotate(-11) scale(.45)"/>
+      <use href="#novels-wisp" transform="translate(1358 499) rotate(23) scale(.86)"/>
+      <use href="#novels-wisp" transform="translate(908 875) rotate(7) scale(.94)"/>
+      <use href="#novels-wisp" transform="translate(1136 789) rotate(-32) scale(1.02)"/>
+      <use href="#novels-wisp" transform="translate(582 911) rotate(-21) scale(1.16)"/>
+      <use href="#novels-wisp" transform="translate(1369 929) rotate(-22) scale(1.63)"/>
+    </g>
+    <g fill="#fff6e0">
+      <use href="#novels-petal" transform="translate(951 179) rotate(-41) scale(.38 .48)"/>
+      <use href="#novels-petal" transform="translate(1216 182) rotate(42) scale(.38 .71)"/>
+      <use href="#novels-petal" transform="translate(788 478) rotate(41) scale(.31 .53)"/>
+      <use href="#novels-petal" transform="translate(916 580) rotate(-35) scale(.37 .59)"/>
+      <use href="#novels-petal" transform="translate(1233 633) rotate(76) scale(.44 .66)"/>
+      <use href="#novels-petal" transform="translate(1034 825) rotate(89) scale(.39 .54)"/>
+      <use href="#novels-petal" transform="translate(1480 884) rotate(-35) scale(.39 .84)"/>
+      <use href="#novels-petal" transform="translate(754 899) rotate(-77) scale(.31 .63)"/>
+      <use href="#novels-petal" transform="translate(1545 500) rotate(65) scale(.37 .72)"/>
+      <use href="#novels-petal" transform="translate(232 846) rotate(51) scale(.28 .63)"/>
+      <use href="#novels-flash" transform="translate(789 803) scale(.62)"/>
+      <use href="#novels-flash" transform="translate(1326 875) scale(.51)"/>
+      <use href="#novels-flash" transform="translate(549 914) scale(.44)"/>
+    </g>
+  </g>
+</svg>

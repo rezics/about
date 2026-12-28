@@ -1,14 +1,13 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import Statement from '../../kit/components/Statement.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Closing from '../../kit/components/Closing.astro';
 import NextPages from '../../sites/visual-novels/NextPages.astro';
 import site from '../../content/sites/visual-novels';
-import { pictures } from '../../sites/visual-novels/pictures';
 import '../../sites/visual-novels/vn.css';
 
 const s = site.strings.spoilers;
@@ -40,7 +39,7 @@ const v = s.votes;
     <FactList items={r.rules} class="vn-route__rules" />
   </Section>
 
-  <PhotoRow side="left" eyebrow={s.fold.label} title={s.fold.headline} body={s.fold.body} image={pictures.fold} />
+  <FigureRow side="left" eyebrow={s.fold.label} title={s.fold.headline} body={s.fold.body} figure="spoiler" />
 
   <Section eyebrow={v.label} title={v.headline} lead={v.body}>
     <table class="vn-table">

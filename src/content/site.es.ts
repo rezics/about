@@ -38,7 +38,6 @@ export const site: Site = {
     headline: 'Esta página no está aquí.',
     body: 'El enlace puede haber cambiado. Vuelve al inicio o elige un tema de la lista.',
     back: 'Volver al inicio',
-    imageAlt: 'Una hoja de papel azul claro tiene un hueco cuadrado en el centro que deja ver el papel de debajo. La pieza recortada ha desaparecido.',
     restart: 'Retoma la búsqueda',
   },
   footer: {

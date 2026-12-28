@@ -4,9 +4,8 @@ import type { CreateStrings } from './create';
 const strings: CreateStrings = {
   contentsLabel: 'このページの内容',
   hero: {
-    headline: '次の章を書きましょう。',
-    lede: 'Studioで非公開の本を書き始めます。結末をひとつ書いても、終電が到着した後の展開を読者に委ねても構いません。',
-    imageAlt: '縁に色の付いた折り丁が濃い色の背でとじられています。',
+    headline: ['物語は', '一行から。'],
+    lede: '思い浮かんだ場面を Studio に書き留めて、章にまとめましょう。読者に届ける時期は自分で決められます。',
   },
   writing: {
     label: '初稿',

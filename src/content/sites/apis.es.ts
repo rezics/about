@@ -75,17 +75,11 @@ export default {
     example: 'Ejemplo · ',
     next: { label: 'Página siguiente', aria: 'Otras guías de API' },
     closingBody: 'REZICS está en desarrollo. La primera versión pública se centra en libros y novelas alojadas. La API general para socios queda para más adelante.',
-    pictures: {
-      hero: 'Varias hojas azul claro se superponen sobre un fondo blanco cálido. Tienen filas ordenadas de agujeros redondos y dejan ver una hoja azul oscuro debajo.',
-      request: 'Cinco hojas azul claro forman una fila de compuertas. Una tira de papel azul grisáceo oscuro pasa por las ranuras de cada una.',
-      versions: 'Seis tarjetas azul claro se despliegan en abanico, de tonos claros a oscuros, con los agujeros superiores alineados.',
-      specs: 'Tres hojas gruesas azul claro se superponen. En cada esquina hay un relieve cuadrado en blanco y debajo asoma papel azul grisáceo oscuro.',
-      connections: 'Una hoja azul claro tiene una fila de agujeros en el centro. Tiras ocres, verde claro y verde azulado oscuro llegan desde los bordes y pasan por agujeros distintos.',
-    },
     home: {
       hero: {
-        headline: 'Comprueba qué versión usa tu aplicación.',
-        lede: 'Un panel de estación puede consultar las salidas sin clave. La siguiente versión de la API exige una. Sigue esta actualización ficticia y descubre cómo consultar la API de desarrollo de REZICS.',
+        headline: ['Lo que cambia', 'entre llamadas.'],
+        lede: 'Compara versiones de una API, formatos de solicitud y requisitos de autenticación para saber qué cambios afectan a tu aplicación.',
+        example: 'Un panel de estación puede consultar las salidas sin clave. La siguiente versión de la API exige una. Sigue esta actualización ficticia y descubre cómo consultar la API de desarrollo de REZICS.',
       },
       pages: {
         eyebrow: 'Guía de integración',

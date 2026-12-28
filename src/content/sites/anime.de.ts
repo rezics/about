@@ -82,12 +82,9 @@ const site: MiniSite<AnimeStrings> = {
         body: 'Das Handbuch verfolgt einen Musikeinsatz von der Folge bis zur Aufnahme, auch wenn kein Video verfügbar ist.',
       },
       hero: {
-        headline: 'Das Lied erklingt zweimal.',
-        lede: 'Ist es dieselbe Aufnahme? Verfolge zwei Szenen aus einem fiktiven Anime im REZICS-Katalog, der noch in Entwicklung ist.',
-        photo: {
-          src: 'hero',
-          alt: 'Ein langer rosafarbener Papierstreifen ist zu zwölf Flächen gefaltet und steht auf warmweißem Papier. Am Ende liegen ein kohlschwarzes und ein grauviolettes Blatt.',
-        },
+        headline: ['Das Bild verblasst.', 'Die Musik bleibt.'],
+        lede: 'Von einer Melodie zurück zur Szene. Finde heraus, wer den Figuren eine Stimme gab und die Musik schrieb.',
+        example: 'Ist es dieselbe Aufnahme? Verfolge zwei Szenen aus einem fiktiven Anime im REZICS-Katalog, der noch in Entwicklung ist.',
       },
       pages: {
         eyebrow: 'Serie erkunden',
@@ -106,10 +103,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Ein Special kann die Nummerierung verschieben.',
         body: 'Ein Freund erinnert sich an Folge acht. Bei dir ist es Folge neun. Vergleicht erst Titel und Fassung, dann die Zeitmarken.',
         link: 'Folge bestimmen',
-        photo: {
-          src: 'weeks',
-          alt: 'Schmale rosafarbene Papierstreifen liegen in vier Reihen wie ein Wochenplan. Einer ist grauviolett, eine Stelle bleibt frei.',
-        },
       },
       next: { text: 'Beginne beim nächsten Mal mit der Aufnahme.', muted: 'Sie kann andere beim Hören zurück zum Hafen führen.' },
       spoilers: {
@@ -117,10 +110,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Frag nach dem Lied, ohne die Szene zu verraten.',
         body: 'Teile Folge, Fassung und Zeitmarke. So lässt sich prüfen, wer spielt, ohne zu erfahren, wer den Brief öffnet.',
         link: 'Szenennotiz schreiben',
-        photo: {
-          src: 'covered',
-          alt: 'Ein rosafarbener Papierstreifen ist in mehrere Flächen gefaltet. Der hintere Abschnitt wird von einem kohlschwarzen Blatt mit leicht angehobener Ecke verdeckt.',
-        },
       },
       parts: {
         eyebrow: 'Belege',
@@ -176,10 +165,6 @@ const site: MiniSite<AnimeStrings> = {
           'Eine Fassung beginnt am belebten Kai, eine andere mit einem Rückblick. Dieselbe Zeitmarke kann zu einer anderen Szene führen.',
           'Wer die längere Fassung sieht, findet die Szene leichter, wenn du neben der Zeitmarke auch die Hafenglocken erwähnst.',
         ],
-        photo: {
-          src: 'weeks',
-          alt: 'Schmale rosafarbene Papierstreifen liegen in vier Reihen wie ein Wochenplan. Einer ist grauviolett, eine Stelle bleibt frei.',
-        },
       },
       known: {
         eyebrow: 'Die Quelle',
@@ -260,10 +245,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Spoiler',
         headline: 'Verrate das Ende nicht im Titel.',
         body: 'Nenne die letzte Folge, die dein Beitrag behandelt. Warne vor späteren Ereignissen, besonders beim Vergleich mit dem Buch.',
-        photo: {
-          src: 'covered',
-          alt: 'Ein rosafarbener Papierstreifen ist in mehrere Flächen gefaltet. Der hintere Abschnitt wird von einem kohlschwarzen Blatt mit leicht angehobener Ecke verdeckt.',
-        },
       },
       position: {
         eyebrow: 'Ein Szenenverweis',
@@ -365,10 +346,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Besetzung',
         headline: 'Der Kapitän hat eine andere Stimme.',
         body: 'Beginne bei einer gesprochenen Zeile mit der Rolle der Figur in dieser Folge. Prüfe die Sprache der Tonspur, bevor du dem Sprecher zu einem anderen Werk folgst.',
-        photo: {
-          src: 'threads',
-          alt: 'Ein rosafarbenes Blatt hat eine Reihe kleiner Löcher am Rand. Drei Baumwollfäden führen daraus zu kleinen blauen, grauvioletten und rosafarbenen Papierstücken.',
-        },
       },
       studio: {
         eyebrow: 'Eine weitere Quelle',
@@ -390,10 +367,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: 'Der Brief kommt an einem anderen Tag an.',
         body: 'Dieser fiktive Anime basiert auf einem Roman. Die Manga-Adaption widmet dem Maler ein zusätzliches Kapitel. Dieselbe Szene kann in jedem Werk an einer anderen Stelle stehen.',
-        photo: {
-          src: 'sources',
-          alt: 'Ein dunkelgrünes Hochformatblatt, ein kleineres kohlschwarzes Blatt und ein rosafarbenes Querformatblatt liegen versetzt übereinander. Daneben liegt ein kleines blaues Blatt.',
-        },
       },
       family: {
         eyebrow: 'Verwandte Werke',

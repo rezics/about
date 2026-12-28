@@ -21,18 +21,12 @@ const strings: DevelopersStrings = {
       body: 'Prüfe die genauen Felder, Berechtigungen und den Versionsumfang, bevor du deine Werkzeuge verbindest.',
     },
   },
-  alts: {
-    hero: 'Auf warmweißem Papier führen drei Papierstreifen von oben, rechts und unten unter dasselbe dunkelblaugraue Blatt.',
-    mcp: 'Durch eine Reihe runder Löcher in dunkelblaugrauem Papier läuft ein hellblauer Streifen abwechselnd hindurch.',
-    apps: 'Vier quadratische Blätter liegen ineinander, vom dunkelblaugrauen außen bis zum kleinen hellblauen oben.',
-    wiki: 'Ein ordentlicher Stapel dicker cremeweißer und hellblauer Blätter liegt neben drei schmalen dunkelblaugrauen Streifen.',
-    zones: 'Dunkelblaugraues Papier ist zu einem kleinen Rahmen gefaltet. Hinter seinem Fenster steht ein hellblaues Blatt.',
-  },
 
   landing: {
     hero: {
-      headline: 'Füge einem Buch einen Link zum Speichern hinzu.',
-      lede: 'Hilf Lesern, genau die angezeigte Ausgabe zu speichern. Sie bestätigen in REZICS, der Shop erhält keinen Rückruf. Diese Integration ist in Entwicklung.',
+      headline: ['Ein Link', 'zum Buch.'],
+      lede: 'Über einen Link können Leser die gezeigte Ausgabe in REZICS speichern. Diese Anbindung ist in Entwicklung.',
+      example: 'Hilf Lesern, genau die angezeigte Ausgabe zu speichern. Sie bestätigen in REZICS, der Shop erhält keinen Rückruf. Diese Integration ist in Entwicklung.',
     },
     ways: {
       label: 'Speicherlinks vergleichen',

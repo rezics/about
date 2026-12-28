@@ -3,21 +3,18 @@ import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Statement from '../../kit/components/Statement.astro';
 import Closing from '../../kit/components/Closing.astro';
 import Onward from '../../sites/anime/Onward.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
 import { kindFields } from '../../kit/theme';
 import site from '../../content/sites/anime';
 import manga from '../../content/sites/manga';
-import { sectionPhoto } from '../../sites/anime/pictures';
 import { kindTile } from '../../sites/anime/tiles';
 import '../../sites/anime/anime.css';
 
 const s = site.strings.adaptations;
-const examplePhoto = sectionPhoto(s.example.photo);
 /** A relation still waiting for its source: a deeper paper, ink text. */
 const PENDING = '#e2dace';
 const family: MasonryItem[] = s.family.tiles.map((t, i) => ({
@@ -43,10 +40,9 @@ const familyPhone: MasonryRowPlace[][] = [
 ];
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" media="desktop" image={examplePhoto} />
   <PageHead label={site.name} title={s.head.headline} lede={s.head.lede} />
 
-  <PhotoRow priority side="right" eyebrow={s.example.eyebrow} title={s.example.headline} body={s.example.body} image={examplePhoto} />
+  <FigureRow side="right" eyebrow={s.example.eyebrow} title={s.example.headline} body={s.example.body} figure="sequence" />
 
   <Section eyebrow={s.family.eyebrow} title={s.family.headline} lead={s.family.lead}>
     <Fragment slot="wide">

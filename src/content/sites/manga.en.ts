@@ -75,12 +75,9 @@ export default {
     action: 'Choose a reading route',
     landing: {
       hero: {
-        headline: 'Read beyond the finale.',
-        lede: 'The anime moved one chapter and skipped another. Try two ways into the manga in this fictional example for REZICS.',
-        picture: {
-          name: 'hero',
-          alt: 'A sheet of thick near-black paper has windows of different sizes cut into it like a manga page. A rose-colored sheet shows through one window.',
-        },
+        headline: ['Beyond the', 'last frame.'],
+        lede: 'Pick up the manga where the season ends, or go back for a chapter the show skipped.',
+        example: 'The anime moved one chapter and skipped another. Try two ways into the manga in this fictional example for REZICS.',
       },
       parts: {
         eyebrow: 'Reading notes',
@@ -139,10 +136,6 @@ export default {
         eyebrow: 'The bookshelf',
         heading: 'Look inside the volume.',
         lead: 'A cover can tell you which series you have. The contents tell you where to look for the letter.',
-        picture: {
-          name: 'series',
-          alt: 'A neat stack of more than a dozen slim, near-black books, with a dark green paper band around the top few.',
-        },
         items: [
           { title: 'Series', body: 'Find the run that includes the harbour story.' },
           {
@@ -202,10 +195,6 @@ export default {
         eyebrow: 'A new translation',
         heading: 'Match the scene before you turn the page.',
         lead: 'In The Tide Ledger, the clue is a sealed envelope in the last panel. Find it in the new edition, then look for the next heading. A bonus chapter might come first.',
-        picture: {
-          name: 'progress',
-          alt: 'A long charcoal paper strip is folded into sections. Several sections on the right are unfolded and stacked, with a small rose-colored paper slip between them.',
-        },
       },
       caught: {
         eyebrow: 'Reading history',
@@ -294,10 +283,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: 'The missing stop on the voyage.',
         lead: 'In this fictional story, the show reaches the far shore before it returns to the letter. The manga follows the painter inland along the way.',
-        picture: {
-          name: 'adaptations',
-          alt: 'Three sheets in dark green, near-black, and rose are arranged from upper left to lower right, with their corners touching.',
-        },
         items: [
           { title: 'Chapter 9 · The quay', body: 'At 02:14 in episode eight, the boat leaves the quay.' },
           { title: 'Chapter 10 · The letter', body: 'The anime saves this scene for the end of episode eight.' },
@@ -397,10 +382,6 @@ export default {
         eyebrow: 'A suggested order',
         heading: 'Start with the missing chapter.',
         lead: 'Use The Tide Ledger as an example. A friend wants the material they missed before continuing the story.',
-        picture: {
-          name: 'publish',
-          alt: 'A sheet of near-black paper is folded into a freestanding three-panel screen, each panel cut with windows that let light into the shadows. Several loose pages are stacked beside it.',
-        },
         items: [
           { title: 'Choose the edition', body: 'Name the translation you checked.' },
           { title: 'Add the volume', body: 'Include the book containing the trip inland.' },

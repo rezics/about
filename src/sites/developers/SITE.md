@@ -13,8 +13,10 @@ workspace. Follow the API for a typed read, MCP for a local host and Apps for
 a reader-approved status snapshot. The Wiki route checks a translator credit.
 Zones builds two pages for a club. Open source points into the checkout.
 
-Alternate the slate papers in [pages.ts](pages.ts). The hero brings sky blue
-and amber strips through one sheet. The MCP weave, nested sheets, separated
-slips and standing frame have dedicated [phone crops](pictures.ts). Check that
-the anchor wraps, both language labels fit and keyboard focus stays visible
-with scripts disabled.
+The [brass compass](../../kit/plates/developers.svg) marks the landing.
+Its cover link goes to `#save-link`. Use a compact `PageHead` on the six
+inner pages. Below the tabs, [`FigureRow`](../../kit/components/FigureRow.astro)
+introduces the MCP adapter, app permissions, Wiki credit checks and club pages.
+
+Check that the anchor wraps, both language labels fit and keyboard focus
+stays visible with scripts disabled.

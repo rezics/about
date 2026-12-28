@@ -5,7 +5,7 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry, { type MasonryItem, type MasonryPlace, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
+import PageHead from '../../kit/components/PageHead.astro';
 import ReleaseTable from './ReleaseTable.astro';
 import { blue } from './tiles';
 import './games.css';
@@ -29,7 +29,7 @@ const needs: MasonryItem[] = s.requirements.tiles.map((t, i) => ({ id: `n${i}`, 
 const needColumns: MasonryPlace[][] = [[{ id: 'n0', h: 1 }], [{ id: 'n1', h: 1 }], [{ id: 'n2', h: 1 }]];
 const needPhone: MasonryRowPlace[][] = [[{ id: 'n0' }, { id: 'n1' }], [{ id: 'n2' }]];
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
 <Section eyebrow={s.filter.label} title={s.filter.headline} lead={s.filter.lead}>
   <ReleaseTable copy={s.filter} example={site.strings.example} />

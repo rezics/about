@@ -95,7 +95,7 @@ export interface Site {
     engineIntro: { title: string; body: string; all: string };
     groups: { works: string; agents: string };
   };
-  notFound: { meta: Meta; eyebrow?: string; headline: string; body: string; back: string; imageAlt: string; restart: string };
+  notFound: { meta: Meta; eyebrow?: string; headline: string; body: string; back: string; restart: string };
 
   footer: { tagline: string; sitemap: string; agents: string; source: string; sourceUrl: string; colophon: string; copyright: string };
 }
@@ -133,4 +133,10 @@ export interface MiniSite<Strings = Record<string, unknown>> {
   action?: { label: string; href: string };
   /** Everything else the site shows, shaped by the site itself. */
   strings: Strings;
+}
+
+/** Each language chooses the break between the opening line and its answer. */
+export interface CoverText {
+  headline: [string, string];
+  lede: string;
 }

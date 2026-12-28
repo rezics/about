@@ -14,9 +14,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: 'Encuentra el capítulo que cambió de lugar.',
-      lede: 'Recuerdas la escena de una novela por entregas. Un amigo tiene la edición de bolsillo. Compara las dos ediciones para encontrar el mismo pasaje.',
-      alt: 'Una fila de hojas verde oscuro se despliega con una tira verde claro en el centro, como un marcapáginas.',
+      headline: ['Un libro,', 'muchas vidas.'],
+      lede: 'A partir de un título puedes encontrar traducciones, seguir una serie y localizar el mismo capítulo en dos ediciones.',
     },
     editions: {
       label: 'Dos ediciones',
@@ -24,7 +23,6 @@ const strings: BooksStrings = {
       lead: 'En la novela por entregas, la carta llega antes de la travesía. En la edición de bolsillo llega en la otra orilla. Ambos lectores recuerdan bien el capítulo.',
       caption: 'Un ejemplo de la novela ficticia The Tide Ledger.',
       link: 'Compara las ediciones',
-      alt: 'Hojas verdes de distintos tamaños se apilan alineadas en la esquina inferior izquierda. Una de ellas es azul claro.',
     },
     progress: {
       label: 'Lectura en compañía',
@@ -50,7 +48,6 @@ const strings: BooksStrings = {
         '¿Quieres que el lector decida si abre la carta? Prueba ambos caminos en un librojuego antes de publicar.',
       ],
       link: 'Escribe por entregas en Studio',
-      alt: 'Una larga tira de papel verde oscuro está doblada en páginas y se extiende plana en la segunda mitad. Una hoja pequeña verde claro descansa en un pliegue.',
     },
     pages: {
       label: 'Libros',
@@ -181,7 +178,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Tu ejemplar es una fuente.',
       lede: 'El catálogo indica otro año de publicación. Comprueba la impresión que tienes en las manos antes de proponer un cambio.',
-      alt: 'Una hoja verde oscuro tiene cortes de distintas longitudes. Los fragmentos están ordenados junto a ella sobre una cartulina azul claro.',
     },
     flow: {
       label: 'Una corrección',
@@ -288,7 +284,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Abre los dos índices.',
       lede: 'El mismo capítulo puede aparecer antes, después o dos veces. Compara sus posiciones antes de decidir qué cambió la editorial.',
-      alt: 'Hojas verdes de distintos tamaños se apilan alineadas en la esquina inferior izquierda. Una de ellas es azul claro.',
     },
     releases: {
       label: 'Busca las ediciones',
@@ -357,9 +352,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: 'Vuelve a tu edición.',
-      lede: 'Mi biblioteca guarda tu relación con el libro. Continuar te devuelve a la edición y al idioma en que leías.',
-      alt: 'Tres tiras verde oscuro de distintas longitudes están colocadas en paralelo. Junto a la más corta hay una hoja verde claro.',
+      headline: ['Donde dejaste', 'la lectura.'],
+      lede: 'Guarda los libros que quieres leer. Cada vez que vuelvas a un favorito, tendrás un marcador distinto.',
     },
     reads: {
       label: 'Sesiones de lectura',
@@ -416,7 +410,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Escribe el siguiente capítulo en Studio.',
       lede: 'Empieza con un manuscrito privado. La ficha del catálogo puede esperar.',
-      alt: 'Una larga tira de papel verde oscuro está doblada en páginas y se extiende plana en la segunda mitad. Una hoja pequeña verde claro descansa en un pliegue.',
     },
     safe: {
       label: 'Un esquema privado',

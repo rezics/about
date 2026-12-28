@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: 'Página siguiente', nextSite: 'Siguiente sitio', sample: 'Proofroom es ficticio. Selecciona cada sistema para comparar las mismas tres versiones. Las fechas indican cuándo se abrió un capítulo de muestra en una prueba.', go: 'Compara versiones' },
-    pictures: {
-      hero: { name: 'hero', alt: 'Hojas azul petróleo se superponen en abanico, desplazadas una tras otra. La hoja superior es celeste.' },
-      versions: { name: 'versions', alt: 'Tres sobres azul petróleo alineados, cada uno atado con una tira azul grisácea.' },
-      holes: { name: 'holes', alt: 'Una hoja azul petróleo tiene filas regulares de agujeros redondos, algunos sin perforar.' },
-      slit: { name: 'slit', alt: 'Una hoja azul petróleo atraviesa una ranura en un papel azul grisáceo.' },
-      tabs: { name: 'tabs', alt: 'Una hoja azul petróleo une, con dos tiras de papel, una hoja mostaza y otra verde claro.' },
-    },
     states: { compatible: 'Compatible', incompatible: 'Incompatible', unknown: 'Desconocido', stale: 'Desactualizado', unavailable: 'No disponible' },
     channels: { stable: 'Versión estable', beta: 'Versión beta' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: 'Software',
-        headline: 'Elige una versión para tu proyecto.',
-        lede: 'Tu equipo de traducción necesita un editor estable para los sistemas A y B de 64 bits. Solo una de las tres últimas versiones tiene resultados de pruebas en ambos. Explora una comparación de software en desarrollo.',
+        headline: ['Antes de', 'actualizar.'],
+        lede: 'Compara cambios, requisitos y resultados de pruebas para elegir la versión que encaja en tu entorno.',
       },
       pages: {
         label: 'Guía de versiones',

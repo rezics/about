@@ -18,10 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'So funktioniert es',
-      headline: 'Finde das Buch hinter einem Titel.',
-      lede: 'Ein Freund empfiehlt dir einen Roman unter seinem japanischen Namen. Die Übersetzung steht schon in deinem Regal. Der Katalog verbindet beide.',
-      alt: 'Auf einem dunklen Blatt liegen viele Papierquadrate. Bei einem hebt sich eine Ecke.',
+      headline: ['Eine Geschichte,', 'viele Namen.'],
+      lede: 'Folge Titeln und den Menschen, die ein Werk geschrieben oder übersetzt haben, durch verschiedene Sprachen.',
+      example: 'Ein Freund empfiehlt dir einen Roman unter seinem japanischen Namen. Die Übersetzung steht schon in deinem Regal. Der Katalog verbindet beide.',
     },
     names: {
       label: 'Titel',
@@ -49,7 +48,6 @@ export default {
       label: 'Bibliothek',
       headline: 'Wähle das Exemplar, das du gelesen hast.',
       lead: 'Eine Rezension des Endes, ein Zitat auf Seite 217 und die Notiz, dass deine Schwester dein Taschenbuch ausgeliehen hat, gehören an unterschiedliche Orte.',
-      alt: 'Anthrazitfarbene, graue und grüne Papierblätter überlappen sich. Eine Ecke rollt sich nach oben.',
       items: [
         { title: 'Das Werk', body: 'Öffne den Roman, um Diskussionen über die Geschichte zu verfolgen oder eine Rezension zu schreiben.' },
         { title: 'Die Ausgabe', body: 'Wähle Sprache, Verlag und Format. Diesen Eintrag zitierst du für Seite 217.' },

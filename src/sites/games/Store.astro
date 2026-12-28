@@ -5,8 +5,7 @@ import Statement from '../../kit/components/Statement.astro';
 import TileMasonry, { type MasonryItem } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
-import { sectionPicture } from './pictures';
+import PageHead from '../../kit/components/PageHead.astro';
 import { sequence } from './tiles';
 import './games.css';
 
@@ -16,7 +15,7 @@ const steps: MasonryItem[] = s.purchase.steps.map((t, i) => ({ id: `step-${i + 1
 const columns = steps.map((t) => [{ id: t.id, h: 1 }]);
 const phone = [0, 2, 4].map((i) => [{ id: steps[i]!.id }, { id: steps[i + 1]!.id }]);
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} image={sectionPicture('store')} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
 <Section eyebrow={s.checkout.label} title={s.checkout.headline} lead={s.checkout.lead}>
   <FactList items={s.checkout.items} />

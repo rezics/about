@@ -17,9 +17,8 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Les livres d’abord.',
-      lede: 'REZICS est en développement. La première version publique permettra en priorité de trouver un livre, de lire les chapitres disponibles et de publier les vôtres.',
-      alt: 'Une longue bande de papier anthracite se déroule, jalonnée de repères en papier coloré.',
+      headline: ['Au début,', 'les livres.'],
+      lede: 'REZICS est en développement. La première version publique permettra de chercher des livres, de lire les chapitres disponibles et de publier les vôtres.',
     },
     order: {
       label: 'Première version publique',

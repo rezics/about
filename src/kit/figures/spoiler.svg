@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+  <defs>
+    <pattern id="spoiler-dots" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(23)">
+      <circle cx="3.5" cy="3.5" r="1.45" fill="#142544"/>
+    </pattern>
+    <pattern id="spoiler-hatch" patternUnits="userSpaceOnUse" width="7" height="8" patternTransform="rotate(32)">
+      <path fill="#142544" d="M0 0H2V8H0Z"/>
+    </pattern>
+    <path id="spoiler-glint" d="M0-20Q2-3 16 0 2 2 0 20-2 2-16 0-2-2 0-20Z"/>
+    <path id="spoiler-wing" d="M-25 4Q-8-4-2 1 5-9 22-7 6-4 0 9-9 2-25 4Z"/>
+    <path id="spoiler-leaf" d="M0 0Q13-25 44-18L40-10 49-9Q30 10 0 0Z"/>
+    <g id="spoiler-bloom">
+      <path d="M0-10C-28-32-30-6-12 0-42 12-21 30-8 12-12 39 15 35 8 11 35 29 38-4 12 0 34-18 9-31 0-10Z"/>
+      <path fill="#142544" stroke="none" d="M-10-11-1-3 8-13 4-2 18 3 5 4 2 16-3 5-15 9-5 0Z"/>
+      <circle r="4" fill="#efb551" stroke="none"/>
+    </g>
+  </defs>
+  <path fill="url(#spoiler-dots)" opacity=".42" d="M67 161Q94 59 307 58 511 16 559 122 584 257 491 313 351 406 201 395 49 351 67 161Z"/>
+  <g stroke="#142544" stroke-linecap="round" stroke-linejoin="round">
+    <!-- What the painter left on the quay. -->
+    <g transform="translate(126 21) rotate(8)">
+      <path fill="#142544" stroke-width="3.8" d="M8 5H415V261H8Z"/>
+      <path fill="#fffbed" stroke-width="3.8" d="M0 0H407V255H0Z"/>
+      <path fill="#d3e2df" stroke-width="3" d="M16 16H390V239H16Z"/>
+      <path fill="url(#spoiler-dots)" stroke="none" opacity=".45" d="M18 18H388V111H18Z"/>
+      <circle cx="133" cy="91" r="53" fill="#efb551" stroke="none"/>
+      <path fill="#fffbed" stroke="none" d="M25 64 179 44 149 55ZM109 81 268 54 235 66ZM270 81 352 67 324 79Z"/>
+      <path fill="#92b7c3" stroke="none" d="M18 117 58 104 112 114 185 78 228 108 290 89 360 106 388 90V222H18Z"/>
+      <path fill="#486981" stroke="none" d="M18 131 61 115 119 128 196 97 227 122 270 119 369 98 388 103V185H18Z"/>
+      <path fill="#142544" stroke="none" d="M18 156 136 144 152 148 284 109 337 121 388 126V167H18Z"/>
+      <use href="#spoiler-wing" transform="translate(96 66) scale(.72)" stroke="none" fill="#142544"/>
+      <use href="#spoiler-wing" transform="translate(133 82) scale(.51)" stroke="none" fill="#142544"/>
+      <path d="M250 76Q301 62 349 92M317 74 289 56M341 85 353 59" fill="none" stroke-width="4"/>
+      <use href="#spoiler-bloom" x="298" y="64" fill="#cf463b" stroke="none"/>
+      <use href="#spoiler-bloom" x="356" y="59" fill="#fffbed" stroke="none"/>
+      <use href="#spoiler-bloom" transform="translate(252 78) rotate(30) scale(.76)" fill="#f5c1a3" stroke="none"/>
+    </g>
+
+    <!-- The flap stays closed. -->
+    <g transform="translate(52 156) rotate(-8)" stroke-width="4">
+      <path fill="#142544" d="M7 8H430V257H7Z"/>
+      <path fill="#fffbed" d="M0 0H423V250H0Z"/>
+      <path fill="#d3e2df" stroke="none" d="M3 17 170 130 3 241ZM418 21 253 120 421 246Z"/>
+      <path fill="url(#spoiler-hatch)" stroke="none" d="M3 17 184 116 147 134ZM420 20 234 125 278 137Z"/>
+      <path fill="#fffbed" d="M0 250 196 111Q211 102 226 111L423 250Z"/>
+      <path fill="#92b7c3" stroke="none" d="M0 8 422 10 252 152Q211 185 171 153Z"/>
+      <path fill="#fffbed" d="M0 0H423L250 140Q211 169 172 140Z"/>
+      <path fill="none" stroke-width="2.2" d="M21 8 166 126M400 8 258 124M31 239 147 157M392 237 277 159M124 228H321"/>
+      <path fill="none" stroke="#cf463b" stroke-width="2.4" stroke-dasharray="17 14" d="M8 16H415V242H8Z"/>
+      <path fill="none" stroke="#cf463b" stroke-width="3" d="M-3 111Q124 136 204 114 296 94 425 113M-3 118Q139 106 209 121 325 131 425 120"/>
+      <path fill="#cf463b" stroke="#942e3f" stroke-width="3" d="M168 140Q118 185 89 174L104 190 89 195Q131 199 181 155ZM195 158Q186 196 156 221L179 218 187 232Q209 201 201 160Z"/>
+      <path fill="#942e3f" stroke-width="3" d="M156 100Q154 74 181 71 193 49 220 61 248 55 258 82 285 89 279 119 293 141 266 154 267 179 235 177 215 196 194 181 163 181 161 154 137 136 156 100Z"/>
+      <path fill="#cf463b" stroke="#942e3f" stroke-width="3" d="M154 95Q152 70 179 67 191 46 219 57 245 51 256 78 282 85 276 115 289 137 263 150 264 175 233 173 214 192 192 177 161 177 159 150 134 132 154 95Z"/>
+      <circle cx="213" cy="117" r="49" fill="none" stroke="#942e3f" stroke-width="5"/>
+      <circle cx="213" cy="119" r="46" fill="none" stroke="#f5c1a3" stroke-width="2.1"/>
+      <path fill="none" stroke="#f5c1a3" stroke-width="3" d="M167 85Q169 73 184 75 198 58 219 65M154 120Q150 103 161 96M245 168Q259 168 259 149"/>
+      <!-- Eyelashes pressed into the wax. -->
+      <path fill="#942e3f" stroke="none" d="M178 104Q212 141 248 104 217 154 178 104Z"/>
+      <path fill="none" stroke="#fffbed" stroke-width="4.5" d="M181 104Q214 138 246 104M189 111 180 118M199 118 193 129M213 122V136M227 118 233 130M238 111 247 118"/>
+      <use href="#spoiler-glint" transform="translate(213 94) scale(.55)" fill="#efb551" stroke="none"/>
+      <path fill="none" stroke-width="2.3" d="M20 183V219L60 191M26 185V204M394 158V177M399 143V187M320 215H347L329 201"/>
+    </g>
+    <path fill="none" stroke-width="4.6" d="M423 381Q449 316 518 303 548 277 555 235M468 332 484 280M476 327 534 331 556 315M47 132Q55 102 102 92"/>
+    <use href="#spoiler-bloom" transform="translate(97 96) rotate(-10) scale(1.17)" fill="#cf463b" stroke-width="2.6"/>
+    <use href="#spoiler-bloom" transform="translate(46 133) rotate(-11) scale(.79)" fill="#f5c1a3" stroke-width="2.6"/>
+    <use href="#spoiler-bloom" transform="translate(549 269) rotate(14) scale(1.27)" fill="#cf463b" stroke-width="2.6"/>
+    <use href="#spoiler-bloom" transform="translate(481 291) rotate(-8) scale(1.05)" fill="#f5c1a3" stroke-width="2.6"/>
+    <use href="#spoiler-bloom" transform="translate(511 324) rotate(17) scale(1.34)" fill="#fffbed" stroke-width="2.6"/>
+    <use href="#spoiler-bloom" transform="translate(465 343) rotate(-14) scale(.91)" fill="#cf463b" stroke-width="2.6"/>
+  </g>
+  <g fill="#cf463b">
+    <use href="#spoiler-leaf" transform="translate(41 66) rotate(-11) scale(.74)"/>
+    <use href="#spoiler-leaf" transform="translate(344 374) rotate(-3) scale(.77)"/>
+    <use href="#spoiler-leaf" transform="translate(521 208) rotate(12) scale(.76)"/>
+  </g>
+  <g fill="#efb551">
+    <use href="#spoiler-glint" x="546" y="78"/>
+    <use href="#spoiler-glint" transform="translate(406 376) scale(.64)"/>
+    <use href="#spoiler-glint" transform="translate(32 288) scale(.71)"/>
+  </g>
+</svg>

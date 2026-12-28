@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: 'Page suivante', nextSite: 'Site suivant', sample: 'Proofroom est fictif. Sélectionnez chaque système pour comparer les trois mêmes versions. Les dates indiquent quand un testeur a ouvert un chapitre d’exemple.', go: 'Comparer les versions' },
-    pictures: {
-      hero: { name: 'hero', alt: 'Des feuilles bleu canard se déploient en éventail, légèrement décalées. La feuille du dessus est bleu clair.' },
-      versions: { name: 'versions', alt: 'Trois pochettes bleu canard sont alignées, chacune maintenue par une bande bleu gris.' },
-      holes: { name: 'holes', alt: 'Une feuille bleu canard est percée de trous réguliers, à l’exception de quelques emplacements.' },
-      slit: { name: 'slit', alt: 'Une feuille bleu canard traverse une fente dans un papier bleu gris.' },
-      tabs: { name: 'tabs', alt: 'Deux attaches en papier relient une feuille bleu canard à une feuille jaune moutarde et une feuille vert clair.' },
-    },
     states: { compatible: 'Compatible', incompatible: 'Incompatible', unknown: 'Inconnu', stale: 'Obsolète', unavailable: 'Indisponible' },
     channels: { stable: 'Stable', beta: 'Bêta' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: 'Logiciels',
-        headline: 'Choisissez une version pour votre projet.',
-        lede: 'Vos traducteurs ont besoin d’un éditeur stable pour les systèmes A et B en 64 bits. Une seule des trois dernières versions dispose de résultats pour les deux. Explorez un comparateur de logiciels en développement.',
+        headline: ['Avant la', 'mise à jour.'],
+        lede: 'Comparez les changements, les prérequis et les essais pour choisir la version adaptée à votre environnement.',
       },
       pages: {
         label: 'Guide des versions',

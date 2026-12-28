@@ -38,7 +38,6 @@ export const site: Site = {
     headline: 'This page is not here.',
     body: 'The link may have changed. Go back to the homepage or choose a subject below.',
     back: 'Back to home',
-    imageAlt: 'A square has been cut from the center of a pale blue sheet, revealing the paper beneath. The cutout is gone.',
     restart: 'Pick up your search',
   },
   footer: {

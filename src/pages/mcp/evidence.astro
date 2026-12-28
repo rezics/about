@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -21,11 +21,11 @@ const e = s.evidence;
   <Words>
     <PageHead label={site.name} title={e.hero.headline} lede={e.hero.lede} />
 
-    <PhotoRow priority
+    <FigureRow
       side="left"
       eyebrow={e.specimen.label}
       title={e.specimen.headline}
-      image={{ src: '/images/sites/mcp/records', widths: [640, 1200], width: 1200, height: 800, alt: s.pictures.records, phone: { src: '/images/sites/mcp/records', widths: [640], width: 640, height: 427 } }}
+      figure="ledger"
     />
     <div class="grid mcp-follow">
       <div class="mcp-follow__list">

@@ -1,6 +1,6 @@
 ---
 import MiniSiteLayout from '../../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../../kit/components/PhotoHero.astro';
+import Cover from '../../../kit/components/Cover.astro';
 import Section from '../../../kit/components/Section.astro';
 import FactList from '../../../kit/components/FactList.astro';
 import Statement from '../../../kit/components/Statement.astro';
@@ -11,30 +11,14 @@ import Choice from '../../../sites/community/Choice.astro';
 import EditionRecord from '../../../sites/create/EditionRecord.astro';
 import ModuleEnd from '../../../sites/community/ModuleEnd.astro';
 import ModuleContents from '../../../sites/community/ModuleContents.astro';
-import { navigation } from '../../../kit/handbook';
 import site from '../../../content/sites/create';
 
-const { nav } = navigation(Astro.url.pathname);
 const s = site.strings;
 ---
 <MiniSiteLayout>
-  <PhotoHero
-    bar
-    eyebrow={nav.engine}
-    title={s.hero.headline}
-    lede={s.hero.lede}
-    image={{
-      src: '/images/sites/create/hero',
-      widths: [960, 1920],
-      width: 1920,
-      height: 1280,
-      alt: s.hero.imageAlt,
-      position: '0% 50%',
-      phone: { src: '/images/sites/create/hero-phone', widths: [640, 780, 960], width: 960, height: 640, position: '50% 50%' },
-    }}
-  >
+  <Cover story={s.hero}>
     <GuideCall page="create" target="create-world" />
-  </PhotoHero>
+  </Cover>
 
   <ModuleContents label={s.contentsLabel} items={[
     { id: "create-writing", label: s.writing.label },

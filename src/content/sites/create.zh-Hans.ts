@@ -4,9 +4,8 @@ import type { CreateStrings } from './create';
 const strings: CreateStrings = {
   contentsLabel: '本页内容',
   hero: {
-    headline: '写下一章。',
-    lede: '在 Studio 新建一本私人图书。你可以写好结局，也可以让读者决定末班车进站时会发生什么。',
-    imageAlt: '深色书脊装订着边缘带彩色的折页。',
+    headline: ['故事从这一笔', '开始。'],
+    lede: '在 Studio 写下最先浮现的场景。等你准备好，再把它编成章节，交给读者。',
   },
   writing: {
     label: '初稿',

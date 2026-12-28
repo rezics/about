@@ -1,3 +1,4 @@
+import type { CoverText } from '../schema';
 import type { Item, MiniSite } from '../schema';
 
 /** A guide section with eyebrow, serif heading, lead text and an optional hairline facts list. */
@@ -29,10 +30,11 @@ export interface ModuleStatement {
 }
 
 export interface CommunityStrings {
-  hero: { headline: string; lede: string; imageAlt: string };
+  hero: CoverText & { example: string };
   contentsLabel: string;
   person: ModuleSection;
   lead: ModuleSection & {
+    lead: string;
     /** Preview the same question in either forum. */
     specimen: {
       toggleLabel: string;
@@ -57,9 +59,9 @@ export interface CommunityStrings {
 const strings: CommunityStrings = {
   contentsLabel: '本頁內容',
   hero: {
-    headline: '一起讀到結局。',
-    lede: '讀書會成員都以為末班車上空無一人，卻有一位讀者看到乘客。把兩個版本放在一起討論吧。',
-    imageAlt: '小紙片圍著一張深色紙，像桌邊的一圈椅子。',
+    headline: ['還有人，', '讀過這一頁。'],
+    lede: '從一段喜歡的文字聊起，找到想一起讀下一本書的人。',
+    example: '讀書會成員都以為末班車上空無一人，卻有一位讀者看到乘客。把兩個版本放在一起討論吧。',
   },
   person: {
     label: '回覆',

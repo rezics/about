@@ -69,13 +69,8 @@ const skills = {
     },
     landing: {
       hero: {
-        eyebrow: 'Agent skills',
-        headline: ['Turn a reply', 'into a cited note.'],
-        lede: 'A skill gives an assistant instructions for a task. Follow three REZICS guides from a chat export to a private draft. These tools are in development.',
-        pic: {
-          src: 'fold',
-          alt: 'A lime green sheet is folded and partly open. Ivory, pale green, and light blue sheets are stacked beneath it, each edge visible.',
-        },
+        headline: ['Teach a task,', 'step by step.'],
+        lede: 'Read the instructions, check the tools and trace the sources before handing a task to an assistant.',
       },
       layers: {
         eyebrow: 'Follow the example',
@@ -101,10 +96,6 @@ const skills = {
         headline: ['Read the instructions', 'before choosing a tool.'],
         body: 'Start with the guide’s name and description. Check the steps, the evidence they ask for and the point where the assistant should stop. Then compare the tools it mentions with the ones your host offers.',
         link: 'Open a sample skill',
-        pic: {
-          src: 'folder',
-          alt: 'A lime green sheet is folded into a folder with its cover raised. Ivory, pale green, light blue, and mustard sheets inside each show an edge.',
-        },
       },
       statement: {
         text: 'The answer is public.',
@@ -174,10 +165,6 @@ const skills = {
         eyebrow: 'Reading order',
         headline: ['Use more than one guide when the evidence calls for it.'],
         body: 'For an answer about a novel, start with Conversations. Use Subjects to identify the edition. Read Knowledge only when you are ready to prepare a note with a citation.',
-        pic: {
-          src: 'bundle',
-          alt: 'Five sheets of different sizes in lime green, ivory, light blue, and mustard are stacked and tied with a lime green strip.',
-        },
       },
       views: {
         eyebrow: 'Local access',
@@ -257,10 +244,6 @@ const skills = {
           'A skill can change its conclusions without changing its name. Keep the source revision of the guide with your notes.',
           'In this example, the author changes how an assistant handles an app label. Run the same small input against both versions before choosing one.',
         ],
-        pic: {
-          src: 'fan',
-          alt: 'Five sheets fan out from one corner, with lime green in front, each sheet lighter than the last, and ivory at the back.',
-        },
       },
       historyExample: {
         eyebrow: 'Example revisions',
@@ -422,10 +405,6 @@ const skills = {
         eyebrow: 'First draft',
         headline: ['Start with a file', 'a reader can open.'],
         body: 'Write down the task, the input and the expected answer in SKILL.md. Share the reviewed folder through your own project. These steps describe authoring a guide for a compatible host.',
-        pic: {
-          src: 'slit',
-          alt: 'A slit runs through the middle of a lime green sheet. An ivory strip enters the slit from above and exits the bottom edge, with a corner of mustard paper underneath.',
-        },
       },
       steps: {
         eyebrow: 'Writing guide',

@@ -14,9 +14,8 @@ const strings: BooksStrings = {
 
   landing: {
     hero: {
-      headline: 'Finde das verschobene Kapitel.',
-      lede: 'Du kennst die Szene aus einem Fortsetzungsroman. Ein Freund hat das Taschenbuch. Vergleicht beide Ausgaben, um dieselbe Stelle zu finden.',
-      alt: 'Dunkelgrüne Papierstücke liegen in einer Reihe. Dazwischen steckt ein hellgrüner Streifen wie ein Lesezeichen.',
+      headline: ['Ein Buch,', 'viele Leben.'],
+      lede: 'Finde über einen vertrauten Titel Übersetzungen, folge einer Fortsetzung oder vergleiche ein Kapitel in zwei Ausgaben.',
     },
     editions: {
       label: 'Zwei Ausgaben',
@@ -24,7 +23,6 @@ const strings: BooksStrings = {
       lead: 'Im Fortsetzungsroman kommt ein Brief vor der Überfahrt an. Im Taschenbuch erst am anderen Ufer. Beide Leser erinnern sich an das richtige Kapitel.',
       caption: 'Ein Beispiel aus dem fiktiven Roman The Tide Ledger.',
       link: 'Ausgaben vergleichen',
-      alt: 'Grüne Papierstücke verschiedener Größe liegen mit bündiger linker Unterkante übereinander. Eines davon ist hellblau.',
     },
     progress: {
       label: 'Gemeinsam lesen',
@@ -50,7 +48,6 @@ const strings: BooksStrings = {
         'Sollen Leser selbst entscheiden, ob sie den Brief öffnen? Probiere vor der Veröffentlichung beide Wege in einem Spielbuch aus.',
       ],
       link: 'Fortsetzungsroman im Studio schreiben',
-      alt: 'Ein langer dunkelgrüner Papierstreifen ist zu Seiten gefaltet. Die zweite Hälfte liegt flach, an einer Falte liegt ein kleines hellgrünes Papierstück.',
     },
     pages: {
       label: 'Bücher',
@@ -181,7 +178,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Dein Exemplar ist eine Quelle.',
       lede: 'Der Katalog nennt ein anderes Erscheinungsjahr. Prüfe den vorliegenden Druck, bevor du eine Änderung vorschlägst.',
-      alt: 'In ein dunkelgrünes Blatt sind mehrere verschieden lange Schlitze geschnitten. Die ausgeschnittenen Stücke liegen ordentlich daneben auf hellblauem Karton.',
     },
     flow: {
       label: 'Eine Korrektur',
@@ -288,7 +284,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Öffne beide Inhaltsverzeichnisse.',
       lede: 'Dasselbe Kapitel kann früher, später oder zweimal erscheinen. Vergleiche die Positionen, bevor du auf redaktionelle Änderungen schließt.',
-      alt: 'Grüne Papierstücke verschiedener Größe liegen mit bündiger linker Unterkante übereinander. Eines davon ist hellblau.',
     },
     releases: {
       label: 'Ausgaben finden',
@@ -357,9 +352,8 @@ const strings: BooksStrings = {
 
   library: {
     hero: {
-      headline: 'Kehre zu deiner Ausgabe zurück.',
-      lede: '„Meine Bibliothek“ hält fest, wie du ein Buch nutzt. „Weiterlesen“ bringt dich zur zuletzt gelesenen Ausgabe und Sprache zurück.',
-      alt: 'Drei dunkelgrüne Papierstreifen unterschiedlicher Länge liegen parallel. Neben dem kürzesten liegt ein kleines hellgrünes Blatt.',
+      headline: ['Genau da', 'weiterlesen.'],
+      lede: 'Stell Bücher für später ins Regal. Wenn du ein Buch erneut liest, kannst du ein eigenes Lesezeichen setzen.',
     },
     reads: {
       label: 'Lesesitzungen',
@@ -416,7 +410,6 @@ const strings: BooksStrings = {
     hero: {
       headline: 'Schreib das nächste Kapitel im Studio.',
       lede: 'Beginne mit einem privaten Manuskript. Ein Katalogeintrag kann später folgen.',
-      alt: 'Ein langer dunkelgrüner Papierstreifen ist zu Seiten gefaltet. Die zweite Hälfte liegt flach, an einer Falte liegt ein kleines hellgrünes Papierstück.',
     },
     safe: {
       label: 'Eine private Gliederung',

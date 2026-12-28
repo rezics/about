@@ -74,13 +74,6 @@ const site = {
   ],
   strings: {
     common: { nextPage: '다음 페이지', nextSite: '다음 사이트', sample: 'Proofroom은 가상입니다. 각 시스템을 선택해 같은 세 릴리스를 비교하세요. 날짜는 테스터가 예시 장을 연 날입니다.', go: '릴리스 비교' },
-    pictures: {
-      hero: { name: 'hero', alt: '짙은 청록색 종이를 한 장씩 어긋나게 포개 부채처럼 펼쳤고 맨 위에는 연한 파란 종이가 있습니다.' },
-      versions: { name: 'versions', alt: '짙은 청록색 종이 봉투 세 개가 차례로 놓여 있고 각각 회청색 종이 띠로 묶여 있습니다.' },
-      holes: { name: 'holes', alt: '짙은 청록색 종이에 가지런히 둥근 구멍을 뚫었으며 몇 군데는 뚫지 않았습니다.' },
-      slit: { name: 'slit', alt: '짙은 청록색 종이 한 장이 회청색 종이의 틈을 통과합니다.' },
-      tabs: { name: 'tabs', alt: '짙은 청록색 종이 조각이 종이 탭 두 개로 겨자색 종이와 연한 초록색 종이를 각각 연결합니다.' },
-    },
     states: { compatible: '호환', incompatible: '호환되지 않음', unknown: '미상', stale: '오래된 정보', unavailable: '사용할 수 없음' },
     channels: { stable: '안정 버전', beta: '베타 버전' },
     sample: {
@@ -109,9 +102,8 @@ const site = {
 
     landing: {
       hero: {
-        label: '소프트웨어',
-        headline: '프로젝트에 맞는 버전을 고르세요.',
-        lede: '번역자들에게 64비트 시스템 A와 B용 안정판 편집기가 필요합니다. 최신 릴리스 세 개 중 양쪽 모두 테스트 결과가 있는 것은 하나입니다. 개발 중인 소프트웨어 비교 기능을 살펴보세요.',
+        headline: ['업데이트 전,', '한눈에 비교하기.'],
+        lede: '변경 사항과 시스템 요구 사항, 테스트 결과를 비교해 내 환경에 맞는 버전을 고르세요.',
       },
       pages: {
         label: '릴리스 안내',

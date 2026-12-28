@@ -15,6 +15,8 @@
  * Every id must appear once in `columns` (and in `phone` when given); the build fails
  * otherwise. Text colours come from each item's `on` (see Tile).
  */
+import ChapterList from './ChapterList.astro';
+import { siteFor } from '../sites';
 import Tile from './Tile.astro';
 import type { OnField } from '../theme';
 
@@ -53,6 +55,8 @@ interface Props {
   class?: string;
 }
 const { items, columns, phone, height = 560, phoneRow = 120, grain = false, size = 'l', level = 'p', label, class: className } = Astro.props;
+const owner = siteFor(Astro.url.pathname)?.site;
+const chapters = owner && items.every(it => it.href && !it.rel && !it.href.includes('#') && siteFor(it.href)?.site === owner);
 const ROWS = 120;
 const wide = new Map<string, { col: number; row: number; span: number; line: boolean }>();
 columns.forEach((col, c) => {
@@ -80,6 +84,7 @@ for (const it of items) {
   if (!narrow.has(it.id)) throw new Error(`TileMasonry: "${it.id}" has no place in phone`);
 }
 ---
+{chapters ? <ChapterList items={items} label={label} class={className} /> :
 <ul class:list={['masonry', className]} role="list" aria-label={label} style={`--cols:${columns.length};--rows:${ROWS};--mh:${height}px;--prow:${phoneRow}px`}>
   {items.map((it) => {
     const a = wide.get(it.id)!;
@@ -91,7 +96,7 @@ for (const it of items) {
       </li>
     );
   })}
-</ul>
+</ul>}
 <style>
   .masonry {
     display: grid;

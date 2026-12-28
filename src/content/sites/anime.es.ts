@@ -82,12 +82,9 @@ const site: MiniSite<AnimeStrings> = {
         body: 'La guía sigue un pasaje musical desde el episodio hasta la grabación, incluso sin vídeo disponible.',
       },
       hero: {
-        headline: 'La canción suena dos veces.',
-        lede: '¿Es la misma grabación? Sigue dos escenas de un anime ficticio en el catálogo de REZICS, aún en desarrollo.',
-        photo: {
-          src: 'hero',
-          alt: 'Una larga tira de papel rosa, doblada en doce secciones, se alza sobre papel blanco cálido. Una hoja negra y otra malva sujetan un extremo.',
-        },
+        headline: ['La imagen se va.', 'La música sigue.'],
+        lede: 'Vuelve a una escena desde una melodía. Descubre quién puso voz a los personajes y quién compuso la música.',
+        example: '¿Es la misma grabación? Sigue dos escenas de un anime ficticio en el catálogo de REZICS, aún en desarrollo.',
       },
       pages: {
         eyebrow: 'Explora la serie',
@@ -106,10 +103,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Un especial puede cambiar la numeración.',
         body: 'Un amigo recuerda el episodio ocho. En tu copia es el nueve. Compara el título y el montaje antes de comparar los tiempos.',
         link: 'Identifica el episodio',
-        photo: {
-          src: 'weeks',
-          alt: 'Cuatro filas de tiras estrechas de papel rosa forman un calendario semanal. Una es malva y deja un espacio vacío.',
-        },
       },
       next: { text: 'La próxima vez, empieza por la grabación.', muted: 'Puede llevar a otro oyente de vuelta al puerto.' },
       spoilers: {
@@ -117,10 +110,6 @@ const site: MiniSite<AnimeStrings> = {
         headline: 'Pregunta por la canción sin desvelar la escena.',
         body: 'Comparte el episodio, el montaje y el minuto exacto. Así se puede comprobar quién toca sin saber quién abre la carta.',
         link: 'Escribe una nota sobre la escena',
-        photo: {
-          src: 'covered',
-          alt: 'Una tira de papel rosa, doblada en varias secciones, yace sobre la mesa. Una hoja negra, con una esquina apenas levantada, cubre la parte final.',
-        },
       },
       parts: {
         eyebrow: 'Las pruebas',
@@ -176,10 +165,6 @@ const site: MiniSite<AnimeStrings> = {
           'Un montaje abre con un muelle lleno de gente. Otro empieza con un resumen. El mismo minuto puede llevar a escenas distintas.',
           'Si un amigo ve el montaje más largo, describe las campanas del puerto además de indicar el minuto exacto.',
         ],
-        photo: {
-          src: 'weeks',
-          alt: 'Cuatro filas de tiras estrechas de papel rosa forman un calendario semanal. Una es malva y deja un espacio vacío.',
-        },
       },
       known: {
         eyebrow: 'La fuente',
@@ -260,10 +245,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Spoilers',
         headline: 'Evita revelar el final en el título.',
         body: 'Indica el último episodio que comentas. Pon un aviso antes de hablar de hechos posteriores, sobre todo si comparas la serie con el libro.',
-        photo: {
-          src: 'covered',
-          alt: 'Una tira de papel rosa, doblada en varias secciones, yace sobre la mesa. Una hoja negra, con una esquina apenas levantada, cubre la parte final.',
-        },
       },
       position: {
         eyebrow: 'Referencia a una escena',
@@ -365,10 +346,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'Reparto',
         headline: 'El capitán tiene otra voz.',
         body: 'Para identificar una voz, empieza por el papel del personaje en este episodio. Comprueba el idioma del audio antes de buscar al actor en otra obra.',
-        photo: {
-          src: 'threads',
-          alt: 'Una hoja rosa tiene una fila de pequeños orificios en el borde. De ellos salen tres hilos de algodón, cada uno atado a una hoja azul, malva o rosa.',
-        },
       },
       studio: {
         eyebrow: 'Otra fuente',
@@ -390,10 +367,6 @@ const site: MiniSite<AnimeStrings> = {
         eyebrow: 'The Tide Ledger',
         headline: 'La carta llega otro día.',
         body: 'Este anime ficticio se basa en una novela. La adaptación al manga dedica un capítulo más al pintor. Una misma escena puede aparecer en distintas partes de cada obra.',
-        photo: {
-          src: 'sources',
-          alt: 'Una hoja vertical verde oscuro, otra negra más pequeña y una rosa horizontal se superponen en capas desalineadas. A su lado hay una pequeña hoja azul.',
-        },
       },
       family: {
         eyebrow: 'Obras relacionadas',

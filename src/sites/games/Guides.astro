@@ -2,24 +2,22 @@
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import TileMasonry, { type MasonryItem, type MasonryRowPlace } from '../../kit/components/TileMasonry.astro';
 import Closing from '../../kit/components/Closing.astro';
 import site from '../../content/sites/games';
-import Opening from './Opening.astro';
-import { sectionPicture } from './pictures';
+import PageHead from '../../kit/components/PageHead.astro';
 import { kindTile } from './tiles';
 import './games.css';
 
 const s = site.strings.guides;
-const fogPicture = sectionPicture('guides');
 const chain: MasonryItem[] = s.adaptations.chain.map((c, i) => ({ id: `a${i}`, name: c.name, line: c.line, rel: c.rel, ...kindTile(c.to) }));
 const columns = chain.map((c) => [{ id: c.id, h: 1 }]);
 const phone: MasonryRowPlace[][] = [[{ id: 'a0' }, { id: 'a1' }], [{ id: 'a2' }, { id: 'a3' }], [{ id: 'a4' }]];
 ---
-<Opening label={site.name} title={s.hero.headline} lede={s.hero.lead} />
+<PageHead label={site.name} title={s.hero.headline} lede={s.hero.lead} />
 
-<PhotoRow priority side="left" eyebrow={s.fog.label} title={s.fog.headline} body={s.fog.lead} image={fogPicture} />
+<FigureRow side="left" eyebrow={s.fog.label} title={s.fog.headline} body={s.fog.lead} figure="quest" />
 
 <Section eyebrow={s.guides.label} title={s.guides.headline} lead={[s.guides.lead, s.guides.more]} />
 

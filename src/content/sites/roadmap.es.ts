@@ -17,9 +17,8 @@ export default {
   ],
   strings: {
     hero: {
-      headline: 'Primero, los libros.',
-      lede: 'REZICS está en desarrollo. La primera versión pública se centrará en encontrar libros, leer capítulos disponibles y publicar los tuyos.',
-      alt: 'Se desenrolla una larga tira de papel gris oscuro con una serie de marcadores de papel de colores.',
+      headline: ['Todo empieza', 'con los libros.'],
+      lede: 'REZICS está en desarrollo. La primera versión pública se centrará en buscar libros, leer capítulos disponibles y publicar los tuyos.',
     },
     order: {
       label: 'Primera versión pública',

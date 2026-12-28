@@ -8,6 +8,7 @@
  * aside on scroll it moves up.
  */
 import type { MiniSite, MiniSitePage } from '../../content/schema';
+import Compass from './Compass.astro';
 import { pageHref } from '../sites';
 
 interface Props {
@@ -20,7 +21,7 @@ const { action } = site;
 <nav class="sitebar" aria-label={site.name} data-sitebar>
   <div class="sitebar__inner">
     <a class="sitebar__home" href={site.base} aria-current={page.slug === '' ? 'page' : undefined}>
-      <span class="sitebar__dot" aria-hidden="true"></span>
+      <Compass />
       <span class="sitebar__name serif">{site.name}</span>
     </a>
     {site.pages.length > 1 && (
@@ -50,13 +51,12 @@ const { action } = site;
     border-top: 1px solid var(--c-line);
     border-bottom: 1px solid var(--c-line);
     color: var(--c-fg);
-    transition: translate var(--d-m) var(--ease-snap);
+    transition: top var(--d-m) var(--ease-snap);
   }
-  :global(html.frame-away) .sitebar { translate: 0 calc(-1 * var(--header-h)); }
+  :global(html.frame-away) .sitebar { top: 0; }
   .sitebar__inner { min-height: var(--bar-h); display: flex; align-items: center; gap: 28px; padding-inline: var(--gutter); }
   .sitebar__home { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; max-width: 100%; flex: none; }
-  /* The site's accent as a small flat square: the sub-navigation's marker. */
-  .sitebar__dot { width: 10px; height: 10px; background: var(--field); flex: none; }
+  .sitebar__home :global(.compass) { width: 18px; height: 18px; color: var(--c-link); flex: none; }
   .sitebar__name { font-size: 16px; line-height: 1.35; }
   .sitebar__home:has(+ .sitebar__strip) { max-width: 42%; }
   .sitebar__name, .sitebar__label { display: inline-block; transition: translate var(--d-s) var(--ease-snap); }
@@ -83,7 +83,7 @@ const { action } = site;
   .sitebar__strip[data-before]::before, .sitebar__strip[data-after]::after { opacity: 1; }
   /* The current page: ink, with a bar in the site's accent along the bar's foot. */
   .sitebar__tab[aria-current='page'] { color: var(--c-fg); }
-  .sitebar__tab[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--field); }
+  .sitebar__tab[aria-current='page']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--c-link); }
   .sitebar__tab::before, .sitebar__home::after { content: ''; position: absolute; inset: auto 4px 6px; height: 1px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale var(--d-m) var(--ease-snap); pointer-events: none; }
   .sitebar__home::after { left: 20px; bottom: 5px; }
   @media (hover: hover) {

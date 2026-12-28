@@ -18,10 +18,9 @@ export default {
   ],
   strings: {
     hero: {
-      eyebrow: 'How it works',
-      headline: 'Find the book behind a title.',
-      lede: 'A friend recommends a novel by its Japanese name. You already have the translation on your shelf. The Catalogue connects the two.',
-      alt: 'A corner lifts from one of many paper squares arranged on a dark sheet.',
+      headline: ['One story,', 'many names.'],
+      lede: 'Follow a title, a translator or a creator to find the same work across languages.',
+      example: 'A friend recommends a novel by its Japanese name. You already have the translation on your shelf. The Catalogue connects the two.',
     },
     names: {
       label: 'Titles',
@@ -49,7 +48,6 @@ export default {
       label: 'Library',
       headline: 'Choose the copy you read.',
       lead: 'A review of the ending, a citation on page 217 and a note that your sister borrowed your paperback belong in different places.',
-      alt: 'Sheets of charcoal, gray and green paper overlap, with one corner curling upward.',
       items: [
         { title: 'The work', body: 'Open the novel to follow discussions of the story or write a review.' },
         { title: 'The edition', body: 'Choose the language, publisher and format. This is the entry to cite for page 217.' },

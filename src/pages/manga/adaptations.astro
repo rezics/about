@@ -1,8 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
 import PageHead from '../../kit/components/PageHead.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
-import PhotoPreload from '../../kit/components/PhotoPreload.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -11,7 +10,6 @@ import Chapters from '../../sites/manga/Chapters.astro';
 import RowList from '../../sites/manga/RowList.astro';
 import Notes from '../../sites/manga/Notes.astro';
 import NextChapter from '../../sites/manga/NextChapter.astro';
-import { photo } from '../../sites/manga/pictures';
 import { nextAfter } from '../../sites/manga/next';
 import site from '../../content/sites/manga';
 import '../../sites/manga/navigation.css';
@@ -19,10 +17,9 @@ import '../../sites/manga/navigation.css';
 const s = site.strings.adaptations;
 ---
 <MiniSiteLayout>
-  <PhotoPreload slot="head" image={photo(s.example.picture)} />
   <PageHead label={s.intro.eyebrow} title={s.intro.headline} lede={s.intro.lede} />
 
-  <PhotoRow priority eyebrow={s.example.eyebrow} title={s.example.heading} body={s.example.lead} image={photo(s.example.picture)} />
+  <FigureRow eyebrow={s.example.eyebrow} title={s.example.heading} body={s.example.lead} figure="sequence" />
   <RowList>
     <Chapters expanded />
     <Notes notes={[s.example.footnote]} />

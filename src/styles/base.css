@@ -53,7 +53,7 @@ p, dd, li, .lede { text-wrap: pretty; }
 /* Chromium's optimized line breaker can terminate the renderer when CJK text has explicit
    phrase breaks (also with script off). Those elements already have editorial break points;
    use the ordinary line breaker there. Unprocessed running text keeps pretty wrapping. */
-:is(h1, h2, h3, h4, p, dd, li):has(wbr) { text-wrap: wrap; }
+:is(h1, h2, h3, h4, p, dd, li):has(wbr) { text-wrap: wrap !important; }
 /* Phones: running text breaks between any characters again. */
 @media (max-width: 767px) {
   .lede, .lead { word-break: normal; }
@@ -301,3 +301,68 @@ a:focus-visible > .arrow { translate: 0.2em 0; }
   text-wrap: balance;
 }
 :root:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) :is(p, li, dd, dt, td, th) { overflow-wrap: anywhere; hyphens: auto; }
+
+/* On an illustrated opening the masthead shares the ink and sky of the print. */
+body[data-cover] .header { position: fixed; inset: 0 0 auto; }
+html:not(.js) body[data-cover] .header { position: absolute; }
+html:not(.reading) body[data-cover] .header {
+  color: var(--print-ink);
+  --c-fg: var(--print-ink);
+  --c-link: var(--signal);
+  --focus: var(--signal);
+  --link-on: var(--signal);
+  background: linear-gradient(var(--sky) 0%, color-mix(in srgb, var(--sky) 85%, transparent) 59%, transparent);
+}
+body[data-cover] .lang-menu {
+  color: var(--c-ink);
+  --c-fg: var(--c-ink);
+  --c-link: #972e24;
+  --focus: var(--c-link);
+}
+.header[data-guide] .header__bar .logo__word { font-size: 15px; letter-spacing: .205em; }
+.header[data-guide] .header__bar .header__lang span { display: none; }
+.header[data-guide] .header__bar .header__lang svg { width: 18px; height: 18px; }
+.header[data-guide] .header__bar .header__end { gap: 22px; }
+.header[data-guide] .header__bar .header__go { border-bottom: 0; }
+.header[data-guide] .header__go::before { opacity: 1; translate: -5px 0; }
+.header[data-guide] .header__go::after { display: none; }
+@media (min-width: 1200px) {
+  .header[data-guide] .header__tabs ul { gap: clamp(26px, 3vw, 64px); }
+}
+
+/* Chapter typography uses the same two voices as the station directory. */
+html:has(.header[data-guide]) {
+  --gutter: clamp(24px, 4.4vw, 116px);
+  --header-h: clamp(72px, 9svh, 100px);
+}
+.header[data-guide] + main :is(.section__title, .prow__title) { text-wrap: balance; }
+body:not([data-site='railway']) :is(.section__title,.prow__title,.stmt__text):is(:lang(en),:lang(de),:lang(es),:lang(fr)) {
+  font-family: var(--title);
+  letter-spacing: -.025em;
+  font-weight: 500;
+  line-height: 1.1;
+}
+body:not([data-site='railway']) :is(.section__title,.prow__title):is(:lang(en),:lang(de),:lang(es),:lang(fr)) {
+  font-size: clamp(2.1rem, 3.6vw, 4.25rem);
+}
+body:not([data-site='railway']) :is(.section__eyebrow,.prow__eyebrow) {
+  color: var(--c-link);
+  display: flex;
+  align-items: center;
+  align-self: start;
+  font-weight: 600;
+  gap: 14px;
+  font-size: .9rem;
+  letter-spacing: .045em;
+  line-height: 1.5;
+}
+:is(.section__eyebrow,.prow__eyebrow)::before {
+  content: '';
+  height: 1px;
+  width: clamp(20px, 2.3vw, 44px);
+  background: currentColor;
+  flex: none;
+}
+@media (max-width: 767px) {
+  html:has(.header[data-guide]) { --header-h: 62px; --gutter: clamp(21px, 6vw, 40px); }
+}

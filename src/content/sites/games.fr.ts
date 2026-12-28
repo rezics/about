@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: 'Ces exemples présentent des outils en développement. Le manuel précise le rôle de chacun.',
-  pictures: {
-    hero: 'Sur un fond blanc chaud, une grande feuille bleue déploie en éventail des feuilles bleu clair, violettes et vert canard.',
-    store: 'Une feuille bleu clair traverse une fente dans une feuille bleue, son extrémité inférieure légèrement enroulée.',
-    library: 'Une feuille bleue forme un plateau peu profond. Des feuilles bleues, bleu clair, roses et vertes tiennent dans des fentes sur le dessus, sauf la dernière.',
-    guides: 'Une longue feuille bleue est pliée en plusieurs volets. Les trois premiers sont ouverts, les autres empilés et recouverts d’une feuille blanche.',
-    creators: 'Une feuille bleue pliée forme un petit kiosque debout, à côté d’une feuille violette et d’une feuille bleu clair.',
-  },
   example: {
     langNames: { zh: 'Chinois traditionnel', ja: 'Japonais', en: 'Anglais' },
     platforms: { pc: 'Ordinateur', console: 'Console de salon', handheld: 'Console portable', mobile: 'Mobile' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: 'Trouvez la bonne édition.',
-      lede: 'Le jeu existe en chinois. Votre édition pour console portable inclut-elle cette traduction ? Essayez l’exemple de The Tide Ledger.',
+      headline: ['À vous', 'de jouer.'],
+      lede: 'Choisissez une édition adaptée à votre plateforme et à votre langue, puis trouvez un guide pour cette version.',
     },
     releases: {
       label: 'Une aventure fictive',

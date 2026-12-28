@@ -38,7 +38,6 @@ export const site: Site = {
     headline: '这个页面不在这里。',
     body: '链接可能已更改。请返回首页，或选择下方主题。',
     back: '返回首页',
-    imageAlt: '一张淡蓝色的纸中间剪出一个方形的洞，露出下面的纸面，被剪下的那一块不见了。',
     restart: '继续查找',
   },
   footer: {

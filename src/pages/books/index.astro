@@ -1,7 +1,7 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
-import PhotoRow from '../../kit/components/PhotoRow.astro';
+import Cover from '../../kit/components/Cover.astro';
+import FigureRow from '../../kit/components/FigureRow.astro';
 import Section from '../../kit/components/Section.astro';
 import FactList from '../../kit/components/FactList.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -12,7 +12,6 @@ import { kindHref } from '../../kit/content';
 import { kindFields } from '../../kit/theme';
 import { pageHref, siteById } from '../../kit/sites';
 import site from '../../content/sites/books';
-import { pictures } from '../../sites/books/pictures';
 import { tones } from '../../sites/books/tones';
 import Parts from '../../sites/books/Parts.astro';
 import Orders from '../../sites/books/Orders.astro';
@@ -41,9 +40,9 @@ const kindTiles = s.connections.tiles.map((t) => ({
 
 ---
 <MiniSiteLayout>
-  <PhotoHero title={s.hero.headline} lede={s.hero.lede} image={{ ...pictures.hero, alt: s.hero.alt }} bar>
+  <Cover story={s.hero}>
     <ProductCall href="#comparison" label={s.editions.link} />
-  </PhotoHero>
+  </Cover>
 
   <Section id="comparison" eyebrow={s.editions.label} title={s.editions.headline} lead={s.editions.lead}>
     <Orders />
@@ -51,12 +50,12 @@ const kindTiles = s.connections.tiles.map((t) => ({
     <a class="link-draw" href={href('editions')}>{s.pages.rows.find((r) => r.slug === 'editions')!.line}</a>
   </Section>
 
-  <PhotoRow
+  <FigureRow
     eyebrow={s.progress.label}
     title={s.progress.headline}
     body={s.progress.lead}
     link={{ href: href('work'), text: s.pages.rows.find((r) => r.slug === 'work')!.line }}
-    image={{ ...pictures.editions, alt: s.editions.alt }}
+    figure="shelf"
   />
 
   <div class="grid bk-steps">
@@ -65,13 +64,13 @@ const kindTiles = s.connections.tiles.map((t) => ({
 
   <Statement text={s.reading.text} sub={s.reading.sub} />
 
-  <PhotoRow
+  <FigureRow
     side="left"
     eyebrow={s.writing.label}
     title={s.writing.headline}
     body={s.writing.body}
     link={{ href: href('serial'), text: s.writing.link }}
-    image={{ ...pictures.serial, alt: s.writing.alt }}
+    figure="serial"
   />
 
   <Section eyebrow={s.pages.label} title={s.pages.headline}>

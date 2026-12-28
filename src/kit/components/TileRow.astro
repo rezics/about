@@ -12,7 +12,7 @@ const { items, current } = Astro.props;
 <ul class:list={['trow', { 'trow--five': items.length === 5 }]} role="list">
   {items.map(({ id, name, bg, on, href, line, rel }) => (
     <li aria-current={id === current ? 'page' : undefined}>
-      <Tile name={name} bg={bg} on={on} href={href} line={line} rel={rel} size="m" />
+      <Tile current={id === current} name={name} bg={bg} on={on} href={href} line={line} rel={rel} size="m" />
     </li>
   ))}
 </ul>
@@ -33,12 +33,16 @@ const { items, current } = Astro.props;
     .trow--five > li { flex-basis: 18%; }
     .trow--five :global(.tile) { min-height: clamp(192px, 15vw, 240px); }
   }
+  .trow :global(.tile--print) { min-height: clamp(235px, 21vw, 390px); }
+  .trow:has(:global(.tile--print)) { gap: clamp(6px, 1vw, 18px); }
   @media (max-width: 719px) {
     .trow > li { flex-basis: 46%; }
+    .trow :global(.tile--print) { min-height: 208px; }
     .trow :global(.tile) { --tile-name: clamp(1.125rem, 4.7vw, 1.25rem); --pad: 14px; }
   }
   @media (max-width: 374px) {
     .trow > li { flex-basis: 100%; }
+    .trow :global(.tile--print) { min-height: 154px; }
     .trow :global(.tile) { min-height: 0; gap: 12px; }
     .trow :global(.tile--link) { padding: var(--pad) 44px var(--pad) var(--pad); }
   }

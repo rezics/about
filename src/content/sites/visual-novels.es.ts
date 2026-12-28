@@ -37,18 +37,11 @@ const strings = {
     releases,
   },
 
-  images: {
-    routes: 'Una tira de papel violeta se bifurca sobre una hoja blanca cálida. Una rama azul se extiende hacia la derecha.',
-    window: 'Hojas violetas, azules y rosas se superponen, atravesadas por una misma abertura.',
-    thread: 'Dos hojas violetas, una clara y otra oscura, se conectan por un agujero, como una traducción y su fuente.',
-    fold: 'Una tira de papel violeta se despliega por secciones y conserva el último pliegue.',
-    sites: 'Una misma hoja violeta forma dos estructuras independientes que comparten una base.',
-  },
-
   landing: {
     hero: {
-      headline: 'Lee todas las rutas en tu idioma.',
-      lede: 'El primer parche se queda a las puertas del final del pintor. Prueba las ediciones ficticias de The Tide Ledger para encontrar una que llegue más lejos.',
+      headline: ['Cada ruta,', 'un desenlace.'],
+      lede: 'Busca una traducción para tu edición y comprueba qué rutas abarca sin que te cuenten el final.',
+      example: 'El primer parche se queda a las puertas del final del pintor. Prueba las ediciones ficticias de The Tide Ledger para encontrar una que llegue más lejos.',
     },
     match: {
       label: 'Juego y parche',

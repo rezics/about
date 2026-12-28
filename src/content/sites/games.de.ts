@@ -3,13 +3,6 @@ import type { GamesStrings } from './games';
 
 const strings: GamesStrings = {
   closingBody: 'Diese Beispiele zeigen Werkzeuge in Entwicklung. Das Handbuch erklärt, wofür sie gedacht sind.',
-  pictures: {
-    hero: 'Auf warmweißem Papier fächern sich von einer Ecke eines großen blauen Blatts hellere und dunklere blaue, violette und türkisgrüne Blätter auf.',
-    store: 'Ein hellblaues Blatt läuft durch einen Schlitz in blauem Papier. Das untere Ende ist leicht aufgerollt.',
-    library: 'Ein flaches Fach aus blauem Papier hat eine Reihe schmaler Schlitze. Blaue, hellblaue, rosafarbene und grüne Blätter stehen darin, der letzte Schlitz ist leer.',
-    guides: 'Ein langer blauer Papierstreifen ist mehrfach gefaltet. Die ersten drei Abschnitte liegen offen, der Rest bildet einen Stapel unter einem weißen Blatt.',
-    creators: 'Ein blaues Blatt ist zu einem kleinen Stand gefaltet. Daneben liegen ein violettes und ein hellblaues Blatt.',
-  },
   example: {
     langNames: { zh: 'Traditionelles Chinesisch', ja: 'Japanisch', en: 'Englisch' },
     platforms: { pc: 'PC', console: 'Konsole', handheld: 'Handheld', mobile: 'Mobil' },
@@ -28,8 +21,8 @@ const strings: GamesStrings = {
 
   landing: {
     hero: {
-      headline: 'Finde die richtige Ausgabe.',
-      lede: 'Das Spiel hat eine chinesische Übersetzung. Enthält deine Handheld-Ausgabe sie? Probiere das Beispiel aus The Tide Ledger aus.',
+      headline: ['Dein Einstieg', 'ins Spiel.'],
+      lede: 'Prüfe, welche Fassung zu deiner Plattform und Sprache passt. Finde eine Anleitung für genau diese Version.',
     },
     releases: {
       label: 'Ein fiktives Abenteuer',

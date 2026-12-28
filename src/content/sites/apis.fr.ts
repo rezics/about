@@ -75,17 +75,11 @@ export default {
     example: 'Exemple · ',
     next: { label: 'À suivre', aria: 'Autres guides des API' },
     closingBody: 'REZICS est en développement. La première version publique privilégie les livres et les romans hébergés. L’API générale pour les partenaires est prévue pour plus tard.',
-    pictures: {
-      hero: 'Sur un fond blanc chaud, plusieurs feuilles bleu clair se chevauchent. Des rangées de trous réguliers bordent les feuilles, au-dessus d’une feuille bleu foncé.',
-      request: 'Cinq feuilles bleu clair sont alignées comme des portiques. Une bande gris bleu foncé passe par les fentes de chaque feuille.',
-      versions: 'Six feuilles bleu clair sont disposées en éventail et décalées, des tons clairs aux plus foncés. Les trous ronds de leur bord supérieur sont alignés.',
-      specs: 'Trois feuilles épaisses bleu clair se chevauchent. Chacune porte un gaufrage carré et vide dans un coin, au-dessus d’un fond gris bleu foncé.',
-      connections: 'Une feuille bleu clair est percée d’une rangée de trous. Des bandes ocre, vert pâle et bleu canard partent du bord et passent chacune par un trou.',
-    },
     home: {
       hero: {
-        headline: 'Vérifiez la version appelée par votre application.',
-        lede: 'Un panneau de gare peut lire les départs sans clé. La version suivante de l’API en exige une. Suivez cette mise à jour fictive, puis découvrez comment examiner l’API de développement de REZICS.',
+        headline: ['Le contrat', 'entre deux appels.'],
+        lede: 'Comparez les formats de requête et les modes d’authentification des versions d’une API avant de modifier votre application.',
+        example: 'Un panneau de gare peut lire les départs sans clé. La version suivante de l’API en exige une. Suivez cette mise à jour fictive, puis découvrez comment examiner l’API de développement de REZICS.',
       },
       pages: {
         eyebrow: 'Guide d’intégration',

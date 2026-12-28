@@ -1,6 +1,6 @@
 ---
 import MiniSiteLayout from '../../kit/layouts/MiniSiteLayout.astro';
-import PhotoHero from '../../kit/components/PhotoHero.astro';
+import Cover from '../../kit/components/Cover.astro';
 import Section from '../../kit/components/Section.astro';
 import TileMasonry from '../../kit/components/TileMasonry.astro';
 import Statement from '../../kit/components/Statement.astro';
@@ -15,24 +15,11 @@ import '../../sites/developers/developers.css';
 const s = site.strings.landing;
 ---
 <MiniSiteLayout>
-  <PhotoHero
-    bar
-    title={s.hero.headline}
-    lede={s.hero.lede}
-    image={{
-      src: '/images/sites/developers/hero',
-      widths: [960, 1920],
-      width: 1920,
-      height: 1280,
-      alt: site.strings.alts.hero,
-      position: '100% 50%',
-      phone: { src: '/images/sites/developers/hero-phone', widths: [640, 960], width: 960, height: 640, position: '50% 50%' },
-    }}
-  >
+  <Cover story={s.hero}>
     <ProductCall label={s.ways.label} href="#save-link" />
-  </PhotoHero>
+  </Cover>
 
-  <Section id="save-link" eyebrow={s.ways.label} title={s.ways.headline} lead={s.ways.lead}>
+  <Section id="save-link" eyebrow={s.ways.label} title={s.ways.headline} lead={[s.hero.example, s.ways.lead]}>
     <SaveLink />
   </Section>
 

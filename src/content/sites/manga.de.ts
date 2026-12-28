@@ -75,12 +75,9 @@ export default {
     action: 'Leseweg wählen',
     landing: {
       hero: {
-        headline: 'Lies nach dem Finale weiter.',
-        lede: 'Der Anime hat ein Kapitel verschoben und ein anderes ausgelassen. Probiere in diesem fiktiven REZICS-Beispiel zwei Einstiege in den Manga aus.',
-        picture: {
-          name: 'hero',
-          alt: 'Ein fast schwarzer Papierbogen ist wie eine Manga-Seite mit Fenstern in verschiedenen Größen ausgeschnitten. Unter einem Fenster scheint rosafarbenes Papier hervor.',
-        },
+        headline: ['Nach dem', 'letzten Bild.'],
+        lede: 'Lies im Manga am Ende der Staffel weiter oder hol ein Kapitel nach, das der Anime ausgelassen hat.',
+        example: 'Der Anime hat ein Kapitel verschoben und ein anderes ausgelassen. Probiere in diesem fiktiven REZICS-Beispiel zwei Einstiege in den Manga aus.',
       },
       parts: {
         eyebrow: 'Lesenotizen',
@@ -139,10 +136,6 @@ export default {
         eyebrow: 'Das Bücherregal',
         heading: 'Sieh in den Band hinein.',
         lead: 'Das Cover verrät dir vielleicht die Reihe. Das Inhaltsverzeichnis zeigt, wo du den Brief findest.',
-        picture: {
-          name: 'series',
-          alt: 'Mehr als zehn dünne, fast schwarze Hefte liegen ordentlich aufeinander. Die oberen Hefte sind mit einem dunkelgrünen Papierstreifen gebündelt.',
-        },
         items: [
           { title: 'Reihe', body: 'Finde die Reihe mit der Hafengeschichte.' },
           {
@@ -202,10 +195,6 @@ export default {
         eyebrow: 'Eine neue Übersetzung',
         heading: 'Gleiche die Szene ab, bevor du umblätterst.',
         lead: 'In The Tide Ledger ist der Hinweis ein versiegelter Umschlag im letzten Panel. Finde ihn in der neuen Ausgabe und suche dann die nächste Überschrift. Vielleicht kommt zuerst ein Bonuskapitel.',
-        picture: {
-          name: 'progress',
-          alt: 'Ein langer, fast schwarzer Papierstreifen ist in Abschnitte gefaltet. Am rechten Ende sind mehrere Abschnitte flach aufeinandergelegt und mit einem kleinen rosafarbenen Papierstück markiert.',
-        },
       },
       caught: {
         eyebrow: 'Leseverlauf',
@@ -294,10 +283,6 @@ export default {
         eyebrow: 'The Tide Ledger',
         heading: 'Der fehlende Zwischenstopp auf der Reise.',
         lead: 'In dieser fiktiven Geschichte erreicht die Serie das andere Ufer, bevor sie zum Brief zurückkehrt. Der Manga folgt unterwegs dem Maler ins Landesinnere.',
-        picture: {
-          name: 'adaptations',
-          alt: 'Dunkelgrüne, fast schwarze und rosafarbene Blätter liegen diagonal von links oben nach rechts unten. Ihre Ecken berühren sich.',
-        },
         items: [
           { title: 'Kapitel 9 · Der Kai', body: 'Bei 02:14 in Folge acht legt das Boot vom Kai ab.' },
           { title: 'Kapitel 10 · Der Brief', body: 'Der Anime hebt diese Szene für das Ende von Folge acht auf.' },
@@ -397,10 +382,6 @@ export default {
         eyebrow: 'Eine empfohlene Reihenfolge',
         heading: 'Beginne mit dem fehlenden Kapitel.',
         lead: 'Nimm The Tide Ledger als Beispiel. Ein Freund möchte das Verpasste nachholen, bevor er die Geschichte fortsetzt.',
-        picture: {
-          name: 'publish',
-          alt: 'Ein fast schwarzes Blatt ist zu einem dreiseitigen Paravent gefaltet. Jede Seite hat ausgeschnittene Fenster, durch die Licht in den Schatten fällt. Daneben liegen lose Blätter.',
-        },
         items: [
           { title: 'Ausgabe wählen', body: 'Nenne die geprüfte Übersetzung.' },
           { title: 'Band hinzufügen', body: 'Nimm das Buch mit der Reise ins Landesinnere auf.' },
