@@ -20,11 +20,15 @@ body[data-site="railway"]:has(.railway[data-deep]) .header:is(:focus-within,:has
   --accent: var(--vermilion);
   --focus: var(--vermilion);
   --inset: 7vw;
+  --travel: calc(var(--stops) * 100svh);
   --foot: max(2.6svh,env(safe-area-inset-bottom));
   color: var(--blue);
   background: var(--snow);
 }
-.railway[data-live] { height: calc(100dvh + var(--stops) * 100svh); }
+/* Astro restores scroll before the camera mounts. Reserve the distance to
+   the directory so Back can reach a print even on the tallest screens. */
+html.js .railway:not([data-live],[data-fallback]) { min-height: var(--travel); }
+.railway[data-live] { height: calc(100dvh + var(--travel)); }
 .railway .chapter { padding: 0; --accent: var(--vermilion); }
 .railway .chapter[data-hour="night"], .railway[data-night] .instruments {
   --accent: var(--amber);

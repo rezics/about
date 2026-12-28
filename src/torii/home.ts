@@ -68,7 +68,9 @@ export function mountVoyage(root: HTMLElement) {
   let focus: { index: number; at: number } | undefined;
 
   function finishFocus() {
-    if (!focus || Math.abs(focus.at - scrollY) > 1.5) return;
+    // Enter can open a print as soon as it gains focus. Wait until the
+    // final scroll pixel so Back restores the fully unfolded directory.
+    if (!focus || Math.abs(focus.at - scrollY) >= Math.max(1, 1 / devicePixelRatio)) return;
     const destination = chapters[focus.index]?.querySelector<HTMLElement>('a') ?? mural.querySelector('a');
     destination?.focus({ preventScroll: true });
     focus = undefined;
