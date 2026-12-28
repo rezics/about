@@ -72,6 +72,9 @@ function wirePanels() {
     }) as EventListener);
     // A click on a tab its hover already opened keeps the panel open instead of toggling it shut.
     listen(p.button, 'click', ((e: MouseEvent) => {
+      // A fast click can precede the hover delay. The pending preview must
+      // not turn an explicitly opened panel back into a transient one.
+      clearTimeout(openTimer);
       if (hoverOpened === p.panel && p.panel.matches(':popover-open')) {
         e.preventDefault();
         hoverOpened = null;

@@ -23,6 +23,20 @@ test.describe('desktop panels', () => {
     await expect(button).toBeFocused();
   });
 
+  test('clicking before the hover delay keeps the panel open across the header gutter', async ({ page }) => {
+    await page.goto('/en/?motion=off');
+    const button = page.locator('[data-panel-button="panel-products"]');
+    const panel = page.locator('#panel-products');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await expect(panel).toBeVisible();
+    // Move after hover intent has fired, then wait out the full dismissal grace period.
+    await page.waitForTimeout(160);
+    await page.mouse.move(40, 35);
+    await page.waitForTimeout(340);
+    await expect(panel).toBeVisible();
+  });
+
   test('the directory link stays in view with all the product tiles on a small laptop', async ({ page }) => {
     await page.setViewportSize({ width: 900, height: 600 });
     await page.goto('/en/?motion=off');
