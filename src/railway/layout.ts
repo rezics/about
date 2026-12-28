@@ -3,15 +3,25 @@ import { portrait as tall, step } from '../torii/framing';
 import { chapters } from './stops';
 
 export const journeyLength = chapters.length;
-export const stops = Array.from({ length: journeyLength + 1 }, (_, i) => i / journeyLength);
+// Physical scroll distance in viewport heights. One unit of camera time can
+// last several screens where the credits meet. Fragment links use the inverse knots.
+const distances = [0, 1.12, 2.32, 2.98, 3.66, 4.12, 4.63, 5.47, 6.32, 7.31, 8.55, 9.21, 9.96];
+const beats = [0, 1, 2, 2.22, 2.5, 2.74, 3, 4, 5, 6, 7, 7.51, 8];
+export const lengthInScreens = distances.at(-1)!;
+const timeline = course(distances, [beats]);
+export const cameraTime = (progress: number) => timeline(progress * lengthInScreens)[0]!;
+export const stops = beats.flatMap((beat, i) => Number.isInteger(beat) ? [distances[i]! / lengthInScreens] : []);
+export const acts = [0, 1, 4, 7] as const;
+export function actAt(chapter: number) {
+  return acts.filter((i) => i <= chapter).length - 1;
+}
 export const nightAt = (t: number) => step(1.28, 1.86, t) * (1 - step(5.34, 5.76, t));
 
-// The view comes to rest on the bend. Only the light keeps travelling.
-// The sky moves on again once the light has reached the crest.
-export const bend = { hold: 1.25, page: 2.188, arrival: 1.305, gone: 1.345, clear: 1.765 } as const;
+// Lift off the last bend as the sleepers dissolve.
+export const bend = { hold: 1.25, page: 2.188, gone: 1.26, clear: 1.765 } as const;
 const skyTime = course(
-  [1, 1.11, bend.hold, bend.gone, 1.72, 2],
-  [[2, 2.113, bend.page, bend.page, 2.71, 3]],
+  [1, 1.11, bend.hold, 1.72, 2],
+  [[2, 2.113, bend.page, 2.71, 3]],
 );
 
 // The chart is a part of the move from Cygnus to the lens. Leave enough
@@ -31,17 +41,23 @@ export function artTime(q: number) {
   return 5.235 + 0.62 * (q - 5.38) + 0.38 * step(5.38, 5.8, q);
 }
 
+// A reading can keep moving beyond its anchor. Only a fully readable
+// destination takes focus, even during a reverse scroll.
+const windows = [
+  [0, .32], [.76, 1.67], [1.96, 2.67], [2.985, 3.34],
+  [3.63, 4.39], [4.68, 5.29], [5.72, 6.4], [6.69, 7.31],
+] as const;
 export function currentStop(progress: number) {
-  return Math.min(journeyLength, Math.round(progress * journeyLength));
+  const q = cameraTime(progress);
+  const next = windows.findIndex(([begin], i) => i && q < (begin + windows[i - 1]![1]) / 2);
+  return q > 7.69 ? journeyLength : next === -1 ? journeyLength - 1 : next - 1;
 }
-
-// The changes of light, the passing chart and the final spread carry
-// no heading. At any other position one chapter owns the links.
 export function visibility(q: number) {
-  return stops.slice(0, -1).map((_, i) => {
-    const begin = i === 1 ? 0.776 : i === 3 ? 2.624 : i === 6 ? 5.68 : i - 0.5;
-    const end = i === 0 ? 0.214 : i === 2 ? 2.407 : i === 5 ? 5.36 : i === journeyLength - 1 ? i + 0.345 : i + 0.5;
-    return { ink: step(-0.085, 0.085, Math.min(q - begin, end - q)), readable: q >= begin && q < end };
+  return windows.map(([start, end], i) => {
+    const arrive = i ? step(start - .145, start, q) : 1;
+    const depart = i === 2 ? step(2.825, 2.84, q) : step(end, end + .145, q);
+    const ink = arrive * (1 - depart);
+    return { ink, readable: q >= start && q <= end };
   });
 }
 

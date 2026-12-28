@@ -103,13 +103,13 @@ export function createFlight() {
   const camera = new PerspectiveCamera(48, 1, 0.045, 1300);
   const origin = new Vector3();
   const lift = new Vector3();
-  const light = new Vector3();
+  const focus = new Vector3();
   const node = new Vector3();
   const start = new Vector3();
   const end = new Vector3();
   const screen = new Vector3();
   const sample = [0.55, 0.7, 0.85, 1];
-  const field = { s: 0, release: 0, horizon: 0, fov: 0 };
+  const field = { release: 0, horizon: 0, fov: 0 };
   function pose(frame: Frame, q: number) {
     const { width, height, pointer, time } = frame;
     const t = Math.min(bend.page, frame.progress * 7);
@@ -122,13 +122,13 @@ export function createFlight() {
     const fov = 48 + 12 * portrait + step(1, 1.7, t) * 5;
     const focal = 0.5 / Math.tan(degToRad(fov / 2));
     const elevation = 0.336 - 0.092 * step(0.35, 1, t) + bob * 0.68;
-    light.set(trackX(s), trackHeight(s) + elevation, -s);
+    focus.set(trackX(s), trackHeight(s) + elevation, -s);
     origin.set(
       trackX(behind) + shift * (1 - 0.7 * portrait) + wander * (Math.cos(time * 0.26) + pointer.x * 1.72),
       trackHeight(behind) + eye * (1 + 0.32 * portrait) + (pointer.y * 0.4 + bob) * wander,
       -behind,
     );
-    lift.subVectors(origin, light);
+    lift.subVectors(origin, focus);
     const lean = 0.192 * step(2.073, bend.page, t);
     const yaw = lerp(Math.atan2(lift.x, lift.z), -0.453 * (1 - portrait * 0.365), lean);
     const altitude = lerp(Math.atan2(lift.y, Math.hypot(lift.x, lift.z)), 0.178, lean);
@@ -139,14 +139,10 @@ export function createFlight() {
     const cy = y + portrait * (0.019 + 0.082 * step(0.39, 0.84, t));
     camera.fov = fov;
     camera.rotation.set(-altitude, yaw, roll * (1 - 0.31 * portrait), 'YXZ');
-    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(light);
+    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(focus);
     camera.setViewOffset(width, height, width * (0.5 - cx), height * (0.5 - cy), width, height);
     camera.updateMatrixWorld();
-    // The ember passes beyond the camera's focus to the last visible tie.
-    const along = s + 20 * step(0.955, bend.hold, q);
-    const far = lerp(along, crest, step(1.174, bend.arrival, q));
-    screen.set(trackX(far), trackHeight(far) + elevation, -far).project(camera);
-    field.s = far;
+    screen.copy(focus).project(camera);
     field.release = MathUtils.clamp((q - bend.gone) / (bend.clear - bend.gone), 0, 1);
     field.horizon = s + 8.4 + 39 * step(1.23, 1.99, t) - 1.4 * settle;
     field.fov = focal;
@@ -177,7 +173,7 @@ export function createFlight() {
       trackWidth.value.setComponent(i, 0.01);
     }
   }
-  return { camera, field, screen, pose, update };
+  return { camera, field, pose, update };
 }
 
 function stepLinear(a: number, b: number, value: number) {

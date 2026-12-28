@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { actAt, acts, lengthInScreens, stops } from '../../src/railway/layout';
+import { chapters } from '../../src/railway/stops';
 
 const waitForArt = (page: Page) =>
   expect(page.locator('[data-voyage][data-ready]')).toHaveCount(1, { timeout: 18_000 });
@@ -86,14 +88,14 @@ test('stopping between scenes never strands a live reading link at partial contr
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/fr/');
   await waitForArt(page);
-  // Stop just before and after the brief, unlabelled passage across the map.
-  for (const [position, id] of [[2.39, 'compare'], [2.64, 'wiki']] as const) {
+  // The book cover and the lens are both part of Discover.
+  for (const [position, id] of [[3.93, 'compare'], [4.62, 'wiki']] as const) {
     await page.evaluate((q) => window.scrollTo({ top: innerHeight * q, behavior: 'instant' }), position);
     const reading = page.locator('.chapter:not([inert])');
     await expect(reading).toHaveId(id);
     await expect(reading.locator('.chapter-text')).toHaveCSS('opacity', '1');
     await expect(reading.locator('.journey-link').first()).toBeInViewport();
-    await expect(page.locator('.track [aria-current="step"]')).toHaveAttribute('href', '#' + id);
+    await expect(page.locator('.track [aria-current="step"]')).toHaveAttribute('href', '#catalogue');
   }
 });
 
@@ -153,7 +155,7 @@ test('a chapter and choice made before the scripts arrive survive startup', asyn
   });
   try {
     await page.goto('/ja/', { waitUntil: 'commit' });
-    await expect(page.locator('.track a[href="#compare"]')).toBeInViewport({ timeout: 12000 });
+    await expect(page.locator('.track a[href="#catalogue"]')).toBeInViewport({ timeout: 12000 });
     await page.locator('.chapter-gate .journey-link').click();
     await expect(page.locator('#catalogue-title')).toBeInViewport();
     await page.locator('.paths [value="question"]').check();
@@ -184,21 +186,12 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await page.goto('/en/?motion=on');
   await waitForArt(page);
   await expect(page.locator('.disable-motion')).toHaveAccessibleName('Still view');
-  const stops = [
-    'threshold',
-    'catalogue',
-    'compare',
-    'wiki',
-    'library',
-    'realms',
-    'studio',
-    'return',
-  ];
   const current = page.locator('.track [aria-current=step]');
-  for (const [n, stop] of stops.entries()) {
-    await page.evaluate((n) => window.scrollTo({ top: n * innerHeight, behavior: 'instant' }), n);
-    await expect(current).toHaveAttribute('href', '#' + stop);
-    await expect(page.locator('.now-reading')).toHaveText(String(n + 1).padStart(2, '0') + ' / ' + stops.length);
+  for (const [n, stop] of chapters.entries()) {
+    await page.evaluate((d) => window.scrollTo({ top: d * innerHeight, behavior: 'instant' }), stops[n]! * lengthInScreens);
+    const act = actAt(n);
+    await expect(current).toHaveAttribute('href', '#' + chapters[acts[act]!]);
+    await expect(page.locator('.now-reading')).toHaveText(String(act + 1).padStart(2, '0') + ' / ' + acts.length);
     await expect(page.locator('.railway .chapter:not([inert])')).toHaveId(stop);
     for (const link of await page.locator('#' + stop + ' .journey-link').all()) await expect(link).toBeInViewport();
     if (stop === 'catalogue') {
@@ -208,11 +201,23 @@ test('the English railway reaches every stop by scroll and returns from the prin
     }
     if (stop === 'compare') {
       await expect(page.locator('#compare [data-reading="person"]')).toBeVisible();
-      await expect(page.locator('#compare .synopsis :visible')).toHaveCount(1);
-      await page.evaluate(() => scrollTo({ top: innerHeight * 2.53, behavior: 'instant' }));
-      await expect(page.locator('[data-place]').nth(1)).toHaveText('Worlds');
-      await expect(page.locator('[data-place]').nth(1)).toHaveCSS('opacity', '1');
-      await expect(page.locator('.railway .chapter:not([inert])')).toHaveCount(0);
+      const credit = page.locator('#compare [data-reading="person"] strong').last();
+      await expect(credit).toHaveText('Shen Yu');
+      // Reversing through the common credit must restore the exact intersection.
+      for (const screens of [2.98, 3.96, 2.98]) {
+        await page.evaluate((d) => scrollTo({ top: innerHeight * d, behavior: 'instant' }), screens);
+        if (screens === 3.96) {
+          await expect(page.locator('#compare .thesis')).toHaveCSS('opacity', '1');
+          await expect(page.locator('#compare [data-reading="person"] .binding')).toHaveCSS('opacity', '1');
+        } else {
+          await expect.poll(() => credit.evaluate(el => {
+            const box = el.getBoundingClientRect();
+            const edge = document.querySelector('.paper')!.getBoundingClientRect().top;
+            return Math.abs(edge - box.top - box.height / 2);
+          })).toBeLessThan(1);
+          await expect(page.locator('#compare [data-reading="person"] .match')).toHaveCSS('opacity', '1');
+        }
+      }
     }
     if (stop === 'library')
       await expect(page.locator('#library .journey-link')).toHaveAttribute(
@@ -224,7 +229,6 @@ test('the English railway reaches every stop by scroll and returns from the prin
   await page.locator('.stillness').click();
   await page.locator('.track [href="#library"]').press('Enter');
   await expect(page.locator('#library .journey-link')).toBeFocused();
-  await expect(page.locator('[data-place]').nth(1)).toHaveCSS('opacity', '0');
   await page.locator('.track [href="#catalogue"]').press('Enter');
   await expect(page.getByRole('radio', { name: 'A person' })).toBeFocused();
   await page.keyboard.press('ArrowLeft');
@@ -245,7 +249,9 @@ test('shared chapter links retarget an open journey and follow browser history',
   const chapter = page.locator('.railway .chapter:not([inert])');
   await page.goto(home + '#compare');
   await expect(chapter).toHaveId('compare');
-  await expect(page.locator('#compare-title')).toBeInViewport();
+  await expect(page.locator('#compare')).toHaveAccessibleName('Connections');
+  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toBeInViewport();
+  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toHaveText('Luchuan');
   await page.goto(home + '#return');
   await expect(chapter).toHaveId('return');
   await page.goBack();
@@ -278,10 +284,10 @@ test('the static route retains the requested chapter when motion starts without 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await waitForArt(page);
-  await expect(page.locator('.track a[href="#realms"]')).toHaveAttribute('aria-current', 'step');
-  await page.locator('.track [href="#studio"]').press('Enter');
-  await expect(page.locator('#studio .journey-link')).toBeFocused();
-  await expect(page.locator('#studio .synopsis')).toBeVisible();
+  await expect(page.locator('.track a[href="#library"]')).toHaveAttribute('aria-current', 'step');
+  await page.goto('/es/#studio');
+  await expect(page.locator('#studio .journey-link')).toBeInViewport();
+  await expect(page.locator('#studio .annotation:visible')).toHaveCount(1);
 });
 
 test('switching languages replaces the main-thread artwork font', async ({ page }) => {
@@ -301,19 +307,38 @@ test('switching languages replaces the main-thread artwork font', async ({ page 
   }
 });
 
+test('Chinese quotation marks and the name they enclose share the attribution line', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/zh-Hans/?motion=off#catalogue');
+  for (const id of ['person', 'question']) {
+    await page.locator('.paths [value="' + id + '"]').check();
+    const match = page.locator('#compare .crossing:visible .match');
+    await expect(match).toHaveText(id === 'person' ? '也是作家「雨燕」' : '今名「白水河」');
+    const extent = await match.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const box = range.getBoundingClientRect();
+      return box.height / parseFloat(getComputedStyle(el).lineHeight);
+    });
+    expect(extent).toBeLessThan(1.3);
+  }
+});
+
 test('the English clue carries through still reading without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL, viewport: { width: 360, height: 720 } });
   await page.goto('/en/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  await page.getByRole('link', { name: 'Follow the light' }).click();
+  await page.getByRole('link', { name: 'Enter the story' }).click();
   await expect(page.locator('#catalogue-title')).toBeInViewport();
   await page.getByRole('radio', { name: 'A question' }).check();
   await expect(page.locator('#catalogue [data-reading="question"]')).toBeVisible();
   await page.getByRole('link', { name: 'Follow the connection' }).click();
-  await expect(page.locator('#compare-title')).toBeInViewport();
+  await expect(page.locator('#compare')).toHaveAccessibleName('Connections');
+  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toBeInViewport();
+  await expect(page.locator('#compare [data-reading="question"] .credit strong')).toHaveText('Luchuan');
   await expect(page.locator('#compare [data-reading="question"]')).toBeInViewport();
   await expect(page.locator('#return [data-reading="work"]')).toBeHidden();
   await expect(page.locator('#return [data-reading="question"]')).toBeVisible();
-  await expect(page.locator('#return .synopsis :visible')).toHaveCount(1);
+  await expect(page.locator('#return .discovery :visible')).toHaveCount(1);
   await page.close();
 });

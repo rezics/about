@@ -1,41 +1,59 @@
+// Three fictional trails through the same index.
 export const starts = [
   {
     id: 'work',
     label: 'Obra',
-    start: 'Hay algo familiar en los dibujos de uno de tus juegos favoritos. ¿Dónde has visto antes ese trazo?',
-    connection: 'Los créditos del juego te llevan a la ilustradora. Entre sus obras encuentras un álbum ilustrado de tu infancia. La portada te lleva de vuelta al juego.',
-    opening: 'Todo empezó con un dibujo.',
-    line: 'Primero fueron los dibujos.',
-    return: 'Abre el juego que guardaste hace años. Alguien ha añadido un enlace a los primeros bocetos de la artista. Ahí, en la esquina de una página, está el primer dibujo de tu personaje favorito.',
+    question: ['¿Dónde has visto', 'este cisne antes?'],
+    from: 'Travesía nocturna · Animación clave',
+    credit: 'Lin Cheng',
+    to: 'Al otro lado del lago · Ilustración',
+    title: 'Al otro lado del lago',
+    kind: 'Álbum ilustrado',
+    answer: 'En aquel libro ilustrado de tu infancia.',
+    evidence: 'El nombre de Lin Cheng aparece en los créditos y en la página legal del libro.',
+    opening: 'El primer cisne.',
+    line: 'El primer cisne.',
+    return: 'Alguien encontró los primeros bocetos de Lin Cheng. En una esquina de la hoja aún está el cisne a medio dibujar.'
   },
   {
     id: 'person',
     label: 'Persona',
-    start: 'En el diálogo de una película reconoces la voz de una escritora que te encanta. Pero en el guion figura otro nombre. ¿Quién lo escribió?',
-    connection: 'La escritora firmaba con dos nombres. En REZICS, ambos te llevan a sus libros y películas. En cada obra figura el nombre con el que se publicó o se estrenó.',
-    opening: 'Firmaba con dos nombres.',
+    question: ['¿Quién escribió', 'ese diálogo?'],
+    from: 'Eco · Guion',
+    credit: 'Shen Yu',
+    to: 'También firma como Yu Yan',
+    title: 'Aves de paso',
+    kind: 'Novela',
+    answer: 'Leíste sus novelas con otro nombre.',
+    evidence: 'La primera edición menciona el nombre que usaba para escribir guiones.',
+    opening: 'Otro seudónimo.',
     line: 'Una escritora, dos nombres.',
-    return: 'Abre la ficha que guardaste de la escritora. Un lector ha descubierto un tercer seudónimo en una serie de cartas. Ahora puedes leer sobre una faceta de su vida que desconocías.',
+    return: 'Al ordenar sus cartas, una lectora descubrió una tercera firma.'
   },
   {
     id: 'question',
     label: 'Pregunta',
-    start: 'Un poema menciona un río que no encuentras en el mapa. ¿Cómo lo llamaban aquí hace un siglo?',
-    connection: 'Una vieja guía de campo recoge los dos nombres del río. Parte del poema para encontrar el río en el mapa. Parte del río para descubrir el poema.',
-    opening: 'El río tenía otro nombre.',
+    question: ['¿Dónde fluye el río', 'del poema?'],
+    from: 'Regreso · Nombre antiguo',
+    credit: 'Luchuan',
+    to: 'Hoy se llama río Blanco',
+    title: 'Vías de agua',
+    kind: 'Historia local',
+    answer: 'En los mapas de hoy es el río Blanco.',
+    evidence: 'Una antigua guía local marca los dos nombres en el mismo cauce.',
+    opening: 'Escucha el nombre.',
     line: 'Un río cruza estas páginas.',
-    return: 'Despliega el mapa que guardaste. Alguien ha añadido una grabación del poema en la lengua del lugar. Por primera vez, oyes el antiguo nombre del río.',
-  },
+    return: 'Alguien grabó el poema en el dialecto local. Por primera vez oyes el nombre antiguo del río.'
+  }
 ] as const;
 
 export const railway = {
-  description:
-    'REZICS es un índice compartido de obras, personas e ideas de distintas lenguas y disciplinas. Sigue los vínculos, consulta las fuentes y aporta tus hallazgos.',
-  alt: 'Un portal tejido con letras da paso a una vía de tren en la Vía Láctea. Por un instante, unas estrellas lejanas dibujan un cisne. Luego se separan y forman un mapa. Más allá de un telescopio y una biblioteca brilla una estación. Bajo una pluma, sus luces se vuelven letras y luego un libro abierto.',
-  cover: 'REZICS. La historia que amas. Una chispa flota sobre los raíles bajo un portal tejido con letras.',
+  description: 'REZICS es un índice compartido de obras, personas e ideas de distintas lenguas y disciplinas. Sigue los vínculos, consulta las fuentes y aporta tus hallazgos.',
+  alt: 'Las vías cruzan un portal de letras hacia la Vía Láctea. Dos nombres coinciden. Una brújula se vuelve reloj. Años después, aparece una nota en el margen.',
+  cover: 'La historia que amas. Las vías atraviesan un portal de letras.',
   title: ['La historia', 'que amas.'],
-  intro: 'REZICS es un índice compartido del saber. Descubre cómo se conectan obras, personas e ideas de distintas lenguas y disciplinas.',
-  start: 'Sigue la luz',
+  intro: 'Un índice del conocimiento que escribimos entre todos.',
+  start: 'Entrar en la historia',
   jump: 'Productos',
   calm: 'Leer sin animación',
   calmShort: 'Vista fija',
@@ -43,66 +61,67 @@ export const railway = {
   departure: 'Salida',
   choose: 'Elige por dónde empezar',
   route: 'Sigue el vínculo',
-  map: ['Lugares', 'Worlds', 'Eventos'],
+  acts: [
+    'Salida',
+    'Descubrir',
+    'Guardar',
+    'Volver'
+  ],
   catalogue: {
     label: 'Índice',
-    kicker: 'El índice',
-    heading: ['Empieza', 'donde quieras.'],
-    action: 'Explora el índice',
+    action: 'Explora el índice'
   },
   compare: {
     label: 'Vínculos',
-    kicker: 'Entre disciplinas',
-    heading: ['Sigue', 'el hilo.'],
-    action: 'Explora los vínculos',
+    action: 'Explora los vínculos'
   },
   wiki: {
     label: 'Fuentes',
-    kicker: 'Saber compartido',
-    heading: ['Mira', 'más de cerca.'],
-    text: '¿De dónde sale ese vínculo? Compara dos fichas en paralelo, comprueba la fuente de cada afirmación y propón una corrección en la Wiki.',
+    heading: '¿De dónde viene ese nombre?',
     action: 'Compara fichas',
-    correction: 'Corrige un dato',
+    correction: 'Corrige un dato'
   },
   library: {
     label: 'Biblioteca',
-    kicker: 'Tu biblioteca',
     summary: 'Guarda un ejemplar y vuelve a un pasaje',
-    heading: ['Marca', 'tu página.'],
-    text: 'Registra la edición que tienes en tu estantería, aunque solo exista en papel. Lee aquí los capítulos disponibles y retoma la lectura donde la dejaste. Tus notas son privadas.',
-    action: 'Ir a la biblioteca',
+    heading: ['Hay historias que lees', 'una y otra vez.'],
+    action: 'Ir a la biblioteca'
   },
   realms: {
     label: 'Comunidad',
-    kicker: 'Realms',
-    heading: ['Encuentra', 'a tu gente.'],
-    text: 'Un círculo de traducción y un club de historia pueden compartir catálogo. Cada comunidad aporta sus propias preguntas, debates y reseñas.',
-    action: 'Explora comunidades',
+    heading: ['En otra ciudad, alguien', 'abre la misma página.'],
+    action: 'Explora comunidades'
   },
   studio: {
     label: 'Crear',
-    kicker: 'Studio',
-    heading: ['Escribe', 'otra línea.'],
-    text: 'Empieza con un borrador privado. Publica un capítulo cuando esté listo. Un editor puede incluirlo en otra colección sin cambiar tu nombre ni una sola palabra de esa versión.',
-    action: 'Explora Studio',
+    heading: '¿Qué escribió en el margen?',
+    action: 'Explora Studio'
   },
   return: {
     label: 'Regreso',
     kicker: 'Años después',
-    heading: ['Vuelve', 'a mirar.'],
-    action: 'Ver todos los productos',
-  },
+    heading: ['Tu historia', 'continúa.'],
+    action: 'Ver todos los productos'
+  }
 } as const;
 
 export const lines = [
   'Una frase que recuerdas. Un nombre en otra lengua. Una pregunta que te acompaña desde hace años. ',
-  'La historia que amas. Un punto de luz a lo lejos y la primera línea de un viaje. ',
+  'La historia que amas.    El primer cisne.    ',
   'Juegos    /    Animación    /    Ciencia    /    Cine    /    Libros    /    Personas    /    Lugares    /    Ideas    ',
   '¿Quién creó el mundo al otro lado de la pantalla? ¿Dónde apareció el primer dibujo? ',
   'Una guía de campo    ·    Una fotografía    ·    Una marca a lápiz en el margen    ·    Un nombre en los créditos    ',
   'Otra ciudad, otra lengua, la misma pregunta. En algún lugar, alguien a quien no conoces ha anotado una respuesta. ',
-  'Años después, el libro se abre por la página donde lo dejaste. En el margen, algo nuevo escrito por otra mano. ',
+  'Años después, el libro se abre por la página donde lo dejaste. En el margen, algo nuevo escrito por otra mano. '
 ] as const;
 
-export const inscription = 'Obras  ·  Personas  ·  REZICS  ·  Lugares  ·  Ideas  ·  ';
-export const fields = ['Juegos', 'Ciencia', 'Personas', 'Lugares', 'Cine', 'Libros'];
+export const inscription = 'Obras  ·  Personas  ·  REZICS  ·  Lugares  ·  Ideas  ·  ' as const;
+
+export const fields = [
+  'Juegos',
+  'Ciencia',
+  'Personas',
+  'Lugares',
+  'Cine',
+  'Libros'
+] as const;

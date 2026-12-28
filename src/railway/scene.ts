@@ -1,9 +1,8 @@
-import { type Object3D, PerspectiveCamera, Scene, Vector3, SRGBColorSpace, WebGLRenderer } from 'three';
+import { type Object3D, PerspectiveCamera, Scene, SRGBColorSpace, WebGLRenderer } from 'three';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { createInk } from './ink';
 import type { Lettering } from './lettering';
-import { createStar } from './star';
 import { createThreshold } from './threshold';
 import { createLandscape } from './landscape';
 import { createFlight } from './flight';
@@ -35,12 +34,9 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
   const gate = createThreshold(ink, compact);
   const flight = createFlight();
   const rails = createRails(ink, compact);
-  const star = createStar(compact);
-  const glint = layer(star.root);
   const world = layer(snow.root);
   const viaduct = layer(rails.root);
   const threshold = layer(gate.root);
-  const primary = new Vector3();
 
   // Geometry is sampled between frames. A direct chapter link can finish
   // just the visible scene without waiting for the preceding ones.
@@ -106,7 +102,6 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
         flight.update(frame, ink, q);
         rails.update(flight.field);
         gate.update(frame, flight.field.fov);
-        primary.copy(flight.screen);
       }
       renderer.clear();
       renderer.render(world, camera);
@@ -121,7 +116,7 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
           renderer.render(viaduct, flight.camera);
         }
       }
-      if (view && survey > 1.11 && survey < 3.09) {
+      if (!frame.start && view && survey > 1.11 && survey < 3.09) {
         cygnus.use().update(frame, survey - 2, view);
         cygnus.draw();
       }
@@ -153,11 +148,6 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
         volume.use().update(frame, q - 7, opacity);
         volume.draw();
       }
-      if (q < bend.gone || (q > 7.11 && q < journeyLength)) {
-        if (q > 7) primary.set(0, -0.1, 0);
-        star.update(frame, q, primary);
-        renderer.render(glint, camera);
-      }
       renderer.getContext().flush();
       if (painted && q < journeyLength - 0.05) {
         const deadline = performance.now() + 3.5;
@@ -166,7 +156,7 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       painted = true;
     },
     dispose() {
-      for (const item of [ink, snow, ...layers, star, rails]) item.dispose();
+      for (const item of [ink, snow, ...layers, rails]) item.dispose();
       renderer.dispose();
     },
   };

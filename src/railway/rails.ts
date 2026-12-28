@@ -1,4 +1,4 @@
-import { Group, Vector3 } from 'three';
+import { Group, Vector2 } from 'three';
 import { crest, halfGauge, trackX, trackHeight, type createFlight } from './flight';
 import { seedRandom, type Ink } from './ink';
 import { distanceFade, engrave } from './silver';
@@ -6,17 +6,14 @@ import { distanceFade, engrave } from './silver';
 const route = /* glsl */ `
   attribute vec4 rail;
   attribute vec4 detail;
-  uniform vec3 progress;
+  uniform vec2 progress;
   ${distanceFade}
   void main(){
     float kind = detail.x;
     float rnd = detail.y;
     float width = detail.z;
     float s = -position.z;
-    float light = progress.x;
-    float release = progress.y;
-    float d = light-s;
-    float nearLamp = exp(-.45*abs(d));
+    float release = progress.x;
     float dust = step(2.5,kind);
     float ties = step(.5,kind)*(1.-step(1.5,kind));
     float sparks = step(1.5,kind)*(1.-dust);
@@ -52,7 +49,7 @@ const route = /* glsl */ `
     } else if(sparks>.5) {
       color = mix(color,mix(red,gold,sky),step(.67,rnd));
       float spark = step(.944,rnd)*sky;
-      alpha *= (.31+.45*glimmer+.36*nearLamp);
+      alpha *= (.31+.45*glimmer);
       w *= mix(.96,4.+4.*glimmer,spark);
       if (spark>.5) id=-2.;
       else if (detail.w>.5) {
@@ -61,9 +58,7 @@ const route = /* glsl */ `
         angle = 2.4*rnd-.6+.44*sin(clock*.25+width);
       }
     } else {
-      color=mix(color,mix(red,gold,sky),.86*nearLamp);
       alpha *= .99;
-      w*=1.+.36*nearLamp;
     }
     if(dust>.5) {
       alpha=(.32+.56*rnd)*smoothstep(.035,.198,release);
@@ -151,7 +146,7 @@ export function createRails(ink: Ink, compact: boolean) {
   }
   // Extra grains resolve the foreground sleepers as their engraving breaks up.
   // They are submitted only for the brief release, after the lamp goes out.
-  const progress = { value: new Vector3() };
+  const progress = { value: new Vector2() };
   const steel = engrave(ink, progress);
   const sleepers = steel.sleepers.filter((s) => s >= 133 && s < crest);
   const steelCount = pos.length / 3;
@@ -174,7 +169,7 @@ export function createRails(ink: Ink, compact: boolean) {
     root,
     dispose: steel.dispose,
     update(field: ReturnType<typeof createFlight>['field']) {
-      progress.value.set(field.s, field.release, field.horizon);
+      progress.value.set(field.release, field.horizon);
       dust.geometry.setDrawRange(0, field.release > 0 ? steelCount + grains : steelCount);
       steel.line.visible = field.release < 0.31;
     },

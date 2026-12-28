@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial, type Vector3 } from 'three';
+import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, ShaderMaterial, type Vector2 } from 'three';
 import { crest, halfGauge, trackHeight, trackX } from './flight';
 import type { Ink } from './ink';
 
@@ -6,7 +6,7 @@ import type { Ink } from './ink';
 // hairline at astronomical distances without widening the gauge in world space.
 export const distanceFade = /* glsl */ `
   float distanceFade(vec4 clip,float s, float depth) {
-    float falloff = 1.-smoothstep(progress.z-mix(8.,31.,sky),progress.z,s);
+    float falloff = 1.-smoothstep(progress.y-mix(8.,31.,sky),progress.y,s);
     falloff *= 1.-smoothstep(2.,2.15,page)*smoothstep(${crest-3}.,${crest+1}.,s);
     float a=screenPx.x/screenPx.y;
     vec2 screen=clip.xy/max(.01,clip.w)*.5+.5;
@@ -20,11 +20,11 @@ export const distanceFade = /* glsl */ `
 const vertexShader = /* glsl */ `
   attribute vec3 across;
   attribute vec3 tangent;
-  uniform vec3 progress;
+  uniform vec2 progress;
   uniform float sky, page;
   uniform vec3 screenPx;
   varying vec4 strip;
-  varying vec4 run;
+  varying vec3 run;
   ${distanceFade}
   void main() {
     float s=-position.z;
@@ -33,7 +33,6 @@ const vertexShader = /* glsl */ `
     float part=across.z;
     float tie=step(2.5,part);
     float brace=step(1.5,part)*(1.-tie);
-    float delta=progress.x-s;
     vec3 normal=normalize(vec3(-tangent.z,0.,tangent.x));
     vec3 p=position + normal*hand;
     p.y-=.11*brace+.102*tie;
@@ -53,14 +52,14 @@ const vertexShader = /* glsl */ `
     clip.xy+=face*edge*pad*2.*clip.w/screenPx.xy;
     gl_Position=clip;
     strip=vec4(edge*pad,width,part,aa);
-    run=vec4(s,hand,delta,px);
+    run=vec3(s,hand,px);
   }
 `;
 const fragmentShader = /* glsl */ `
   uniform float sky,page,clock;
-  uniform vec3 progress;
+  uniform vec2 progress;
   varying vec4 strip;
-  varying vec4 run;
+  varying vec3 run;
   float grain(vec2 uv){
     vec3 p = fract(uv.xyx * .1031);
     p += dot(p,p.yzx+33.33);
@@ -70,11 +69,9 @@ const fragmentShader = /* glsl */ `
     if(strip.w<.003) discard;
     float s=run.x;
     float hand=run.y;
-    float delta=run.z;
-    float px=run.w;
+    float px=run.z;
     float r=abs(strip.x);
     float w=strip.y;
-    float lamp=exp(-abs(delta)*.38);
     float glisten=.5+.5*sin(3.8*s+hand*4.+clock*.77);
     float fine=grain(gl_FragCoord.xy);
     float edge=1.-smoothstep(w*.66,w+.68,r);
@@ -82,7 +79,7 @@ const fragmentShader = /* glsl */ `
     // Give the entire surface back to the point samples. The etched
     // profile never bends, rotates or survives as an isolated hairline.
     float erode=.016+.12*fine+.054*(.5+.5*sin(s*3.71+hand*1.4));
-    float metal=1.-smoothstep(erode,erode+.118,progress.y);
+    float metal=1.-smoothstep(erode,erode+.118,progress.x);
     float graininess=mix(.31,.61,smoothstep(31.,126.,px));
     float grainAlpha=mix(1.,.11+1.05*fine,graininess);
     vec3 tint=vec3(.066,.155,.254);
@@ -98,7 +95,6 @@ const fragmentShader = /* glsl */ `
       float ridge=.23+.49*shine+.27*glisten;
       base=mix(steel,base,ridge);
       base=mix(base,vec3(.998,.986,.887),sky*(.19+.41*(1.-smoothstep(.1,.47,engraving))));
-      base=mix(base,amber,.91*lamp);
       alpha=(.56+.39*sky)*edge*grainAlpha*(.71+.29*seam)+(.14+.38*sky)*haze;
       if(r>w) {
         float glow=smoothstep(w,w+1.,r);
@@ -121,7 +117,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-export function engrave(ink: Ink, progress: { value: Vector3 }) {
+export function engrave(ink: Ink, progress: { value: Vector2 }) {
   const pos: number[] = [],
     tangent: number[] = [],
     across: number[] = [],

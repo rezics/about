@@ -50,9 +50,12 @@ describe('kinds, modules and parts', () => {
     expect(site.nav.action).toContain('REZICS');
   });
 
-  test('the home page names no specific work', () => {
-    const text = JSON.stringify({ railway, starts });
-    expect(text).not.toMatch(/《[^》]+》/);
+  test('the picture book and the film share one verifiable credit in the example', () => {
+    const [story] = starts;
+    expect(story.to).toContain(story.title);
+    expect(story.from).not.toContain(story.title);
+    expect(story.evidence).toContain(story.credit);
+    expect(story.return).toContain(story.credit);
   });
 
   test('the homepage and missing-page metadata fit the shared title and description limits', () => {

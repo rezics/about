@@ -1,9 +1,8 @@
 import { existsSync } from 'node:fs';
-import { Vector3 } from 'three';
 import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
-import { createFlight, crest, gateAt, trackX } from '../../src/railway/flight';
-import { artTime, bend, currentStop, journeyLength, nightAt, stops, visibility } from '../../src/railway/layout';
+import { createFlight, gateAt, trackX } from '../../src/railway/flight';
+import { artTime, bend, cameraTime, currentStop, nightAt, stops, visibility } from '../../src/railway/layout';
 import { chartView, landmarks } from '../../src/railway/route';
 import { contrast } from '../../src/kit/color';
 import { covers, printOrigin } from '../../src/railway/spread';
@@ -50,22 +49,15 @@ describe.each([
     expect(positions.size).toBe(7);
   });
 
-  test('the light recedes along the railway until it reaches the Milky Way', () => {
+  test('the camera crosses the gate opening and returns to the same sky', () => {
     const flight = createFlight();
     const at = (q: number) => flight.pose({ ...scene, progress: artTime(q) / 7 }, q);
     at(2);
     const before = flight.camera.matrixWorld.clone();
-    let passed = false,
-      lastS = 0;
-    const previous = new Vector3();
-    for (let i = 0; i <= 274; i++) {
+    let passed = false;
+    const { camera } = flight;
+    for (let i = 0; i <= 200; i++) {
       at(i / 200);
-      const { camera, field, screen } = flight;
-      expect(field.s).toBeGreaterThanOrEqual(lastS - 1e-9);
-      lastS = field.s;
-      expect(Math.max(Math.abs(screen.x), Math.abs(screen.y), Math.abs(screen.z))).toBeLessThan(1);
-      if (i) expect(Math.hypot(screen.x - previous.x, screen.y - previous.y)).toBeLessThan(0.12);
-      previous.copy(screen);
       if (i < 200 && Math.abs(camera.position.z + gateAt) < 0.45) {
         expect(camera.position.y).toBeGreaterThan(0);
         expect(camera.position.y).toBeLessThan(6);
@@ -78,22 +70,17 @@ describe.each([
     expect(flight.camera.matrixWorld.equals(before)).toBe(true);
   });
 
-  test('the camera holds the bend while the lamp reaches the crest, then all the rails disperse', () => {
-    const { pose, camera, field, screen } = createFlight();
+  test('the camera holds the bend as the rails disperse', () => {
+    const { pose, camera, field } = createFlight();
     const at = (q: number) =>
       pose({ ...scene, progress: artTime(q) / 7, time: q * 8, pointer: { x: Math.cos(q), y: -q / 2, pressure: 1 } }, q);
     at(bend.hold);
     const lastView = camera.matrixWorld.clone();
     const lens = camera.projectionMatrix.clone();
-    expect(field.s).toBeLessThan(crest);
-    for (const q of [bend.arrival, bend.gone, 1.45, 1.59, bend.clear, bend.gone]) {
+    for (const q of [bend.gone, 1.45, 1.59, bend.clear, bend.gone]) {
       at(q);
       expect(camera.matrixWorld.equals(lastView)).toBe(true);
       expect(camera.projectionMatrix.equals(lens)).toBe(true);
-      expect(field.s).toBe(crest);
-      const y = (1 - screen.y) / 2;
-      expect(y).toBeGreaterThan(0.28);
-      expect(y).toBeLessThan(width > height ? 0.32 : 0.45);
       if (q <= bend.gone) expect(field.release).toBe(0);
       else if (q === bend.clear) expect(field.release).toBe(1);
       else {
@@ -120,17 +107,21 @@ describe.each([
 });
 
 test('each readable railway stop has a single matching marker and a contrasting sky', () => {
-  for (let n = 0; n <= journeyLength * 100; n++) {
-    const t = n / 100;
+  let previous = 0;
+  for (let n = 0; n <= 1000; n++) {
+    const progress = n / 1000;
+    const t = cameraTime(progress);
+    expect(t).toBeGreaterThanOrEqual(previous);
+    previous = t;
     const visible = visibility(t).flatMap(({ readable }, i) => (readable ? [i] : []));
-    if ((t >= 1 && t <= 2.4) || (t >= 2.63 && t <= 5.35) || (t >= 5.68 && t <= 7)) expect(visible).toHaveLength(1);
     if (!visible.length) continue;
-    const current = currentStop(t / journeyLength);
+    const current = currentStop(progress);
     expect(visible, 'at ' + t).toEqual([current]);
     expect(nightAt(artTime(t)) > 0.5, 'at ' + t).toBe(current >= 1 && current <= 5);
   }
   for (const [i, stop] of stops.entries()) {
+    expect(cameraTime(stop)).toBeCloseTo(i);
     expect(currentStop(stop)).toBe(i);
-    if (i < stops.length - 1) expect(visibility(stop * journeyLength)[i]).toEqual({ ink: 1, readable: true });
+    if (i < stops.length - 1) expect(visibility(cameraTime(stop))[i]).toEqual({ ink: 1, readable: true });
   }
 });

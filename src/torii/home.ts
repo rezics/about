@@ -3,11 +3,11 @@ import { onScroll, scrollToTarget } from '../engine';
 import { detectGraphics, openStage } from './stage';
 import { unfold } from './unfold';
 import type { Frame } from './types';
-import { stops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
-import { captions } from '../railway/captions';
+import { actAt, cameraTime, stops, journeyLength, currentStop, visibility, nightAt, artTime } from '../railway/layout';
+import { compose } from '../railway/compose';
 
 export function mountVoyage(root: HTMLElement) {
-  const chart = captions(root);
+  const lettering = compose(root);
   const canvas = root.querySelector('canvas')!;
   const mural = document.getElementById('products')!;
   const book = unfold(mural);
@@ -36,7 +36,6 @@ export function mountVoyage(root: HTMLElement) {
     quality: 1,
     progress: 0,
     start: choices.findIndex((choice) => choice.checked),
-    light: { hover: 0 },
     pointer: { x: 0, y: 0, pressure: 0 },
   };
   let scene: Awaited<ReturnType<typeof openStage>> | undefined;
@@ -57,8 +56,7 @@ export function mountVoyage(root: HTMLElement) {
     lastPaint = -Infinity;
   let x = 0,
     y = 0,
-    heat = 0,
-    hovering = false;
+    heat = 0;
   let focus: { index: number; at: number } | undefined;
 
   root.querySelector('.paths')!.addEventListener(
@@ -89,10 +87,10 @@ export function mountVoyage(root: HTMLElement) {
       chapter = j;
       root.dataset.chapter = String(j);
       track.forEach((link, i) => {
-        if (j === i) link.setAttribute('aria-current', 'step');
+        if (actAt(j) === i) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
       });
-      number.textContent = String(Math.min(j + 1, track.length)).padStart(2, '0');
+      number.textContent = String(actAt(j) + 1).padStart(2, '0');
       if (theme) theme.content = chapters[j]?.dataset.hour === 'night' ? '#08172e' : '#fafbfc';
     }
     root.toggleAttribute('data-deep', lastY > frame.height * 0.125);
@@ -102,23 +100,20 @@ export function mountVoyage(root: HTMLElement) {
         inMotion = performance.now();
       }
       frame.progress = p;
-      const q = p * journeyLength;
+      const q = cameraTime(p);
       const reveal = visibility(q);
       chapters.forEach((el, i) => {
         const { ink, readable } = reveal[i]!;
-        const side = p > stops[i]! ? -1 : 1;
-        // Let the ink finish appearing even if the reader stops mid-turn.
-        // Keep the position tied to the scroll, including on the return trip.
-        el.style.setProperty('--show', readable ? '1' : '0');
-        el.style.setProperty('--slide', side * (1 - ink) * 40 + 'px');
+        el.style.setProperty('--show', String(ink));
+        if (ink) el.style.setProperty('--drift', (i - q) * 14 + 'svh');
         el.inert = !readable;
         el.toggleAttribute('data-concealed', ink === 0);
       });
-      root.toggleAttribute('data-night', nightAt(artTime(q)) > 0.49);
+      root.toggleAttribute('data-night', nightAt(artTime(q)) > 0.49 && (q < 2.073 || q > 2.744));
       tools.inert = q > journeyLength - 0.55;
-      chart.update(q, frame.width, frame.height);
+      lettering(q);
       // The last page unfolds into the illustrated directory.
-      book.position(Math.max(0, 1 - (journeyLength - q) * 0.37), top + span - lastY);
+      book.position(Math.max(0, 1 - (journeyLength - q) * 0.54), top + span - lastY);
     }
     finishFocus();
   }
@@ -193,9 +188,8 @@ export function mountVoyage(root: HTMLElement) {
     focus = undefined;
     root.toggleAttribute('data-live', live);
     if (!live) {
-      chart.reset();
-      hovering = false;
-      frame.light = { hover: 0 };
+      root.removeAttribute('data-night');
+      lettering(null);
       root.dataset.fallback = unavailable ? 'webgl' : 'static';
       for (const el of chapters) {
         el.inert = false;
@@ -246,12 +240,8 @@ export function mountVoyage(root: HTMLElement) {
   );
   reduced.addEventListener('change', () => updateMotion(!reduced.matches, true), { signal });
 
-  const onSky = (target: EventTarget | null) =>
-    target instanceof Element && !target.closest('a, button, label, input, .instruments');
-
   function touch(event: PointerEvent) {
     if (!live || paused || (event.pointerType === 'touch' && event.type === 'pointermove')) return;
-    hovering = event.pointerType !== 'touch' && onSky(event.target);
     x = (2 * event.clientX) / frame.width - 1;
     y = 1 - (2 * event.clientY) / frame.height;
     heat = event.type === 'pointerdown' ? 1 : Math.max(heat, 0.43);
@@ -261,20 +251,7 @@ export function mountVoyage(root: HTMLElement) {
   root.addEventListener(
     'pointerleave',
     () => {
-      hovering = false;
       x = y = 0;
-    },
-    { signal },
-  );
-
-  // Use the completed tap, so a swipe never releases the light.
-  root.addEventListener(
-    'click',
-    (event) => {
-      if (!live || paused || event.button || event.defaultPrevented || !onSky(event.target)) return;
-      if (frame.progress * journeyLength > 1.24) return;
-      frame.light!.tappedAt = frame.time;
-      dirty = 2;
     },
     { signal },
   );
@@ -321,9 +298,8 @@ export function mountVoyage(root: HTMLElement) {
       frame.pointer.y += (y - frame.pointer.y) * follow;
       frame.pointer.pressure += (heat - frame.pointer.pressure) * follow;
       heat *= Math.exp(-dt * 0.0033);
-      if (frame.light) frame.light.hover += (Number(hovering) - frame.light.hover) * follow;
     }
-    scene.render(frame);
+    scene.render({ ...frame, progress: cameraTime(frame.progress) / journeyLength });
     if (dirty) dirty--;
   }
 

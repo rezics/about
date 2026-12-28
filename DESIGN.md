@@ -8,27 +8,20 @@ Read the [vision](https://github.com/rezics/rezics-next/blob/dev/docs/overview.m
 
 **Meet the story you love.** At a distance the dots look like stars. Up close they are letters. Begin with a field of type and end with six letters, REZICS. The torii marks the threshold. The [shifting text of Sunniva Dahl](https://screeneryui.com/templates/poet/) and the [depth of Penderecki's Garden](https://pendereckisgarden.pl/en) inform the original point clouds. The Milky Way, the clock at eleven and a fleeting shape caught in grains of sand draw on [Night on the Galactic Railroad](https://www.aozora.gr.jp/cards/000081/files/48222_59645.html). Let the imagery carry that influence. The subject of the journey is REZICS.
 
-The railway gives the camera a direction. The visitor travels along the rails. A point of light is enough to show the distance. Keep the same grains in view when their meaning changes, from letters to stars, stars to a map, station lights to writing. Reserve a full stop for a question that REZICS can answer.
+The reader follows the bend of the rails, the rising edge of a sheet of paper and the marks left by a pen. Keep the same grains in view when their meaning changes, from letters to stars and from station lights to writing. The scroll position controls both the scene and the type.
 
-In [every language](src/content/railway.ts), a familiar drawing, a writer’s voice and a forgotten river name lead to three different discoveries. Each first answer should make sense in either direction. The later discovery needs another person’s contribution. Keep the intervening scenes about what a visitor can do, so the ending has time to feel like a return.
+### Four movements
 
-### Eight stops in one continuous shot
+The four navigation links group eight addressable reading positions. The [camera timeline](src/railway/layout.ts) gives more room to the shared credit than to a change of viewpoint. Keep all eight fragments usable on direct entry and on the return trip.
 
-| View | What the visitor learns | Direction |
-| --- | --- | --- |
-| Threshold | What REZICS brings together | Set the title inside the monumental gate in daylight. Type rises from the landscape. Keep the red logo flat in the navigation. |
-| Index | A work, a person or a question can be a starting point | Offer three questions. The choice determines what aligns at the next stop and what the visitor finds years later. Let other fields pass in the landscape. |
-| Constellation | A link can be followed across fields, in either direction | Answer the chosen question just as distant stars align into Cygnus. Only the head-on view reveals the whole shape. Two differently coloured currents fall into step below it for that instant. As the camera moves sideways the near wing tips slip first and the far stars linger. Keep the silhouette open, with no drawn lines. |
-| Observatory | The reader can inspect the source behind a claim, compare records and correct a fact | The stars settle into a map that extends off screen. Let Worlds pass like a place name as the lens comes into focus. The map is a transition. |
-| Library | A personal collection holds copies, progress and notes | The lens opens onto shelves. Keep the focus on what a reader can keep and resume. |
-| Station | Communities can share a catalogue and form different interpretations | Visit one station suspended in the Milky Way. The clock grows out of the compass on the cover. Lights arrive from different directions. |
-| Creation | A reader can become a contributor | Let lights and type gather under the nib. Carry the writing into an open volume. |
-| Return | Someone else's contribution can give an old favourite a new destination | Recall the starting choice after the rest of the journey. Let the letters burst into seven individual illustrations that settle into the long directory. |
+1. **Departure** (`#threshold`). Set two lines inside the gate. As they part, the vanishing point of the tracks leads into the Milky Way. Hold the bend as the sleepers and surrounding type disperse.
+2. **Discover** (`#catalogue`, `#compare`, `#wiki`). A drawing, a writer’s voice or a forgotten river name starts a fictional trail in [each language](src/content/railway.ts). Default to the swan. The stars align into Cygnus, then a single name bridges the film credit and the picture book. The other trails connect a pen name and two names for a river. A page rises through the letters, which change from ivory to ink and settle on the cover. Give the reader time to recognize the connection before introducing REZICS. Show what supports the claim as the telescope comes into focus.
+3. **Keep** (`#library`, `#realms`, `#studio`). The lens opens onto the shelves. The compass on the book becomes a station clock. A reader elsewhere reaches the same page and leaves a mark. Carry the selected illustration and writing into the margin.
+4. **Return** (`#return`). Years later, someone else's contribution changes the meaning of a familiar page. Let the open book release its letters around REZICS before seven covers unfold into the directory.
 
 ### Motion and review
 
-- A porous, breathing fleck of light leads the eye. A nearby pointer draws out its outer grains. A click or tap releases them briefly. Scrolling determines the camera position, with no speed-based stretching, tail or orbit.
-- Hold the last bend of the railway. The light recedes to the crest and vanishes. Both rails, their ties and the surrounding type scatter from their own positions. Their direction must still be legible one moment before they disperse. No rail survives to turn into a line on the map.
+- [Compose](src/railway/compose.ts) ties the shared credit to the physical edge of the paper. In still reading, present both attributions beside the printed answer.
 - Let motion run continuously and give words time to settle. Keep the sky open for the title on wide screens and put the artwork below the copy on phones. No scroll snapping, timed waits or required clicks. Support reverse travel, pause, chapter links, keyboard input and still reading.
 - The directory owns product breadth. Keep it full bleed over several screens. Library and Worlds share the opening with other destinations. Finish with useful footer links above the red wordmark. The product is **Worlds**. An atlas is an object within it. The handbook path still uses `atlas`.
 - [Journey](src/railway/Journey.astro) owns the accessible reading. [Layout](src/railway/layout.ts) connects the eight stops to the camera. [Scene](src/railway/scene.ts) renders Three.js layers. [The controller](src/torii/home.ts) handles input and fallback.

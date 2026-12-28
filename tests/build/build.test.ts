@@ -6,6 +6,7 @@ import { join, relative, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { describe, expect, test } from 'vitest';
 import { locales, sourceLocale } from '../../src/kit/locales';
+import { acts } from '../../src/railway/layout';
 import { chapters } from '../../src/railway/stops';
 
 const journeys = import.meta.glob<typeof import('../../src/content/railway')>('../../src/content/railway*.ts', { eager: true });
@@ -82,11 +83,12 @@ describe.skipIf(!built)('build output', () => {
     }
     for (const id of chapters) {
       expect(body).toContain(`id="${id}"`);
-      expect(body).toContain(`href="#${id}"`);
+      expect(body).toContain(`id="${id}-title"`);
     }
+    for (const i of acts) expect(body).toContain(`href="#${chapters[i]}"`);
     for (const { id } of starts) {
       expect(body).toContain(`value="${id}"`);
-      expect(body!.split(`data-reading="${id}"`).length - 1).toBe(3);
+      expect(body!.split(`data-reading="${id}"`).length - 1).toBe(5);
     }
     expect(body).toContain(`href="/${locale}/books/library/"`);
   });

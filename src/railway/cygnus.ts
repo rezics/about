@@ -1,3 +1,4 @@
+import { step } from '../torii/framing';
 import {
   AdditiveBlending,
   BufferAttribute,
@@ -62,7 +63,8 @@ const vertex = /* glsl */ `
     float fall=1.-smoothstep(.32,.898,t+.127-.20*farBank+.064*seed);
     float quiet=1.-smoothstep(.20,.44,st.x);
     quiet=mix(quiet*(1.-smoothstep(.58,.81,st.y)),1.-smoothstep(.28,.474,st.y),sky.w);
-    float value=grain.x*reveal*fall*(1.-.95*quiet);
+    // Keep the lifted constellation luminous above the credits.
+    float value=grain.x*reveal*fall*(1.-.95*quiet*(1.-smoothstep(.0,.038,t)));
     float flake=.5+.5*sin(clock*(.51+seed*.84)+3.*phase);
     float radius=(.87+1.12*mass+1.7*pow(flake,10.))*bulk;
     float light=.681+.317*flake+.099*beat;
@@ -406,15 +408,16 @@ export function* createCygnus(compact: boolean) {
     root,
     update(frame: Frame, t: number, view: ChartView) {
       const { width, height, dpr, pointer, time } = frame;
+      const rise = step(0, .3, t);
       const span = view.portrait ? Math.min(width * 0.971, height * 0.678) : Math.min(width * 0.611, height * 1.036);
       uniforms.sky.value.set(
-        width * (view.portrait ? 0.5 : 0.697),
-        height * (view.portrait ? 0.62 : 0.421),
-        span,
+        width * (view.portrait ? 0.5 : 0.697 - .197 * rise),
+        height * (view.portrait ? 0.62 - .45 * rise : 0.421 - .315 * rise),
+        span * (1 - rise * .65),
         +view.portrait,
       );
       uniforms.screenPx.value.set(width, height, dpr);
-      uniforms.t.value = t;
+      uniforms.t.value = t > 0 ? Math.max(.18 * t, (t - .32) * 1.55) : t;
       uniforms.clock.value = time;
       uniforms.hand.value.set(pointer.x, pointer.y);
       uniforms.sheet.value.set(view.x, view.y, view.ox, view.os);
