@@ -1,6 +1,6 @@
 export const railway = {
   description: 'REZICS répertorie œuvres, personnes et idées par-delà les langues et les disciplines. Suivez les liens, vérifiez les sources et partagez vos découvertes.',
-  alt: 'Au-delà du portail de lettres, des mots montent de la voie et se dispersent en une carte du ciel. Le télescope révèle une bibliothèque. La boussole devient une horloge de gare. La plume se pose, un livre s’ouvre.',
+  alt: 'Au-delà du portail de lettres, des mots montent de la voie et dessinent une carte du ciel. Dans l’oculaire, une bibliothèque apparaît. La boussole sur la couverture d’un livre devient une horloge de gare. À la sortie de la gare, la lumière de l’aube se change en plume et trace les premiers mots sur la page.',
   cover: 'L’histoire que vous aimez. Les rails filent sous un portique de lettres.',
   title: [ 'L’histoire', 'que vous aimez.' ],
   intro: 'Un index ouvert qui relie les œuvres et les personnes',

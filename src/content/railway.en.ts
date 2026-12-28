@@ -1,6 +1,6 @@
 export const railway = {
   description: 'REZICS is a shared index of works, people and ideas across languages and fields. Follow connections, check sources and add what you discover.',
-  alt: 'Words rise from the tracks beyond a gate of letters and scatter into a map of the stars. A telescope reveals a library. A compass becomes a station clock. A quill touches the page and a book opens.',
+  alt: 'Beyond a gate of letters, words rise from the tracks and scatter into a star chart. Through the eyepiece, a compass on a library book becomes a station clock. Beyond the station, dawn light forms a quill that writes the opening line on the page.',
   cover: 'Meet the story you love. Rails run through a gate woven from letters.',
   title: [ 'Meet the story', 'you love.' ],
   intro: 'An open index of works and the people behind them',

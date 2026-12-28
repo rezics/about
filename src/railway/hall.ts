@@ -623,7 +623,12 @@ const vertexShader = /* glsl */ `
     vec3 paint=palette[int(ink)];
     // Air between the canopy ribs lets the galactic plane pass through.
     if(ink<4.&&p.y>6.)strength*=.94-.56*smoothstep(13.,58.,d);
-    if(p.z<-67.&&p.y>1.)strength*=.29;
+    if(p.z<-67.&&p.y>1.)strength*=.29+.5*smoothstep(.315,.55,phase);
+    float warm=smoothstep(.247,.59,phase);
+    if(p.z< -70. && cut==1.) strength*=1.-.92*smoothstep(.28,.54,phase);
+    if(mark.x>=32.) strength*=1.-smoothstep(.225,.403,phase);
+    if(ink<4.) paint=mix(paint,vec3(.992,.69,.388),warm*.76*smoothstep(5.,29.,d));
+    strength*=smoothstep(.06,1.21,d);
     if(mark.x>=32.)paint=mark.x>=64.?vec3(.68,.42,1.):vec3(.29,1.,.74);
     colour=vec4(paint,strength*opacity*flicker);
     if(d<.14||strength<.006)gl_Position=vec4(2.,2.,2.,1.);
@@ -682,9 +687,11 @@ export function* createHall(compact: boolean) {
   face.renderOrder = -1;
   root.add(face, points);
   const clock = { x: 0, y: 0, radius: 0 };
+  const signal = new Vector3();
   return {
     root,
     clock,
+    signal,
     camera,
     update(frame: Frame, phase: number, opacity: number) {
       const { width, height, dpr, time } = frame;
@@ -692,10 +699,12 @@ export function* createHall(compact: boolean) {
       const portrait = isPortrait(aspect);
       const arrive = 1 - step(-0.8, 0, phase),
         leave = step(0.1, 0.74, phase);
-      const z = phase * 6.5 - 6.4 * arrive + 25 * leave;
+      // Travel under the clock, past the lamps and through the last
+      // 75 m truss. The horizon stays in view until the quill takes over.
+      const z = phase * 6.5 - 6.4 * arrive + 112 * step(0.122, 0.95, phase) ** 1.53;
       const x =
         (portrait ? 1.29 : Math.min(3.25, 1.657 * aspect)) * (1 + 0.46 * arrive) * (1 - step(0.09, 0.505, phase));
-      const y = 2.68 - 0.46 * arrive - 0.74 * leave;
+      const y = 2.68 - 0.46 * arrive - 0.69 * leave;
       camera.position.set(x, y, -z);
       // A shift lens keeps the iron piers vertical as we move between the platforms.
       // On the approach the dial takes the place of the book's compass.
@@ -705,14 +714,15 @@ export function* createHall(compact: boolean) {
       const depth = Math.max(0.1, dialZ - 0.31 - z);
       const dx = (x * focal) / (depth * aspect),
         dy = ((dialY - y) * focal) / depth;
-      const centreX = ((portrait ? 0.579 : 0.424) + 0.067 * leave) * (1 - match) + (0.5 + dx) * match;
+      const centreX = (portrait ? 0.579 - 0.079 * leave : 0.424 + 0.076 * leave) * (1 - match) + (0.5 + dx) * match;
       const centreY =
-        ((portrait ? 0.731 : 0.655) - 0.108 * leave) * (1 - match) + ((portrait ? 0.622 : 0.416) + dy) * match;
+        ((portrait ? 0.731 : 0.655) - 0.139 * leave) * (1 - match) + ((portrait ? 0.622 : 0.416) + dy) * match;
       clock.x = centreX - dx;
       clock.y = centreY - dy;
       clock.radius = (focal * 2.2) / depth;
       camera.setViewOffset(width, height, (0.5 - centreX) * width, (0.5 - centreY) * height, width, height);
       camera.updateMatrixWorld();
+      signal.set(0, 2.21, -156).project(camera);
       root.visible = opacity > 0;
       face.material.opacity = 0.911 * opacity;
       uniforms.opacity.value = opacity;
@@ -728,4 +738,9 @@ export function* createHall(compact: boolean) {
       geometry.dispose();
     },
   };
+}
+
+export interface Hall {
+  camera: PerspectiveCamera;
+  signal: Vector3;
 }

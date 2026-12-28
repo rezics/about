@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { kinds } from '../../src/content/kinds';
 import { createFlight, gateAt, halfGauge, trackHeight, trackX } from '../../src/railway/flight';
 import { artTime, bend, cameraTime, currentStop, linesAt, nightAt, stops, visibility } from '../../src/railway/layout';
+import { createObservatory } from '../../src/railway/observatory';
 import { Vector3 } from 'three';
 import { contrast } from '../../src/kit/color';
 import { covers, printOrigin } from '../../src/railway/spread';
@@ -88,6 +89,36 @@ describe.each([
         expect(field.release).toBeGreaterThan(0);
         expect(field.release).toBeLessThan(1);
       }
+    }
+  });
+
+  test('the camera approaches the small eyepiece from behind and looks up the tube', () => {
+    const assembly = createObservatory(true);
+    let part = assembly.next();
+    while (!part.done) part = assembly.next();
+    const scope = part.value;
+    try {
+      const { camera, aperture } = scope;
+      scope.update(scene, 0, 1);
+      const start = camera.matrixWorld.clone();
+      let radius = aperture.z;
+      for (const phase of [0.48, 0.55, 0.62, 0.72]) {
+        scope.update(scene, phase, 1);
+        const view = camera.getWorldDirection(new Vector3());
+        expect(view.x).toBeGreaterThan(0);
+        expect(view.y).toBeGreaterThan(0);
+        expect(camera.position.dot(view)).toBeLessThan(0);
+        expect(aperture.z).toBeGreaterThan(radius);
+        radius = aperture.z;
+      }
+      // The lens must clear all four corners before its mask is removed.
+      const dx = (Math.max(aperture.x, 1 - aperture.x) * width) / height;
+      const dy = Math.max(aperture.y, 1 - aperture.y);
+      expect(0.9 * radius).toBeGreaterThan(Math.hypot(dx, dy));
+      scope.update(scene, 0, 1);
+      expect(camera.matrixWorld.equals(start)).toBe(true);
+    } finally {
+      scope.dispose();
     }
   });
 

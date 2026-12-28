@@ -1,13 +1,14 @@
-import { Group, PerspectiveCamera } from 'three';
+import { Group, Matrix4, PerspectiveCamera, Vector2 } from 'three';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
-import { ribbon } from './ribbon';
-import { printArea } from './layout';
+import { page, type Manuscript } from './manuscript';
+import type { Hall } from './hall';
+import { quillSpan, writing } from './layout';
 
-type Print = [x: number, y: number, z: number, density: number, pigment: number, mark: number];
+type Print = [x: number, y: number, z: number, density: number, pigment: number];
 type Rand = () => number;
-const { sin, cos, PI, abs, floor, pow } = Math;
+const { sin, cos, PI, floor, pow } = Math;
 const centered = (r: Rand) => r() + r() + r() - 1.5;
 
 function shaft(t: number, side: number, z: number) {
@@ -21,49 +22,10 @@ function shaft(t: number, side: number, z: number) {
 
 function spine(t: number, side: number, z: number, ink: number, pigment: number): Print {
   const [x, y, depth] = shaft(t, side, z);
-  return [x, y, depth, ink, pigment, 0];
+  return [x, y, depth, ink, pigment];
 }
 
-function baseline(x: number, line: number) {
-  return -0.513 + 0.065 * sin(4.4 * (x + 0.6) + line * 0.072) - 0.027 * sin(x * 7 + 4.2) - line * 0.039;
-}
-
-function typeset(ink: Ink, prompt: string) {
-  const { lines } = ink.text;
-  const points: Print[] = [];
-  for (let row = 0; row < lines.length; row++) {
-    const text = row ? lines[(row + 1) % lines.length]! : prompt;
-    let x = row ? -0.995 + 0.054 * sin(row * 1.41) : -0.6;
-    for (const letter of text) {
-      const type = ink.type.get(letter)!;
-      const next = x + type.advance * (row === 0 ? 0.057 : 0.049);
-      if (next > 1.03) break;
-      if (letter !== ' ') {
-        const center = (x + next) / 2;
-        const strength = (1.34 - 0.092 * row) * (1 - 0.948 * abs(center) ** 3);
-        points.push([
-          center,
-          baseline(center, row),
-          0.042 + 0.029 * sin(x * 3),
-          strength,
-          row ? 0.64 : 1.37,
-          type.id + 1,
-        ]);
-      }
-      x = next;
-    }
-  }
-  return points;
-}
-
-function feather(r: Rand, i: number): Print {
-  if (i % 9 === 0) {
-    const x = 2.08 * r() - 1.04;
-    const row = 6.69 * r();
-    const y = baseline(x, row);
-    const scatter = centered(r) * (0.019 + r() ** 9 * 0.157);
-    return [x, y + scatter, 0.042 * sin(4 * x + row * 0.31), 0.153 * (1 - abs(x) ** 4), row < 1.3 ? 1.28 : 0.2, 0];
-  }
+function feather(r: Rand): Print {
   const q = r();
   if (q < 0.09) {
     const t = 0.136 + 0.864 * r();
@@ -101,76 +63,92 @@ function feather(r: Rand, i: number): Print {
 }
 
 const vertex = /* glsl */ `
-  attribute vec4 nib;
-  uniform float phase, opacity, bulk;
-  ${ribbon}
+  attribute vec3 nib;
+  uniform mat4 track;
+  uniform vec2 signal;
+  uniform float opacity, bulk;
+  ${page}
   void main() {
     vec3 p=position;
-    float seed=nib.w;
-    // Starlight leaves the station arches as type and lifts again as the page turns.
-    float arrival=1.-smoothstep(-.484,-.097,phase+.066*p.y-.026*seed);
-    float departure=smoothstep(.182,.493,phase+.065*p.y+.015*seed);
-    float s=arrival+departure;
-    if(nib.z>.5) s*=smoothstep(.34,.48,phase)+1.-smoothstep(-.29,-.18,phase);
-    float leaf=smoothstep(-.444,-.28,p.y);
-    p.y+=mix(.012*sin(p.x*6.-clock),.022*sin(clock*.92+p.x),leaf);
-    p.x+=.048*leaf*sin(clock*.55)*(p.y+.28);
+    float seed=nib.z;
+    float t=phase+2.;
+    float drift=fract(793.63*seed);
+    float lift=smoothstep(1.235,1.644,t);
+    float settle=smoothstep(.537,.725,t);
+    float spine=clamp(dot(p.xy+vec2(.602,.484),vec2(.424,.344)),0.,1.);
+    p.y+=spine*.021*sin(clock*.92+p.x);
+    p.x+=spine*.048*sin(clock*.55)*(p.y+.28);
     vec4 eye=modelViewMatrix*vec4(p,1.);
-    gl_Position=projectionMatrix*eye;
-    float trace=fract(39.*seed);
-    float strand=2.*(floor(seed*39.)+.5)/39.-1.;
-    float fleck=fract(798.315*seed)-.5;
-    float u=.423+.446*p.x+.317*p.y+.054*fleck;
-    float tall=1.-step(1.08,screenPx.x/screenPx.y);
-    float run=smoothstep(.381,.654,phase+.055*trace-.025*u);
-    vec2 skyPos=manuscript(phase,u,seed);
-    gl_Position.xy=mix(gl_Position.xy,skyPos*gl_Position.w,s);
-    float scale=.5*screenPx.y*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);
+    vec4 tip=projectionMatrix*modelViewMatrix*vec4(-.602,-.484,.056,1.);
+    vec4 clip=projectionMatrix*eye;
+    vec2 feather=clip.xy/clip.w-tip.xy/tip.w;
+    // The filament at the vanishing point is the nib. It stays on the
+    // opening line, even if the visitor reverses a stroke or turns the phone.
+    vec4 word=nibPoint();
+    vec2 writing=word.xy/word.w+framePage(word);
+    float phone=1.-step(1.08,screenPx.x/screenPx.y);
+    vec2 touch=mix(signal,writing,settle);
+    touch+=vec2(-.097,-.042)*sin(3.14159*settle);
+    touch+=vec2(.015,.029)*smoothstep(1.,1.197,t)+vec2(.93,.83)*lift;
+    vec2 outPos=touch+feather;
+    float weight=nib.x*(.84+.26*sin(clock*1.37+seed*140.))*(.68+.46*seed);
     float hot=step(1.,nib.y);
-    vec3 cold=mix(vec3(.23,.54,.93),vec3(.88,.98,1.),nib.y);
     vec3 day=mix(vec3(.284,.467,.692), vec3(.017,.074,.192),nib.y);
-    vec3 shadeInk=mix(mix(day,red,hot),mix(cold,vec3(1.,.78,.38),hot),sky);
-    float alpha=nib.x*(.84+.26*sin(clock*1.37+seed*140.))*(.68+.46*seed);
-    float size=(1.17+.93*seed)*clamp(pow(scale/367.,.66),.59,1.42)*bulk;
-    float letter=step(.5,nib.z)*(1.-smoothstep(.05,.35,s));
-    float wave=smoothstep(0.,.78,s);
-    float flare=step(.994,trace);
-    float etched=step(.825,fract(14.86*strand));
-    float rib=step(.70,fract(23.72*strand));
-    vec3 blue=mix(vec3(.033,.105,.298),vec3(.17,.427,.774),.5+.5*strand);
-    vec3 gold=mix(vec3(1.,.485,.15),vec3(1.,.912,.607),trace);
-    vec3 luminous=mix(mix(vec3(.11,.468,1.),vec3(.954,.995,1.),min(1.,trace+.27*rib)),gold,etched);
-    vec3 stroke=mix(mix(blue,red,etched),luminous,smoothstep(.19,.54,sky));
-    shadeInk=mix(shadeInk,stroke,wave);
-    size=mix(size,(1.-.25*tall)*bulk*(1.21+1.2*trace+.48*rib+14.*flare)*clamp(screenPx.y/900.,.73,1.49),wave);
-    alpha=mix(alpha,(.31+.6*trace+.26*etched+.15*rib)*(.8+.2*sin(32.14*strand+clock*.8)),wave);
-    alpha*=1.-.94*smoothstep(.19,.96,run+.133*seed);
-    alpha*=1.-.32*tall*wave;
-    float slope=.27*cos(4.4*(p.x+.6))-.19*cos(7.*p.x+4.2);
-    if(letter>.1) size=clamp(scale*mix(.049,.057,hot),4.,32.)*letter;
-    float shape=letter>.12?nib.z-1.:-1.-step(.61,wave)*flare;
-    paint(shadeInk,opacity*alpha,size,shape,slope*letter,.33);
+    vec3 shadeInk=mix(day,red,hot);
+    float scale=.5*screenPx.y*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);
+    float size=(1.17+.93*seed)*clamp(pow(scale/367.,.66),.66,1.42)*bulk;
+    float shape=-1.;
+    if(t<.86) {
+      // Sample the physical rails under the last vault, then let each
+      // grain lift off its own rail into one side of the feather.
+      float side=seed<.5?-1.:1.;
+      float age=(t-.236)*2.62+.041*(spine-.4)+.266*(drift-.54);
+      float run=smoothstep(.0,.493,age);
+      float air=smoothstep(.399,.913,age);
+      float sideWind=fract(174.65*seed)-.5;
+      float h=fract(71.9*seed)-.5;
+      float depth=2.2/(1.-.955*run);
+      vec3 rail=vec3(.852*side+.017*h,.18, -depth);
+      rail.xy+=vec2(sideWind,h)*(.045+.78*run)*drift;
+      vec4 road=track*vec4(rail,1.);
+      vec2 railPos=mix(road.xy/road.w,signal,smoothstep(.242,.509,age));
+      float wisp=sin(seed*43.+air*3.42);
+      vec2 curl=vec2((.044*h+.012*wisp)*mix(1.,1.73,phone),.049*sideWind+.017*h);
+      outPos=mix(railPos,outPos,air)+sin(3.14159*air)*curl;
+      vec3 light=mix(vec3(.995,.967,.952),vec3(1.,.834,.62),drift);
+      float dark=smoothstep(.492,.568,t+.087*h)*smoothstep(.15,.86,air);
+      shadeInk=mix(light,shadeInk,dark);
+      weight=mix(.052+.104*drift,weight,smoothstep(.05,.87,air));
+      weight*=smoothstep(.01,.16,age);
+      float star=step(.992,drift)*(1.-air);
+      size+=star*9.;
+      if(star>.7)shape=-2.;
+    }
+    gl_Position=vec4(outPos,0.,1.);
+    paint(shadeInk,opacity*weight,size,shape,0.,.33);
   }
 `;
 
-export function* createQuill(compact: boolean, ink: Ink) {
-  const manuscript = typeset(ink, ink.text.motto);
+export function* createQuill(compact: boolean, ink: Ink, script: Manuscript) {
   const count = compact ? 35_000 : 78_000;
   const pos: number[] = [],
     nib: number[] = [];
   const r = seedRandom(82639);
   for (let i = 0; i < count; i++) {
     if (i % 1200 === 0) yield;
-    const p = manuscript[i] ?? feather(r, i);
+    const p = feather(r);
     pos.push(p[0], p[1], p[2]);
-    nib.push(p[3], p[4], p[5], r());
+    nib.push(p[3], p[4], r());
   }
-  const strokes = ink.points(pos, { nib: [4, nib] }, vertex, 2);
-  const phase = { value: 0 },
-    opacity = { value: 1 };
+  const strokes = ink.points(pos, { nib: [3, nib] }, vertex, 2);
+  const opacity = { value: 1 },
+    track = { value: new Matrix4() },
+    signal = { value: new Vector2() };
   strokes.material.uniforms = {
     ...strokes.material.uniforms,
-    phase,
+    ...script.uniforms,
+    track,
+    signal,
     opacity,
     bulk: { value: compact ? 1.32 : 1 },
   };
@@ -182,18 +160,28 @@ export function* createQuill(compact: boolean, ink: Ink) {
   return {
     root,
     camera,
-    update(frame: Frame, at: number, fade: number) {
+    update(frame: Frame, at: number, fade: number, station?: Hall) {
       const { width, height, pointer, time } = frame;
-      const { x, y, span } = printArea(width, height);
-      const end = step(0.15, 0.71, at);
-      camera.setViewOffset(width, height, (width / 2 - x) * (1 - end), height / 2 - y, width, height);
-      root.scale.setScalar(((2.67 * span) / (height * focal)) * (1 + end * 0.31));
+      const release = step(0.235, 0.644, at);
+      const grow = 0.54 * step(-0.653, -0.369, at) + 0.46 * step(-0.44, -0.143, at);
+      const land = step(-0.55, -0.163, at);
+      const advance = writing(at + 6);
+      const span = quillSpan(width, height, advance);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      root.scale.setScalar(((2.67 * span) / (height * focal)) * (0.067 + 0.933 * grow) * (1 - release * 0.44));
       root.rotation.set(
-        pointer.y * 0.116 - 0.033 * sin(time * 0.27),
-        -pointer.x * 0.126 - 0.042 * cos(time * 0.33) + 0.75 * step(-0.09, -0.68, at),
-        -0.19 * end,
+        pointer.y * 0.083 - 0.033 * sin(time * 0.27) + 0.25 * (1 - land),
+        -pointer.x * 0.093 - 0.042 * cos(time * 0.33) + 0.6 * (1 - land) - release * 0.59,
+        0.671 * (1 - land) + (0.015 + 0.243 * advance) * land - 0.496 * release,
       );
-      phase.value = at;
+      if (station) {
+        signal.value.set(station.signal.x, station.signal.y);
+        track.value
+          .makeTranslation(0, 0, station.camera.position.z)
+          .premultiply(station.camera.matrixWorldInverse)
+          .premultiply(station.camera.projectionMatrix);
+      }
       opacity.value = fade;
       camera.updateMatrixWorld();
     },

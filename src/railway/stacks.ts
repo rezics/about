@@ -608,7 +608,7 @@ const vertexShader = /* glsl */ `
     vec3 hue = ink.rgb;
     if(aperture.z>0.) {
       vec2 lens=(uv-aperture.xy)*vec2(aperture.w,1.);
-      mask *= 1.-smoothstep(.77,1.11,length(lens)/aperture.z);
+      mask *= 1.-smoothstep(.90,1.,length(lens)/aperture.z);
     }
     #ifdef BOOK
       mask = mix(mask,1.,bind)*(1.-peel*.995);

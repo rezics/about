@@ -2,37 +2,16 @@ import { Group, PerspectiveCamera } from 'three';
 import { portrait, step } from '../torii/framing';
 import type { Frame } from '../torii/types';
 import { seedRandom, type Ink } from './ink';
-import { ribbon } from './ribbon';
+import { writing } from './layout';
+import { headline, margin, page, type Manuscript } from './manuscript';
 import { coverPoints, covers as coverCount } from './spread';
 
-// The fore-edge of each leaf follows an arc of fixed length. Alter the
-// angle at the binding and the curvature, keeping the type on the paper.
 const leaf = /* glsl */ `
-  ${ribbon}
+  ${page}
   attribute vec4 mark;
   attribute vec3 sort;
   uniform vec2 covers[${coverCount}];
-  uniform float phase, opacity, bulk;
-  vec3 openPage(float u, float v, float lift, float side) {
-    float turning=max(0.,lift);
-    float stack=max(0.,-lift);
-    float arrive=1.-smoothstep(-.687,-.034,phase);
-    float release=smoothstep(.018,.691,phase);
-    float flex=.057*sin(v*2.3+clock*.65+turning*3.8+side)*turning;
-    float start=.661+turning*1.31+flex-.088*stack;
-    start+=arrive*(.89-.6*turning)+release*(.61*turning-.26);
-    float bend=.81-.299*turning+.032*side+.134*sin(v*2.2+turning*4.+side);
-    float phi=start-bend*u;
-    float x=(sin(start)-sin(phi))/bend;
-    float y=(cos(phi)-cos(start))/bend;
-    y-=.126*stack+.286;
-    y+=.031*sin(u*3.1416)*cos(v*3.7+lift)+.04*turning;
-    float corner=turning*u*u;
-    y+=corner*(.122*sin(v*3.1+.41*clock+lift*4.)+.064*cos(v*1.76-side));
-    x+=corner*(.113*sin(v*2.35+lift*6.1+1.1*side)+.051*cos(v*4.22+clock*.41));
-    x+=.019*tanh(u*6.);
-    return vec3(side*x,y,.762*v+.042*sin(u*3.7)*turning);
-  }
+  uniform float opacity, bulk;
   void main() {
     float u=position.x, v=position.y, lift=position.z;
     float side=mark.x;
@@ -40,7 +19,7 @@ const leaf = /* glsl */ `
     float kind=sort.x;
     float text=step(-.5,sort.y);
     float fine=fract(seed*131.);
-    float gather=1.-smoothstep(-.672,-.071,phase+.133*(.32-lift)+.025*v);
+    float close=1.-smoothstep(-.728,-.175,phase);
     float leave=smoothstep(.185,.677,phase+.086*max(0.,lift)+.127*(seed-.45)+.033*v+.012*u);
     vec3 p=openPage(u,v,lift,side);
     if(kind==1.){
@@ -55,11 +34,9 @@ const leaf = /* glsl */ `
       p.y+=.053*sin(clock*.77+seed*36.);
     }
     vec4 eye=modelViewMatrix*vec4(p,1.);
-    vec4 clip=projectionMatrix*eye;
+    vec4 clip=bound*vec4(p,1.);
     float factor=screenPx.y*.5*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)/max(.05,-eye.z);
-    float spread=.5+(.413*u+.041*v)*side;
-    vec2 wave=manuscript(1.+phase,spread,seed);
-    vec2 px=mix(clip.xy/clip.w,wave,gather);
+    vec2 px=clip.xy/clip.w+framePage(nibPoint());
     // Each fleck meets its matching cloud before the illustrated page opens.
     vec2 cover=covers[int(fract(seed*41.113)*${coverCount}.)];
     vec2 landing=cover+vec2((u-.51)*side*.63,.38*v)*(1.-.69*leave);
@@ -85,7 +62,7 @@ const leaf = /* glsl */ `
       gl_Position.xy=px;
       alpha*=1.-.72*turn;
     }
-    float letter=text*(1.-smoothstep(.24,.68,gather));
+    float letter=text;
     float phi=0.;
     if(text>.5) {
       vec3 along=openPage(u+side*.009,v,lift,side)-openPage(u,v,lift,side);
@@ -99,13 +76,23 @@ const leaf = /* glsl */ `
       alpha*=kind==2.?1.:mix(.245,1.,smoothstep(.0009,.0047,edge));
     }
     if(kind==2.)alpha*=.938-.81*smoothstep(.15,1.,sort.z);
-    alpha*=1.-.56*gather;
+    // Stay with the freshly printed line. The other page edges enter
+    // as the eye moves away from the paper, after the pen has lifted.
+    if(kind==3.){
+      alpha*=smoothstep(-.014,.014,pen.z-u);
+    } else {
+      float clear=1.-smoothstep(.28,.61,abs(u-.47));
+      float paper=step(.0,side)*text*step(-.001,lift)*(1.-step(.03,lift))*clear;
+      float line=(1.-smoothstep(-.7,.01,v))*smoothstep(-.82,-.721,v);
+      float detail=.31*paper*line;
+      alpha*=mix(1.,detail,close);
+    }
     alpha*=1.-smoothstep(.06,.97,leave+.112*fine);
     paint(stroke,opacity*alpha,diameter,letter>.33?sort.y:-1.,phi,.287);
   }
 `;
 
-export function* createVolume(compact: boolean, ink: Ink) {
+export function* createVolume(compact: boolean, ink: Ink, script: Manuscript) {
   const { lines, closing } = ink.text;
   const random = seedRandom(91803);
   const density = compact ? 0.47 : 1;
@@ -155,7 +142,7 @@ export function* createVolume(compact: boolean, ink: Ink) {
       const lineCount = first ? 23 : 28;
       for (let j = 0; j < lineCount; j++) {
         const heading = j === 0 || j === 14;
-        const v = -0.821 + (j * 1.62) / lineCount;
+        const v = headline + (j * 1.62) / lineCount;
         const size = heading ? 0.057 : 0.044;
         let advance = 0.102 + 0.037 * (j % 7 === 1 ? 1 : 0);
         const end = heading ? 0.728 : j % 7 === 6 ? 0.595 : 0.927;
@@ -165,7 +152,7 @@ export function* createVolume(compact: boolean, ink: Ink) {
           const letter = ink.type.get(c)!;
           const w = letter.advance * size;
           const u = side > 0 ? advance : 1 - advance;
-          if (c !== ' ' && !(side === 1 && j === 0 && index === 0)) {
+          if (c !== ' ' && !(first && j === 0)) {
             const alpha = (first ? 1 : 0.49) * power;
             put(u + side * w * 0.5, v, lift, heading ? alpha * 1.4 : alpha, heading ? 1.99 : 0.18, 0, letter.id, size);
           }
@@ -174,14 +161,21 @@ export function* createVolume(compact: boolean, ink: Ink) {
         }
       }
       if (first && side === 1) {
+        let x = margin;
+        for (const glyph of script.title) {
+          const w = glyph.advance * script.size;
+          if (!glyph.space) put(x + w / 2, headline, 0, 1.47, 2, 3, glyph.id, script.size);
+          x += w;
+        }
+      } else if (first) {
         const width = [...closing].reduce((total, c) => total + ink.type.get(c)!.advance, 0);
         const size = Math.min(0.065, 0.81 / width);
-        let x = 0.097;
+        let x = 0.92;
         for (const c of closing) {
           const type = ink.type.get(c)!;
           const w = type.advance * size;
-          if (c !== ' ') put(x + w * 0.5, -0.821, lift, 1.36, 2, 0, type.id, size);
-          x += w;
+          if (c !== ' ') put(x - w * 0.5, headline, lift, 1.36, 2, 0, type.id, size);
+          x -= w;
         }
       }
       for (let i = 0; i < 1144 * density; i++) {
@@ -216,11 +210,17 @@ export function* createVolume(compact: boolean, ink: Ink) {
   }
   const root = new Group();
   const volume = ink.points(pos, { mark: [4, marks], sort: [3, sorts] }, leaf, 2);
-  const phase = { value: 0 },
-    opacity = { value: 1 },
+  const opacity = { value: 1 },
     covers = coverPoints();
-  volume.material.uniforms = { ...ink.uniforms, phase, opacity, covers, bulk: { value: compact ? 1.36 : 1 } };
+  volume.material.uniforms = {
+    ...ink.uniforms,
+    ...script.uniforms,
+    opacity,
+    covers,
+    bulk: { value: compact ? 1.36 : 1 },
+  };
   root.add(volume);
+  const { pen, phase, bound } = script.uniforms;
   const camera = new PerspectiveCamera(36, 1, 0.09, 86);
   const focal = 0.5 / Math.tan(Math.PI * 0.1);
   camera.position.z = 5;
@@ -232,18 +232,26 @@ export function* createVolume(compact: boolean, ink: Ink) {
       const aspect = width / height;
       const tall = portrait(aspect);
       const exit = step(0.119, 0.669, at);
-      const arrive = 1 - step(-0.6, -0.066, at);
-      const cx = 0.5 + 0.081 * arrive;
+      const arrive = 1 - step(-0.753, -0.088, at);
+      const write = writing(at + 7);
+      const cx = 0.5;
       const cy = (tall ? 0.632 : 0.611) - 0.116 * exit;
       const span = tall ? Math.min(width * 0.382, height * 0.223) : Math.min(width * 0.227, height * 0.309);
+      const close = tall ? Math.min(width * 0.84, height * 0.62) : Math.min(width * 0.46, height * 0.847);
       camera.setViewOffset(width, height, (0.5 - cx) * width, (0.5 - cy) * height, width, height);
-      root.scale.setScalar(((5 * span) / (focal * height)) * (1 + 0.314 * exit));
+      root.scale.setScalar(((5 * (span + (close - span) * arrive)) / (focal * height)) * (1 + 0.314 * exit));
       root.rotation.set(
-        0.395 + 0.074 * pointer.y - 0.398 * arrive + 0.21 * exit + 0.033 * Math.cos(time * 0.38),
-        -0.376 - 0.72 * arrive + 0.565 * exit - 0.108 * pointer.x + 0.041 * Math.sin(time * 0.28),
-        0.062 + 0.085 * exit - 0.14 * arrive,
+        0.395 + 0.074 * pointer.y + 0.532 * arrive + 0.21 * exit + 0.033 * Math.cos(time * 0.38),
+        -0.376 + 0.159 * arrive + 0.565 * exit - 0.108 * pointer.x + 0.041 * Math.sin(time * 0.28),
+        0.062 + 0.085 * exit + 0.082 * arrive,
         'YXZ',
       );
+      const x = tall ? 0.203 + 0.26 * write : 0.525 + 0.099 * write;
+      const y = tall ? 0.742 - 0.014 * write : 0.738 - 0.021 * write;
+      pen.value.set(x * 2 - 1, 1 - y * 2, margin + script.length * write);
+      camera.updateMatrixWorld();
+      root.updateMatrixWorld();
+      bound.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(root.matrixWorld);
       phase.value = at;
       opacity.value = alpha;
       covers.resize(width);

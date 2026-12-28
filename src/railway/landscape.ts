@@ -1,4 +1,4 @@
-import { Group, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
+import { Group, Mesh, PlaneGeometry, ShaderMaterial, Vector2, type Vector3 } from 'three';
 import { createFirmament, milkyWay } from './firmament';
 import { createDrift, createHills } from './hills';
 import type { Frame } from '../torii/types';
@@ -7,6 +7,7 @@ import { seedRandom, type Ink } from './ink';
 const paper = /* glsl */ `
   uniform float page, sky, clock;
   uniform vec3 screenPx;
+  uniform vec2 signal;
   ${milkyWay}
   float noise(vec2 uv){
     vec3 p=fract(uv.xyx*.1031);
@@ -39,6 +40,38 @@ const paper = /* glsl */ `
     vec3 evening=mix(blue,dark,smoothstep(.35,.93,height));
     vec3 color=mix(day,evening,twilight);
     color=mix(color,vec3(1.,.746,.578),clamp(horizon*.92+rise*.83*dusk,0.,1.));
+    // Dawn starts as a point in the far doorway. Its reflection runs
+    // along the sleepers before the paper takes the colour of the sky.
+    if(page>5.05 && page<5.92) {
+      vec2 p=(st-.5-.5*signal)*vec2(a,1.);
+      float depart=smoothstep(5.05,5.68,page);
+      float spread=smoothstep(5.151,5.58,page);
+      float dawn=smoothstep(5.257,5.805,page);
+      float hue=smoothstep(5.168,5.49,page);
+      float reflection=smoothstep(.0,.29,-p.y);
+      float width=.031+.61*depart*depart;
+      float clouds=texture2D(flecks,p*vec2(.087,.44)+vec2(.226,.93)).x-.5;
+      clouds+=.42*(texture2D(flecks,p*vec2(.19,2.1)+vec2(.5,page*.014)).z-.5);
+      float altitude=abs(p.y)+.035*clouds*hue;
+      float mist=exp(-max(.0,altitude)*5.4-.53*abs(p.x));
+      vec3 toward=vec3(.052,.113,.261)+vec3(.186,.109,.125)*mist;
+      toward+=vec3(.053,.062,.086)*clouds;
+      vec3 air=mix(dark,toward,hue);
+      float ray=length(p*vec2(.69,1.12));
+      float scatter=exp(-ray/width);
+      vec3 warm=vec3(1.,.512,.201);
+      vec3 rose=vec3(1.,.667,.474);
+      air+=rose*mist*.156*hue+warm*scatter*mix(.243,.77,hue);
+      air+=vec3(.406,.172,.171)*mist*mist*spread*(1.+.25*clouds);
+      air+=vec3(.113,.057,.031)*exp(-2.17*abs(p.x)/(width+.008))*reflection*hue;
+      float core=exp(-length(p)*371.)+exp(-length(p*vec2(.16,1.))*211.);
+      core+=.43*exp(-length(p*vec2(1.,.13))*573.);
+      air+=vec3(1.,.907,.689)*core*1.9;
+      float paperLight=smoothstep(.14,.995,dawn+.26*scatter+.065*mist*hue);
+      vec3 clear=mix(air,day,paperLight);
+      float reach=smoothstep(5.05,5.199,page)*(1.-smoothstep(5.709,5.919,page));
+      color=mix(color,clear,reach);
+    }
     gl_FragColor=vec4(color+(grain-.5)*(.016+.006*sky),1.);
   }
 `;
@@ -101,6 +134,8 @@ const stars = /* glsl */ `
     avoid*=mix(smoothstep(.06,.25,here.y),1.,smoothstep(2.34,2.79,page));
     avoid=mix(avoid,smoothstep(.03,.21,here.y),1.-step(1.08,a));
     float clearSky=1.-.85*avoid*night;
+    float centre=smoothstep(2.71,3.095,page)*(1.-smoothstep(3.22,3.57,page));
+    clearSky*=1.-.94*centre*(1.-smoothstep(.112,.34,length(here-vec2(0.,.024))));
     float bottom=smoothstep(-.5,-.37,here.y);
     opacity*=clearSky*mix(1.,.12+.88*bottom,night);
     opacity*=mix(1.,1.-smoothstep(.6,.699,abs(air.y)),night*river);
@@ -118,10 +153,11 @@ const stars = /* glsl */ `
 export function createLandscape(ink: Ink, compact: boolean) {
   const root = new Group();
   const sky = createFirmament(ink, compact);
+  const signal = new Vector2();
   const sheet = new Mesh(
     new PlaneGeometry(2, 2),
     new ShaderMaterial({
-      uniforms: sky.uniforms,
+      uniforms: { ...sky.uniforms, signal: { value: signal } },
       vertexShader: 'void main(){gl_Position=vec4(position.xy,.99,1.);}',
       fragmentShader: paper,
       depthTest: false,
@@ -145,7 +181,8 @@ export function createLandscape(ink: Ink, compact: boolean) {
   root.add(type, drift, dust, sky.cloud);
   return {
     root,
-    update(frame: Frame) {
+    update(frame: Frame, beacon?: Vector3) {
+      signal.set(beacon?.x ?? 0, beacon?.y ?? 0);
       drift.visible = frame.progress * 7 > 0.41 && frame.progress * 7 < 1.73;
       type.visible = frame.progress * 7 < 2.03;
       dust.visible = frame.progress * 7 < 1.68 || frame.progress * 7 > 2.53;

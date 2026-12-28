@@ -1,6 +1,6 @@
 export const railway = {
   description: 'REZICS ist ein gemeinsamer Index für Werke, Menschen und Ideen über Sprach- und Fachgrenzen hinweg. Folge den Spuren, prüfe Quellen und trage deine Entdeckungen ein.',
-  alt: 'Hinter einem Tor aus Buchstaben steigen Worte von den Gleisen auf und werden zu einer Sternkarte. Ein Fernrohr zeigt eine Bibliothek. Ein Kompass wird zur Bahnhofsuhr. Eine Feder setzt an, ein Buch öffnet sich.',
+  alt: 'Hinter einem Tor aus Buchstaben steigen Wörter von den Gleisen auf und bilden eine Sternkarte. Durch das Okular sieht man eine Bibliothek. Der Kompass auf einem Buchdeckel wird zur Bahnhofsuhr. Hinter dem Bahnhof formt sich aus dem Morgenlicht eine Feder und schreibt die erste Zeile aufs Papier.',
   cover: 'Die Geschichte, die du liebst. Hinter dem Tor aus Schrift führen die Gleise in die Ferne.',
   title: [ 'Die Geschichte,', 'die du liebst.' ],
   intro: 'Ein offener Index für Werke und die Menschen dahinter',

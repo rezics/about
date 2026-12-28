@@ -8,12 +8,12 @@ import { createLandscape } from './landscape';
 import { createFlight } from './flight';
 import { createRails } from './rails';
 import { createAtlas } from './atlas';
-import { artTime, bend, chartTime, journeyLength, lineVisible } from './layout';
-import { chartView } from './route';
+import { artTime, bend, journeyLength, lineVisible } from './layout';
 import { createPassages } from './passage';
 import { createObservatory } from './observatory';
 import { createStacks } from './stacks';
 import { createHall } from './hall';
+import { manuscript } from './manuscript';
 import { createQuill } from './quill';
 import { createVolume } from './volume';
 
@@ -72,8 +72,9 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
   const scope = prepare(createObservatory(compact));
   const stacks = prepare(createStacks(compact));
   const hall = prepare(createHall(compact));
-  const pen = prepare(createQuill(compact, ink));
-  const volume = prepare(createVolume(compact, ink));
+  const script = manuscript(ink);
+  const pen = prepare(createQuill(compact, ink, script));
+  const volume = prepare(createVolume(compact, ink, script));
   const layers = [passages, map, scope, stacks, hall, pen, volume];
   let sx = 0,
     sy = 0,
@@ -94,10 +95,10 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
       }
+      const station = q > 4.09 && q < 5.87 ? hall.use() : undefined;
+      station?.update(frame, q - 5, step(4.375, 4.669, q) - step(5.596, 5.814, q));
       ink.update(frame);
-      snow.update(frame);
-      const survey = chartTime(q);
-      const view = survey < 5.04 ? chartView(survey, width, height) : undefined;
+      snow.update(frame, station?.signal);
       if (q < bend.clear) {
         flight.update(frame, ink, q);
         rails.update(flight.field);
@@ -106,47 +107,43 @@ export function createScene(canvas: HTMLCanvasElement | OffscreenCanvas, compact
       renderer.clear();
       renderer.render(world, camera);
 
-      if (view) {
-        if (q > bend.release) {
-          map.use().update(frame, view, survey);
-          map.draw();
-        }
-        if (q < bend.clear) {
-          if (gate.root.visible) renderer.render(threshold, flight.camera);
-          renderer.render(viaduct, flight.camera);
-        }
+      if (q > bend.release && q < 3.55) {
+        map.use().update(frame, q);
+        map.draw();
+      }
+      if (q < bend.clear) {
+        if (gate.root.visible) renderer.render(threshold, flight.camera);
+        renderer.render(viaduct, flight.camera);
       }
       if (!input.poster && lineVisible(q)) {
         passages.use().update(frame, q);
         passages.draw();
       }
       let aperture;
-      if (survey > 3.34 && survey < 4.735) {
-        const opacity = step(3.34, 3.84, survey) - step(4.38, 4.735, survey);
+      if (q > 2.34 && q < 3.735) {
+        const opacity = step(2.34, 2.84, q) - step(3.567, 3.735, q);
         const instrument = scope.use();
-        instrument.update(frame, survey - 4, opacity);
+        instrument.update(frame, q - 3, opacity);
         aperture = instrument.aperture;
         scope.draw();
       }
-      // The objective frames the shelves. Match the compass on the moving
+      // The eyepiece frames the shelves. Match the compass on the moving
       // cover with the station clock before passing under its dial.
-      const station = q > 4.09 && q < 5.68 ? hall.use() : undefined;
-      station?.update(frame, q - 5, step(4.375, 4.669, q) - step(5.213, 5.634, q));
-      if (q > 3.34 && q < 4.645) {
-        const opacity = step(3.34, 3.682, q) - step(4.378, 4.645, q);
+      if (q > 3.393 && q < 4.645) {
+        const opacity = step(3.393, 3.553, q) - step(4.378, 4.645, q);
         stacks.use().update(frame, q - 4, opacity, aperture, station?.clock);
         stacks.draw();
       }
       if (station && q > 4.375) hall.draw();
-      if (q > 5.235 && q < 6.72) {
-        const opacity = step(5.235, 5.56, q) - step(6.425, 6.674, q);
-        pen.use().update(frame, q - 6, opacity);
-        pen.draw();
-      }
-      if (q > 6.28 && q < 7.83) {
-        const opacity = step(6.28, 6.63, q) - step(7.44, 7.83, q);
+      // The manuscript owns the projected line that the quill follows.
+      if (q > 5.21 && q < 7.83) {
+        const opacity = step(5.675, 5.866, q) - step(7.44, 7.83, q);
         volume.use().update(frame, q - 7, opacity);
-        volume.draw();
+        if (opacity > 0) volume.draw();
+        if (q < 6.644) {
+          pen.use().update(frame, q - 6, step(5.21, 5.39, q) - step(6.425, 6.644, q), station);
+          pen.draw();
+        }
       }
       renderer.getContext().flush();
       if (painted && q < journeyLength - 0.05) {

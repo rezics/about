@@ -1,6 +1,6 @@
 export const railway = {
   description: 'REZICS es un índice compartido de obras, personas e ideas de distintas lenguas y disciplinas. Sigue los vínculos, consulta las fuentes y aporta tus hallazgos.',
-  alt: 'Tras un portal de letras, las palabras se elevan de las vías y forman un mapa de estrellas. Un telescopio revela una biblioteca. La brújula se convierte en el reloj de una estación. Una pluma toca el papel y se abre un libro.',
+  alt: 'Tras un portal de letras, las palabras se elevan de las vías y trazan un mapa estelar. Por el ocular se ve una biblioteca. La brújula en la cubierta de un libro se convierte en el reloj de una estación. Al salir de la estación, la luz del alba se vuelve pluma y escribe de nuevo la primera frase.',
   cover: 'La historia que amas. Las vías atraviesan un portal de letras.',
   title: [ 'La historia', 'que amas.' ],
   intro: 'Un índice abierto que conecta obras y personas',

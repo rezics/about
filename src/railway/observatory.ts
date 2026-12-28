@@ -3,6 +3,8 @@ import {
   BufferAttribute,
   BufferGeometry,
   Group,
+  Mesh,
+  PlaneGeometry,
   PerspectiveCamera,
   Points,
   ShaderMaterial,
@@ -25,6 +27,8 @@ const saddle = new Vector3(0, 12, 0);
 const along = (x: number, y = 0, z = 0) =>
   saddle.clone().addScaledVector(direction, x).addScaledVector(normal, y).addScaledVector(front, z);
 const glass = along(197);
+const eyepiece = along(-228.3);
+const ocularRadius = 8.45;
 const steel = 0,
   brass = 1,
   enamel = 2,
@@ -206,7 +210,8 @@ function* engrave(compact: boolean) {
 const vertexShader = /* glsl */ `
   attribute vec3 facing;
   attribute vec4 grain;
-  uniform float clock,opacity,dpr,drift,factor;
+  uniform float clock,opacity,dpr,drift,factor,align;
+  uniform vec3 ocularCentre;
   varying vec4 tint;
   varying float glint;
   void main() {
@@ -232,7 +237,11 @@ const vertexShader = /* glsl */ `
     gl_Position=projectionMatrix*eye;
     float extent=clamp(pow(factor/max(.01,-eye.z),.54),.64,2.61);
     gl_PointSize=max(1.,(grain.z+.37)*extent*dpr*(1.+15.*glint));
-    tint=vec4(shade+vec3(.22*spec),opacity*grain.y*(.84+.24*pulse)*shine);
+    // Once the eye is behind the drawtube, its walls screen the distant
+    // objective and the yoke. Keep the near lip and its knurling in focus.
+    float farMetal=smoothstep(8.,41.,-eye.z-length(cameraPosition-ocularCentre));
+    float weight=(1.-.987*farMetal*align)*(1.-.65*align);
+    tint=vec4(shade+vec3(.22*spec),weight*opacity*grain.y*(.84+.24*pulse)*shine);
   }
 `;
 const fragmentShader = /* glsl */ `
@@ -247,6 +256,53 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
+// The field stop, retaining ring and reflections are seen from the small
+// end. Its clear opening also clips the first glimpse of the library.
+const ocular = /* glsl */ `
+  uniform float align,opacity,drift;
+  varying vec2 disc;
+  float grain(vec2 p) {
+    vec3 v=fract(vec3(p.xyx)*.1031);
+    v+=dot(v,v.yzx+33.33);
+    return fract((v.x+v.y)*v.z);
+  }
+  float line(float radius, float thickness) {
+    float aa=max(.0001,fwidth(radius));
+    return 1.-smoothstep(thickness,thickness+aa,abs(radius));
+  }
+  void main(){
+    float r=length(disc);
+    float angle=atan(disc.y,disc.x);
+    float grit=grain(floor(disc*345.));
+    float fleck=grain(floor(disc*541.));
+    float facet=.5+.5*cos(2.*angle+.097);
+    float glint=pow(facet,7.);
+    vec3 brass=mix(vec3(.46,.192,.063),vec3(1.,.719,.361),facet)+.41*glint;
+    vec3 silver=mix(vec3(.119,.421,.801),vec3(.89,.932,1.),facet);
+    vec3 col=vec3(.009,.023,.057);
+    float s=r+.006*(grit-.5);
+    float fine=pow(.5+.5*cos(216.*angle),6.);
+    float tick=pow(.5+.5*cos(36.*angle),19.);
+    float bevel=.3+.38*glint+.14*sin(271.*r)+.16*sin(113.*r);
+    col+=brass*(.72*line(s-1.285,.002)+.78*line(s-1.053,.002)+.71*line(s-1.248,.002));
+    col+=silver*(.73*line(s-1.007,.002)+.45*line(s-1.236,.001));
+    col+=(fine*(.27+.5*grit)*line(s-1.173,.049)+tick*line(s-1.144,.07))*brass;
+    col+=brass*line(r-1.156,.066)*bevel*(.18+1.29*pow(grit,4.));
+    col+=silver*(.43+.42*facet)*line(s-1.089,.004);
+    col*=.36+.56*fleck+1.02*pow(grit,3.);
+    col+=brass*pow(fleck,29.)*(.22+1.42*glint)*smoothstep(.97,1.05,r);
+    float shine=smoothstep(.35,1.,r)*smoothstep(.55,.94,disc.y-.39*disc.x);
+    float edge=exp(-7.*abs(1.-r));
+    vec3 sky=vec3(.015,.04,.11)+vec3(.026,.097,.243)*edge;
+    sky+=vec3(.14,.38,.605)*(shine*.66+.36*line(r-.918,.004)*facet);
+    sky+=vec3(.14,.217,.41)*pow(max(0.,.93-abs(disc.y-.31*disc.x-.51)),11.);
+    sky+=vec3(.32,.51,.8)*pow(fleck,56.)*edge;
+    col=mix(col,sky,1.-smoothstep(.98,1.,r));
+    float clarity=1.-smoothstep(.2,.76,drift);
+    gl_FragColor=vec4(col,opacity*clarity*(1.-smoothstep(1.29,1.34,r))*mix(.5,1.,align));
+  }
+`;
+
 export function* createObservatory(compact: boolean) {
   const geometry = yield* engrave(compact);
   const uniforms = {
@@ -255,6 +311,8 @@ export function* createObservatory(compact: boolean) {
     opacity: { value: 1 },
     drift: { value: 0 },
     factor: { value: 1 },
+    align: { value: 0 },
+    ocularCentre: { value: eyepiece },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -267,8 +325,27 @@ export function* createObservatory(compact: boolean) {
   });
   const camera = new PerspectiveCamera(36, 1, 0.1, 7500);
   const root = new Group();
-  root.add(new Points(geometry, material));
+  const pane = new Mesh(
+    new PlaneGeometry(24, 24),
+    new ShaderMaterial({
+      uniforms,
+      vertexShader: `varying vec2 disc;
+      void main(){
+        disc=position.xy/${ocularRadius};
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+      fragmentShader: ocular,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+    }),
+  );
+  pane.position.copy(eyepiece);
+  pane.quaternion.setFromUnitVectors(axle, direction.clone().negate());
+  pane.renderOrder = 1;
+  root.add(new Points(geometry, material), pane);
   const focal = 0.5 / Math.tan(Math.PI * 0.1);
+  const back = direction.clone().negate();
   const anchor = new Vector3(),
     focus = new Vector3(),
     aperture = new Vector4();
@@ -280,21 +357,22 @@ export function* createObservatory(compact: boolean) {
       const { width, height, time, dpr, pointer } = frame;
       const tall = portrait(width / height);
       const arrive = step(-0.07, -0.74, phase);
-      const enter = step(0.09, 0.72, phase);
+      const enter = step(0.07, 0.424, phase);
+      const align = step(0.096, 0.473, phase);
       const scale = tall ? Math.min(width * 0.872, height * 0.475) : Math.min(width * 0.508, height * 0.948);
       const distance = (height * focal * 487) / scale;
-      const x = (tall ? 0.5 : 0.698) - 0.11 * enter;
-      const y = tall ? 0.651 : 0.473;
+      const x = tall ? 0.5 : 0.698 - 0.198 * step(0.18, 0.55, phase);
+      const y = tall ? 0.651 - 0.022 * enter : 0.473;
       camera.setViewOffset(width, height, (0.5 - x) * width, (0.5 - y) * height, width, height);
-      focus.set(-8, -36, -12).lerp(glass, enter);
-      const yaw = 0.17 - 0.72 * arrive + pointer.x * 0.074 + 0.036 * sin(time * 0.47);
-      const pitch = 0.094 + pointer.y * 0.057 + 0.28 * arrive;
-      camera.position
-        .set(sin(yaw), pitch, cos(yaw))
-        .lerp(direction, enter)
-        .normalize()
-        .multiplyScalar(distance * (1 + 0.42 * arrive) * (1 - 0.9 * enter))
-        .add(focus);
+      focus.set(-8, -36, -12).lerp(eyepiece, enter);
+      const yaw = -0.562 + 0.64 * arrive + pointer.x * 0.074 + 0.036 * sin(time * 0.47);
+      const pitch = -0.049 + pointer.y * 0.057 + 0.24 * arrive;
+      // Orbit behind the focusing knobs, then travel along the optical
+      // axis. A logarithmic dolly keeps the rate of magnification smooth.
+      const travel = step(0.084, 0.805, phase);
+      const start = distance * (1 + 0.42 * arrive);
+      const range = start * (4.45 / start) ** travel;
+      camera.position.set(sin(yaw), pitch, cos(yaw)).lerp(back, align).normalize().multiplyScalar(range).add(focus);
       camera.lookAt(focus);
       camera.updateMatrixWorld();
       uniforms.clock.value = time;
@@ -302,13 +380,17 @@ export function* createObservatory(compact: boolean) {
       uniforms.dpr.value = dpr * (compact ? 1.26 : 1);
       uniforms.opacity.value = opacity;
       uniforms.drift.value = arrive;
-      anchor.copy(glass).addScaledVector(direction, 4).project(camera);
+      uniforms.align.value = step(0.24, 0.47, phase);
+      pane.visible = arrive < 0.76;
+      anchor.copy(eyepiece).project(camera);
       const xLens = 0.5 + 0.5 * anchor.x,
         yLens = 0.5 - 0.5 * anchor.y;
-      const radius = (39 * focal) / glass.distanceTo(camera.position) + step(0.53, 0.72, phase) * 1.24;
+      const radius = (ocularRadius * focal) / eyepiece.distanceTo(camera.position);
       aperture.set(xLens, yLens, radius, width / height);
     },
     dispose() {
+      pane.geometry.dispose();
+      pane.material.dispose();
       geometry.dispose();
       material.dispose();
     },

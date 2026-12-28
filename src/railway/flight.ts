@@ -2,7 +2,6 @@ import { MathUtils, PerspectiveCamera, Vector3 } from 'three';
 import { course } from '../torii/course';
 import { step } from '../torii/framing';
 import type { Frame } from '../torii/types';
-import { north, junction, lens } from './route';
 import { bend, crossing } from './layout';
 import type { Ink } from './ink';
 
@@ -13,65 +12,11 @@ export const halfGauge = 0.8;
 // downhill and would project back towards the viewer.
 export const crest = 179;
 
-// Metres down the track run along -Z. These knots describe the same curve
-// at ground level and at chart scale.
+// Metres down the track run along -Z. Continue one knot beyond the
+// last sleeper to keep its tangent continuous at the crest.
 const plan = course(
-  [
-    -12,
-    0,
-    4,
-    9,
-    16,
-    23,
-    32,
-    43,
-    58,
-    73,
-    87,
-    99,
-    123,
-    north.s,
-    180,
-    196,
-    junction.s,
-    249,
-    272,
-    305,
-    lens.s,
-    360,
-    382,
-    435,
-    492,
-  ],
-  [
-    [
-      -3,
-      -0.3,
-      -0.72,
-      -0.31,
-      0,
-      0.31,
-      3.05,
-      1.4,
-      -3.5,
-      2.4,
-      1.61,
-      0.31,
-      -3.94,
-      north.x,
-      -5.1,
-      0.25,
-      junction.x,
-      4.4,
-      3.81,
-      -10.7,
-      lens.x,
-      -8,
-      1,
-      -30,
-      -5,
-    ],
-  ],
+  [-12, 0, 4, 9, 16, 23, 32, 43, 58, 73, 87, 99, 123, 158, 180, 196, 222],
+  [[-3, -0.3, -0.72, -0.31, 0, 0.31, 3.05, 1.4, -3.5, 2.4, 1.61, 0.31, -3.94, -8, -5.1, 0.25, -1]],
 );
 const rise = course(
   [-12, 16, 28, 43, 57, 73, 88, 103, 117, 126, 145, 159, 179, 198, 223, 242, 265, 282],
