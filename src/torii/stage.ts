@@ -1,4 +1,5 @@
-import { loadInkFont, type Lettering } from '../railway/lettering';
+import { loadInkFont } from '../railway/ink-font';
+import type { Lettering } from '../railway/lettering';
 import type { Frame, SceneMessage } from './types';
 
 /** Check support before moving the visible canvas. Software rasterizers benefit

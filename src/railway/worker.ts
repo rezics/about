@@ -1,5 +1,5 @@
 import type { SceneMessage } from '../torii/types';
-import { loadInkFont } from './lettering';
+import { loadInkFont } from './ink-font';
 
 // Some browsers can transfer a canvas but only create WebGL contexts on
 // the main thread. Probe a disposable surface before taking the real one.

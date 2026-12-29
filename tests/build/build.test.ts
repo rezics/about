@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { preProcessFile } from 'typescript';
 import { describe, expect, test } from 'vitest';
 import { locales, sourceLocale } from '../../src/kit/locales';
 import { acts } from '../../src/railway/layout';
@@ -34,6 +35,26 @@ const attr = (html: string, re: RegExp) => html.match(re)?.[1] ?? null;
 const metaContent = (html: string, key: string) => attr(html, new RegExp(`<meta[^>]+(?:name|property)="${key}"[^>]*content="([^"]*)"`));
 
 describe.skipIf(!built)('build output', () => {
+  test('the railway worker never imports its own entry through a scene chunk', () => {
+    // WebKit can execute that entry twice and replace the active scene handler.
+    // https://bugs.webkit.org/show_bug.cgi?id=324459
+    const assets = join(dist, '_astro');
+    const entries = readdirSync(assets).filter((name) => /^worker-.*[.]js$/.test(name));
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      const start = new URL('/_astro/' + entry, ORIGIN).href;
+      const modules = new Set([start]);
+      for (const url of modules) {
+        const script = readFileSync(join(dist, new URL(url).pathname), 'utf8');
+        for (const { fileName } of preProcessFile(script, true, true).importedFiles) {
+          const dependency = new URL(fileName, url);
+          expect(dependency.href, url).not.toBe(start);
+          if (dependency.origin === ORIGIN) modules.add(dependency.href);
+        }
+      }
+    }
+  });
+
   test('there are pages', () => {
     expect(pages.length).toBeGreaterThanOrEqual(19);
     for (const l of builtLocales)
